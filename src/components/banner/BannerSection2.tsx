@@ -38,7 +38,7 @@ const BannerSection2 = () => {
                       <Image
                         width={45}
                         height={45}
-                        src="/assets/img/banner/2/tutor-1.png"
+                        src="/assets/img/banner/2/tutor-1.webp"
                         alt="img"
                       />
                     </div>
@@ -46,7 +46,7 @@ const BannerSection2 = () => {
                       <Image
                         width={45}
                         height={45}
-                        src="/assets/img/banner/2/tutor-2.png"
+                        src="/assets/img/banner/2/tutor-2.webp"
                         alt="img"
                       />
                     </div>
@@ -54,7 +54,7 @@ const BannerSection2 = () => {
                       <Image
                         width={45}
                         height={45}
-                        src="/assets/img/banner/2/tutor-3.png"
+                        src="/assets/img/banner/2/tutor-3.webp"
                         alt="img"
                       />
                     </div>
@@ -62,7 +62,7 @@ const BannerSection2 = () => {
                       <Image
                         width={45}
                         height={45}
-                        src="/assets/img/banner/2/tutor-4.png"
+                        src="/assets/img/banner/2/tutor-4.webp"
                         alt="img"
                       />
                       <span>2k+</span>
@@ -81,7 +81,7 @@ const BannerSection2 = () => {
                   <Image
                     width={550}
                     height={530}
-                    src="/assets/img/banner/2/banner-bg.png"
+                    src="/assets/img/banner/2/banner-bg.webp"
                     alt="img"
                     priority={true}
                   />

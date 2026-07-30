@@ -41,7 +41,7 @@ const HeaderSection2 = ({ variant }: Props) => {
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", () => { });
+      window.removeEventListener("resize", () => {});
     };
   }, []);
 
@@ -50,8 +50,9 @@ const HeaderSection2 = ({ variant }: Props) => {
       <header>
         <div
           ref={headerRef}
-          className={`h2_header-area ${variant ? "h4_header-area" : ""
-            } header-sticky ${isSticky ? "sticky" : ""}`}
+          className={`h2_header-area ${
+            variant ? "h4_header-area" : ""
+          } header-sticky ${isSticky ? "sticky" : ""}`}
         >
           <div className="container">
             <div className="row align-items-center">
@@ -67,17 +68,19 @@ const HeaderSection2 = ({ variant }: Props) => {
                       />
                     </Link>
                   </div>
-                  <div
-                    className={`h2_header-category ${variant ? "h4_header-category" : ""
-                      } d-none d-sm-block`}
+                  {/* <div
+                    className={`h2_header-category ${
+                      variant ? "h4_header-category" : ""
+                    } d-none d-sm-block`}
                   >
                     <a href="#">
                       <i className="fa-solid fa-grid"></i>
                       <span>Category</span>
                     </a>
                     <ul
-                      className={`h2_header-category-submenu ${variant ? "h4_header-category-submenu" : ""
-                        }`}
+                      className={`h2_header-category-submenu ${
+                        variant ? "h4_header-category-submenu" : ""
+                      }`}
                     >
                       <li>
                         <a
@@ -116,7 +119,7 @@ const HeaderSection2 = ({ variant }: Props) => {
                         </a>
                       </li>
                     </ul>
-                  </div>
+                  </div> */}
                 </div>
               </div>
               <div className="col-xl-6 d-none d-xl-block">
@@ -131,8 +134,9 @@ const HeaderSection2 = ({ variant }: Props) => {
                   <div className="h2_header-btn d-none d-sm-block">
                     <Link
                       href="/sign-up"
-                      className={`header-btn theme-btn  ${variant ? "theme-btn-4" : "theme-btn-medium"
-                        }`}
+                      className={`header-btn theme-btn  ${
+                        variant ? "theme-btn-4" : "theme-btn-medium"
+                      }`}
                     >
                       {variant ? "Sign Up Now" : "Sign Up"}
                     </Link>

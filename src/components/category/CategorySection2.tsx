@@ -4,7 +4,7 @@ import Image from "next/image";
 
 const CategorySection2 = () => {
   return (
-    <section className="h2_category-area pb-100">
+    <section className="h2_category-area py-5">
       <div className="container">
         <div className="row">
           <div className="col-12">

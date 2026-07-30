@@ -12,6 +12,7 @@ import MobileMenuModal from "@/components/modal/MobileMenuModal";
 import VideoModal from "@/components/modal/VideoModal";
 import PricingSection from "@/components/pricing/PricingSection";
 import TeamSection from "@/components/team/TeamSection";
+import GettingStartedSection from "@/components/getting-started/GettingStartedSection";
 
 const HomeTwoMain = () => {
   return (
@@ -20,6 +21,7 @@ const HomeTwoMain = () => {
       <main>
         <BannerSection2 />
         <CounterSection style="pt-120 pb-110" />
+        <GettingStartedSection />
         <CategorySection2 />
         <CourseSection2 />
         <AboutSection2 />

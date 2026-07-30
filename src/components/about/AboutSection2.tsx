@@ -22,7 +22,7 @@ const AboutSection2 = () => {
                 <Image
                   width={330}
                   height={390}
-                  src="/assets/img/about/2/1.jpg"
+                  src="/assets/img/about/2/1.webp"
                   alt="img"
                   className="h2_inner-img"
                 />
@@ -38,7 +38,7 @@ const AboutSection2 = () => {
                 <Image
                   width={330}
                   height={390}
-                  src="/assets/img/about/2/2.jpg"
+                  src="/assets/img/about/2/2.webp"
                   alt="img"
                 />
                 <div className="h2_about-img-button">
