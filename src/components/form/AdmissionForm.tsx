@@ -426,7 +426,7 @@ const AdmissionForm = ({ variant }: Props) => {
                 className={clsx(
                   `theme-btn home-admission-button ${
                     !variant
-                      ? "h3_admission-btn theme-btn-full theme-btn-3"
+                      ? "home-admission-btn theme-btn-full"
                       : "h6_admission-btn theme-btn-full theme-btn-6"
                   }`,
                   {

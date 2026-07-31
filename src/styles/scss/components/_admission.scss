@@ -11,8 +11,8 @@
 .home-admission-area > .container > .row { align-items: center; }
 .home-admission-copy { padding-right: 35px; }
 .home-admission-copy .section-title { max-width: 560px; }
-.home-admission-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px 25px; max-width: 560px; }
-.home-admission-points span { display: flex; align-items: center; gap: 10px; color: var(--clr-body-heading); font-size: 15px; font-weight: 500; }
+.home-admission-points { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 15px 25px; min-width: 100%; max-width: 100%; }
+.home-admission-points span { display: flex; align-items: center; gap: 20px; color: var(--clr-body-heading); font-size: 15px; font-weight: 500; padding-bottom: 10px; }
 .home-admission-points i { display: inline-grid; place-items: center; width: 21px; height: 21px; border-radius: 50%; background: var(--clr-theme-primary); color: #fff; font-size: 10px; }
 .home-admission-form { padding: 38px 38px 35px; border: 1px solid rgba(15, 63, 115, .1); border-radius: 14px; background: #fff; box-shadow: 0 16px 40px rgba(15, 63, 115, .08); }
 .home-admission-form-title { margin-bottom: 25px; color: var(--clr-body-heading); font-size: 24px; }
@@ -28,6 +28,17 @@
     position: relative;
     z-index: 1;
   }
+
+
+  .admission-points {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 columns */
+    gap: 20px 40px; /* Row gap | Column gap */
+    width: 100%;
+}
+
+
+
   &-bg {
     position: absolute;
     right: 90px;

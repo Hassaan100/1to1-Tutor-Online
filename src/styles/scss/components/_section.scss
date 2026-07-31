@@ -10,11 +10,11 @@
 // section area
 .section-area {
   .section-subtitle {
-    color: #d2093c;
+    color: #1268EB;
     font-size: 15px;
     font-weight: 500;
     display: inline-block;
-    background-color: rgba(210, 9, 59, 0.04);
+    background-color: #1269eb2a;
     padding: 10px 25px;
     line-height: 1;
     position: relative;
@@ -35,9 +35,12 @@
     top: 0;
     width: 2px;
     height: 100%;
-    background-color: #d2093c;
+    background-color: #1268EB;
     content: "";
   }
+
+
+  
   .section-title {
     font-size: 46px;
     font-weight: 700;

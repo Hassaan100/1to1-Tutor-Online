@@ -19,8 +19,7 @@
 .getting-started-step h3 { margin: 0 0 12px; color: #0b385f; font-size: 24px; font-weight: 600; }
 .getting-started-step p { max-width: 350px; margin: 0 auto; color: #111; font-size: 18px; line-height: 1.65; }
 .getting-started-action { text-align: center; margin-top: 29px; }
-.getting-started-button { display: inline-block; padding: 11px 22px; border-radius: 11px; background: #1268EB; color: #fff; font-size: 16px; text-decoration: none; transition: .2s ease; }
-.getting-started-button:hover { background: #0754a8; color: #fff; }
+.getting-started-button { text-decoration: none; }
 
 @media #{$md, $xs} {
   .getting-started-section { padding: 55px 0 48px; }

@@ -11,40 +11,37 @@ const BannerSection2 = () => {
               <div className="h2_banner-content">
                 <div className="section-area-2 mb-45 ">
                   <h1 className="section-title">
-                    World's Best Online Platform{" "}
+                    World-Class{" "}
                     <span>
-                      Eduan.{" "}
+                      1-to-1 Online{" "}
                       <Image
                         width={215}
                         height={11}
                         src="/assets/img/banner/2/line.png"
                         alt="img"
                       />
-                    </span>
+                    </span>{" "}
+                    Tutoring for Academic Success
                   </h1>
                   <p className="section-text">
-                    Through a combination of lectures, readings, and
-                    discussions, students will gain a solid foundation in
-                    educational psychology. Through a combination of lectures,
-                    readings, and discussions, students will gain a solid
-                    foundation in educational psychology. Through a combination
-                    of lectures, readings, and discussions.
+                    Unlock your full academic potential with personalised
+                    one-to-one online tutoring from experienced subject
+                    specialists. Our live, interactive lessons help students
+                    improve grades, build confidence, and achieve their learning
+                    goals through flexible, engaging, and results-driven
+                    education for learners around the world.
                   </p>
                 </div>
                 <div className="h2_banner-actions">
                   <Link href="/sign-up" className="theme-btn theme-btn-big">
-                    Get Free Trial Session{" "}
+                    Book Free Trial Lesson{" "}
                     <i className="fa-regular fa-arrow-right" />
                   </Link>
-                  <a href="tel:+1234567890" className="h2_banner-call">
-                    <span className="h2_banner-call-icon">
-                      <i className="fa-solid fa-phone" />
-                    </span>
-                    <span>
-                      <small>Need help?</small>
-                      <strong>Call Us!</strong>
-                    </span>
-                  </a>
+                  <Link href="/sign-up" className="theme-btn theme-btn-big ">
+                    Talk to an Education Advisor{" "}
+                    <i className="fa-regular fa-arrow-right" />
+                  </Link>
+                  =
                 </div>
                 {/* <span className="h2_banner-content-text">
                   Have any questions ? <a href="#">Get Free Example</a>

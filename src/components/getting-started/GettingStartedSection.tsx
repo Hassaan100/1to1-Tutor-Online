@@ -53,7 +53,7 @@ const GettingStartedSection = () => {
         </div>
 
         <div className="getting-started-action">
-          <a href="/contact" className="getting-started-button">
+          <a href="/contact" className="getting-started-button theme-btn theme-btn-medium">
             Book Now
           </a>
         </div>

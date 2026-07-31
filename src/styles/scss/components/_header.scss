@@ -7,6 +7,15 @@
 @use "../abstracts/mixins" as *;
 @use "../abstracts/variables" as *;
 
+.site-topbar { min-height: 34px; background: var(--clr-theme-primary); color: #fff; font-size: 12px; }
+.site-topbar-inner { min-height: 34px; display: flex; align-items: center; justify-content: space-between; }
+.site-topbar-contact { display: flex; align-items: center; gap: 24px; }
+.site-topbar a { color: #fff; }
+.site-topbar a:hover { color: rgba(255,255,255,.75); }
+.site-topbar i { margin-right: 6px; font-size: 11px; }
+.site-topbar-message { opacity: .9; }
+@media (max-width: 575px) { .site-topbar-message { display: none; } .site-topbar-contact { justify-content: center; width: 100%; gap: 14px; font-size: 11px; } }
+
 // home 1 css start
 .header {
   &-area {

@@ -13,6 +13,7 @@ import { ContextProvider } from "@/context/context";
 import HeaderSection2 from "@/components/header/HeaderSection2";
 import FooterSection from "@/components/footer/FooterSection";
 import MobileMenuModal from "@/components/modal/MobileMenuModal";
+import TopBar from "@/components/header/TopBar";
 
 export default function RootLayout({
   children,
@@ -23,6 +24,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${roboto.variable} ${sansita_swashed.variable}`}>
         <ContextProvider>
+          <TopBar />
           <HeaderSection2 />
           {children}
           <FooterSection style="h2_footer-area" whiteLogo />
