@@ -85,8 +85,7 @@ const AboutSection2 = () => {
           <div className="col-xl-6 col-lg-6 col-md-10 mb-50">
             <div className="section-area-2 mb-35">
               <h2 className="section-title mb-20">
-                Education Instructors Play Crucial Role in Shaping The Lives of
-                Their{" "}
+                Expert Online Tutors Helping{" "}
                 <span>
                   Students{" "}
                   <Image
@@ -95,18 +94,21 @@ const AboutSection2 = () => {
                     src="/assets/img/banner/2/line.png"
                     alt="img"
                   />
-                </span>
+                </span>{" "}
+                Learn, Grow & Succeed{" "}
               </h2>
               <p className="section-text">
-                Maecenas Felis Tellus, dictum sed fermentum vel, various
-                condiment dolour. Donec aliquot, denim ut auctor molestee, era
-                elite pharetra masa, at impediment eros qualm sed libero. Sed
-                arco lorem, rut rum.
+                At <b> 1to1OnlineTutor </b>, our dedicated tutors inspire
+                confidence, strengthen subject knowledge, and help students
+                achieve their academic goals. Every live online lesson is
+                tailored to individual learning needs, ensuring engaging,
+                flexible, and results-driven education for students across the
+                world.
               </p>
             </div>
             <div className="h2_about-button">
               <Link href="/about" className="theme-btn theme-btn-medium">
-                More Details
+                Learn More
               </Link>
             </div>
           </div>

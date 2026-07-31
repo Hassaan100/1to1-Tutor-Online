@@ -9,37 +9,42 @@ const AdmissionSection = () => {
           <div className="col-xl-6 col-lg-6 ">
             <div className="home-admission-copy mb-50">
               <div className="section-area mb-35">
-                <span className="section-subtitle">Education Admissions</span>
+                <span className="section-subtitle">Admissions</span>
                 <h2 className="section-title mb-25">
-                  Bridge Opportunity Gap Support Access Education!
+                  Free Learning Assessment
                 </h2>
                 <p className="section-text">
-                  Maecenas Felis Tellus, dictum sed fermentum vel, various
-                  condiment dolour donec aliquot denim ut auctor molestee, era
-                  elite pharetra masa.
+                  Take the first step toward academic success with a free
+                  learning assessment. Our expert tutors evaluate each student's
+                  strengths, identify learning gaps, and create a personalised
+                  one-to-one tutoring plan designed to improve confidence,
+                  performance, and long-term results.
                 </p>
               </div>
               <div className="home-admission-points mb-35">
                 <div className="row">
                   <div className="col-sm-6">
                     <span>
-                      <i className="fa-regular fa-check"></i>Teach your way
+                      <i className="fa-regular fa-check"></i>Personalised
+                      Learning Plan
                     </span>
                   </div>
                   <div className="col-sm-6">
                     <span>
-                      <i className="fa-regular fa-check"></i>Record your video
+                      <i className="fa-regular fa-check"></i>Qualified Subject
+                      Specialists
                     </span>
                   </div>
                   <div className="col-sm-6">
                     <span>
-                      <i className="fa-regular fa-check"></i>Plan your
-                      curriculum
+                      <i className="fa-regular fa-check"></i>Flexible Online
+                      Classes
                     </span>
                   </div>
                   <div className="col-sm-6">
                     <span>
-                      <i className="fa-regular fa-check"></i>Launch your course
+                      <i className="fa-regular fa-check"></i>Regular progress
+                      updates
                     </span>
                   </div>
                 </div>
@@ -54,7 +59,7 @@ const AdmissionSection = () => {
           <div className="col-xl-6 col-lg-6">
             <div className="home-admission-form mb-50">
               <h5 className="home-admission-form-title">
-                Start your application
+                Book Your Free Assessment
               </h5>
               <AdmissionForm />
             </div>

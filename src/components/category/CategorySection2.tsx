@@ -27,7 +27,7 @@ const CategorySection2 = () => {
 
         <div className="row">
           {homeTwoCategories.map((category) => (
-            <div className="col-xl-3 col-lg-4 col-sm-6" key={category.id}>
+            <div className="col-lg-4 col-md-6 col-12" key={category.id}>
               <div className="h2_category-item mb-30">
                 <div className="h2_category-img">
                   <Image

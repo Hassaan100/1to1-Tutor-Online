@@ -6,33 +6,22 @@ import { Swiper, SwiperSlide } from "swiper/react";
 const stories = [
   {
     quote:
-      "The personalised lessons gave our daughter the confidence to approach every maths problem with a clear plan. Her progress has been wonderful.",
-    name: "Ayesha Khan",
-    role: "Parent of a Year 8 student",
+      "My daughter struggled with Mathematics for months, but after joining 1to1OnlineTutor, her confidence and grades improved significantly. The tutor was patient, supportive, and always kept us updated on her progress.",
+    name: "Sarah Thompson",
+    role: "Parent of a Grade 8 Student | United Kingdom",
   },
   {
     quote:
-      "My tutor makes every lesson engaging and easy to follow. I now feel prepared for my exams and much more confident in class.",
-    name: "Sophia Johnson",
-    role: "GCSE student",
+      "The lessons were interactive, well-structured, and tailored to my learning style. I achieved higher exam scores and felt much more confident in Science and English.",
+
+    name: "Daniel Roberts",
+    role: "GCSE Student | Australia",
   },
   {
     quote:
-      "The flexible online classes fit perfectly around our schedule, and the regular feedback has helped our son build excellent study habits.",
-    name: "James Thompson",
-    role: "Parent of a secondary student",
-  },
-  {
-    quote:
-      "The focused revision plan helped me understand the topics I struggled with and turn them into my strongest areas before exam day.",
-    name: "Hamza Ahmed",
-    role: "A-Level student",
-  },
-  {
-    quote:
-      "Our tutor quickly understood how our child learns best and created lessons that were both supportive and challenging.",
-    name: "Emily Carter",
-    role: "Parent of a primary student",
+      "Finding a qualified online tutor was easy with 1to1OnlineTutor. The flexible class schedule fit perfectly with our family's routine, and the regular progress reports gave us complete peace of mind.",
+    name: "Emily Johnson",
+    role: "Parent of a High School Student | Canada",
   },
 ];
 
@@ -42,11 +31,12 @@ export default function HomeTestimonialSection() {
       <div className="container">
         <div className="home-testimonial-header">
           <div>
-            <span className="section-subtitle">Student Reviews</span>
-            <h2 className="section-title mb-15">Client Success Stories</h2>
+            <span className="section-subtitle">REVIEWS</span>
+            <h2 className="section-title mb-15">Student Success Stories</h2>
             <p>
-              Don&apos;t just take our word for it. Here&apos;s what our
-              students and families say about learning with us.
+              Discover how our personalised one-to-one online tutoring has
+              helped students improve their grades, build confidence, and
+              achieve their academic goals.
             </p>
           </div>
           <div className="home-testimonial-arrows">

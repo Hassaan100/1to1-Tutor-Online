@@ -10,8 +10,8 @@ const BannerSection2 = () => {
             <div className="col-xl-6 col-lg-6 col-md-12">
               <div className="h2_banner-content">
                 <div className="section-area-2 mb-45 ">
-                  <h1 className="section-title">
-                    World-Class{" "}
+                  <h1 className="section-title" style={{ fontSize: "80px" }}>
+                    World-Class Tutoring for{" "}
                     <span>
                       1-to-1 Online{" "}
                       <Image
@@ -21,7 +21,6 @@ const BannerSection2 = () => {
                         alt="img"
                       />
                     </span>{" "}
-                    Tutoring for Academic Success
                   </h1>
                   <p className="section-text">
                     Unlock your full academic potential with personalised
@@ -37,11 +36,14 @@ const BannerSection2 = () => {
                     Book Free Trial Lesson{" "}
                     <i className="fa-regular fa-arrow-right" />
                   </Link>
-                  <Link href="/sign-up" className="theme-btn theme-btn-big ">
-                    Talk to an Education Advisor{" "}
+                  <Link
+                    href="/sign-up"
+                    className="theme-btn theme-btn-big2 "
+                    style={{}}
+                  >
+                    Talk to an Advisor{" "}
                     <i className="fa-regular fa-arrow-right" />
                   </Link>
-                  =
                 </div>
                 {/* <span className="h2_banner-content-text">
                   Have any questions ? <a href="#">Get Free Example</a>

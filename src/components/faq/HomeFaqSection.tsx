@@ -6,36 +6,44 @@ import {
 } from "@/components/ui/accordion";
 const faqs = [
   [
-    "What is online tutoring, and how does it work?",
-    "Online tutoring provides live, one-on-one sessions through video calls and digital tools. Students learn from expert tutors remotely with lessons tailored to their goals.",
+    "What is 1-to-1 online tutoring?",
+    "Our one-to-one online tutoring provides live, personalised lessons with expert tutors. Every session is tailored to the student's learning goals and academic level.",
   ],
   [
-    "Is online tutoring as effective as in-person tutoring?",
-    "Yes. Personalised lessons, focused practice, and regular feedback make online tutoring highly effective while offering extra flexibility for families.",
+    "Which subjects do you offer?",
+    "We offer Maths, English, Science, Computing, Social Studies, Economics, Finance, Business Studies, and more for different age groups.",
   ],
   [
-    "How much does online tutoring cost?",
-    "The cost depends on the subject, level, and lesson plan. Contact our team for a personalised plan that fits your learning goals.",
+    "Who can join your online tutoring classes?",
+    "Our tutoring is available for primary, secondary, and high school students, as well as learners preparing for exams worldwide.",
   ],
   [
-    "Which subjects can students learn?",
-    "We support Mathematics, English, Science, and test preparation for a range of school levels and curricula.",
+    "How do online classes work?",
+    "Lessons are conducted live through secure video conferencing with interactive teaching, screen sharing, and digital learning resources.",
+  ],
+  [
+    "Can I book a free trial lesson?",
+    "Yes. We offer a free trial lesson so you can meet your tutor, experience our teaching style, and discuss your learning goals.",
   ],
   [
     "How are tutors selected?",
-    "Our tutors are selected for subject expertise, communication skills, and their ability to make lessons clear, engaging, and supportive.",
+    "Our tutors are carefully chosen based on their qualifications, teaching experience, subject expertise, and communication skills.",
   ],
   [
-    "Can online tutoring help with test preparation?",
-    "Absolutely. Tutors can help with exam technique, timed practice, mock tests, and targeted revision for important assessments.",
+    "Can I choose my own tutor?",
+    "Yes. We match students with suitable tutors, and you can request a different tutor if your learning needs change.",
   ],
   [
-    "Is online education suitable for all ages?",
-    "Yes. Lessons can be adapted for younger learners, secondary students, and adults according to their confidence and pace.",
+    "Do you provide progress reports?",
+    "Yes. Parents receive regular progress updates and feedback to monitor academic improvement and learning milestones.",
   ],
   [
-    "How do I choose the right online tutor?",
-    "We match each student with a tutor based on their subject, level, learning style, and specific objectives.",
+    "Which countries do you support?",
+    "We provide online tutoring for students across the UK, USA, Canada, Australia, and many other countries with flexible scheduling.",
+  ],
+  [
+    "How do I get started?",
+    "Simply book your free assessment, choose your preferred subject and schedule, then begin learning with an experienced online tutor.",
   ],
 ];
 export default function HomeFaqSection() {
@@ -48,7 +56,7 @@ export default function HomeFaqSection() {
           </h2>
           <p>
             Find answers to common questions about our personalised online
-            tutoring and learning programmes.
+            tutoring services and how we help students succeed.
           </p>
         </div>
         <div className="home-faq-grid">

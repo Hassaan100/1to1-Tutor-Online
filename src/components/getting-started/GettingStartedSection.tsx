@@ -1,21 +1,21 @@
 const steps = [
   {
     icon: "fa-headset",
-    title: "BOOK FREE LESSON",
+    title: "BOOK A FREE TRIAL",
     description:
-      "Book a free assessment lesson with our expert tutor by filling out the form.",
+      "Schedule your complimentary trial lesson and meet an experienced tutor who will understand your learning needs and answer your questions.",
   },
   {
     icon: "fa-glasses",
-    title: "SET YOUR GOAL",
+    title: "SET YOUR LEARNING GOALS",
     description:
-      "Next, you can set your study plan and define your goal. We will help you achieve.",
+      "Work with your tutor to create a personalised learning plan based on your academic level, strengths, and future goals.",
   },
   {
     icon: "fa-graduation-cap",
-    title: "START LEARNING!",
+    title: "START LEARNING",
     description:
-      "Get a Lesson at the time of your choice or reschedule. With practice & material.",
+      "Join engaging live online lessons, receive continuous feedback, and build the confidence to achieve better grades and long-term success.",
   },
 ];
 
@@ -24,11 +24,11 @@ const GettingStartedSection = () => {
     <section className="getting-started-section">
       <div className="container">
         <div className="getting-started-heading">
-          <h2>Getting Started is as Simple as 123</h2>
+          <h2>Getting Started is Easy</h2>
           <p>
-            Everything is simple and seamless with the best online Private
-            Tutoring platform. Enjoy effortless access to expert tutors,
-            flexible lessons, and a smooth learning experience.
+            Start your learning journey in three simple steps. Book a free
+            trial, share your academic goals, and begin personalised one-to-one
+            online tutoring with expert teachers who help you succeed.
           </p>
         </div>
         <div className="getting-started-steps">
@@ -53,8 +53,11 @@ const GettingStartedSection = () => {
         </div>
 
         <div className="getting-started-action">
-          <a href="/contact" className="getting-started-button theme-btn theme-btn-medium">
-            Book Now
+          <a
+            href="/contact"
+            className="getting-started-button theme-btn theme-btn-medium"
+          >
+            Book Your Free Trial
           </a>
         </div>
       </div>

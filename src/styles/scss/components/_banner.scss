@@ -7,7 +7,7 @@
 @use "../abstracts/mixins" as *;
 @use "../abstracts/variables" as *;
 
-.h2_banner-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 28px; margin-bottom: 28px; }
+.h2_banner-actions { display: grid; grid-template-columns: 1fr 1fr; align-items: center; flex-wrap: wrap; gap: 28px; margin-bottom: 28px; }
 .h2_banner-actions .theme-btn { gap: 10px; text-transform: uppercase; }
 .h2_banner-call { display: inline-flex; align-items: center; gap: 12px; color: var(--clr-body-heading); }
 .h2_banner-call:hover { color: var(--clr-theme-primary); }

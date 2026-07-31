@@ -393,51 +393,51 @@ const homeOneCategories = [
 const homeTwoCategories = [
   {
     id: 1,
-    title: "Math",
+    title: "Mathematics",
     image: "/assets/img/category/2/1.webp",
-    items: 26,
+    items: "Build strong problem-solving skills with personalised online maths tutoring for every level.",
   },
   {
     id: 2,
     title: "Science",
     image: "/assets/img/category/2/2.webp",
-    items: 26,
+    items: "Explore Biology, Chemistry, and Physics through engaging live online lessons.",
   },
   {
     id: 3,
     title: "English",
     image: "/assets/img/category/2/3.webp",
-    items: 26,
+    items: "Improve grammar, writing, reading, and speaking with experienced English tutors.",
   },
   {
     id: 4,
     title: "Social Studies",
     image: "/assets/img/category/2/4.webp",
-    items: 26,
+    items: "Learn history, geography, and global studies through interactive online classes.",
   },
   {
     id: 5,
     title: "Computing",
     image: "/assets/img/category/2/5.webp",
-    items: 26,
+    items: "Develop coding, programming, and digital skills with expert computing tutors.",
   },
   {
     id: 6,
     title: "Economics",
     image: "/assets/img/category/2/6.webp",
-    items: 26,
+    items: "Understand economic concepts, markets, and financial systems with confidence.",
   },
   {
     id: 7,
     title: "Finance",
     image: "/assets/img/category/2/7.webp",
-    items: 26,
+    items: "Learn accounting, finance, budgeting, and business calculations from qualified tutors.",
   },
   {
     id: 8,
     title: "Business Studies",
     image: "/assets/img/category/2/8.webp",
-    items: 26,
+    items: "Master business principles, management, and entrepreneurship with personalised support.",
   },
 ];
 
