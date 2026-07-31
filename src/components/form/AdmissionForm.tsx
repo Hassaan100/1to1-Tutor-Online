@@ -20,7 +20,7 @@ const ALERT_DURATION = 4000;
 const AdmissionForm = ({ variant }: Props) => {
   const [state, formAction, pending] = useActionState(
     admissionFormAction,
-    initialState
+    initialState,
   );
 
   const formRef = useRef<HTMLFormElement>(null);
@@ -424,14 +424,14 @@ const AdmissionForm = ({ variant }: Props) => {
               <button
                 type="submit"
                 className={clsx(
-                  `theme-btn ${
+                  `theme-btn home-admission-button ${
                     !variant
                       ? "h3_admission-btn theme-btn-full theme-btn-3"
                       : "h6_admission-btn theme-btn-full theme-btn-6"
                   }`,
                   {
                     "is-pending": pending,
-                  }
+                  },
                 )}
                 aria-label="Submit admission application"
                 disabled={pending}
@@ -462,7 +462,7 @@ const AdmissionForm = ({ variant }: Props) => {
           <div
             className={clsx(
               `alert alert-${state.success ? "success" : "danger"} mt-3`,
-              "flex items-center"
+              "flex items-center",
             )}
             role="alert"
             aria-live="assertive"

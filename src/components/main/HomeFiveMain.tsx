@@ -6,9 +6,6 @@ import CourseSection from "@/components/course/CourseSection";
 import CtaSection from "@/components/cta/CtaSection";
 import EventSection2 from "@/components/event/EventSection2";
 import FeatureSection from "@/components/feature/FeatureSection";
-import FooterSection from "@/components/footer/FooterSection";
-import HeaderSection3 from "@/components/header/HeaderSection3";
-import MobileMenuModal from "@/components/modal/MobileMenuModal";
 import VideoModal from "@/components/modal/VideoModal";
 import TeamSection3 from "@/components/team/TeamSection3";
 import VideoSection from "@/components/video/VideoSection";
@@ -16,7 +13,6 @@ import VideoSection from "@/components/video/VideoSection";
 const HomeFiveMain = () => {
   return (
     <>
-      <HeaderSection3 variant="style-2" />
       <main>
         <BannerSection5 />
         <FeatureSection />
@@ -29,10 +25,7 @@ const HomeFiveMain = () => {
         <BlogSection5 />
         <CtaSection style="h5_cta-area" />
       </main>
-      <FooterSection style="h5_footer-area" whiteLogo />
-      {/* Modal */}
       <VideoModal />
-      <MobileMenuModal />
     </>
   );
 };

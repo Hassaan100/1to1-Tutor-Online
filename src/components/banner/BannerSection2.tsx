@@ -1,5 +1,5 @@
 import Image from "next/image";
-import BannerSearchForm from "../form/BannerSearchForm";
+import Link from "next/link";
 
 const BannerSection2 = () => {
   return (
@@ -25,14 +25,31 @@ const BannerSection2 = () => {
                   <p className="section-text">
                     Through a combination of lectures, readings, and
                     discussions, students will gain a solid foundation in
-                    educational psychology.
+                    educational psychology. Through a combination of lectures,
+                    readings, and discussions, students will gain a solid
+                    foundation in educational psychology. Through a combination
+                    of lectures, readings, and discussions.
                   </p>
                 </div>
-                <BannerSearchForm />
-                <span className="h2_banner-content-text">
+                <div className="h2_banner-actions">
+                  <Link href="/sign-up" className="theme-btn theme-btn-big">
+                    Get Free Trial Session{" "}
+                    <i className="fa-regular fa-arrow-right" />
+                  </Link>
+                  <a href="tel:+1234567890" className="h2_banner-call">
+                    <span className="h2_banner-call-icon">
+                      <i className="fa-solid fa-phone" />
+                    </span>
+                    <span>
+                      <small>Need help?</small>
+                      <strong>Call Us!</strong>
+                    </span>
+                  </a>
+                </div>
+                {/* <span className="h2_banner-content-text">
                   Have any questions ? <a href="#">Get Free Example</a>
-                </span>
-                <div className="h2_banner-tutor">
+                </span> */}
+                {/* <div className="h2_banner-tutor">
                   <div className="h2_banner-tutor-img">
                     <div className="h2_banner-inner-img">
                       <Image
@@ -72,7 +89,7 @@ const BannerSection2 = () => {
                     <span>More Than</span>
                     <span>2k+ Tutors</span>
                   </div>
-                </div>
+                </div> */}
               </div>
             </div>
             <div className="col-xl-6 col-lg-6 d-none d-lg-block">

@@ -7,6 +7,17 @@
 @use "../abstracts/mixins" as *;
 @use "../abstracts/variables" as *;
 
+.h2_banner-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 28px; margin-bottom: 28px; }
+.h2_banner-actions .theme-btn { gap: 10px; text-transform: uppercase; }
+.h2_banner-call { display: inline-flex; align-items: center; gap: 12px; color: var(--clr-body-heading); }
+.h2_banner-call:hover { color: var(--clr-theme-primary); }
+.h2_banner-call-icon { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 12px; background: var(--clr-theme-primary); color: #fff; font-size: 22px; transition: transform .3s ease, background .3s ease; }
+.h2_banner-call:hover .h2_banner-call-icon { transform: scale(1.06); }
+.h2_banner-call small, .h2_banner-call strong { display: block; }
+.h2_banner-call small { margin-bottom: 2px; color: var(--clr-body-text); font-size: 13px; }
+.h2_banner-call strong { color: var(--clr-body-heading); font-size: 20px; line-height: 1; }
+@media (max-width: 575px) { .h2_banner-actions { align-items: flex-start; flex-direction: column; gap: 20px; } }
+
 // home 1 css start
 .single-banner {
   min-height: 670px;

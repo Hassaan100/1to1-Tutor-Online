@@ -21,7 +21,7 @@ const TeamSection = ({ variant }: Props) => {
           : "h2_teacher-area pb-80"
       }
     >
-      <div className="container">
+      <div className="container py-5">
         <div className="row">
           <div className="col-xl-6 col-lg-8 col-md-12 mb-30">
             <div className="h2_teacher-section bg-default">
@@ -29,7 +29,7 @@ const TeamSection = ({ variant }: Props) => {
                 <h2 className="section-title mb-30">
                   Our Most <br /> Experience{" "}
                   <span>
-                    Professor{" "}
+                    Professor{""}
                     <Image
                       width={211}
                       height={11}
@@ -63,7 +63,9 @@ const TeamSection = ({ variant }: Props) => {
                 </div>
                 <div className="h2_teacher-content">
                   <h5 className="h2_teacher-content-title">
-                    <Link href={`/team/${teamMember.slug}`}>{teamMember.name}</Link>
+                    <Link href={`/team/${teamMember.slug}`}>
+                      {teamMember.name}
+                    </Link>
                   </h5>
                   <span>{teamMember.role}</span>
                 </div>

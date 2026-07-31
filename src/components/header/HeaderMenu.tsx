@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { useCustomContext } from "@/context/context";
 import { menuData } from "@/data";
-import { useState } from "react";
 import Image from "next/image";
 
 interface Props {
@@ -11,16 +10,6 @@ interface Props {
 
 const HeaderMenu = ({ menuStyle }: Props) => {
   const { toggleMobileMenu } = useCustomContext();
-  const [activeMenus, setActiveMenus] = useState<string[]>([]);
-
-  const toggleMenu = (menu: string) => {
-    setActiveMenus((prev) =>
-      prev.includes(menu)
-        ? prev.filter((item) => item !== menu)
-        : [...prev, menu]
-    );
-  };
-
   return (
     <nav
       className={`${menuStyle} mobile-menu d-none d-xl-block`}
@@ -52,40 +41,12 @@ const HeaderMenu = ({ menuStyle }: Props) => {
       </div>
       <ul>
         {menuData.map((menu) => (
-          <li className="menu-has-child" key={menu.key}>
-            <Link
-              href={menu.link}
-              className="main-nav"
-              role="button"
-              onClick={() => toggleMenu(menu.key)}
-            >
+          <li key={menu.key}>
+            <Link href={menu.link} className="main-nav">
               <span>{menu.label}</span>
-              <span className="d-block d-xl-none">
-                <i
-                  className={`fa-regular ${
-                    activeMenus.includes(menu.key)
-                      ? "fa-angle-up"
-                      : "fa-angle-down"
-                  }`}
-                ></i>
-              </span>
             </Link>
-            <ul
-              className={`submenu ${
-                activeMenus.includes(menu.key) ? "open" : ""
-              }`}
-            >
-              {menu.submenu.map((subMenuItem, idx) => (
-                <li key={idx}>
-                  <Link href={subMenuItem.href}>{subMenuItem.label}</Link>
-                </li>
-              ))}
-            </ul>
           </li>
         ))}
-        <li>
-          <Link href="/contact">Contact</Link>
-        </li>
       </ul>
     </nav>
   );

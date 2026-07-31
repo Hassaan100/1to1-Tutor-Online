@@ -6,15 +6,11 @@ import CourseSection4 from "@/components/course/CourseSection4";
 import CtaSection from "@/components/cta/CtaSection";
 import CtaSection3 from "@/components/cta/CtaSection3";
 import FaqSection from "@/components/faq/FaqSection";
-import FooterSection from "@/components/footer/FooterSection";
-import HeaderSection2 from "@/components/header/HeaderSection2";
-import MobileMenuModal from "@/components/modal/MobileMenuModal";
 import TestimonySection from "@/components/testimony/TestimonySection";
 
 const HomeFourMain = () => {
   return (
     <>
-      <HeaderSection2 variant />
       <main>
         <BannerSection4 />
         <AboutSection4 />
@@ -26,9 +22,6 @@ const HomeFourMain = () => {
         <BlogSection4 />
         <CtaSection style="h4_cta-area" />
       </main>
-      <FooterSection style="h4_footer-area" whiteLogo />
-      {/* Modal */}
-      <MobileMenuModal />
     </>
   );
 };

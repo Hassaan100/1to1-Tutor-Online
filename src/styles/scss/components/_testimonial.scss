@@ -7,6 +7,23 @@
 @use "../abstracts/mixins" as *;
 @use "../abstracts/variables" as *;
 
+.home-testimonial-area { background: #f3f9fd; }
+.home-testimonial-header { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 48px; }
+.home-testimonial-header > div:first-child { max-width: 700px; }
+.home-testimonial-header .section-subtitle { display: inline-block; margin-bottom: 10px; }
+.home-testimonial-header .section-title { color: var(--clr-body-heading); }
+.home-testimonial-header p { max-width: 650px; margin: 0; color: var(--clr-body-text); font-size: 17px; line-height: 1.7; }
+.home-testimonial-arrows { display: flex; gap: 12px; flex: 0 0 auto; }
+.home-testimonial-arrows button { width: 54px; height: 54px; border: 1px solid rgba(15, 63, 115, .12); border-radius: 50%; background: #fff; color: var(--clr-body-heading); cursor: pointer; transition: .25s ease; }
+.home-testimonial-arrows button:hover { background: var(--clr-theme-primary); border-color: var(--clr-theme-primary); color: #fff; transform: translateY(-3px); }
+.home-testimonial-card { min-height: 320px; padding: 38px 34px 32px; border: 1px solid rgba(15, 63, 115, .1); border-radius: 18px; background: #fff; box-shadow: 0 12px 30px rgba(15, 63, 115, .06); }
+.home-testimonial-quote { color: var(--clr-theme-primary); font-size: 66px; font-weight: 700; line-height: .65; opacity: .25; }
+.home-testimonial-text { min-height: 130px; margin: 24px 0 28px; color: var(--clr-body-text); font-size: 18px; font-style: italic; line-height: 1.7; }
+.home-testimonial-card h4 { margin-bottom: 5px; color: var(--clr-body-heading); font-size: 18px; text-transform: uppercase; }
+.home-testimonial-card > span { color: var(--clr-theme-primary); font-size: 15px; }
+.home-testimonial-slider .swiper-slide { height: auto; }
+@media (max-width: 767px) { .home-testimonial-header { display: block; } .home-testimonial-arrows { margin-top: 25px; } .home-testimonial-card { min-height: 290px; padding: 30px 25px; } .home-testimonial-text { min-height: 0; font-size: 16px; } }
+
 .testimonial {
   &-item {
     padding: 50px 35px 45px;

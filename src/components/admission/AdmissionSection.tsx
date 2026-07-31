@@ -1,43 +1,14 @@
 import Link from "next/link";
 import AdmissionForm from "../form/AdmissionForm";
-import Image from "next/image";
 
 const AdmissionSection = () => {
     return (
-        <section className="h3_admission-area pt-140 pb-90">
-            <Image
-                width={676}
-                height={685}
-                src="/assets/img/admission/3/1.png"
-                alt="img"
-                className="h3_admission-bg"
-            />
-            <Image
-                width={77}
-                height={44}
-                src="/assets/img/admission/3/shape-1.png"
-                alt="img"
-                className="h3_admission-shape-1"
-            />
-            <Image
-                width={63}
-                height={45}
-                src="/assets/img/admission/3/shape-3.png"
-                alt="img"
-                className="h3_admission-shape-2"
-            />
+        <section className="home-admission-area pt-115 pb-115">
             <div className="container">
                 <div className="row">
                     <div className="col-xl-6 col-lg-6 ">
-                        <div className="h3_admission-wrap mr-65 mb-50">
-                            <Image
-                                width={125}
-                                height={56}
-                                src="/assets/img/admission/3/shape-2.png"
-                                alt="img"
-                                className="h3_admission-wrap-shape-2"
-                            />
-                            <div className="section-area-3 mb-35 small-section-area-3">
+                        <div className="home-admission-copy mb-50">
+                            <div className="section-area mb-35">
                                 <span className="section-subtitle">Education Admissions</span>
                                 <h2 className="section-title mb-25">
                                     Bridge Opportunity Gap Support Access Education!
@@ -48,7 +19,7 @@ const AdmissionSection = () => {
                                     elite pharetra masa.
                                 </p>
                             </div>
-                            <div className="h3_admission-content mb-35">
+                            <div className="home-admission-points mb-35">
                                 <div className="row">
                                     <div className="col-sm-6">
                                         <span>
@@ -73,10 +44,10 @@ const AdmissionSection = () => {
                                     </div>
                                 </div>
                             </div>
-                            <div className="h3_admission-button">
+                            <div className="home-admission-button">
                                 <Link
                                     href="/sign-up"
-                                    className="theme-btn theme-btn-medium theme-btn-3"
+                                        className="theme-btn theme-btn-medium"
                                 >
                                     Apply Now<i className="fa-light fa-arrow-up-right"></i>
                                 </Link>
@@ -84,8 +55,8 @@ const AdmissionSection = () => {
                         </div>
                     </div>
                     <div className="col-xl-6 col-lg-6">
-                        <div className="h3_admission-form mb-50">
-                            <h5 className="h3_admission-form-title">Admissions</h5>
+                        <div className="home-admission-form mb-50">
+                            <h5 className="home-admission-form-title">Start your application</h5>
                             <AdmissionForm />
                         </div>
                     </div>

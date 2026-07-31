@@ -3,7 +3,7 @@ import Image from "next/image";
 
 const CtaSection2 = () => {
   return (
-    <div className="h2_cta-area">
+    <div className="h2_cta-area py-5">
       <div className="container">
         <div className="h2_cta-wrap bg-default pt-70 pb-80">
           <div className="row justify-content-center">

@@ -1,40 +1,40 @@
 import AboutSection2 from "@/components/about/AboutSection2";
 import BannerSection2 from "@/components/banner/BannerSection2";
-import BlogSection2 from "@/components/blog/BlogSection2";
 import CategorySection2 from "@/components/category/CategorySection2";
 import CounterSection from "@/components/counter/CounterSection";
-import CourseSection2 from "@/components/course/CourseSection2";
-import CtaSection from "@/components/cta/CtaSection";
 import CtaSection2 from "@/components/cta/CtaSection2";
-import FooterSection from "@/components/footer/FooterSection";
-import HeaderSection2 from "@/components/header/HeaderSection2";
-import MobileMenuModal from "@/components/modal/MobileMenuModal";
 import VideoModal from "@/components/modal/VideoModal";
-import PricingSection from "@/components/pricing/PricingSection";
-import TeamSection from "@/components/team/TeamSection";
 import GettingStartedSection from "@/components/getting-started/GettingStartedSection";
+import HomeFaqSection from "@/components/faq/HomeFaqSection";
+import HomeTestimonialSection from "@/components/testimony/HomeTestimonialSection";
+import HomeLearningPlans from "@/components/education/HomeLearningPlans";
+import AdmissionSection from "../admission/AdmissionSection";
+import BrandSection from "../brands/BrandSection";
 
 const HomeTwoMain = () => {
   return (
     <>
-      <HeaderSection2 />
       <main>
         <BannerSection2 />
-        <CounterSection style="pt-120 pb-110" />
-        <GettingStartedSection />
         <CategorySection2 />
-        <CourseSection2 />
+        <CounterSection style="pt-50 pb-50" />
+
+        {/* <CourseSection2 /> */}
         <AboutSection2 />
+        {/* <BrandSection variant style="h6_brand-area pt-120" /> */}
+
         <VideoModal />
+        <GettingStartedSection />
+        {/* <PricingSection /> */}
+        <AdmissionSection />
+        {/* <TeamSection /> */}
+        <HomeTestimonialSection />
+        <HomeLearningPlans />
+        <HomeFaqSection />
         <CtaSection2 />
-        <PricingSection />
-        <TeamSection />
-        <BlogSection2 />
-        <CtaSection />
+        {/* <BlogSection2 /> */}
+        {/* <CtaSection /> */}
       </main>
-      <FooterSection style="h2_footer-area" whiteLogo />
-      {/* Modals */}
-      <MobileMenuModal />
     </>
   );
 };

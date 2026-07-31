@@ -1140,62 +1140,62 @@ const menuData = [
     key: "home",
     link: "/",
     label: "Home",
-    submenu: [
-      // { href: "/", label: "Education Main" },
-      // { href: "/", label: "Online Education" },
-      // { href: "/home-3", label: "Classic LMS" },
-      // { href: "/home-4", label: "Elearning Education" },
-      // { href: "/home-5", label: "College Status" },
-      // { href: "/home-6", label: "University Campus" },
-      // { href: "/home-7", label: "Academic Education" },
-      // { href: "/home-8", label: "Online Courses" },
-      // { href: "/home-9", label: "Kids Education" },
-      // { href: "/home-10", label: "Preschool Program" },
-    ],
+    // submenu: [
+    //   // { href: "/", label: "Education Main" },
+    //   // { href: "/", label: "Online Education" },
+    //   // { href: "/home-3", label: "Classic LMS" },
+    //   // { href: "/home-4", label: "Elearning Education" },
+    //   // { href: "/home-5", label: "College Status" },
+    //   // { href: "/home-6", label: "University Campus" },
+    //   // { href: "/home-7", label: "Academic Education" },
+    //   // { href: "/home-8", label: "Online Courses" },
+    //   // { href: "/home-9", label: "Kids Education" },
+    //   // { href: "/home-10", label: "Preschool Program" },
+    // ],
   },
   {
-    key: "courses",
-    link: "/course",
-    label: "Courses",
-    submenu: [
-      { href: "/course", label: "Courses 1" },
-      { href: "/course-2", label: "Courses 2" },
-      {
-        href: "/course/the-complete-javascript-course-from-zero-to-expert",
-        label: "Course Details",
-      },
-    ],
+    key: "abhout",
+    link: "/about",
+    label: "About Us",
+    // submenu: [
+    //   { href: "/course", label: "Courses 1" },
+    //   { href: "/course-2", label: "Courses 2" },
+    //   {
+    //     href: "/course/the-complete-javascript-course-from-zero-to-expert",
+    //     label: "Course Details",
+    //   },
+    // ],
   },
   {
-    key: "pages",
-    link: "#",
-    label: "Pages",
-    submenu: [
-      { href: "/about", label: "About" },
-      { href: "/team", label: "Teacher" },
-      { href: "/team/parsley-montana", label: "Teacher Details" },
-      { href: "/event", label: "Events" },
-      {
-        href: "/event/hands-on-training-for-practical-skill-development",
-        label: "Event Details",
-      },
-      { href: "/price", label: "Price" },
-      { href: "/gallery", label: "Gallery" },
-      { href: "/sign-up", label: "Sign Up" },
-      { href: "/sign-in", label: "Sign In" },
-    ],
+    key: "pricing",
+    link: "/pricing",
+    label: "Pricing",
+    // submenu: [
+    //   { href: "/about", label: "About" },
+    //   { href: "/team", label: "Teacher" },
+    //   { href: "/team/parsley-montana", label: "Teacher Details" },
+    //   { href: "/event", label: "Events" },
+    //   {
+    //     href: "/event/hands-on-training-for-practical-skill-development",
+    //     label: "Event Details",
+    //   },
+    //   { href: "/price", label: "Price" },
+    //   { href: "/gallery", label: "Gallery" },
+    //   { href: "/sign-up", label: "Sign Up" },
+    //   { href: "/sign-in", label: "Sign In" },
+    // ],
   },
   {
-    key: "blog",
-    link: "/blog",
-    label: "Blog",
-    submenu: [
-      { href: "/blog", label: "Blog" },
-      {
-        href: "/blog/education-week-news-and-views-on-education-policy-and-practice",
-        label: "Blog Details",
-      },
-    ],
+    key: "contact",
+    link: "/contact",
+    label: "Contact",
+    // submenu: [
+    //   { href: "/blog", label: "Blog" },
+    //   {
+    //     href: "/blog/education-week-news-and-views-on-education-policy-and-practice",
+    //     label: "Blog Details",
+    //   },
+    // ],
   },
 ];
 
@@ -1261,7 +1261,7 @@ const teamMembers = [
     name: "Parsley Montana",
     slug: "parsley-montana",
     role: "Lead Teacher",
-    image: "/assets/img/teacher/2/1.jpg",
+    image: "/assets/img/teacher/2/1.webp",
     socials: [
       { icon: "fa-facebook-f", link: "#" },
       { icon: "fa-twitter", link: "#" },
@@ -1273,7 +1273,7 @@ const teamMembers = [
     name: "Lana Pierce",
     slug: "lana-pierce",
     role: "Science Teacher",
-    image: "/assets/img/teacher/2/2.jpg",
+    image: "/assets/img/teacher/2/2.webp",
     socials: [
       { icon: "fa-facebook-f", link: "#" },
       { icon: "fa-twitter", link: "#" },
@@ -1285,7 +1285,7 @@ const teamMembers = [
     name: "Marcus Lin",
     slug: "marcus-lin",
     role: "Math Instructor",
-    image: "/assets/img/teacher/2/3.jpg",
+    image: "/assets/img/teacher/2/3.webp",
     socials: [
       { icon: "fa-facebook-f", link: "#" },
       { icon: "fa-twitter", link: "#" },
@@ -1297,7 +1297,7 @@ const teamMembers = [
     name: "Amira Wallace",
     slug: "amira-wallace",
     role: "Art Coach",
-    image: "/assets/img/teacher/2/4.jpg",
+    image: "/assets/img/teacher/2/4.webp",
     socials: [
       { icon: "fa-facebook-f", link: "#" },
       { icon: "fa-twitter", link: "#" },
@@ -1309,7 +1309,7 @@ const teamMembers = [
     name: "Jonas Reid",
     slug: "jonas-reid",
     role: "History Expert",
-    image: "/assets/img/teacher/2/5.jpg",
+    image: "/assets/img/teacher/2/5.webp",
     socials: [
       { icon: "fa-facebook-f", link: "#" },
       { icon: "fa-twitter", link: "#" },
@@ -1321,7 +1321,7 @@ const teamMembers = [
     name: "Nora Chase",
     slug: "nora-chase",
     role: "Creative Writing Mentor",
-    image: "/assets/img/teacher/2/6.jpg",
+    image: "/assets/img/teacher/2/6.webp",
     socials: [
       { icon: "fa-facebook-f", link: "#" },
       { icon: "fa-twitter", link: "#" },
@@ -1333,7 +1333,7 @@ const teamMembers = [
     name: "Theo Garcia",
     slug: "theo-garcia",
     role: "Music Educator",
-    image: "/assets/img/teacher/2/7.jpg",
+    image: "/assets/img/teacher/2/7.webp",
     socials: [
       { icon: "fa-facebook-f", link: "#" },
       { icon: "fa-twitter", link: "#" },
@@ -1345,7 +1345,7 @@ const teamMembers = [
     name: "Keira Bloom",
     slug: "keira-bloom",
     role: "Drama Director",
-    image: "/assets/img/teacher/2/8.jpg",
+    image: "/assets/img/teacher/2/8.webp",
     socials: [
       { icon: "fa-facebook-f", link: "#" },
       { icon: "fa-twitter", link: "#" },
@@ -1357,7 +1357,7 @@ const teamMembers = [
     name: "Eliot Nguyen",
     slug: "eliot-nguyen",
     role: "Tech Trainer",
-    image: "/assets/img/teacher/2/9.jpg",
+    image: "/assets/img/teacher/2/9.webp",
     socials: [
       { icon: "fa-facebook-f", link: "#" },
       { icon: "fa-twitter", link: "#" },
@@ -1369,7 +1369,7 @@ const teamMembers = [
     name: "Zara Patel",
     slug: "zara-patel",
     role: "Language Specialist",
-    image: "/assets/img/teacher/2/10.jpg",
+    image: "/assets/img/teacher/2/10.webp",
     socials: [
       { icon: "fa-facebook-f", link: "#" },
       { icon: "fa-twitter", link: "#" },

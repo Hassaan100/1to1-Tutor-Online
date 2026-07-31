@@ -1,21 +1,11 @@
 "use client";
 import Link from "next/link";
 import { menuData } from "@/data";
-import { useState } from "react";
 import Image from "next/image";
 import { useCustomContext } from "@/context/context";
 
 const MobileMenuModal = () => {
   const { isMenuOpen, toggleMobileMenu } = useCustomContext();
-  const [activeMenus, setActiveMenus] = useState<string[]>([]);
-
-  const toggleMenu = (menu: string) => {
-    setActiveMenus((prev) =>
-      prev.includes(menu)
-        ? prev.filter((item) => item !== menu)
-        : [...prev, menu]
-    );
-  };
   return (
     <>
       <div
@@ -55,48 +45,17 @@ const MobileMenuModal = () => {
         </div>
         <ul>
           {menuData.map((menu) => (
-            <li className="menu-has-child" key={menu.key}>
-              <a
-                href="#"
+            <li key={menu.key}>
+              <Link
+                href={menu.link}
                 className="main-nav"
                 role="button"
-                onClick={() => toggleMenu(menu.key)}
+                onClick={toggleMobileMenu}
               >
                 <span>{menu.label}</span>
-                <span className="d-block d-xl-none">
-                  <i
-                    className={`fa-regular ${
-                      activeMenus.includes(menu.key)
-                        ? "fa-angle-up"
-                        : "fa-angle-down"
-                    }`}
-                  ></i>
-                </span>
-              </a>
-              <ul
-                className={`submenu ${
-                  activeMenus.includes(menu.key) ? "open" : ""
-                }`}
-              >
-                {menu.submenu.map((subMenuItem, idx) => (
-                  <li key={idx}>
-                    <Link
-                      href={subMenuItem.href}
-                      role="button"
-                      onClick={toggleMobileMenu}
-                    >
-                      {subMenuItem.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              </Link>
             </li>
           ))}
-          <li>
-            <Link href="/contact" role="button" onClick={toggleMobileMenu}>
-              Contact
-            </Link>
-          </li>
         </ul>
       </nav>
     </>

@@ -7,6 +7,19 @@
 @use '../abstracts/mixins' as *;
 @use '../abstracts/variables' as *;
 
+.home-admission-area { background: #ffff; }
+.home-admission-area > .container > .row { align-items: center; }
+.home-admission-copy { padding-right: 35px; }
+.home-admission-copy .section-title { max-width: 560px; }
+.home-admission-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px 25px; max-width: 560px; }
+.home-admission-points span { display: flex; align-items: center; gap: 10px; color: var(--clr-body-heading); font-size: 15px; font-weight: 500; }
+.home-admission-points i { display: inline-grid; place-items: center; width: 21px; height: 21px; border-radius: 50%; background: var(--clr-theme-primary); color: #fff; font-size: 10px; }
+.home-admission-form { padding: 38px 38px 35px; border: 1px solid rgba(15, 63, 115, .1); border-radius: 14px; background: #fff; box-shadow: 0 16px 40px rgba(15, 63, 115, .08); }
+.home-admission-form-title { margin-bottom: 25px; color: var(--clr-body-heading); font-size: 24px; }
+.home-admission-form .h3_admission-form-input input, .home-admission-form .h3_admission-form-input textarea { border-color: rgba(15, 63, 115, .15); background: #fbfdff; transition: border-color .2s, box-shadow .2s; }
+.home-admission-form .h3_admission-form-input input:focus, .home-admission-form .h3_admission-form-input textarea:focus { border-color: var(--clr-theme-primary); box-shadow: 0 0 0 3px rgba(15, 63, 115, .08); outline: none; }
+@media (max-width: 767px) { .home-admission-copy { padding-right: 0; } .home-admission-points { grid-template-columns: 1fr; } .home-admission-form { padding: 28px 22px; } }
+
 .h3_admission {
   &-area {
     position: relative;

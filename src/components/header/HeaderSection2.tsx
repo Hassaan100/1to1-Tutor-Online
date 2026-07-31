@@ -2,22 +2,16 @@
 import { useState, useEffect, useRef } from "react";
 import HeaderMenu from "./HeaderMenu";
 import { useCustomContext } from "@/context/context";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 interface Props {
   variant?: boolean;
 }
 const HeaderSection2 = ({ variant }: Props) => {
-  const { toggleMobileMenu, handleCategoryChange } = useCustomContext();
-  const navigate = useRouter();
+  const { toggleMobileMenu } = useCustomContext();
   const [isSticky, setIsSticky] = useState(false);
   const headerRef = useRef<HTMLDivElement>(null);
   const [headerHeight, setHeaderHeight] = useState(0);
-  const categorySelect = (category: string) => {
-    handleCategoryChange(category);
-    navigate.push(`/course`);
-  };
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > 120) {
@@ -60,12 +54,7 @@ const HeaderSection2 = ({ variant }: Props) => {
                 <div className="h2_header-left">
                   <div className="h2_header-logo">
                     <Link href="/">
-                      <Image
-                        width={132}
-                        height={44}
-                        src="/assets/img/logo/logo.png"
-                        alt="img"
-                      />
+                      <h4>Groomers Academy</h4>
                     </Link>
                   </div>
                   {/* <div

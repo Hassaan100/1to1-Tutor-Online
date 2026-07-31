@@ -12,7 +12,7 @@ interface Props {
 
 const BrandSection = ({ style, variant }: Props) => {
   return (
-    <div className={`brand-area ${style ? style : ""}`}>
+    <div className={`brand-area ${style ? style : ""} pb-150`}>
       <div className="container">
         {!variant && (
           <div className="row">

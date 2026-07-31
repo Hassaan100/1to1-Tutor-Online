@@ -6,7 +6,7 @@ import Image from "next/image";
 const AboutSection2 = () => {
   const { openVideoModal } = useCustomContext();
   return (
-    <section className="h2_about-area pt-120 pb-70">
+    <section className="h2_about-area pt-120  pb-50">
       <Image
         width={12}
         height={12}
