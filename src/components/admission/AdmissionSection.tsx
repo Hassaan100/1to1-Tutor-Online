@@ -51,7 +51,7 @@ const AdmissionSection = () => {
               </div>
               <div className="home-admission-button">
                 <Link href="/sign-up" className="theme-btn theme-btn-medium">
-                  Apply Now<i className="fa-light fa-arrow-up-right"></i>
+                  Apply Now &nbsp;<i className="fa-light fa-arrow-up-right"></i>
                 </Link>
               </div>
             </div>
