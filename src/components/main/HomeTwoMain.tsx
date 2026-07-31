@@ -9,7 +9,6 @@ import HomeFaqSection from "@/components/faq/HomeFaqSection";
 import HomeTestimonialSection from "@/components/testimony/HomeTestimonialSection";
 import HomeLearningPlans from "@/components/education/HomeLearningPlans";
 import AdmissionSection from "../admission/AdmissionSection";
-import BrandSection from "../brands/BrandSection";
 
 const HomeTwoMain = () => {
   return (

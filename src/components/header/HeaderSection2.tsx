@@ -3,7 +3,6 @@ import { useState, useEffect, useRef } from "react";
 import HeaderMenu from "./HeaderMenu";
 import { useCustomContext } from "@/context/context";
 import Link from "next/link";
-import Image from "next/image";
 interface Props {
   variant?: boolean;
 }
