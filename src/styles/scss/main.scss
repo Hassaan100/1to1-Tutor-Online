@@ -45,3 +45,26 @@
 @forward "./components/footer";
 @forward "./components/error-boundary";
 @forward "./components/loader";
+
+// Shared vertical rhythm for the primary homepage.
+.home-one-page > * {
+  padding-top: 90px !important;
+  padding-bottom: 90px !important;
+}
+
+.home-one-page > .h2_banner-area {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+@media (max-width: 767px) {
+  .home-one-page > * {
+    padding-top: 60px !important;
+    padding-bottom: 60px !important;
+  }
+
+  .home-one-page > .h2_banner-area {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+}

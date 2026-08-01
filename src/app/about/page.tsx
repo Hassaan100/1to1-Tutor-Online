@@ -2,9 +2,8 @@ import AboutMain from "@/components/main/AboutMain";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title:
-    "About | Eduan - School, University & Online Education Next.js Template",
-  description: "Eduan is a modern Next.js template for schools, universities, online courses, and eLearning platforms.",
+  title: "About Us | 1to1OnlineTutor",
+  description: "Learn how 1to1OnlineTutor delivers personalised one-to-one online tutoring with experienced teachers and flexible lessons.",
 };
 
 export default function Home() {

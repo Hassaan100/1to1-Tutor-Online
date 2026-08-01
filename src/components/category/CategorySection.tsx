@@ -14,7 +14,7 @@ const CategorySection = () => {
           <div className="col-xl-3 col-lg-3">
             <div className="category-left pb-60">
               <div className="section-area">
-                <span className="section-subtitle">Browse Categories</span>
+                <span className="section-subtitle">Explore Our Subjects</span>
                 <h2 className="section-title mb-20">Popular Categories</h2>
               </div>
               <div className="category-navigation">

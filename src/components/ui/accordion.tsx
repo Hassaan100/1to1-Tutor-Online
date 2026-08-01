@@ -9,7 +9,7 @@ export function Accordion({
   children: ReactNode;
   defaultValue?: string;
 }) {
-  const [value, setValue] = useState(defaultValue);
+  const [value, setValue] = useState<string | undefined>(undefined);
   return (
     <AccordionContext.Provider value={{ value, setValue }}>
       <div>{children}</div>

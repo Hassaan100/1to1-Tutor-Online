@@ -15,7 +15,7 @@ import CtaSection from "../cta/CtaSection";
 const HomeOneMain = () => {
   return (
     <MainLayout>
-      <main>
+      <main className="home-one-page">
         <BannerSection2 />
         <CounterSection style="pt-120 pb-110" />
         <GettingStartedSection />

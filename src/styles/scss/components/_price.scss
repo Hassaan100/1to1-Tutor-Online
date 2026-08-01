@@ -7,6 +7,40 @@
 @use '../abstracts/mixins' as *;
 @use '../abstracts/variables' as *;
 
+.pricing-country-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 55px;
+  flex-wrap: wrap;
+}
+.pricing-country-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 1px solid rgba(30, 30, 30, .12);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--clr-body-heading);
+  cursor: pointer;
+  transition: .3s ease;
+}
+.pricing-country-tabs button span { font-size: 24px; line-height: 1; }
+.pricing-country-tabs button small { font-size: 14px; font-weight: 500; }
+.pricing-country-tabs button:hover,
+.pricing-country-tabs button.active {
+  color: #fff;
+  border-color: var(--clr-theme-primary);
+  background: var(--clr-theme-primary);
+}
+@media #{$xs} {
+  .pricing-country-tabs { gap: 8px; margin-bottom: 35px; }
+  .pricing-country-tabs button { flex: 1 1 calc(50% - 8px); justify-content: center; padding: 8px 10px; }
+  .pricing-country-tabs button small { font-size: 12px; }
+}
+
 .h2_price {
   &-item {
     background-color: #F5F5F5;

@@ -204,6 +204,18 @@
 
 // home 2 css start
 .h2_category {
+  &-area {
+    padding: 120px 0 90px;
+    @media #{$xs} {
+      padding: 70px 0 40px;
+    }
+  }
+  &-intro {
+    max-width: 560px;
+    margin: 0 auto 45px;
+    line-height: 1.7;
+    color: var(--clr-body-text);
+  }
   &-item {
     border: 1px solid rgba(30, 30, 30, 0.1);
     padding: 10px;

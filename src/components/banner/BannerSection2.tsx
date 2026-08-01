@@ -10,10 +10,10 @@ const BannerSection2 = () => {
             <div className="col-xl-6 col-lg-6 col-md-12">
               <div className="h2_banner-content">
                 <div className="section-area-2 mb-45 ">
-                  <h1 className="section-title" style={{ fontSize: "80px" }}>
+                  <h1 className="section-title">
                     World-Class Tutoring for{" "}
                     <span>
-                      1-to-1 Online{" "}
+                      1to1 Online{" "}
                       <Image
                         width={215}
                         height={11}
@@ -91,7 +91,7 @@ const BannerSection2 = () => {
                 </div> */}
               </div>
             </div>
-            <div className="col-xl-6 col-lg-6 d-none d-lg-block">
+            <div className="col-xl-6 col-lg-6 col-md-12">
               <div className="h2_banner-right pl-80">
                 <div className="h2_banner-img">
                   <Image

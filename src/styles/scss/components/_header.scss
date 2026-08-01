@@ -8,6 +8,14 @@
 @use "../abstracts/variables" as *;
 
 .site-topbar { min-height: 34px; background: var(--clr-theme-primary); color: #fff; font-size: 12px; }
+.google-translate-wrap { display: inline-flex; align-items: center; height: 45px; color: var(--clr-body-heading); line-height: 1; }
+.google-translate-wrap .goog-te-gadget { font-family: inherit; font-size: 0; white-space: nowrap; }
+.google-translate-wrap .goog-te-gadget > span,
+.google-translate-wrap .goog-te-gadget a { display: none !important; }
+.google-translate-wrap .goog-te-combo,
+.google-translate-wrap .goog-te-combo:focus { display: block; width: 148px; height: 36px; margin: 0; padding: 0 8px; border: 1px solid rgba(30, 30, 30, .12); border-radius: 5px; outline: none; box-shadow: none; background: #fff; color: var(--clr-body-heading); font-size: 13px; line-height: 36px; }
+.goog-te-banner-frame.skiptranslate { display: none !important; }
+body { top: 0 !important; }
 .site-topbar-inner { min-height: 34px; display: flex; align-items: center; justify-content: space-between; }
 .site-topbar-contact { display: flex; align-items: center; gap: 24px; }
 .site-topbar a { color: #fff; }
@@ -202,6 +210,10 @@
   }
   &-middle {
     text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
   }
   &-right {
     display: flex;
@@ -214,6 +226,13 @@
     z-index: 1;
     padding-right: 21px;
     margin-right: 20px;
+    display: flex;
+    align-items: center;
+    line-height: 1;
+    h4 {
+      margin: 0;
+      line-height: 1;
+    }
     &::after {
       position: absolute;
       content: "";
@@ -312,6 +331,9 @@
   }
 }
 .h2_main-menu {
+  display: flex;
+  align-items: center;
+  height: 100%;
   ul {
     .menu-has-child {
       position: relative;

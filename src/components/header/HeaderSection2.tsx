@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import HeaderMenu from "./HeaderMenu";
 import { useCustomContext } from "@/context/context";
 import Link from "next/link";
+import GoogleTranslate from "./GoogleTranslate";
 interface Props {
   variant?: boolean;
 }
@@ -122,6 +123,7 @@ const HeaderSection2 = ({ variant }: Props) => {
               </div>
               <div className="col-xl-3 col-sm-5 col-6">
                 <div className="h2_header-right">
+                  <GoogleTranslate />
                   <div className="h2_header-btn d-none d-sm-block">
                     <Link
                       href="/sign-up"

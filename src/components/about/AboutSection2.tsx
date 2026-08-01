@@ -41,15 +41,6 @@ const AboutSection2 = () => {
                   src="/assets/img/about/2/2.webp"
                   alt="img"
                 />
-                <div className="h2_about-img-button">
-                  <a
-                    className="popup-video"
-                    role="button"
-                    onClick={openVideoModal}
-                  >
-                    <i className="fa-solid fa-play"></i>
-                  </a>
-                </div>
               </div>
               <div className="h2_about-rating d-none d-sm-block">
                 <span>

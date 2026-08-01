@@ -427,18 +427,7 @@ const homeTwoCategories = [
     image: "/assets/img/category/2/6.webp",
     items: "Understand economic concepts, markets, and financial systems with confidence.",
   },
-  {
-    id: 7,
-    title: "Finance",
-    image: "/assets/img/category/2/7.webp",
-    items: "Learn accounting, finance, budgeting, and business calculations from qualified tutors.",
-  },
-  {
-    id: 8,
-    title: "Business Studies",
-    image: "/assets/img/category/2/8.webp",
-    items: "Master business principles, management, and entrepreneurship with personalised support.",
-  },
+
 ];
 
 const homeThreeCategories = [

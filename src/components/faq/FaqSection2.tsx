@@ -69,10 +69,10 @@ const AccordionItem: React.FC<AccordionItemProps> = ({
 };
 
 const FaqSection2: React.FC = () => {
-  const [openItems, setOpenItems] = useState<number>(1); // First item open by default
+  const [openItems, setOpenItems] = useState<number | null>(null);
 
   const handleToggle = (id: number) => {
-    setOpenItems(id);
+    setOpenItems(openItems === id ? null : id);
   };
 
   // Split courses into two columns

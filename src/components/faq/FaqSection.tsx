@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 
 const FaqSection = () => {
-  const [activeAccordion, setActiveAccordion] = useState<number | null>(0);
+  const [activeAccordion, setActiveAccordion] = useState<number | null>(null);
   const refs = useRef<(HTMLDivElement | null)[]>([]);
 
   const toggleAccordion = (id: number) => {

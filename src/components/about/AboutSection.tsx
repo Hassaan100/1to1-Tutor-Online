@@ -11,7 +11,7 @@ const AboutSection = () => {
               <Image
                 width={590}
                 height={554}
-                src="/assets/img/about/1/1.png"
+                src="/assets/img/about/1/1.webp"
                 alt="img"
               />
               <div className="about-img-meta">
@@ -25,22 +25,28 @@ const AboutSection = () => {
           <div className="col-xl-6 col-lg-6 col-md-10">
             <div className="about-content mb-50">
               <div className="section-area mb-20">
-                <span className="section-subtitle">Start learning Free</span>
                 <h2 className="section-title mb-15">
-                  Online Course can be Tailored to Need of learners
+                  Helping every learner move forward with confidence
                 </h2>
                 <p className="section-text">
-                  Through a combination of lectures, readings, discussions,
-                  students will gain a solid foundation in educational
-                  psychology.
+                  1to1OnlineTutor connects students with experienced online
+                  tutors for focused, live lessons built around the way they
+                  learn best. We combine expert teaching, thoughtful guidance,
+                  and flexible scheduling to make high-quality education more
+                  personal and accessible.
                 </p>
               </div>
               <div className="about-content-list">
                 <ul>
-                  <li>International course collection in 14 languages</li>
-                  <li>Top certifications in tech and business</li>
                   <li>
-                    Access to 35,000+ top Eduan courses, anytime, anywhere
+                    Personalised lessons shaped around each student’s goals
+                  </li>
+                  <li>
+                    Experienced tutors who explain clearly and encourage
+                    progress
+                  </li>
+                  <li>
+                    Flexible one-to-one learning from anywhere in the world
                   </li>
                 </ul>
               </div>
@@ -49,7 +55,7 @@ const AboutSection = () => {
                   href="/about"
                   className="theme-btn about-btn theme-btn-medium"
                 >
-                  More Details
+                  Join Us Now
                 </Link>
               </div>
             </div>

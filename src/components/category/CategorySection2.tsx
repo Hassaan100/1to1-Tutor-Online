@@ -4,15 +4,15 @@ import Image from "next/image";
 
 const CategorySection2 = () => {
   return (
-    <section className="h2_category-area py-5">
+    <section className="h2_category-area">
       <div className="container">
         <div className="row">
           <div className="col-12">
             <div className="section-area-2 small-section-area-2 text-center">
-              <h2 className="section-title mb-50">
+              <h2 className="section-title mb-15">
                 Explore{" "}
                 <span>
-                  Categories{" "}
+                  Our Subjects{" "}
                   <Image
                     width={196}
                     height={10}
@@ -21,6 +21,10 @@ const CategorySection2 = () => {
                   />
                 </span>
               </h2>
+              <p className="h2_category-intro">
+                Master every subject with expert one-to-one online tutors
+                dedicated to your academic success.
+              </p>
             </div>
           </div>
         </div>
@@ -38,9 +42,7 @@ const CategorySection2 = () => {
                   />
                 </div>
                 <div className="h2_category-content">
-                  <h5>
-                    <Link href="/course">{category.title}</Link>
-                  </h5>
+                  <h5>{category.title}</h5>
                   <p>{category.items} Items</p>
                 </div>
               </div>

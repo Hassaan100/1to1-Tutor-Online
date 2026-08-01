@@ -23,9 +23,9 @@ const GettingStartedSection = () => {
   return (
     <section className="getting-started-section">
       <div className="container">
-        <div className="getting-started-heading">
-          <h2>Getting Started is Easy</h2>
-          <p>
+        <div className="getting-started-heading section-area-2">
+          <h2 className="section-title mb-15">Getting Started is Easy</h2>
+          <p className="section-text">
             Start your learning journey in three simple steps. Book a free
             trial, share your academic goals, and begin personalised one-to-one
             online tutoring with expert teachers who help you succeed.
@@ -55,7 +55,7 @@ const GettingStartedSection = () => {
         <div className="getting-started-action">
           <a
             href="/contact"
-            className="getting-started-button theme-btn theme-btn-medium"
+            className="getting-started-button theme-btn theme-btn-big"
           >
             Book Your Free Trial
           </a>
