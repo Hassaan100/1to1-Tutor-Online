@@ -1,5 +1,4 @@
 import AboutSection from "@/components/about/AboutSection";
-import BlogSection2 from "@/components/blog/BlogSection2";
 import AboutValues from "@/components/about/AboutValues";
 import BreadcrumbSection from "@/components/breadcrumb/BreadcrumbSection";
 import MainLayout from "@/components/layout/MainLayout";

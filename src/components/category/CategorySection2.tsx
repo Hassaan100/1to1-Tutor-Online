@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { homeTwoCategories } from "@/data";
 import Image from "next/image";
 

@@ -1,10 +1,8 @@
 "use client";
 import Link from "next/link";
-import { useCustomContext } from "@/context/context";
 import Image from "next/image";
 
 const AboutSection2 = () => {
-  const { openVideoModal } = useCustomContext();
   return (
     <section className="h2_about-area pt-120  pb-50">
       <Image

@@ -6,11 +6,11 @@ const PageLoader = () => {
       aria-busy="true"
       aria-label="Loading"
     >
-      <span>E</span>
-      <span>D</span>
-      <span>U</span>
-      <span>A</span>
-      <span>N</span>
+      <span>1</span>
+      <span>to</span>
+      <span>1</span>
+      <span>OnLine</span>
+      <span>Tutor</span>
     </div>
   );
 };

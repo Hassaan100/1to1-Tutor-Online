@@ -15,7 +15,7 @@ const PricingSection = ({ variant }: Props) => {
     { code: "pk", name: "Pakistan", flag: "🇵🇰", currency: "PKR ", prices: [6200, 7900, 15800] },
     { code: "sa", name: "Saudi Arabia", flag: "🇸🇦", currency: "SAR ", prices: [82, 105, 210] },
   ];
-  const [selectedCountry, setSelectedCountry] = useState(countries[1]);
+  const [selectedCountry, setSelectedCountry] = useState(countries[1]!);
   return (
     <div>
       <BreadcrumbSection title="Pricing" />
@@ -74,9 +74,9 @@ const PricingSection = ({ variant }: Props) => {
                     <h5>{plan.title}</h5>
                   </div>
                   <div className="h2_price-amount">
-                    <del>{selectedCountry.currency}{Math.round(selectedCountry.prices[index] * 1.12)}</del>
+                    <del>{selectedCountry.currency}{Math.round(selectedCountry.prices[index]! * 1.12)}</del>
                     <div className="h2_price-amount-info">
-                      <h2>{selectedCountry.currency}{selectedCountry.prices[index]}</h2>
+                      <h2>{selectedCountry.currency}{selectedCountry.prices[index]!}</h2>
                       <p>
                         <span>Per</span>
                         <span>Month</span>

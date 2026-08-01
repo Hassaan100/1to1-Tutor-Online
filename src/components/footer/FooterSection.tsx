@@ -3,13 +3,12 @@ import { useCustomContext } from "@/context/context";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import NewsletterForm from "../form/NewsletterForm";
-import Image from "next/image";
 
 interface Props {
   style?: string;
   whiteLogo?: boolean;
 }
-const FooterSection = ({ style, whiteLogo }: Props) => {
+const FooterSection = ({ style }: Props) => {
   const { handleCategoryChange } = useCustomContext();
   const navigate = useRouter();
   const categorySelect = (category: string) => {
@@ -157,7 +156,7 @@ const FooterSection = ({ style, whiteLogo }: Props) => {
               <div className="copyright-text">
                 <p>
                   Copyright © {new Date().getFullYear()} All Rights Reserved by
-                  Eduan
+                  1to1 OnlineTutor
                 </p>
               </div>
             </div>

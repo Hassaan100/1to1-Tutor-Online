@@ -4,13 +4,12 @@ import NewsletterForm from "../form/NewsletterForm";
 import Link from "next/link";
 import { useCustomContext } from "@/context/context";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 interface Props {
   logo: string;
   style?: string;
   noCta?: boolean;
 }
-const FooterSection2 = ({ logo, style, noCta }: Props) => {
+const FooterSection2 = ({ style, noCta }: Props) => {
   const { handleCategoryChange } = useCustomContext();
   const navigate = useRouter();
   const categorySelect = (category: string) => {

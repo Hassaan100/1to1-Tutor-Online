@@ -4,7 +4,6 @@ type Ctx = { value: string | undefined; setValue: (value: string) => void };
 const AccordionContext = createContext<Ctx | null>(null);
 export function Accordion({
   children,
-  defaultValue,
 }: {
   children: ReactNode;
   defaultValue?: string;
