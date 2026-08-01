@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import { menuData } from "@/data";
-import Image from "next/image";
 import { useCustomContext } from "@/context/context";
 
 const MobileMenuModal = () => {
