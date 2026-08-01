@@ -23,12 +23,10 @@ const MobileMenuModal = () => {
           <div className="col-xl-6 col-8">
             <div className="sidebar-logo">
               <Link href="/" role="button" onClick={toggleMobileMenu}>
-                <Image
-                  width={132}
-                  height={44}
-                  src="/assets/img/logo/logo-white.png"
-                  alt="logo-img"
-                />
+                <h4 style={{ color: "white" }}>
+                  <span style={{ color: "#1268eb" }}>1to1 </span>
+                  OnlineTutor
+                </h4>
               </Link>
             </div>
           </div>
