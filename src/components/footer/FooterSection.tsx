@@ -25,16 +25,10 @@ const FooterSection = ({ style, whiteLogo }: Props) => {
               <div className="footer-widget mb-40">
                 <div className="footer-logo">
                   <Link href="/">
-                    <Image
-                      width={132}
-                      height={44}
-                      src={
-                        whiteLogo
-                          ? "/assets/img/logo/logo-white.png"
-                          : "/assets/img/logo/logo.png"
-                      }
-                      alt="img"
-                    />
+                    <h4 style={{ color: "white" }}>
+                      <span style={{ color: "#1268eb" }}>1to1 </span>
+                      OnlineTutor
+                    </h4>
                   </Link>
                 </div>
                 <p className="footer-widget-text mb-35">
@@ -68,22 +62,13 @@ const FooterSection = ({ style, whiteLogo }: Props) => {
                 <div className="footer-widget-list">
                   <ul>
                     <li>
-                      <Link href="/about">About Eduan</Link>
+                      <Link href="/about">About Us</Link>
+                    </li>
+                    <li>
+                      <Link href="/contact">Pricing</Link>
                     </li>
                     <li>
                       <Link href="/contact">Contact</Link>
-                    </li>
-                    <li>
-                      <Link href="/contact">Help Centre</Link>
-                    </li>
-                    <li>
-                      <Link href="/about">Refund</Link>
-                    </li>
-                    <li>
-                      <Link href="/about">Conditions</Link>
-                    </li>
-                    <li>
-                      <Link href="/about">Privacy Policy</Link>
                     </li>
                   </ul>
                 </div>
@@ -100,7 +85,7 @@ const FooterSection = ({ style, whiteLogo }: Props) => {
                         href="#"
                         onClick={() => categorySelect("art-design")}
                       >
-                        Art Design
+                        Mathematics
                       </a>
                     </li>
                     <li>
@@ -109,7 +94,7 @@ const FooterSection = ({ style, whiteLogo }: Props) => {
                         href="#"
                         onClick={() => categorySelect("graphic-design")}
                       >
-                        Graphic Design
+                        Science
                       </a>
                     </li>
                     <li>
@@ -118,7 +103,7 @@ const FooterSection = ({ style, whiteLogo }: Props) => {
                         href="#"
                         onClick={() => categorySelect("web-design")}
                       >
-                        Web Design
+                        English
                       </a>
                     </li>
                     <li>
@@ -127,7 +112,25 @@ const FooterSection = ({ style, whiteLogo }: Props) => {
                         href="#"
                         onClick={() => categorySelect("ux-ui-design")}
                       >
-                        UX/UI Design
+                        Social Studies
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        role="button"
+                        href="#"
+                        onClick={() => categorySelect("ux-ui-design")}
+                      >
+                        Computing
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        role="button"
+                        href="#"
+                        onClick={() => categorySelect("ux-ui-design")}
+                      >
+                        Economics
                       </a>
                     </li>
                   </ul>

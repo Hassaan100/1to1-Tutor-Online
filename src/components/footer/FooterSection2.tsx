@@ -26,7 +26,10 @@ const FooterSection2 = ({ logo, style, noCta }: Props) => {
               <div className="h6_footer-widget mb-40 mr-80">
                 <div className="footer-logo">
                   <Link href="/">
-                    <Image width={132} height={44} src={logo} alt="img" />
+                    <h4>
+                      <span style={{ color: "#1268eb" }}>1to1 </span>
+                      OnlineTutor
+                    </h4>
                   </Link>
                 </div>
                 <p className="h6_footer-widget-text">
@@ -168,7 +171,8 @@ const FooterSection2 = ({ logo, style, noCta }: Props) => {
             <div className="col-12">
               <div className="h6_copyright-text">
                 <p>
-                  Copyright © {new Date().getFullYear()} All Rights Reserved by Eduan
+                  Copyright © {new Date().getFullYear()} All Rights Reserved by
+                  Eduan
                 </p>
               </div>
             </div>
