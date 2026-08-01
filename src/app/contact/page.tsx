@@ -2,9 +2,8 @@ import ContactMain from "@/components/main/ContactMain";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title:
-    "Contact Us | Eduan - School, University & Online Education Next.js Template",
-  description: "Eduan is a modern Next.js template for schools, universities, online courses, and eLearning platforms.",
+  title: "Contact Us | 1to1 Online Tutor",
+  description: "Contact 1TO1 Online Tutor to find the right tutor for your learning goals.",
 };
 
 export default function Home() {

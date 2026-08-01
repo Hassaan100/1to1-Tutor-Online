@@ -45,14 +45,14 @@ const TestimonySlider3 = () => {
           <blockquote>
             <p>
               One aspect that truly stood out for me was the research
-              opportunities. Eduan University has state-of-the-art labs and
+              opportunities. 1to1 Online Tutor provides expert guidance and
               facilities, and I had the chance to work on cutting-edge research
               projects alongside professors.
             </p>
             <div className="quote-admin">
               <div className="quote-admin-inner">
                 <h5>William Board</h5>
-                <span>Student Eduan Univesity</span>
+                <span>Student, 1to1 Online Tutor</span>
               </div>
             </div>
           </blockquote>
@@ -63,14 +63,14 @@ const TestimonySlider3 = () => {
           <blockquote>
             <p>
               One aspect that truly stood out for me was the research
-              opportunities. Eduan University has state-of-the-art labs and
+              opportunities. 1to1 Online Tutor provides expert guidance and
               facilities, and I had the chance to work on cutting-edge research
               projects alongside professors.
             </p>
             <div className="quote-admin">
               <div className="quote-admin-inner">
                 <h5>William Board</h5>
-                <span>Student Eduan Univesity</span>
+                <span>Student, 1to1 Online Tutor</span>
               </div>
             </div>
           </blockquote>
@@ -81,14 +81,14 @@ const TestimonySlider3 = () => {
           <blockquote>
             <p>
               One aspect that truly stood out for me was the research
-              opportunities. Eduan University has state-of-the-art labs and
+              opportunities. 1to1 Online Tutor provides expert guidance and
               facilities, and I had the chance to work on cutting-edge research
               projects alongside professors.
             </p>
             <div className="quote-admin">
               <div className="quote-admin-inner">
                 <h5>William Board</h5>
-                <span>Student Eduan Univesity</span>
+                <span>Student, 1to1 Online Tutor</span>
               </div>
             </div>
           </blockquote>

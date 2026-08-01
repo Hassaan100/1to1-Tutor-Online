@@ -171,7 +171,7 @@ const FooterSection2 = ({ style, noCta }: Props) => {
               <div className="h6_copyright-text">
                 <p>
                   Copyright © {new Date().getFullYear()} All Rights Reserved by
-                  Eduan
+                  1to1 Online Tutor
                 </p>
               </div>
             </div>

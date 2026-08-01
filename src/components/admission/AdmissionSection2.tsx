@@ -11,7 +11,7 @@ const AdmissionSection2 = () => {
           <div className="col-xl-6 col-lg-6">
             <div className="section-area-6 mb-35">
               <h2 className="section-title mb-15">
-                Explore the possibilities of a Eduan education
+                Explore the possibilities of a 1to1 Online Tutor education
               </h2>
             </div>
           </div>

@@ -48,7 +48,7 @@ const AboutSection7 = () => {
           <div className="col-xl-6 col-lg-6">
             <div className="h8_about-wrap ml-30 mb-50">
               <div className="section-area-8 mb-35">
-                <span className="section-subtitle">About Eduan</span>
+                <span className="section-subtitle">About 1to1 Online Tutor</span>
                 <h2 className="section-title mb-20">
                   A New Different Way To <br />
                   Improve Your Skills.
