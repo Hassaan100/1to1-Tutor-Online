@@ -67,6 +67,9 @@ const FooterSection = ({ style }: Props) => {
                       <Link href="/contact">Pricing</Link>
                     </li>
                     <li>
+                      <Link href="/curriculum">Curriculum</Link>
+                    </li>
+                    <li>
                       <Link href="/contact">Contact</Link>
                     </li>
                   </ul>

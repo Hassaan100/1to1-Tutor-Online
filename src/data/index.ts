@@ -1175,6 +1175,11 @@ const menuData = [
     // ],
   },
   {
+    key: "curriculum",
+    link: "/curriculum",
+    label: "Curriculum",
+  },
+  {
     key: "contact",
     link: "/contact",
     label: "Contact",

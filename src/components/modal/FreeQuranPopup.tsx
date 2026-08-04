@@ -6,6 +6,9 @@ import { useEffect, useState, type FormEvent } from "react";
 export default function FreeQuranPopup() {
   const [open, setOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [countryCode, setCountryCode] = useState("+44");
+  const [countryOpen, setCountryOpen] = useState(false);
+  const countryFlags: Record<string, string> = { "+44": "https://flagcdn.com/w80/gb.png", "+1": "https://flagcdn.com/w80/us.png", "+971": "https://flagcdn.com/w80/ae.png", "+64": "https://flagcdn.com/w80/nz.png", "+61": "https://flagcdn.com/w80/au.png", "+974": "https://flagcdn.com/w80/qa.png" };
 
   useEffect(() => {
     const submittedKey = "groomers-quran-contact-submitted";
@@ -95,11 +98,17 @@ export default function FreeQuranPopup() {
                 className="mx-auto mt-3 w-full max-w-sm space-y-1 [&>button:first-of-type]:hidden"
               >
                 <div className="flex gap-2">
+                  <span className="relative flex w-[72px] shrink-0 items-center rounded-xl border border-slate-200 bg-white sm:w-[80px]">
+                    <button type="button" aria-label="Choose country" aria-expanded={countryOpen} onClick={() => setCountryOpen((value) => !value)} className="flex w-full items-center justify-center px-1.5 py-2.5">
+                      <img src={countryFlags[countryCode]} alt="Selected country flag" className="h-auto w-5 rounded-sm" /><span className="ml-1 text-xs text-slate-700">{countryCode}</span><span className="ml-1 text-xs text-slate-400">⌄</span>
+                    </button>
+                    {countryOpen && <div className="absolute bottom-full left-0 z-20 mb-1 flex w-[118px] flex-col rounded-xl border border-slate-200 bg-white p-1 shadow-xl">{Object.entries(countryFlags).map(([code, flag]) => <button key={code} type="button" aria-label={`Select country code ${code}`} onClick={() => { setCountryCode(code); setCountryOpen(false); }} className="flex items-center gap-2 rounded-lg px-2 py-2 text-left text-xs text-slate-700 hover:bg-blue-50"><img src={flag} alt="Country flag" className="h-auto w-5 rounded-sm" /><span>{code}</span></button>)}</div>}
                   <select
                     name="countryCode"
                     aria-label="Country code"
-                    defaultValue="+44"
-                    className="w-[88px] shrink-0 rounded-xl border border-slate-200 bg-white px-1.5 py-2.5 text-xs text-slate-800 outline-none focus:border-blue-500 sm:w-[96px]"
+                    value={countryCode}
+                    onChange={(event) => setCountryCode(event.target.value)}
+                    className="hidden"
                   >
                     <option value="+44">🇬🇧 +44</option>
                     <option value="+1">🇺🇸 +1</option>
@@ -108,6 +117,7 @@ export default function FreeQuranPopup() {
                     <option value="+61">🇦🇺 +61</option>
                     <option value="+974">🇶🇦 +974</option>
                   </select>
+                  </span>
                   <input
                     required
                     name="number"

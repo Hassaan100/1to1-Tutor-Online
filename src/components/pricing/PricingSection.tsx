@@ -11,6 +11,7 @@ const PricingSection = ({ variant }: Props) => {
   const countries = [
     {
       code: "uk",
+      flagImage: "https://flagcdn.com/w80/gb.png",
       name: "United Kingdom",
       flag: "🇬🇧",
       currency: "£",
@@ -18,6 +19,7 @@ const PricingSection = ({ variant }: Props) => {
     },
     {
       code: "usa",
+      flagImage: "https://flagcdn.com/w80/us.png",
       name: "United States",
       flag: "🇺🇸",
       currency: "$",
@@ -25,6 +27,7 @@ const PricingSection = ({ variant }: Props) => {
     },
     {
       code: "uae",
+      flagImage: "https://flagcdn.com/w80/ae.png",
       name: "United Arab Emirates",
       flag: "🇦🇪",
       currency: "AED ",
@@ -32,6 +35,7 @@ const PricingSection = ({ variant }: Props) => {
     },
     {
       code: "nz",
+      flagImage: "https://flagcdn.com/w80/nz.png",
       name: "New Zealand",
       flag: "🇵🇰",
       currency: "NZD ",
@@ -39,6 +43,7 @@ const PricingSection = ({ variant }: Props) => {
     },
     {
       code: "au",
+      flagImage: "https://flagcdn.com/w80/au.png",
       name: "Australia",
       flag: "🇸🇦",
       currency: "AUD ",
@@ -46,6 +51,7 @@ const PricingSection = ({ variant }: Props) => {
     },
     {
       code: "qa",
+      flagImage: "https://flagcdn.com/w80/qa.png",
       name: "Qatar",
       flag: "🇶🇦",
       currency: "QAR ",
@@ -99,7 +105,7 @@ const PricingSection = ({ variant }: Props) => {
                 key={country.code}
                 onClick={() => setSelectedCountry(country)}
               >
-                <span>{country.flag}</span>
+                <span><img src={country.flagImage} alt={`${country.name} flag`} className="h-auto w-8 rounded-sm" /></span>
                 <small>{country.name}</small>
               </button>
             ))}
