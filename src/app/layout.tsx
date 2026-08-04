@@ -1,4 +1,5 @@
 import { roboto, sansita_swashed } from "./fonts";
+import "@/styles/tailwind.css";
 import "@/styles/css/bootstrap.min.css";
 import "@/styles/css/fontawesome-all.min.css";
 import "swiper/css";

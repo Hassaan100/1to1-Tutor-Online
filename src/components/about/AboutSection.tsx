@@ -3,10 +3,10 @@ import Link from "next/link";
 
 const AboutSection = () => {
   return (
-    <section className="about-area pt-140 pb-90">
+    <section className="about-area pt-[140px] pb-[90px]">
       <div className="container">
-        <div className="row align-items-center">
-          <div className="col-xl-6 col-lg-6">
+        <div className="flex flex-wrap items-center">
+          <div className="w-full lg:w-1/2">
             <div className="about-img mb-50">
               <Image
                 width={590}
@@ -22,7 +22,7 @@ const AboutSection = () => {
               </div>
             </div>
           </div>
-          <div className="col-xl-6 col-lg-6 col-md-10">
+          <div className="w-full md:w-10/12 lg:w-1/2">
             <div className="about-content mb-50">
               <div className="section-area mb-20">
                 <h2 className="section-title mb-15">

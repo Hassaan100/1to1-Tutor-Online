@@ -4,7 +4,7 @@ import Image from "next/image";
 
 const AboutSection2 = () => {
   return (
-    <section className="h2_about-area pt-120  pb-50">
+    <section className="h2_about-area pt-[120px] pb-[50px]">
       <Image
         width={12}
         height={12}
@@ -13,8 +13,8 @@ const AboutSection2 = () => {
         className="h2_about-top-shape"
       />
       <div className="container">
-        <div className="row align-items-center">
-          <div className="col-xl-6 col-lg-6">
+      <div className="flex flex-wrap items-center">
+        <div className="w-full lg:w-1/2">
             <div className="h2_about-img mb-50">
               <div className="h2_about-inner-img">
                 <Image
@@ -40,13 +40,13 @@ const AboutSection2 = () => {
                   alt="img"
                 />
               </div>
-              <div className="h2_about-rating d-none d-sm-block">
+              <div className="h2_about-rating hidden sm:block">
                 <span>
                   <i className="fa-solid fa-star"></i>4.5 (3.4k Reviews)
                 </span>
                 <h5>Congratulations</h5>
               </div>
-              <div className="h2_about-img-shape d-none d-sm-block">
+              <div className="h2_about-img-shape hidden sm:block">
                 <Image
                   width={234}
                   height={73}
@@ -71,7 +71,7 @@ const AboutSection2 = () => {
               </div>
             </div>
           </div>
-          <div className="col-xl-6 col-lg-6 col-md-10 mb-50">
+          <div className="mb-50 w-full md:w-10/12 lg:w-1/2">
             <div className="section-area-2 mb-35">
               <h2 className="section-title mb-20">
                 Expert Online Tutors Helping{" "}

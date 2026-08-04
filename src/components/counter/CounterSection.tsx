@@ -8,8 +8,8 @@ const CounterSection = ({ style }: Props) => {
     <div className={`counter-area ${style ? style : ""}`}>
       <div className="container">
         <div className="counter-wrap">
-          <div className="row g-0">
-            <div className="col-xl-3 col-lg-3 col-md-6 col-sm-6">
+          <div className="flex flex-wrap">
+            <div className="w-full sm:w-1/2 md:w-1/2 lg:w-1/4">
               <div className="counter-item">
                 <div className="counter-icon">
                   <i className="fa-thin fa-globe"></i>
@@ -25,7 +25,7 @@ const CounterSection = ({ style }: Props) => {
                 </div>
               </div>
             </div>
-            <div className="col-xl-3 col-lg-3 col-md-6 col-sm-6">
+            <div className="w-full sm:w-1/2 md:w-1/2 lg:w-1/4">
               <div className="counter-item">
                 <div className="counter-icon">
                   <i className="fa-thin fa-book-open"></i>
@@ -41,7 +41,7 @@ const CounterSection = ({ style }: Props) => {
                 </div>
               </div>
             </div>
-            <div className="col-xl-3 col-lg-3 col-md-6 col-sm-6">
+            <div className="w-full sm:w-1/2 md:w-1/2 lg:w-1/4">
               <div className="counter-item">
                 <div className="counter-icon">
                   <i className="fa-thin fa-user-group"></i>
@@ -57,7 +57,7 @@ const CounterSection = ({ style }: Props) => {
                 </div>
               </div>
             </div>
-            <div className="col-xl-3 col-lg-3 col-md-6 col-sm-6">
+            <div className="w-full sm:w-1/2 md:w-1/2 lg:w-1/4">
               <div className="counter-item">
                 <div className="counter-icon">
                   <i className="fa-thin fa-medal"></i>

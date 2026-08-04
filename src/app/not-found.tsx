@@ -1,25 +1,13 @@
-import BreadcrumbSection from "@/components/breadcrumb/BreadcrumbSection";
-import CtaSection from "@/components/cta/CtaSection";
-import ErrorSection from "@/components/error/ErrorSection";
-import FooterSection from "@/components/footer/FooterSection";
-import HeaderSection from "@/components/header/HeaderSection";
-import { Metadata } from "next";
+import Link from "next/link";
 
-export const metadata: Metadata = {
-  title:
-    "Error Page | Eduan - School, University & Online Education Next.js Template",
-  description: "Eduan is a modern Next.js template for schools, universities, online courses, and eLearning platforms.",
-};
 export default function NotFound() {
   return (
-    <>
-      <HeaderSection />
-      <main>
-        <BreadcrumbSection title="404" />
-        <ErrorSection />
-        <CtaSection />
-      </main>
-      <FooterSection />
-    </>
+    <main className="flex min-h-screen flex-col items-center justify-center gap-4 p-8 text-center">
+      <h1 className="text-4xl font-bold">Page not found</h1>
+      <p className="text-slate-600">The page you are looking for does not exist.</p>
+      <Link href="/" className="theme-btn theme-btn-medium">
+        Back to home
+      </Link>
+    </main>
   );
 }

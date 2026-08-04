@@ -1,16 +1,26 @@
 const PageLoader = () => {
   return (
     <div
-      className="wave-bouncing-loading-animation"
+      className="fixed inset-0 z-[9999] flex min-h-screen items-center justify-center bg-white/95 px-6 backdrop-blur-sm"
       role="alert"
       aria-busy="true"
-      aria-label="Loading"
+      aria-label="Loading 1to1 OnlineTutor"
     >
-      <span>1</span>
-      <span>to</span>
-      <span>1</span>
-      <span>OnLine</span>
-      <span>Tutor</span>
+      <div className="flex flex-col items-center gap-6">
+        <div className="relative flex h-16 w-16 items-center justify-center" aria-hidden="true">
+          <span className="absolute inset-0 rounded-full border-4 border-blue-100" />
+          <span className="absolute inset-0 animate-spin rounded-full border-4 border-transparent border-t-blue-600" />
+          <span className="h-2.5 w-2.5 rounded-full bg-blue-600" />
+        </div>
+        <div className="text-center">
+          <p className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <span className="text-blue-600">1to1</span> OnlineTutor
+          </p>
+          <p className="mt-2 text-xs font-medium uppercase tracking-[0.28em] text-slate-400">
+            Preparing your learning experience
+          </p>
+        </div>
+      </div>
     </div>
   );
 };

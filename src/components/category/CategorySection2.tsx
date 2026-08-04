@@ -5,9 +5,9 @@ const CategorySection2 = () => {
   return (
     <section className="h2_category-area">
       <div className="container">
-        <div className="row">
-          <div className="col-12">
-            <div className="section-area-2 small-section-area-2 text-center">
+      <div className="flex flex-wrap">
+        <div className="w-full">
+      <div className="section-area-2 small-section-area-2 text-center">
               <h2 className="section-title mb-15">
                 Explore{" "}
                 <span>
@@ -28,9 +28,9 @@ const CategorySection2 = () => {
           </div>
         </div>
 
-        <div className="row">
+        <div className="flex flex-wrap">
           {homeTwoCategories.map((category) => (
-            <div className="col-lg-4 col-md-6 col-12" key={category.id}>
+            <div className="w-full px-3 md:w-1/2 lg:w-1/3" key={category.id}>
               <div className="h2_category-item mb-30">
                 <div className="h2_category-img">
                   <Image

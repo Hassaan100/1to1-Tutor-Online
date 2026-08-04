@@ -9,11 +9,48 @@ interface Props {
 }
 const PricingSection = ({ variant }: Props) => {
   const countries = [
-    { code: "uk", name: "United Kingdom", flag: "🇬🇧", currency: "£", prices: [18, 25, 49] },
-    { code: "usa", name: "United States", flag: "🇺🇸", currency: "$", prices: [22, 28, 56] },
-    { code: "uae", name: "United Arab Emirates", flag: "🇦🇪", currency: "AED ", prices: [80, 105, 205] },
-    { code: "pk", name: "Pakistan", flag: "🇵🇰", currency: "PKR ", prices: [6200, 7900, 15800] },
-    { code: "sa", name: "Saudi Arabia", flag: "🇸🇦", currency: "SAR ", prices: [82, 105, 210] },
+    {
+      code: "uk",
+      name: "United Kingdom",
+      flag: "🇬🇧",
+      currency: "£",
+      prices: [18, 25, 49],
+    },
+    {
+      code: "usa",
+      name: "United States",
+      flag: "🇺🇸",
+      currency: "$",
+      prices: [22, 28, 56],
+    },
+    {
+      code: "uae",
+      name: "United Arab Emirates",
+      flag: "🇦🇪",
+      currency: "AED ",
+      prices: [80, 105, 205],
+    },
+    {
+      code: "nz",
+      name: "New Zealand",
+      flag: "🇵🇰",
+      currency: "NZD ",
+      prices: [38, 52, 98],
+    },
+    {
+      code: "au",
+      name: "Australia",
+      flag: "🇸🇦",
+      currency: "AUD ",
+      prices: [40, 55, 105],
+    },
+    {
+      code: "qa",
+      name: "Qatar",
+      flag: "🇶🇦",
+      currency: "QAR ",
+      prices: [85, 120, 225],
+    },
   ];
   const [selectedCountry, setSelectedCountry] = useState(countries[1]!);
   return (
@@ -22,13 +59,13 @@ const PricingSection = ({ variant }: Props) => {
 
       <section
         className={`${
-          variant ? "innerPage_price-area pt-120" : "h2_price-area pt-110"
-        } pb-90`}
+          variant ? "innerPage_price-area pt-30" : "h2_price-area pt-27.5"
+        } pb-22.5`}
       >
         <div className="container">
           {!variant && (
-            <div className="row justify-content-center">
-              <div className="col-xl-6 col-lg-7 col-md-10">
+            <div className="flex flex-wrap justify-center">
+              <div className="w-full md:w-10/12 lg:w-7/12 xl:w-1/2">
                 <div className="section-area-2 mb-50 text-center">
                   <h2 className="section-title mb-30">
                     Examining the Costs and Benefits of{" "}
@@ -46,13 +83,19 @@ const PricingSection = ({ variant }: Props) => {
               </div>
             </div>
           )}
-          <div className="pricing-country-tabs" role="tablist" aria-label="Choose your country">
+          <div
+            className="pricing-country-tabs"
+            role="tablist"
+            aria-label="Choose your country"
+          >
             {countries.map((country) => (
               <button
                 type="button"
                 role="tab"
                 aria-selected={selectedCountry.code === country.code}
-                className={selectedCountry.code === country.code ? "active" : ""}
+                className={
+                  selectedCountry.code === country.code ? "active" : ""
+                }
                 key={country.code}
                 onClick={() => setSelectedCountry(country)}
               >
@@ -61,9 +104,9 @@ const PricingSection = ({ variant }: Props) => {
               </button>
             ))}
           </div>
-          <div className="row">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             {pricingPlans.map((plan, index) => (
-              <div className="col-xl-4 col-lg-6 col-md-6" key={plan.id}>
+              <div className="w-full " key={plan.id}>
                 <div className="h2_price-item mb-30">
                   {plan.isPopular && (
                     <div className="h2_price-popular-tag">
@@ -74,9 +117,15 @@ const PricingSection = ({ variant }: Props) => {
                     <h5>{plan.title}</h5>
                   </div>
                   <div className="h2_price-amount">
-                    <del>{selectedCountry.currency}{Math.round(selectedCountry.prices[index]! * 1.12)}</del>
+                    <del>
+                      {selectedCountry.currency}
+                      {Math.round(selectedCountry.prices[index]! * 1.12)}
+                    </del>
                     <div className="h2_price-amount-info">
-                      <h2>{selectedCountry.currency}{selectedCountry.prices[index]!}</h2>
+                      <h2>
+                        {selectedCountry.currency}
+                        {selectedCountry.prices[index]!}
+                      </h2>
                       <p>
                         <span>Per</span>
                         <span>Month</span>

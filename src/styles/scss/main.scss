@@ -7,23 +7,14 @@
 @forward "./components/section";
 @forward "./components/brand";
 @forward "./components/category";
-@forward "./components/course";
-@forward "./components/course-details";
 @forward "./components/button";
 @forward "./components/about";
-@forward "./components/event";
-@forward "./components/event-details";
+@forward "./components/account";
 @forward "./components/testimonial";
 @forward "./components/counter";
-@forward "./components/blog";
-@forward "./components/blog-details";
 @forward "./components/cta";
-@forward "./components/teacher";
 @forward "./components/price";
 @forward "./components/breadcrumb";
-@forward "./components/gallery";
-@forward "./components/account";
-@forward "./components/team-details";
 @forward "./components/contact";
 @forward "./components/404";
 @forward "./components/admission";
@@ -32,19 +23,7 @@
 @forward "./components/feature";
 @forward "./components/getting-started";
 @forward "./components/video";
-@forward "./components/program";
-@forward "./components/research";
-@forward "./components/tuition";
-@forward "./components/campus";
-@forward "./components/apply";
-@forward "./components/scholarship";
-@forward "./components/career";
-@forward "./components/instagram";
-@forward "./components/choose";
-@forward "./components/class";
 @forward "./components/footer";
-@forward "./components/error-boundary";
-@forward "./components/loader";
 
 // Shared vertical rhythm for the primary homepage.
 .home-one-page > * {

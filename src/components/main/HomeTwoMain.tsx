@@ -9,14 +9,18 @@ import HomeFaqSection from "@/components/faq/HomeFaqSection";
 import HomeTestimonialSection from "@/components/testimony/HomeTestimonialSection";
 import HomeLearningPlans from "@/components/education/HomeLearningPlans";
 import AdmissionSection from "../admission/AdmissionSection";
+import FreeQuranPopup from "@/components/modal/FreeQuranPopup";
+import FreeQuranSection from "@/components/quran/FreeQuranSection";
 
 const HomeTwoMain = () => {
   return (
     <>
       <main>
+        <FreeQuranPopup />
         <BannerSection2 />
         <CategorySection2 />
-        <CounterSection style="pt-50 pb-50" />
+        <CounterSection style="py-[50px]" />
+        <FreeQuranSection />
 
         {/* <CourseSection2 /> */}
         <AboutSection2 />

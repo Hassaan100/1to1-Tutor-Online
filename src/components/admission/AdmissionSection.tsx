@@ -3,10 +3,10 @@ import AdmissionForm from "../form/AdmissionForm";
 
 const AdmissionSection = () => {
   return (
-    <section className="home-admission-area pt-115 pb-115">
+    <section className="home-admission-area pt-[115px] pb-[115px]">
       <div className="container">
-        <div className="row">
-          <div className="col-xl-6 col-lg-6 ">
+      <div className="flex flex-wrap">
+        <div className="w-full lg:w-1/2">
             <div className="home-admission-copy mb-50">
               <div className="section-area mb-35">
                 <h2 className="section-title mb-25">
@@ -21,26 +21,26 @@ const AdmissionSection = () => {
                 </p>
               </div>
               <div className="home-admission-points mb-35">
-                <div className="row">
-                  <div className="col-sm-6">
+                <div className="flex flex-wrap">
+                  <div className="w-full sm:w-1/2">
                     <span>
                       <i className="fa-regular fa-check"></i>Personalised
                       Learning Plan
                     </span>
                   </div>
-                  <div className="col-sm-6">
+                  <div className="w-full sm:w-1/2">
                     <span>
                       <i className="fa-regular fa-check"></i>Qualified Subject
                       Specialists
                     </span>
                   </div>
-                  <div className="col-sm-6">
+                  <div className="w-full sm:w-1/2">
                     <span>
                       <i className="fa-regular fa-check"></i>Flexible Online
                       Classes
                     </span>
                   </div>
-                  <div className="col-sm-6">
+                  <div className="w-full sm:w-1/2">
                     <span>
                       <i className="fa-regular fa-check"></i>Regular progress
                       updates
@@ -55,7 +55,7 @@ const AdmissionSection = () => {
               </div>
             </div>
           </div>
-          <div className="col-xl-6 col-lg-6">
+          <div className="w-full lg:w-1/2">
             <div className="home-admission-form mb-50">
               <h5 className="home-admission-form-title">
                 Book Your Free Assessment

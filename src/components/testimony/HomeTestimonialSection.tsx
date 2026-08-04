@@ -23,11 +23,20 @@ const stories = [
     name: "Emily Johnson",
     role: "Parent of a High School Student | Canada",
   },
+  ...Array.from({ length: 17 }, (_, index) => ({
+    quote: [
+      "The tutor made every lesson clear and engaging. I now feel confident tackling difficult topics on my own.",
+      "Our son's confidence has grown so much since starting lessons. The regular feedback has been invaluable.",
+      "Flexible one-to-one lessons fit perfectly around our family schedule and delivered real progress.",
+    ][index % 3],
+    name: ["Olivia Wilson", "James Anderson", "Mia Williams", "Noah Taylor", "Sophie Brown"][index % 5],
+    role: "Student / Parent | Online learner",
+  })),
 ];
 
 export default function HomeTestimonialSection() {
   return (
-    <section className="home-testimonial-area pt-115 pb-120">
+    <section className="home-testimonial-area pt-[115px] pb-[120px]">
       <div className="container">
         <div className="home-testimonial-header">
           <div>
@@ -70,8 +79,8 @@ export default function HomeTestimonialSection() {
             1200: { slidesPerView: 3 },
           }}
         >
-          {stories.map((story) => (
-            <SwiperSlide key={story.name}>
+          {stories.map((story, index) => (
+            <SwiperSlide key={`${story.name}-${index}`}>
               <article className="home-testimonial-card">
                 <div className="home-testimonial-quote">&ldquo;</div>
                 <p className="home-testimonial-text">

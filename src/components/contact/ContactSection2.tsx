@@ -2,17 +2,17 @@ import ContactForm from "../form/ContactForm";
 
 const ContactSection2 = () => {
   return (
-    <section className="contact-area pt-120 pb-120">
+    <section className="contact-area pt-[120px] pb-[120px]">
       <div className="container">
         <div className="contact-wrap">
-          <div className="row">
-            <div className="col-xl-8 col-md-8">
+          <div className="flex flex-wrap">
+            <div className="w-full md:w-2/3 lg:w-2/3">
               <div className="contact-content pr-80 mb-20">
                 <h3 className="contact-title mb-25">Send Me Message</h3>
                 <ContactForm />
               </div>
             </div>
-            <div className="col-xl-4 col-md-4">
+            <div className="w-full md:w-1/3 lg:w-1/3">
               <div className="contact-info ml-50 mb-20">
                 <h3 className="contact-title mb-40">Get In Touch</h3>
                 <div className="contact-info-item">

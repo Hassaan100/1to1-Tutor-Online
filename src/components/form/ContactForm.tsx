@@ -112,7 +112,7 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
     >
       <h2
         id={variant ? "blog-contact-form-heading" : "contact-form-heading"}
-        className="visually-hidden"
+        className="sr-only"
       >
         {variant ? "Blog Contact Form" : "Contact Form"}
       </h2>
@@ -131,7 +131,7 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
               ? "blog-contact-form-description"
               : "contact-form-description"
           }
-          className="visually-hidden"
+          className="sr-only"
         >
           Fill out this form to send us a message. All fields are required.
         </div>
@@ -143,10 +143,10 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
           value={formValues.agreeToTerms ? "true" : "false"}
         />
 
-        <div className="row">
+        <div className="flex flex-wrap">
           <div
             className={
-              variant ? "col-sm-6" : "col-xl-6 col-lg-6 col-md-12 col-sm-6"
+              variant ? "w-full sm:w-1/2" : "w-full sm:w-1/2"
             }
           >
             <div
@@ -180,7 +180,7 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
 
           <div
             className={
-              variant ? "col-sm-6" : "col-xl-6 col-lg-6 col-md-12 col-sm-6"
+              variant ? "w-full sm:w-1/2" : "w-full sm:w-1/2"
             }
           >
             <div
@@ -214,7 +214,7 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
 
           <div
             className={
-              variant ? "col-sm-6" : "col-xl-6 col-lg-6 col-md-12 col-sm-6"
+              variant ? "w-full sm:w-1/2" : "w-full sm:w-1/2"
             }
           >
             <div
@@ -248,7 +248,7 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
 
           <div
             className={
-              variant ? "col-sm-6" : "col-xl-6 col-lg-6 col-md-12 col-sm-6"
+              variant ? "w-full sm:w-1/2" : "w-full sm:w-1/2"
             }
           >
             <div
@@ -269,7 +269,7 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
             </div>
           </div>
 
-          <div className="col-12">
+          <div className="w-full">
             <div
               className={
                 variant
@@ -302,7 +302,7 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
             </div>
           </div>
 
-          <div className="col-12">
+          <div className="w-full">
             <div
               className={
                 variant ? "blog_details-form-submit" : "contact-form-submit"
@@ -330,7 +330,7 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
                     <>
                       Sending{" "}
                       <i
-                        className="fas fa-spinner fa-spin ms-2"
+                        className="fas fa-spinner fa-spin ml-2"
                         aria-hidden="true"
                       ></i>
                     </>
@@ -371,16 +371,18 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
 
         {alertMessage && (
           <div
-            className={`alert alert-${
-              state.success ? "success" : "danger"
-            } mt-3 flex items-center`}
+            className={`mt-3 flex items-center rounded border p-3 ${
+              state.success
+                ? "border-green-200 bg-green-50 text-green-800"
+                : "border-red-200 bg-red-50 text-red-800"
+            }`}
             role="alert"
             aria-live="assertive"
           >
             {state.success ? (
-              <i className="fas fa-check-circle me-2" aria-hidden="true"></i>
+              <i className="fas fa-check-circle mr-2" aria-hidden="true"></i>
             ) : (
-              <i className="fas fa-times-circle me-2" aria-hidden="true"></i>
+              <i className="fas fa-times-circle mr-2" aria-hidden="true"></i>
             )}
             {alertMessage}
           </div>

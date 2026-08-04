@@ -6,8 +6,8 @@ const BannerSection2 = () => {
     <section className="h2_banner-area">
       <div className="h2_single-banner">
         <div className="container">
-          <div className="row align-items-center">
-            <div className="col-xl-6 col-lg-6 col-md-12">
+          <div className="flex flex-wrap items-center">
+            <div className="w-full md:w-full lg:w-1/2">
               <div className="h2_banner-content">
                 <div className="section-area-2 mb-45 ">
                   <h1 className="section-title">
@@ -91,8 +91,8 @@ const BannerSection2 = () => {
                 </div> */}
               </div>
             </div>
-            <div className="col-xl-6 col-lg-6 col-md-12">
-              <div className="h2_banner-right pl-80">
+            <div className="w-full md:w-full lg:w-1/2">
+              <div className="h2_banner-right pl-[80px]">
                 <div className="h2_banner-img">
                   <Image
                     width={550}

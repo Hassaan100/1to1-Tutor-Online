@@ -15,8 +15,8 @@ const BreadcrumbSection = ({ title }: Props) => {
         className="breadcrumb-shape"
       />
       <div className="container">
-        <div className="row">
-          <div className="col-12">
+        <div className="flex flex-wrap">
+          <div className="w-full">
             <div className="breadcrumb-content">
               <h2 className="breadcrumb-title">{title}</h2>
               <div className="breadcrumb-list">
