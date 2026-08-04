@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 
 export default function FreeQuranPopup() {
   const [open, setOpen] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     const submittedKey = "groomers-quran-contact-submitted";
@@ -24,6 +24,13 @@ export default function FreeQuranPopup() {
   }, []);
 
   if (!open) return null;
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    window.localStorage.setItem("groomers-quran-contact-submitted", "true");
+    setSubmitted(true);
+    window.setTimeout(() => setOpen(false), 1800);
+  };
 
   return (
     <div className="fixed inset-0 z-[10000] flex items-center justify-center overflow-hidden bg-slate-950/60 p-3 backdrop-blur-sm sm:p-4">
@@ -63,11 +70,11 @@ export default function FreeQuranPopup() {
             >
               Give your child the gift of Quran learning
             </h2>
-            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-600">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-5 text-slate-600">
               Start free one-to-one online Quran lessons with caring, qualified
               teachers—at a time that works for your family.
             </p>
-            <div className="mx-auto mt-4 grid max-w-sm grid-cols-3 gap-2 text-xs font-semibold text-slate-700">
+            <div className="mx-auto mt-2 grid max-w-sm grid-cols-3 gap-1 text-xs font-semibold text-slate-700">
               <span className="rounded-xl bg-blue-50 px-2 py-2">
                 Qualified teachers
               </span>
@@ -78,14 +85,60 @@ export default function FreeQuranPopup() {
                 1-to-1 lessons
               </span>
             </div>
-            <Link
+            {submitted ? (
+              <p className="mt-5 rounded-xl bg-green-50 px-4 py-3 text-sm font-semibold text-green-700">
+                Thank you! We will contact you shortly.
+              </p>
+            ) : (
+              <form
+                onSubmit={handleSubmit}
+                className="mx-auto mt-3 w-full max-w-sm space-y-1 [&>button:first-of-type]:hidden"
+              >
+                <div className="flex gap-2">
+                  <select
+                    name="countryCode"
+                    aria-label="Country code"
+                    defaultValue="+44"
+                    className="w-[88px] shrink-0 rounded-xl border border-slate-200 bg-white px-1.5 py-2.5 text-xs text-slate-800 outline-none focus:border-blue-500 sm:w-[96px]"
+                  >
+                    <option value="+44">🇬🇧 +44</option>
+                    <option value="+1">🇺🇸 +1</option>
+                    <option value="+971">🇦🇪 +971</option>
+                    <option value="+64">🇳🇿 +64</option>
+                    <option value="+61">🇦🇺 +61</option>
+                    <option value="+974">🇶🇦 +974</option>
+                  </select>
+                  <input
+                    required
+                    name="number"
+                    type="tel"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    onInput={(event) => {
+                      event.currentTarget.value = event.currentTarget.value.replace(/\D/g, "");
+                    }}
+                    placeholder="Phone number"
+                    aria-label="Phone number"
+                    className="min-w-0 flex-1 rounded-xl border border-slate-200 px-4 py-3 text-[10px] text-slate-800 outline-none focus:border-blue-500"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="theme-btn theme-btn-big mt-2 inline-flex w-full items-center justify-center"
+                >
+                  Reserve your free lesson
+                </button>
+              </form>
+            )}
+            {/* The form above is the only popup action. */}
+            {/* <Link
               href="/sign-up"
               onClick={() => setOpen(false)}
               className="mt-5 inline-flex items-center justify-center rounded-full bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/25 transition hover:-translate-y-0.5 hover:bg-blue-700"
             >
               Reserve your free lesson <span className="ml-2">↗</span>
-            </Link>
-            <p className="mt-2 text-xs text-slate-400">
+            </Link> */}
+            <p className="mt-1 text-xs text-slate-400">
               No commitment · Limited places available
             </p>
           </div>
