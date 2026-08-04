@@ -9,7 +9,7 @@ const FreeQuranSection = () => {
           <p className="text-xs font-bold uppercase tracking-[0.28em] text-blue-600">
             Free Quran learning
           </p>
-          <h2 className="mt-5 max-w-xl text-lg font-bold leading-[1.08] text-slate-900 sm:text-5xl">
+          <h2 className="mt-5 max-w-xl text-[30px]! font-bold leading-[1.1] text-slate-900 sm:!text-5xl">
             Help your child grow with the light of Quran.
           </h2>
           <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg">
@@ -32,7 +32,7 @@ const FreeQuranSection = () => {
           </div>
           <Link
             href="/contact"
-            className="mt-9 inline-flex w-fit items-center rounded-full bg-blue-600 px-7 py-4 font-bold text-white shadow-lg shadow-blue-600/25 transition hover:-translate-y-1 hover:bg-blue-700"
+            className="theme-btn theme-btn-big mt-9 inline-flex w-fit items-center"
           >
             Book a free lesson <span className="ml-3">↗</span>
           </Link>

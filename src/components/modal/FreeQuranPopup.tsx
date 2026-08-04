@@ -8,21 +8,16 @@ export default function FreeQuranPopup() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const popupKey = "groomers-quran-popup-seen-v2";
-    let alreadySeen = false;
+    const submittedKey = "groomers-quran-contact-submitted";
+    let hasSubmitted = false;
     try {
-      alreadySeen = window.sessionStorage.getItem(popupKey) === "true";
+      hasSubmitted = window.localStorage.getItem(submittedKey) === "true";
     } catch {
-      alreadySeen = false;
+      hasSubmitted = false;
     }
-    if (alreadySeen) return;
+    if (hasSubmitted) return;
 
     const timer = window.setTimeout(() => {
-      try {
-        window.sessionStorage.setItem(popupKey, "true");
-      } catch {
-        // Storage can be unavailable in private browsing; keep showing the popup.
-      }
       setOpen(true);
     }, 900);
     return () => window.clearTimeout(timer);
@@ -31,12 +26,12 @@ export default function FreeQuranPopup() {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[10000] flex items-center justify-center overflow-y-auto bg-slate-950/60 p-3 backdrop-blur-sm sm:p-4">
+    <div className="fixed inset-0 z-[10000] flex items-center justify-center overflow-hidden bg-slate-950/60 p-3 backdrop-blur-sm sm:p-4">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="quran-popup-title"
-        className="relative my-auto max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-2xl sm:max-h-[calc(100dvh-2rem)] sm:rounded-3xl"
+        className="relative my-auto max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl sm:max-h-[calc(100dvh-2rem)] sm:rounded-3xl"
       >
         <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-blue-100" />
         <div className="absolute -bottom-20 -left-16 h-44 w-44 rounded-full bg-sky-100" />
@@ -49,7 +44,7 @@ export default function FreeQuranPopup() {
           ×
         </button>
         <div className="relative grid items-stretch md:grid-cols-2">
-          <div className="relative order-2 h-40 min-h-0 overflow-hidden bg-blue-50 sm:h-52 md:order-1 md:h-auto md:min-h-[520px]">
+          <div className="relative order-2 hidden min-h-0 overflow-hidden bg-blue-50 md:order-1 md:block md:h-auto md:min-h-[520px]">
             <Image
               src="/assets/img/quran-learning-new.png"
               alt="Quran learning"
@@ -58,13 +53,13 @@ export default function FreeQuranPopup() {
               className="object-cover object-[77%_30%]"
             />
           </div>
-          <div className="relative order-1 flex min-h-0 flex-col justify-center px-5 py-8 text-center sm:px-8 sm:py-10 md:order-2">
+          <div className="relative order-1 flex min-h-0 flex-col justify-center px-4 py-5 text-center sm:px-8 sm:py-8 md:order-2">
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.25em] text-blue-700">
               A special opportunity
             </p>
             <h2
               id="quran-popup-title"
-              className="text-2xl font-bold leading-tight tracking-tight text-slate-900 sm:text-3xl"
+              className="text-[30px]! font-bold leading-tight tracking-tight text-slate-900 sm:text-2xl!"
             >
               Give your child the gift of Quran learning
             </h2>

@@ -48,6 +48,7 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
 
   useEffect(() => {
     if (state.success && !state.field && formRef.current) {
+      window.localStorage.setItem("groomers-quran-contact-submitted", "true");
       formRef.current.reset();
       setFormValues({
         name: "",
