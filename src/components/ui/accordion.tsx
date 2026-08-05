@@ -1,14 +1,15 @@
 "use client";
 import { createContext, useContext, useState, type ReactNode } from "react";
-type Ctx = { value: string | undefined; setValue: (value: string) => void };
+type Ctx = { value: string | undefined; setValue: (value: string | undefined) => void };
 const AccordionContext = createContext<Ctx | null>(null);
 export function Accordion({
   children,
+  defaultValue,
 }: {
   children: ReactNode;
   defaultValue?: string;
 }) {
-  const [value, setValue] = useState<string | undefined>(undefined);
+  const [value, setValue] = useState<string | undefined>(defaultValue);
   return (
     <AccordionContext.Provider value={{ value, setValue }}>
       <div>{children}</div>
@@ -47,7 +48,7 @@ export function AccordionTrigger({
       type="button"
       aria-expanded={open}
       className="home-faq-trigger"
-      onClick={() => context?.setValue(value)}
+      onClick={() => context?.setValue(open ? undefined : value)}
     >
       {children}
       <span aria-hidden="true">{open ? "−" : "+"}</span>

@@ -79,12 +79,26 @@ const GoogleTranslate = () => {
     };
   }, []);
 
+  const changeLanguage = (value: string) => {
+    setLanguage(value);
+    const googleSelect = document.querySelector<HTMLSelectElement>(".goog-te-combo");
+    if (googleSelect) {
+      googleSelect.value = value;
+      googleSelect.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  };
+
   return (
     <div className="google-translate-wrap" aria-label="Language selector">
       <span className="google-translate-flag" aria-hidden="true">
         {languageFlags[language] || "🌐"}
       </span>
-      <div id="google_translate_element" />
+      <select value={language} onChange={(event) => changeLanguage(event.target.value)} aria-label="Select language">
+        <option value="en">English</option>
+        <option value="ar">Arabic</option>
+        <option value="ur">Urdu</option>
+      </select>
+      <div id="google_translate_element" aria-hidden="true" />
     </div>
   );
 };

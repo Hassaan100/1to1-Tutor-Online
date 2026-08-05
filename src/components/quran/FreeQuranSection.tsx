@@ -9,7 +9,7 @@ const FreeQuranSection = () => {
           <p className="text-xs font-bold uppercase tracking-[0.28em] text-blue-600">
             Free Quran learning
           </p>
-          <h2 className="mt-5 max-w-xl text-[30px]! font-bold leading-[1.1] text-slate-900 sm:!text-5xl">
+          <h2 className="mt-5 max-w-xl text-[30px]! font-bold leading-[1.1] text-slate-900 sm:text-5xl!">
             Help your child grow with the light of Quran.
           </h2>
           <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg">

@@ -87,7 +87,7 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
           </span>
           <h1
             id="countries-we-serve-title"
-            className="mt-5 !text-3xl font-bold leading-tight !text-slate-900 sm:!text-4xl lg:!text-5xl"
+            className="mt-5 text-3xl! font-bold leading-tight text-slate-900! sm:text-4xl! lg:text-5xl!"
           >
             Learning support, wherever you are.
           </h1>
@@ -105,12 +105,12 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, delay: index * 0.06 }}
-              whileHover={{ y: -6, scale: 1.015 }}
-              className="group relative flex flex-col items-stretch gap-4 rounded-2xl border border-slate-200 bg-[#f8faff] p-4 transition-all duration-300 hover:border-[var(--clr-theme-primary)] hover:bg-white hover:shadow-lg sm:flex-row sm:items-center sm:gap-6 sm:p-5"
+              whileHover={{ y: -2, scale: 1.005 }}
+              className="group relative flex flex-col items-stretch gap-4 rounded-2xl border border-slate-200 bg-[#f8faff] p-4 transition-all duration-300 hover:border-[var(--clr-theme-primary)] hover:bg-white hover:shadow-md sm:flex-row sm:items-center sm:gap-6 sm:p-5"
             >
               <div className="flex min-w-0 items-center gap-4 sm:gap-5">
                 <span
-                  className="flex h-16 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white shadow-sm ring-4 ring-white"
+                  className="flex h-16 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white shadow-sm ring-4 ring-white"
                   role="img"
                   aria-label={`${country.name} flag`}
                 >
@@ -124,12 +124,12 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
                   0{index + 1}
                 </span>
               </div>
-              <h2 className="min-w-0 truncate !text-lg font-bold !text-slate-900 transition-colors group-hover:!text-[var(--clr-theme-primary)] sm:!text-xl">
+              <h2 className="min-w-0 truncate text-lg! font-bold text-slate-900! transition-colors group-hover:text-[var(--clr-theme-primary)]! sm:text-xl!">
                 {country.name}
               </h2>
               <Link
                 href={`/curriculum/${countryRoutes[country.slug]}`}
-                className="inline-flex w-fit shrink-0 items-center rounded-full bg-[#edf4ff] px-5 py-2.5 text-sm font-bold text-slate-900 transition group-hover:bg-[var(--clr-theme-primary)] group-hover:!text-white sm:ml-auto"
+                className="theme-btn inline-flex w-fit shrink-0 items-center rounded-full bg-[#edf4ff]! px-5 py-2.5 text-sm font-bold text-slate-900! transition-colors group-hover:bg-[var(--clr-theme-primary)]! group-hover:text-white! hover:bg-[var(--clr-theme-primary)]! hover:text-white! sm:ml-auto"
               >
                 Explore support{" "}
                 <span className="ml-2 transition-transform group-hover:translate-x-1">
@@ -151,7 +151,7 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-blue-600">
               Simple start
             </span>
-            <h2 className="mt-3 !text-2xl font-bold !text-slate-900 sm:!text-3xl">
+            <h2 className="mt-3 text-2xl! font-bold text-slate-900! sm:text-3xl!">
               How your learning journey works
             </h2>
             <div className="mt-6 flex flex-col gap-4 sm:grid sm:grid-cols-3 lg:flex lg:flex-col">
@@ -178,10 +178,10 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-blue-300">
               Built around you
             </span>
-            <h2 className="mt-3 !text-2xl font-bold !text-white">
+            <h2 className="mt-3 text-2xl! font-bold text-white!">
               Support that fits real life
             </h2>
-            <p className="mt-4 !text-blue-100/80 leading-7">
+            <p className="mt-4 text-blue-100/80! leading-7">
               Flexible scheduling, caring expert tutors, and focused one-to-one
               lessons help every learner feel supported and confident.
             </p>

@@ -55,10 +55,10 @@ export default async function CountryCurriculumPage({
               <p className="text-sm font-bold uppercase tracking-[0.2em] text-white">
                 Curriculum support in
               </p>
-              <h1 className="mt-2 !text-4xl font-bold !text-white sm:!text-5xl">
+              <h1 className="mt-2 text-4xl! font-bold text-white! sm:text-5xl!">
                 {country.name}
               </h1>
-              <p className="mt-3 max-w-2xl text-lg !text-white/80">
+              <p className="mt-3 max-w-2xl text-lg text-white/80!">
                 {country.curriculum}
               </p>
             </div>
@@ -88,7 +88,7 @@ export default async function CountryCurriculumPage({
               <p className="text-sm font-bold uppercase tracking-[0.2em] text-[var(--clr-theme-primary)]">
                 A better way to learn
               </p>
-              <h2 className="mt-3 !text-2xl font-bold !text-slate-900 sm:!text-3xl">
+              <h2 className="mt-3 text-2xl! font-bold text-slate-900! sm:text-3xl!">
                 Personalised learning for every student
               </h2>
               <p className="mt-4 leading-7 text-slate-600">
@@ -105,7 +105,7 @@ export default async function CountryCurriculumPage({
               </Link>
             </div>
             <div className="rounded-2xl bg-[var(--clr-theme-primary-3)]/10 p-6">
-              <h2 className="!text-xl font-bold !text-slate-900">
+              <h2 className="text-xl! font-bold text-slate-900!">
                 Popular support areas
               </h2>
               <ul className="mt-4 space-y-3 text-slate-700">
@@ -126,7 +126,7 @@ export default async function CountryCurriculumPage({
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[var(--clr-theme-primary)]">
               Simple start
             </p>
-            <h2 className="mt-3 !text-2xl font-bold !text-slate-900 sm:!text-3xl">
+            <h2 className="mt-3 text-2xl! font-bold text-slate-900! sm:text-3xl!">
               How your learning journey works
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-slate-600">
@@ -159,7 +159,7 @@ export default async function CountryCurriculumPage({
                 <span className="text-3xl font-black text-[var(--clr-theme-primary)]/20">
                   {number}
                 </span>
-                <h3 className="mt-4 !text-lg font-bold !text-slate-900">
+                <h3 className="mt-4 text-lg! font-bold text-slate-900!">
                   {title}
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>

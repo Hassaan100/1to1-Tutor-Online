@@ -64,7 +64,7 @@ export default function HomeFaqSection() {
             {faqs.map(([question, answer], index) => (
               <AccordionItem value={`faq-${index + 1}`} key={question}>
                 <AccordionTrigger value={`faq-${index + 1}`}>
-                  {index + 1}. {question}
+                  {index + 1} {question}
                 </AccordionTrigger>
                 <AccordionContent value={`faq-${index + 1}`}>
                   <p>{answer}</p>
