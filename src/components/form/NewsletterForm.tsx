@@ -98,11 +98,6 @@ const NewsletterForm = ({ variant }: Props) => {
           agreeing to our terms.
         </div>
 
-        <input
-          type="hidden"
-          name="agreeToTerms"
-          value={formValues.agreeToTerms ? "true" : "false"}
-        />
 
         <div
           className={
@@ -155,11 +150,12 @@ const NewsletterForm = ({ variant }: Props) => {
         >
           <label className="condition_label">
             I agree to the terms of use and privacy policy.
-            <input
-              type="checkbox"
-              name="agreeToTerms"
-              id="agreeToTerms"
-              checked={formValues.agreeToTerms}
+              <input
+                type="checkbox"
+                name="agreeToTerms"
+                id="agreeToTerms"
+                value="true"
+                checked={formValues.agreeToTerms}
               aria-required="true"
               disabled={pending}
               onChange={(e) =>

@@ -138,11 +138,6 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
         </div>
 
         <input type="hidden" name="subject" value={formValues.subject} />
-        <input
-          type="hidden"
-          name="agreeToTerms"
-          value={formValues.agreeToTerms ? "true" : "false"}
-        />
 
         <div className="flex flex-wrap">
           <div
@@ -353,6 +348,7 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
                   <input
                     type="checkbox"
                     name="agreeToTerms"
+                    value="true"
                     checked={formValues.agreeToTerms}
                     aria-required="true"
                     disabled={pending}

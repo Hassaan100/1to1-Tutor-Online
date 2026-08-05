@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   turbopack: {
-    root: ".",
+    root: process.cwd(),
   },
   // Enable React Strict Mode for better development experience
   reactStrictMode: true,

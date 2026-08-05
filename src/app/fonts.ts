@@ -1,14 +1,4 @@
-import { Roboto, Sansita_Swashed } from "next/font/google";
-
-const roboto = Roboto({
-  variable: "--roboto",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "700", "900"],
-});
-const sansita_swashed = Sansita_Swashed({
-  variable: "--sansita-swashed",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "700", "900"],
-});
-
-export { roboto, sansita_swashed };
+// Keep fonts local-build safe. `next/font/google` requires network access at
+// build time, which makes deployments fail in offline/locked-down environments.
+export const roboto = { variable: "font-roboto" };
+export const sansita_swashed = { variable: "font-sansita-swashed" };
