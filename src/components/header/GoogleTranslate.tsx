@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 declare global {
   interface Window {
@@ -14,6 +14,14 @@ declare global {
 }
 
 const GoogleTranslate = () => {
+  const [language, setLanguage] = useState("en");
+
+  const languageFlags: Record<string, string> = {
+    en: "🇬🇧",
+    ur: "🇵🇰",
+    ar: "🇸🇦",
+  };
+
   useEffect(() => {
     window.googleTranslateElementInit = () => {
       if (window.google?.translate?.TranslateElement) {
@@ -41,7 +49,11 @@ const GoogleTranslate = () => {
               languageSelect.value = defaultOption.value;
               languageSelect.selectedIndex = defaultOption.index;
             }
+            setLanguage(languageSelect.value || "en");
             languageSelect.blur();
+            languageSelect.addEventListener("change", () => {
+              setLanguage(languageSelect.value || "en");
+            });
           }
           if (languageSelect && (englishOption || languageSelect.options[0])) {
             window.clearInterval(setEnglishDefault);
@@ -68,7 +80,10 @@ const GoogleTranslate = () => {
   }, []);
 
   return (
-    <div className="google-translate-wrap" aria-label="English">
+    <div className="google-translate-wrap" aria-label="Language selector">
+      <span className="google-translate-flag" aria-hidden="true">
+        {languageFlags[language] || "🌐"}
+      </span>
       <div id="google_translate_element" />
     </div>
   );

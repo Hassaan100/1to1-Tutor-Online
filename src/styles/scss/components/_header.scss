@@ -9,11 +9,25 @@
 
 .site-topbar { min-height: 34px; background: var(--clr-theme-primary); color: #fff; font-size: 12px; }
 .google-translate-wrap { display: inline-flex; align-items: center; height: 45px; color: var(--clr-body-heading); line-height: 1; }
+.google-translate-flag { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 36px; margin-right: -1px; border: 1px solid rgba(30, 30, 30, .12); border-right: 0; border-radius: 5px 0 0 5px; background: #fff; font-size: 18px; }
 .google-translate-wrap .goog-te-gadget { font-family: inherit; font-size: 0; white-space: nowrap; }
 .google-translate-wrap .goog-te-gadget > span,
 .google-translate-wrap .goog-te-gadget a { display: none !important; }
 .google-translate-wrap .goog-te-combo,
-.google-translate-wrap .goog-te-combo:focus { display: block; width: 148px; height: 36px; margin: 0; padding: 0 8px; border: 1px solid rgba(30, 30, 30, .12); border-radius: 5px; outline: none; box-shadow: none; background: #fff; color: var(--clr-body-heading); font-size: 13px; line-height: 36px; }
+.google-translate-wrap .goog-te-combo:focus { display: block; width: 148px; height: 36px; margin: 0; padding: 0 8px; border: 1px solid rgba(30, 30, 30, .12); border-radius: 0 5px 5px 0; outline: none; box-shadow: none; background: #fff; color: var(--clr-body-heading); font-size: 13px; line-height: 36px; }
+@media (max-width: 575px) {
+  .h2_header-area { padding: 8px 0; }
+  .h2_header-area .container { padding-left: 12px; padding-right: 12px; }
+  .h2_header-area .row { --bs-gutter-x: 0; }
+  .h2_header-area .h2_header-logo { margin-right: 0; padding-right: 0; white-space: nowrap; }
+  .h2_header-area .h2_header-logo h4 { font-size: 16px; line-height: .95; }
+  .h2_header-area .h2_header-right { gap: 6px; justify-content: flex-end; }
+  .h2_header-area .google-translate-wrap { height: 32px; }
+  .h2_header-area .google-translate-flag { width: 22px; height: 30px; font-size: 13px; }
+  .h2_header-area .google-translate-wrap .goog-te-combo { width: 82px; height: 30px; padding: 0 4px; font-size: 10px; line-height: 30px; }
+  .h2_header-area .header-menu-bar { margin-left: 2px; }
+  .h2_header-area .header-menu-bar-icon { font-size: 21px; }
+}
 .goog-te-banner-frame.skiptranslate { display: none !important; }
 body { top: 0 !important; }
 .site-topbar-inner { min-height: 34px; display: flex; align-items: center; justify-content: space-between; }

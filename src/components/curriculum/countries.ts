@@ -1,0 +1,10 @@
+export interface Country { name: string; code: string; flagImage: string; description: string; curriculum: string; subjects: string[]; }
+export const countries = [
+  { name: "United Kingdom", code: "gb", flagImage: "https://flagcdn.com/w160/gb.png", description: "Online tutoring for UK curriculum and exam prep.", curriculum: "British curriculum, GCSE and A-Level support", subjects: ["English", "Maths", "Science", "11+ and GCSE preparation"] },
+  { name: "United States", code: "us", flagImage: "https://flagcdn.com/w160/us.png", description: "Personalised support for American learners and tests.", curriculum: "American curriculum, Common Core and SAT support", subjects: ["Math", "English Language Arts", "Science", "SAT and ACT preparation"] },
+  { name: "United Arab Emirates", code: "ae", flagImage: "https://flagcdn.com/w160/ae.png", description: "Flexible tutoring for international school students.", curriculum: "International school and UAE-based curriculum support", subjects: ["English", "Mathematics", "Science", "IELTS preparation"] },
+  { name: "New Zealand", code: "nz", flagImage: "https://flagcdn.com/w160/nz.png", description: "Expert online guidance for every learning stage.", curriculum: "New Zealand Curriculum and NCEA support", subjects: ["English", "Mathematics", "Science", "NCEA preparation"] },
+  { name: "Australia", code: "au", flagImage: "https://flagcdn.com/w160/au.png", description: "One-to-one support for confidence and better results.", curriculum: "Australian Curriculum and senior secondary support", subjects: ["English", "Mathematics", "Science", "ATAR preparation"] },
+  { name: "Qatar", code: "qa", flagImage: "https://flagcdn.com/w160/qa.png", description: "Trusted academic support built around your schedule.", curriculum: "International curriculum support for Qatar-based learners", subjects: ["English", "Mathematics", "Science", "Exam preparation"] },
+] as [Country, Country, ...Country[]];
+export function getCountry(code: string) { return countries.find((country) => country.code === code.toLowerCase()); }

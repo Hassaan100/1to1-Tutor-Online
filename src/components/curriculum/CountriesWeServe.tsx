@@ -56,10 +56,19 @@ const countries: Country[] = [
   },
 ];
 
+const countryRoutes: Record<string, string> = {
+  "united-kingdom": "gb",
+  "united-states": "us",
+  "united-arab-emirates": "ae",
+  "new-zealand": "nz",
+  australia: "au",
+  qatar: "qa",
+};
+
 const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
   return (
     <section
-      className={`${standalone ? "min-h-screen" : ""} relative overflow-hidden bg-[#f6f9fe] px-5 py-20 sm:px-6 lg:px-8 lg:py-28`}
+      className={`${standalone ? "min-h-screen" : ""} relative overflow-hidden bg-white px-5 py-12 sm:px-6 lg:px-8 lg:py-20`}
       aria-labelledby="countries-we-serve-title"
     >
       <div className="pointer-events-none absolute -right-32 top-10 h-80 w-80 rounded-full bg-blue-100/60 blur-3xl" />
@@ -88,7 +97,7 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
           </p>
         </motion.div>
 
-        <div className="relative mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="relative mt-12 grid gap-4 sm:grid-cols-2">
           {countries.map((country, index) => (
             <motion.article
               key={country.slug}
@@ -97,33 +106,30 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, delay: index * 0.06 }}
               whileHover={{ y: -6, scale: 1.015 }}
-              className="group rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-900/10"
+              className="group relative flex flex-col items-stretch gap-4 rounded-2xl border border-slate-200 bg-[#f8faff] p-4 transition-all duration-300 hover:border-[var(--clr-theme-primary)] hover:bg-white hover:shadow-lg sm:flex-row sm:items-center sm:gap-6 sm:p-5"
             >
-              <div className="flex items-start justify-between gap-4">
+              <div className="flex min-w-0 items-center gap-4 sm:gap-5">
                 <span
-                  className="flex h-16 w-20 items-center justify-center overflow-hidden rounded-xl bg-slate-50"
+                  className="flex h-16 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white shadow-sm ring-4 ring-white"
                   role="img"
                   aria-label={`${country.name} flag`}
                 >
                   <img
                     src={country.flagImage}
                     alt={`${country.name} flag`}
-                    className="h-auto w-14 rounded shadow-sm"
+                    className="h-auto w-[62px] rounded shadow-sm"
                   />
                 </span>
                 <span className="text-sm font-bold text-slate-300">
                   0{index + 1}
                 </span>
               </div>
-              <h2 className="mt-6 !text-xl font-bold !text-slate-900 transition-colors group-hover:!text-blue-700">
+              <h2 className="min-w-0 truncate !text-lg font-bold !text-slate-900 transition-colors group-hover:!text-[var(--clr-theme-primary)] sm:!text-xl">
                 {country.name}
               </h2>
-              <p className="mt-2 min-h-12 text-sm leading-6 text-slate-600">
-                {country.description}
-              </p>
               <Link
-                href={`/contact?country=${country.slug}`}
-                className="mt-5 inline-flex items-center rounded-full bg-blue-50 px-4 py-2 text-sm font-bold text-blue-700 transition group-hover:bg-blue-600 group-hover:!text-white"
+                href={`/curriculum/${countryRoutes[country.slug]}`}
+                className="inline-flex w-fit shrink-0 items-center rounded-full bg-[#edf4ff] px-5 py-2.5 text-sm font-bold text-slate-900 transition group-hover:bg-[var(--clr-theme-primary)] group-hover:!text-white sm:ml-auto"
               >
                 Explore support{" "}
                 <span className="ml-2 transition-transform group-hover:translate-x-1">
@@ -135,7 +141,7 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
         </div>
       </div>
       {standalone && (
-        <div className="mx-auto mt-20 grid w-full max-w-[1320px] gap-6 px-0 sm:px-0 lg:grid-cols-2">
+        <div className="mx-auto mt-12 grid w-full max-w-[1320px] gap-6 px-0 sm:px-0 lg:grid-cols-2">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
