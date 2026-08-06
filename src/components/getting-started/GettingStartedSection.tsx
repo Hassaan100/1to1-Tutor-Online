@@ -24,6 +24,7 @@ const GettingStartedSection = () => {
     <section className="getting-started-section">
       <div className="container">
         <div className="getting-started-heading section-area-2">
+          <span className="section-subtitle">Your next steps</span>
           <h2 className="section-title mb-15">Getting Started is Easy</h2>
           <p className="section-text">
             Start your learning journey in three simple steps. Book a free

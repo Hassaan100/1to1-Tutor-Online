@@ -7,7 +7,8 @@ const CategorySection2 = () => {
       <div className="container">
       <div className="flex flex-wrap">
         <div className="w-full">
-      <div className="section-area-2 small-section-area-2 text-center">
+            <div className="section-area-2 small-section-area-2 text-center">
+              <span className="section-subtitle">Explore learning</span>
               <h2 className="section-title mb-15">
                 Explore{" "}
                 <span>

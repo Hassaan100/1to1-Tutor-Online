@@ -44,7 +44,7 @@ export default async function CountryCurriculumPage({
         <section className="relative mt-6 overflow-hidden rounded-3xl bg-[var(--clr-theme-primary)] p-6 text-white shadow-xl sm:mt-8 sm:p-12">
           <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
           <div className="relative flex flex-col gap-8 sm:flex-row sm:items-center">
-            <div className="flex h-28 w-32 shrink-0 items-center justify-center rounded-2xl bg-white/10 p-4 backdrop-blur">
+            <div className="flex h-28 w-32 shrink-0 items-center justify-center rounded-2xl bg-white p-4 shadow-sm">
               <img
                 src={country.flagImage}
                 alt={`${country.name} flag`}

@@ -73,6 +73,7 @@ const AboutSection2 = () => {
           </div>
           <div className="mb-50 w-full md:w-10/12 lg:w-1/2">
             <div className="section-area-2 mb-35">
+              <span className="section-subtitle">Why choose us</span>
               <h2 className="section-title mb-20">
                 Expert Online Tutors Helping{" "}
                 <span>

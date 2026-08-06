@@ -9,6 +9,7 @@ const AdmissionSection = () => {
         <div className="w-full lg:w-1/2">
             <div className="home-admission-copy mb-50">
               <div className="section-area mb-35">
+                <span className="section-subtitle">Start your journey</span>
                 <h2 className="section-title mb-25">
                   Free Learning Assessment
                 </h2>

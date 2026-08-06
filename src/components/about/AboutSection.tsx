@@ -25,6 +25,7 @@ const AboutSection = () => {
           <div className="w-full md:w-10/12 lg:w-1/2">
             <div className="about-content mb-50">
               <div className="section-area mb-20">
+                <span className="section-subtitle">About our support</span>
                 <h2 className="section-title mb-15">
                   Helping every learner move forward with confidence
                 </h2>

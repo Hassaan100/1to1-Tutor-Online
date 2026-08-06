@@ -25,6 +25,20 @@
 @forward "./components/video";
 @forward "./components/footer";
 
+// Cross-device safety defaults.
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
 // Shared vertical rhythm for the primary homepage.
 .home-one-page > * {
   padding-top: 90px !important;
@@ -37,6 +51,19 @@
 }
 
 @media (max-width: 767px) {
+  .container {
+    width: 100%;
+  }
+
+  .section-title {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .theme-btn {
+    max-width: 100%;
+  }
+
   .home-one-page > * {
     padding-top: 60px !important;
     padding-bottom: 60px !important;
