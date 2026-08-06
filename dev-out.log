@@ -1,0 +1,20 @@
+▲ Next.js 16.1.6 (Turbopack)
+- Local:         http://localhost:3002
+- Network:       http://192.168.56.1:3002
+- Experiments (use with caution):
+  · staleTimes
+
+✓ Starting...
+Creating turbopack project {
+  dir: 'C:\\Users\\hassa\\Downloads\\eduan-school-university-online-education-nextjs-2026-07-05-18-06-34-utc\\eduan-nextjs\\Groomers-Academy',
+  testMode: true
+}
+✓ Ready in 2.6s
+Persisting failed: Unable to write SST file 00009691.sst
+
+Caused by:
+    The system cannot find the path specified. (os error 3)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)
