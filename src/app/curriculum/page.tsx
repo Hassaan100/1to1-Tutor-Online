@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function CurriculumPage() {
   return (
     <main className="curriculum-page bg-white text-slate-900">
-      <section className="border-b border-slate-100 bg-[#f5f8fd] px-3 py-14 sm:px-6 lg:px-8 lg:py-24">
+      <section className="border-b border-slate-100 bg-[#f5f8fd] px-2 py-14 sm:px-6 lg:px-8 lg:py-24">
         <div className="container grid items-center gap-10 lg:grid-cols-[1.15fr_.85fr]">
           <div>
             <h1
@@ -93,7 +93,7 @@ export default function CurriculumPage() {
       <div id="countries">
         <CountriesWeServe standalone />
       </div>
-      <section className="bg-white px-5 py-12 sm:px-6 lg:px-8 lg:py-20">
+      <section className="bg-white px-2 py-12 sm:px-6 lg:px-8 lg:py-20">
         <div className="container text-center">
           <p className="section-subtitle">Why 1to1 tutoring</p>
           <h2 className="mt-3 text-3xl! font-bold text-slate-900! sm:text-4xl!">
