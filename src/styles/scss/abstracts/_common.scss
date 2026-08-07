@@ -276,8 +276,27 @@ textarea:focus::placeholder {
   }
 }
 .container {
+  width: 100%;
+  max-width: 1320px;
+  margin-right: auto;
+  margin-left: auto;
   padding-right: 15px;
   padding-left: 15px;
+  box-sizing: border-box;
+}
+
+// One typography system across the entire site, including Tailwind-based
+// pages and native form controls.
+body,
+body *:not(i):not([class*="fa-"]) {
+  font-family: $roboto;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: $roboto;
 }
 .row {
   --bs-gutter-x: 30px;
@@ -287,6 +306,23 @@ textarea:focus::placeholder {
   &.g-15 {
     --bs-gutter-x: 15px;
   }
+}
+
+// Keep every section aligned to the same content rail at every breakpoint.
+@media (min-width: 576px) {
+  .container { max-width: 540px; }
+}
+@media (min-width: 768px) {
+  .container { max-width: 720px; }
+}
+@media (min-width: 992px) {
+  .container { max-width: 960px; }
+}
+@media (min-width: 1200px) {
+  .container { max-width: 1140px; }
+}
+@media (min-width: 1400px) {
+  .container { max-width: 1320px; }
 }
 
 @media (min-width: 1400px) {

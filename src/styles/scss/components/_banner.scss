@@ -9,6 +9,10 @@
 
 .h2_banner-actions { display: grid; grid-template-columns: repeat(2, max-content); justify-content: start; align-items: center; gap: 28px; margin-bottom: 28px; }
 .h2_banner-actions .theme-btn { gap: 10px; text-transform: uppercase; }
+.h2_banner-review-badges { width: 100%; max-width: 100%; overflow: hidden; }
+.h2_banner-review-badge { min-width: 0; flex: 1 1 0; white-space: nowrap; }
+.h2_banner-review-badge > span { min-width: 0; }
+.h2_banner-review-badge > span > span { overflow: hidden; text-overflow: ellipsis; }
 .h2_banner-call { display: inline-flex; align-items: center; gap: 12px; color: var(--clr-body-heading); }
 .h2_banner-call:hover { color: var(--clr-theme-primary); }
 .h2_banner-call-icon { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 12px; background-color: black ; color: #fff; font-size: 22px; transition: transform .3s ease, background .3s ease; }
@@ -360,6 +364,12 @@
     width: 100%;
     justify-content: center;
   }
+  .h2_banner-review-badges { gap: 8px; }
+  .h2_banner-review-badge { gap: 7px; padding: 10px 9px; border-radius: 10px; }
+  .h2_banner-review-badge img { width: 25px; height: 25px; }
+  .h2_banner-review-badge i { font-size: 20px; }
+  .h2_banner-review-badge > span > span:first-child { font-size: 10px; }
+  .h2_banner-review-badge > span > span:last-child { font-size: 11px; }
 }
 .h2_banner {
   &-form {
@@ -1234,7 +1244,7 @@
       margin-bottom: 25px;
       span {
         color: #fff;
-        font-family: $sansite;
+        font-family: $roboto;
         font-size: 80px;
         font-style: normal;
         font-weight: 400;

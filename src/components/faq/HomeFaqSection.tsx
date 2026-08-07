@@ -4,6 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import Image from "next/image";
 const faqs = [
   [
     "What is 1-to-1 online tutoring?",
@@ -51,8 +52,18 @@ export default function HomeFaqSection() {
     <section className="home-faq-area pb-115">
       <div className="container">
         <div className="home-faq-heading">
-          <h2>
-            Frequently Asked Questions <span>(FAQs)</span>
+          <h2 className="section-title mb-15">
+            Frequently Asked Questions{" "}
+            <span className="relative inline-block  ">
+              (FAQs)
+              <Image
+                src="/assets/img/banner/2/line.png"
+                alt=""
+                width={196}
+                height={10}
+                className="absolute left-0 -bottom-2 w-full"
+              />
+            </span>{" "}
           </h2>
           <p>
             Find answers to common questions about our personalised online

@@ -10,12 +10,11 @@ export const metadata: Metadata = {
 
 export default function CurriculumPage() {
   return (
-    <main className="bg-white text-slate-900">
+    <main className="curriculum-page bg-white text-slate-900">
       <section className="border-b border-slate-100 bg-[#f5f8fd] px-3 py-14 sm:px-6 lg:px-8 lg:py-24">
-        <div className="mx-auto grid max-w-280 items-center gap-10 lg:grid-cols-[1.15fr_.85fr]">
+        <div className="container grid items-center gap-10 lg:grid-cols-[1.15fr_.85fr]">
           <div>
-            <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-(--clr-theme-primary)">
-              <span className="h-px w-8 bg-text-(--clr-theme-primary)" />
+            <p className="section-subtitle flex items-center gap-3">
               Curriculum support
             </p>
             <h1 className="mt-6 max-w-2xl text-4xl! font-extrabold leading-[1.12]! text-slate-900! sm:text-5xl! lg:text-[3.7rem]!">
@@ -39,9 +38,7 @@ export default function CurriculumPage() {
           </div>
           <div className="rounded-[2rem] border-t-4 border-[var(--clr-theme-primary)] bg-white p-6 shadow-[0_22px_55px_rgba(15,63,115,.14)] sm:p-8">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--clr-theme-primary)]">
-                Your learning pathway
-              </p>
+              <p className="section-subtitle">Your learning pathway</p>
               <h2 className="mt-2 text-2xl! font-bold text-slate-900!">
                 Built around your goals.
               </h2>
@@ -83,10 +80,8 @@ export default function CurriculumPage() {
         <CountriesWeServe standalone />
       </div>
       <section className="bg-white px-5 py-12 sm:px-6 lg:px-8 lg:py-20">
-        <div className="mx-auto max-w-[1120px] text-center">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[var(--clr-theme-primary)]">
-            Why 1to1 tutoring
-          </p>
+        <div className="container text-center">
+          <p className="section-subtitle">Why 1to1 tutoring</p>
           <h2 className="mt-3 text-3xl! font-bold text-slate-900! sm:text-4xl!">
             Simple, personal, effective.
           </h2>
@@ -118,7 +113,7 @@ export default function CurriculumPage() {
         </div>
       </section>
       <section className="px-5 py-12 sm:px-6 lg:px-8 lg:py-20">
-        <div className="mx-auto flex max-w-[1120px] flex-col items-start justify-between gap-6 rounded-2xl bg-[var(--clr-theme-primary)] p-8 text-white sm:flex-row sm:items-center sm:p-10">
+        <div className="container flex flex-col items-start justify-between gap-6 rounded-2xl bg-[var(--clr-theme-primary)] p-8 text-white sm:flex-row sm:items-center sm:p-10">
           <div>
             <h2 className="text-2xl! font-bold text-white!">
               Need help choosing the right support?

@@ -12,7 +12,7 @@
 .home-faq-heading h2 { color: var(--clr-body-heading); font-size: 36px; line-height: 1.2; margin-bottom: 14px; }
 .home-faq-heading h2 span { color: var(--clr-theme-primary); }
 .home-faq-heading p { color: var(--clr-body-text); font-size: 17px; line-height: 1.7; margin: 0; }
-.home-faq-grid { max-width: 1080px; margin: 0 auto; }
+.home-faq-grid { width: 100%; max-width: 100%; margin: 0 auto; }
 .home-faq-grid > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 70px; }
 .home-faq-item { margin-bottom: 18px; }
 .home-faq-trigger { width: 100%; min-height: 74px; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; gap: 18px; border: 0; background: #f5f5f5; color: var(--clr-body-heading); text-align: left; font-size: 18px; font-weight: 600; line-height: 1.35; cursor: pointer; transition: background .25s, color .25s; }
@@ -22,7 +22,15 @@
 .home-faq-content { max-height: 0; overflow: hidden; padding: 0 22px; background: #fafafa; color: var(--clr-body-text); font-size: 16px; line-height: 1.7; opacity: 0; transform: translateY(-6px); transition: max-height .35s ease, padding .35s ease, opacity .25s ease, transform .35s ease; }
 .home-faq-content.is-open { max-height: 240px; padding: 20px 22px; opacity: 1; transform: translateY(0); }
 .home-faq-content p { margin: 0; }
-@media (max-width: 767px) { .home-faq-heading h2 { font-size: 28px; } .home-faq-grid > div { grid-template-columns: 1fr; gap: 0; } .home-faq-trigger { font-size: 16px; } }
+@media (max-width: 767px) {
+  .home-faq-heading { margin-bottom: 28px; }
+  .home-faq-heading h2 { font-size: clamp(26px, 8vw, 32px); }
+  .home-faq-heading p { font-size: 15px; line-height: 1.6; }
+  .home-faq-grid > div { grid-template-columns: 1fr; gap: 0; }
+  .home-faq-trigger { min-height: 64px; padding: 15px 16px; font-size: 16px; line-height: 1.35; gap: 12px; }
+  .home-faq-content { padding-right: 16px; padding-left: 16px; }
+  .home-faq-content.is-open { padding: 16px; }
+}
 
 .h4_faq {
   &-img {

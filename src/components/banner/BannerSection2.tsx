@@ -45,12 +45,12 @@ const BannerSection2 = () => {
                     <i className="fa-regular fa-arrow-right" />
                   </Link>
                 </div>
-                <div className="mt-7 flex flex-wrap items-center gap-3" aria-label="Customer reviews">
-                  <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+                <div className="h2_banner-review-badges mt-7 flex items-center gap-3" aria-label="Customer reviews">
+                  <div className="h2_banner-review-badge flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
                     <img src="https://cdn.simpleicons.org/trustpilot/00B67A" alt="Trustpilot" className="h-8 w-8" />
                     <span><span className="block text-xs font-bold text-slate-500">Trustpilot</span><span className="block text-sm font-bold text-slate-800">Excellent <span className="text-[#00b67a]">★★★★★</span></span></span>
                   </div>
-                  <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+                  <div className="h2_banner-review-badge flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
                     <i className="fa-brands fa-google text-2xl text-[#4285f4]" aria-hidden="true" />
                     <span><span className="block text-xs font-bold text-slate-500">Google Reviews</span><span className="block text-sm font-bold text-slate-800">4.9 <span className="text-[#fbbc04]">★★★★★</span></span></span>
                   </div>

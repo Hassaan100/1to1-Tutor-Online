@@ -6,11 +6,21 @@ const FreeQuranSection = () => {
     <section className="relative overflow-hidden bg-[#f5f9ff] py-20 lg:py-28">
       <div className="relative mx-auto grid w-full max-w-[1320px] items-center gap-10 px-3 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
         <div className="order-2 lg:order-1">
-          <p className="text-xs font-bold uppercase tracking-[0.28em] text-blue-600">
+          <p className="section-subtitle">
             Free Quran learning
           </p>
-          <h2 className="mt-5 max-w-xl text-[30px]! font-bold leading-[1.1] text-slate-900 sm:text-5xl!">
-            Help your child grow with the light of Quran.
+          <h2 className="section-title mt-5 max-w-xl text-[30px] font-bold leading-[1.1] text-slate-900 sm:text-5xl">
+            Help your child grow with the{" "}
+            <span className="relative inline-block text-[#1268EB]">
+              Light of Quran
+              <Image
+                src="/assets/img/banner/2/line.png"
+                alt=""
+                width={196}
+                height={10}
+                className="absolute left-0 -bottom-2 w-full"
+              />
+            </span>
           </h2>
           <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg">
             One-to-one online lessons with caring, qualified teachers—planned

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 interface Country {
   name: string;
@@ -68,12 +69,12 @@ const countryRoutes: Record<string, string> = {
 const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
   return (
     <section
-      className={`${standalone ? "min-h-screen" : ""} relative overflow-hidden bg-white px-5 py-12 sm:px-6 lg:px-8 lg:py-20`}
+      className={`countries-we-serve ${standalone ? "min-h-screen" : ""} relative overflow-hidden bg-white px-5 py-12 sm:px-6 lg:px-8 lg:py-20`}
       aria-labelledby="countries-we-serve-title"
     >
       <div className="pointer-events-none absolute -right-32 top-10 h-80 w-80 rounded-full bg-blue-100/60 blur-3xl" />
       <div className="pointer-events-none absolute -left-32 bottom-40 h-72 w-72 rounded-full bg-sky-100/70 blur-3xl" />
-      <div className="mx-auto w-full max-w-[1320px]">
+      <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -81,15 +82,23 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
           transition={{ duration: 0.55 }}
           className="mx-auto max-w-2xl text-center"
         >
-          <span className="inline-flex items-center gap-2 rounded-full bg-blue-100 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
-            <span className="h-2 w-2 rounded-full bg-blue-600" /> Global
-            learning support
-          </span>
+          <span className="section-subtitle">Global learning support</span>
           <h1
             id="countries-we-serve-title"
             className="mt-5 text-3xl! font-bold leading-tight text-slate-900! sm:text-4xl! lg:text-5xl!"
           >
-            Learning support, wherever you are.
+            Learning{" "}
+            <span className="relative inline-block text-[#1268EB]">
+              Support
+              <Image
+                src="/assets/img/banner/2/line.png"
+                alt=""
+                width={196}
+                height={10}
+                className="absolute left-0 -bottom-2 w-full"
+              />
+            </span>
+            , wherever you are.
           </h1>
           <p className="mt-4 text-base leading-7 text-slate-600 sm:text-lg">
             We connect students and families with expert tutoring across six
@@ -141,17 +150,15 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
         </div>
       </div>
       {standalone && (
-        <div className="mx-auto mt-12 grid w-full max-w-[1320px] gap-6 px-0 sm:px-0 lg:grid-cols-2">
+        <div className="container mt-12 grid gap-6 px-0 lg:grid-cols-2">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="rounded-2xl bg-white p-6 shadow-sm sm:p-8 lg:p-10"
           >
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-blue-600">
-              Simple start
-            </span>
-            <h2 className="mt-3 text-center text-2xl! font-bold text-slate-900! sm:text-3xl!">
+            <span className="section-subtitle">Simple start</span>
+            <h2 className="mt-3 text-center md:text-left text-2xl! font-bold text-slate-900! sm:text-3xl!">
               How your learning journey works
             </h2>
             <div className="mt-6 flex flex-col gap-4 sm:grid sm:grid-cols-3 lg:flex lg:flex-col">
@@ -175,10 +182,8 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
             viewport={{ once: true }}
             className="rounded-2xl bg-[#0c2b50] p-6 text-white shadow-sm sm:p-8 lg:p-10"
           >
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-blue-300">
-              Built around you
-            </span>
-            <h2 className="mt-3 text-center text-2xl! font-bold text-white!">
+            <span className="section-subtitle">Built around you</span>
+            <h2 className="mt-3 text-center md:text-left text-2xl! font-bold text-white!">
               Support that fits real life
             </h2>
             <p className="mt-4 text-blue-100/80! leading-7">

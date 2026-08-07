@@ -32,6 +32,34 @@ body {
   overflow-x: hidden;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+main,
+section,
+header,
+footer {
+  max-width: 100%;
+}
+
+// Prevent flex/grid children and third-party media from creating horizontal
+// scrollbars on narrow screens.
+.row > *,
+[class*="col-"] {
+  min-width: 0;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
 img,
 svg,
 video,
@@ -64,6 +92,20 @@ canvas {
     max-width: 100%;
   }
 
+  .container {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  h1 { font-size: clamp(2rem, 9vw, 3rem); }
+  h2 { font-size: clamp(1.75rem, 7vw, 2.5rem); }
+  h3 { font-size: clamp(1.5rem, 6vw, 2rem); }
+
+  .row {
+    margin-right: 0;
+    margin-left: 0;
+  }
+
   .home-one-page > * {
     padding-top: 60px !important;
     padding-bottom: 60px !important;
@@ -73,4 +115,260 @@ canvas {
     padding-top: 0 !important;
     padding-bottom: 0 !important;
   }
+
+  .countries-we-serve .container {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .countries-we-serve article {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .countries-we-serve article h2 {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .countries-we-serve article a {
+    width: 100%;
+    justify-content: center;
+  }
+
+  // Footer columns stack on phones so no content is squeezed into half-width
+  // columns or pushed outside the viewport.
+  .h2_footer-area .footer-top {
+    padding-top: 72px !important;
+    padding-bottom: 28px !important;
+  }
+
+  .h2_footer-area .footer-top .row > [class*="col-"] {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .h2_footer-area .footer-widget,
+  .h2_footer-area .footer-widget.ml-80 {
+    width: 100%;
+    margin-left: 0;
+    margin-bottom: 32px;
+  }
+
+  .h2_footer-area .footer-widget-text {
+    max-width: 100%;
+  }
+
+  .h2_footer-area .newsletter-text br {
+    display: none;
+  }
+
+  .h2_footer-area .footer-subscribe-form,
+  .h2_footer-area .footer-subscribe-form input,
+  .h2_footer-area .footer-subscribe-form button {
+    max-width: 100%;
+  }
+
+  .h2_footer-area .copyright-text {
+    padding: 18px 0;
+    text-align: center;
+  }
+
+  .h2_footer-area .copyright-text p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .subpage-main .container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .subpage-main .row > [class*="col-"] {
+    min-width: 0;
+  }
+
+  .subpage-main img,
+  .subpage-main svg,
+  .subpage-main video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .breadcrumb-shape {
+    width: 24px;
+    height: 24px;
+  }
+
+  .subpage-main .about-area {
+    padding-top: 56px !important;
+    padding-bottom: 48px !important;
+  }
+
+  .subpage-main .about-img {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 36px !important;
+  }
+
+  .subpage-main .about-img-meta {
+    left: auto;
+    right: 0;
+    bottom: 18px;
+    max-width: calc(100% - 72px);
+    padding: 12px 14px;
+  }
+
+  .subpage-main .about-img-meta span,
+  .subpage-main .about-img-meta h5 {
+    white-space: nowrap;
+  }
+
+  .subpage-main .about-content {
+    margin-bottom: 24px !important;
+  }
+
+  .subpage-main .about-content .section-title {
+    font-size: clamp(28px, 8vw, 38px);
+  }
+
+  .curriculum-page {
+    overflow: hidden;
+  }
+
+  .curriculum-page > section:first-child {
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+  }
+
+  .curriculum-page > section:first-child .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .curriculum-page h1 {
+    max-width: 100%;
+    margin-top: 20px;
+    font-size: clamp(32px, 9vw, 44px) !important;
+    line-height: 1.08 !important;
+    overflow-wrap: normal;
+  }
+
+  .curriculum-page > section:first-child p.flex.items-center {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .curriculum-page > section:first-child p.flex.items-center > span {
+    display: none;
+  }
+
+  .section-subtitle,
+  .section-area .section-subtitle,
+  .curriculum-page > section:first-child p.flex.items-center {
+    min-height: 32px;
+    padding: 8px 14px 8px 24px;
+    font-size: 10px;
+    letter-spacing: 1.35px;
+  }
+
+  .curriculum-page > section:first-child .container,
+  .curriculum-page > section:first-child .container > div:first-child {
+    text-align: left;
+  }
+
+  .curriculum-page p {
+    max-width: 100%;
+  }
+
+  .curriculum-page .theme-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .curriculum-page > section:first-child .rounded-\[2rem\] {
+    padding: 24px !important;
+  }
+
+  .curriculum-page > section:first-child .flex.flex-wrap {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .curriculum-page > section:first-child h1 {
+    font-size: clamp(38px, 6vw, 62px) !important;
+    line-height: 1.08 !important;
+  }
+
+  .home-testimonial-header h2,
+  .home-testimonial-header p,
+  .home-learning-heading h2,
+  .home-learning-heading p {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+
+.section-title span{
+ color:  #1268EB;
+}
+
+// Section labels are intentionally hidden site-wide.
+.section-subtitle,
+.section-area .section-subtitle,
+.curriculum-page > section:first-child p.flex.items-center {
+  display: none !important;
+}
+
+// Shared responsive section-label treatment.
+.section-subtitle,
+.section-area .section-subtitle,
+.curriculum-page > section:first-child p.flex.items-center {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 34px;
+  padding: 9px 18px 9px 28px;
+  border-radius: 999px;
+  background: #dceaff;
+  color: #1268eb;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.section-subtitle::before,
+.section-area .section-subtitle::before,
+.curriculum-page > section:first-child p.flex.items-center::before {
+  position: static;
+  content: "";
+  align-self: center;
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  margin-left: -14px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: #1268eb;
+}
+
+.curriculum-page > section:first-child p.flex.items-center::before {
+  margin-left: -14px;
+  margin-right: 3px;
 }

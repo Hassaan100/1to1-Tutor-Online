@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
@@ -29,7 +30,13 @@ const stories = [
       "Our son's confidence has grown so much since starting lessons. The regular feedback has been invaluable.",
       "Flexible one-to-one lessons fit perfectly around our family schedule and delivered real progress.",
     ][index % 3],
-    name: ["Olivia Wilson", "James Anderson", "Mia Williams", "Noah Taylor", "Sophie Brown"][index % 5],
+    name: [
+      "Olivia Wilson",
+      "James Anderson",
+      "Mia Williams",
+      "Noah Taylor",
+      "Sophie Brown",
+    ][index % 5],
     role: "Student / Parent | Online learner",
   })),
 ];
@@ -41,7 +48,20 @@ export default function HomeTestimonialSection() {
         <div className="home-testimonial-header">
           <div>
             <span className="section-subtitle">REVIEWS</span>
-            <h2 className="section-title mb-15">Student Success Stories</h2>
+            <h2 className="section-title mb-15">
+              Student{" "}
+              <span className="relative inline-block  ">
+                Success
+                <Image
+                  src="/assets/img/banner/2/line.png"
+                  alt=""
+                  width={196}
+                  height={10}
+                  className="absolute left-0 -bottom-2 w-full"
+                />
+              </span>{" "}
+              Stories
+            </h2>
             <p>
               Discover how our personalised one-to-one online tutoring has
               helped students improve their grades, build confidence, and

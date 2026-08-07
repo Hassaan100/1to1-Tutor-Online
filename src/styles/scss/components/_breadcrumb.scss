@@ -16,7 +16,8 @@
     position: relative;
     z-index: 1;
     @media #{$xs} {
-      min-height: 300px;
+      min-height: 240px;
+      padding: 64px 0 52px;
     }
   }
   &-content {
@@ -31,7 +32,8 @@
       font-size: 45px;
     }
     @media #{$xs} {
-      font-size: 35px;
+      font-size: clamp(30px, 9vw, 38px);
+      line-height: 1.15;
     }
     @media #{$sm} {
       font-size: 40px;

@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const steps = [
   {
     icon: "fa-headset",
@@ -25,7 +27,21 @@ const GettingStartedSection = () => {
       <div className="container">
         <div className="getting-started-heading section-area-2">
           <span className="section-subtitle">Your next steps</span>
-          <h2 className="section-title mb-15">Getting Started is Easy</h2>
+          <h2 className="section-title mb-15">
+            Getting{" "}
+            <span className="relative inline-block">
+              Started
+              <Image
+                src="/assets/img/banner/2/line.png"
+                alt=""
+                width={196}
+                height={10}
+                className="absolute left-0 -bottom-2 w-full"
+              />
+            </span>{" "}
+            is Easy
+          </h2>
+
           <p className="section-text">
             Start your learning journey in three simple steps. Book a free
             trial, share your academic goals, and begin personalised one-to-one
