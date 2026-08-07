@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CountriesWeServe from "@/components/curriculum/CountriesWeServe";
+import { FaLongArrowAltRight } from "react-icons/fa";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Curriculum | 1to1 Online Tutor",
@@ -14,26 +16,38 @@ export default function CurriculumPage() {
       <section className="border-b border-slate-100 bg-[#f5f8fd] px-3 py-14 sm:px-6 lg:px-8 lg:py-24">
         <div className="container grid items-center gap-10 lg:grid-cols-[1.15fr_.85fr]">
           <div>
-            <p className="section-subtitle flex items-center gap-3">
-              Curriculum support
-            </p>
-            <h1 className="mt-6 max-w-2xl text-4xl! font-extrabold leading-[1.12]! text-slate-900! sm:text-5xl! lg:text-[3.7rem]!">
-              Learn with the right support for your curriculum.
+            <h1
+              id="countries-we-serve-title"
+              className="mt-6 max-w-2xl text-4xl! font-extrabold leading-[1.12]! text-slate-900! sm:text-5xl! lg:text-[3.7rem]!"
+            >
+              Learn with the right support for your
+              <span className="relative inline-block text-[#1268EB]">
+                curriculum.
+                <Image
+                  src="/assets/img/banner/2/line.png"
+                  alt=""
+                  width={196}
+                  height={10}
+                  className="absolute left-0 -bottom-4 w-full"
+                />
+              </span>{" "}
             </h1>
             <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
-              One-to-one online tutoring designed around your school, your
-              subjects, and your goals.
+              One-to-one online tutoring personalized to match your school
+              curriculum, your subjects, your learning style, and your academic
+              goals, helping you build confidence, improve performance, and
+              achieve lasting success at every step.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <Link
                 href="#countries"
                 className="theme-btn inline-flex rounded-full px-7 py-3.5 font-bold shadow-md"
               >
-                Choose your country <span className="ml-2">↓</span>
+                Choose your country{" "}
+                <span className="ml-2">
+                  <FaLongArrowAltRight />
+                </span>
               </Link>
-              <span className="text-sm font-semibold text-slate-500">
-                Trusted by learners worldwide
-              </span>
             </div>
           </div>
           <div className="rounded-[2rem] border-t-4 border-[var(--clr-theme-primary)] bg-white p-6 shadow-[0_22px_55px_rgba(15,63,115,.14)] sm:p-8">

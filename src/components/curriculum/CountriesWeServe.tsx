@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { FaLongArrowAltRight } from "react-icons/fa";
 
 interface Country {
   name: string;
@@ -87,7 +88,7 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
             className="mt-5 text-3xl! font-bold leading-tight text-slate-900! sm:text-4xl! lg:text-5xl!"
           >
             <span className="relative inline-block text-[#1268EB]">
-              Support
+              Support,{" "}
               <Image
                 src="/assets/img/banner/2/line.png"
                 alt=""
@@ -95,8 +96,8 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
                 height={10}
                 className="absolute left-0 -bottom-4 w-full"
               />
-            </span>
-            , wherever you are.
+            </span>{" "}
+            wherever you are.
           </h1>
           <p className="mt-4 text-base leading-7 text-slate-600 sm:text-lg">
             We connect students and families with expert tutoring across six
@@ -158,7 +159,7 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-blue-600">
               Simple start
             </span>
-            <h2 className="mt-3 text-center text-2xl! font-bold text-slate-900! sm:text-3xl!">
+            <h2 className="mt-3 text-left text-2xl! font-bold text-slate-900! sm:text-3xl!">
               How your learning journey works
             </h2>
             <div className="mt-6 flex flex-col gap-4 sm:grid sm:grid-cols-3 lg:flex lg:flex-col">
@@ -185,13 +186,24 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-blue-300">
               Built around you
             </span>
-            <h2 className="mt-3 text-center text-2xl! font-bold text-white!">
+            <h2 className="mt-3 text-left text-2xl! font-bold text-white!">
               Support that fits real life
             </h2>
             <p className="mt-4 text-blue-100/80! leading-7">
               Flexible scheduling, caring expert tutors, and focused one-to-one
               lessons help every learner feel supported and confident.
             </p>
+            <div className="mt-8 flex flex-wrap items-center gap-5">
+              <Link
+                href="/contact"
+                className="theme-btn inline-flex rounded-full px-7 py-3.5 font-bold shadow-md"
+              >
+                Get Started{" "}
+                <span className="ml-2">
+                  <FaLongArrowAltRight />
+                </span>
+              </Link>
+            </div>
           </motion.div>
         </div>
       )}
