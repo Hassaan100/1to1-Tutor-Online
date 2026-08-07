@@ -94,7 +94,7 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
                 alt=""
                 width={196}
                 height={10}
-                className="absolute left-0 -bottom-4 w-full"
+                className="absolute left-0 -bottom-2 w-full"
               />
             </span>{" "}
             wherever you are.
