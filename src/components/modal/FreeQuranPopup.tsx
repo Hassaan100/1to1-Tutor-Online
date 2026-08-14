@@ -2,13 +2,22 @@
 
 import Image from "next/image";
 import { useEffect, useState, type FormEvent } from "react";
+import { toast } from "sonner";
 
 export default function FreeQuranPopup() {
   const [open, setOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [countryCode, setCountryCode] = useState("+44");
   const [countryOpen, setCountryOpen] = useState(false);
-  const countryFlags: Record<string, string> = { "+44": "https://flagcdn.com/w80/gb.png", "+1": "https://flagcdn.com/w80/us.png", "+971": "https://flagcdn.com/w80/ae.png", "+64": "https://flagcdn.com/w80/nz.png", "+61": "https://flagcdn.com/w80/au.png", "+974": "https://flagcdn.com/w80/qa.png" };
+  const countryFlags: Record<string, string> = {
+    "+44": "https://flagcdn.com/w80/gb.png",
+    "+1": "https://flagcdn.com/w80/us.png",
+    "+971": "https://flagcdn.com/w80/ae.png",
+    "+64": "https://flagcdn.com/w80/nz.png",
+    "+61": "https://flagcdn.com/w80/au.png",
+    "+974": "https://flagcdn.com/w80/qa.png",
+  };
 
   useEffect(() => {
     const submittedKey = "groomers-quran-contact-submitted";
@@ -28,11 +37,59 @@ export default function FreeQuranPopup() {
 
   if (!open) return null;
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    window.localStorage.setItem("groomers-quran-contact-submitted", "true");
-    setSubmitted(true);
-    window.setTimeout(() => setOpen(false), 1800);
+
+    if (loading) return;
+
+    setLoading(true);
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    const countryCode = formData.get("countryCode");
+    const number = formData.get("number");
+
+    try {
+      const response = await fetch("/api/quran-contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          countryCode,
+          number,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        toast.error(
+          result.message || "Something went wrong. Please try again.",
+        );
+
+        setLoading(false);
+        return;
+      }
+
+      window.localStorage.setItem("groomers-quran-contact-submitted", "true");
+
+      toast.success("Thank you! Your request has been submitted successfully.");
+
+      setSubmitted(true);
+      setLoading(false);
+
+      window.setTimeout(() => {
+        setOpen(false);
+      }, 1800);
+    } catch (error) {
+      console.error("Submit Error:", error);
+
+      toast.error("Something went wrong. Please try again.");
+
+      setLoading(false);
+    }
   };
 
   return (
@@ -78,9 +135,15 @@ export default function FreeQuranPopup() {
               teachers—at a time that works for your family.
             </p>
             <div className="mx-auto mt-2 grid w-full max-w-sm grid-cols-3 gap-1.5 text-[11px] font-semibold text-slate-700 sm:text-xs">
-              <span className="whitespace-nowrap rounded-xl bg-blue-50 px-1.5 py-2">Qualified</span>
-              <span className="whitespace-nowrap rounded-xl bg-sky-50 px-1.5 py-2">Flexible</span>
-              <span className="whitespace-nowrap rounded-xl bg-indigo-50 px-1.5 py-2">1-to-1</span>
+              <span className="whitespace-nowrap rounded-xl bg-blue-50 px-1.5 py-2">
+                Qualified
+              </span>
+              <span className="whitespace-nowrap rounded-xl bg-sky-50 px-1.5 py-2">
+                Flexible
+              </span>
+              <span className="whitespace-nowrap rounded-xl bg-indigo-50 px-1.5 py-2">
+                1-to-1
+              </span>
             </div>
             {submitted ? (
               <p className="mt-5 rounded-xl bg-green-50 px-4 py-3 text-sm font-semibold text-green-700">
@@ -93,24 +156,60 @@ export default function FreeQuranPopup() {
               >
                 <div className="flex gap-2">
                   <span className="relative flex w-[72px] shrink-0 items-center rounded-xl border border-slate-200 bg-white sm:w-[80px]">
-                    <button type="button" aria-label="Choose country" aria-expanded={countryOpen} onClick={() => setCountryOpen((value) => !value)} className="flex w-full items-center justify-center px-1.5 py-2.5">
-                      <img src={countryFlags[countryCode]} alt="Selected country flag" className="h-auto w-5 rounded-sm" /><span className="ml-1 text-xs text-slate-700">{countryCode}</span><span className="ml-1 text-xs text-slate-400">⌄</span>
+                    <button
+                      type="button"
+                      aria-label="Choose country"
+                      aria-expanded={countryOpen}
+                      onClick={() => setCountryOpen((value) => !value)}
+                      className="flex w-full items-center justify-center px-1.5 py-2.5"
+                    >
+                      <img
+                        src={countryFlags[countryCode]}
+                        alt="Selected country flag"
+                        className="h-auto w-5 rounded-sm"
+                      />
+                      <span className="ml-1 text-xs text-slate-700">
+                        {countryCode}
+                      </span>
+                      <span className="ml-1 text-xs text-slate-400">⌄</span>
                     </button>
-                    {countryOpen && <div className="absolute bottom-full left-0 z-20 mb-1 flex w-[118px] flex-col rounded-xl border border-slate-200 bg-white p-1 shadow-xl">{Object.entries(countryFlags).map(([code, flag]) => <button key={code} type="button" aria-label={`Select country code ${code}`} onClick={() => { setCountryCode(code); setCountryOpen(false); }} className="flex items-center gap-2 rounded-lg px-2 py-2 text-left text-xs text-slate-700 hover:bg-blue-50"><img src={flag} alt="Country flag" className="h-auto w-5 rounded-sm" /><span>{code}</span></button>)}</div>}
-                  <select
-                    name="countryCode"
-                    aria-label="Country code"
-                    value={countryCode}
-                    onChange={(event) => setCountryCode(event.target.value)}
-                    className="hidden"
-                  >
-                    <option value="+44">🇬🇧 +44</option>
-                    <option value="+1">🇺🇸 +1</option>
-                    <option value="+971">🇦🇪 +971</option>
-                    <option value="+64">🇳🇿 +64</option>
-                    <option value="+61">🇦🇺 +61</option>
-                    <option value="+974">🇶🇦 +974</option>
-                  </select>
+                    {countryOpen && (
+                      <div className="absolute bottom-full left-0 z-20 mb-1 flex w-[118px] flex-col rounded-xl border border-slate-200 bg-white p-1 shadow-xl">
+                        {Object.entries(countryFlags).map(([code, flag]) => (
+                          <button
+                            key={code}
+                            type="button"
+                            aria-label={`Select country code ${code}`}
+                            onClick={() => {
+                              setCountryCode(code);
+                              setCountryOpen(false);
+                            }}
+                            className="flex items-center gap-2 rounded-lg px-2 py-2 text-left text-xs text-slate-700 hover:bg-blue-50"
+                          >
+                            <img
+                              src={flag}
+                              alt="Country flag"
+                              className="h-auto w-5 rounded-sm"
+                            />
+                            <span>{code}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                    <select
+                      name="countryCode"
+                      aria-label="Country code"
+                      value={countryCode}
+                      onChange={(event) => setCountryCode(event.target.value)}
+                      className="hidden"
+                    >
+                      <option value="+44">🇬🇧 +44</option>
+                      <option value="+1">🇺🇸 +1</option>
+                      <option value="+971">🇦🇪 +971</option>
+                      <option value="+64">🇳🇿 +64</option>
+                      <option value="+61">🇦🇺 +61</option>
+                      <option value="+974">🇶🇦 +974</option>
+                    </select>
                   </span>
                   <input
                     required
@@ -119,7 +218,8 @@ export default function FreeQuranPopup() {
                     inputMode="numeric"
                     pattern="[0-9]*"
                     onInput={(event) => {
-                      event.currentTarget.value = event.currentTarget.value.replace(/\D/g, "");
+                      event.currentTarget.value =
+                        event.currentTarget.value.replace(/\D/g, "");
                     }}
                     placeholder="Phone number"
                     aria-label="Phone number"
@@ -128,9 +228,17 @@ export default function FreeQuranPopup() {
                 </div>
                 <button
                   type="submit"
-                  className="theme-btn theme-btn-big mt-2 inline-flex w-full items-center justify-center"
+                  disabled={loading}
+                  className="theme-btn theme-btn-big mt-2 inline-flex w-full items-center justify-center disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  Reserve your free lesson
+                  {loading ? (
+                    <>
+                      <span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                      Sending...
+                    </>
+                  ) : (
+                    "Reserve your free lesson"
+                  )}
                 </button>
               </form>
             )}

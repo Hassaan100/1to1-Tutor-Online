@@ -16,6 +16,7 @@ import FooterSection from "@/components/footer/FooterSection";
 import MobileMenuModal from "@/components/modal/MobileMenuModal";
 import TopBar from "@/components/header/TopBar";
 import ScrollToTop from "@/components/utils/ScrollToTop";
+import { Toaster } from "sonner";
 
 export default function RootLayout({
   children,
@@ -30,6 +31,8 @@ export default function RootLayout({
           <TopBar />
           <HeaderSection2 />
           {children}
+          <Toaster position="top-right" richColors />
+
           <FooterSection style="h2_footer-area" whiteLogo />
           <MobileMenuModal />
         </ContextProvider>
