@@ -412,6 +412,42 @@ export async function POST(request: Request) {
                   </td>
 
                 </tr>
+                <!-- Phone Number -->
+
+                <tr>
+
+                  <td
+                    style="
+                      padding:8px 0;
+                      color:#667085;
+                      font-size:13px;
+                    "
+                  >
+                    Student Grade
+                  </td>
+
+                 <td
+                    style="
+                      padding:8px 0;
+                      color:#172033;
+                      font-size:14px;
+                      font-weight:700;
+                    "
+                  >
+
+                    <a
+                      href="tel:${safeFullPhone}"
+                      style="
+                        color:#1769e8;
+                        text-decoration:none;
+                      "
+                    >
+                      ${safeFullPhone}
+                    </a>
+
+                  </td>
+
+                </tr>
 
               </table>
 
@@ -420,31 +456,7 @@ export async function POST(request: Request) {
           </tr>
 
 
-          <!-- =====================================
-               DIVIDER
-          ====================================== -->
-
-          <tr>
-
-            <td
-              style="
-                padding:10px 34px;
-              "
-            >
-
-              <div
-                style="
-                  height:1px;
-                  background:#e5eaf0;
-                  width:100%;
-                "
-              ></div>
-
-            </td>
-
-          </tr>
-
-
+        
           <!-- =====================================
                CONTACT INFORMATION
           ====================================== -->
@@ -476,99 +488,10 @@ export async function POST(request: Request) {
                 border="0"
               >
 
-                <!-- Country Code -->
-
-                <tr>
-
-                  <td
-                    width="42%"
-                    style="
-                      padding:8px 0;
-                      color:#667085;
-                      font-size:13px;
-                    "
-                  >
-                    Country Code
-                  </td>
-
-                  <td
-                    style="
-                      padding:8px 0;
-                      color:#172033;
-                      font-size:14px;
-                      font-weight:600;
-                    "
-                  >
-                    ${safeCountryCode}
-                  </td>
-
-                </tr>
+                
 
 
-                <!-- WhatsApp Number -->
-
-                <tr>
-
-                  <td
-                    style="
-                      padding:8px 0;
-                      color:#667085;
-                      font-size:13px;
-                    "
-                  >
-                    WhatsApp Number
-                  </td>
-
-                  <td
-                    style="
-                      padding:8px 0;
-                      color:#172033;
-                      font-size:14px;
-                      font-weight:600;
-                    "
-                  >
-                    ${safeNumber}
-                  </td>
-
-                </tr>
-
-
-                <!-- Full Phone -->
-
-                <tr>
-
-                  <td
-                    style="
-                      padding:8px 0;
-                      color:#667085;
-                      font-size:13px;
-                    "
-                  >
-                    Full Phone
-                  </td>
-
-                  <td
-                    style="
-                      padding:8px 0;
-                      color:#172033;
-                      font-size:14px;
-                      font-weight:700;
-                    "
-                  >
-
-                    <a
-                      href="tel:${safeFullPhone}"
-                      style="
-                        color:#1769e8;
-                        text-decoration:none;
-                      "
-                    >
-                      ${safeFullPhone}
-                    </a>
-
-                  </td>
-
-                </tr>
+               
 
               </table>
 
