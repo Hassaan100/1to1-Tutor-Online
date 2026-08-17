@@ -4,51 +4,370 @@ import Image from "next/image";
 import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
+type FormValues = {
+  name: string;
+  email: string;
+  number: string;
+  country: string;
+  subject: string;
+  grade: string;
+};
+
+const countryFlags: Record<string, string> = {
+  "+44": "https://flagcdn.com/w80/gb.png",
+  "+1": "https://flagcdn.com/w80/us.png",
+  "+971": "https://flagcdn.com/w80/ae.png",
+  "+64": "https://flagcdn.com/w80/nz.png",
+  "+61": "https://flagcdn.com/w80/au.png",
+  "+974": "https://flagcdn.com/w80/qa.png",
+};
+
+const countries = [
+  "United Kingdom",
+  "United States",
+  "Canada",
+  "Australia",
+  "New Zealand",
+  "United Arab Emirates",
+  "Qatar",
+  "Pakistan",
+  "Other",
+];
+
+const subjects = ["Quran", "Qaida", "Tajweed", "Islamic Studies", "Arabic"];
+
+const grades = [
+  "Preschool",
+  "Kindergarten",
+  ...Array.from({ length: 12 }, (_, index) => `Grade ${index + 1}`),
+];
+
+const phonePatterns: Record<
+  string,
+  { maxLength: number; placeholder: string }
+> = {
+  "+44": {
+    maxLength: 10,
+    placeholder: "7911 123456",
+  },
+  "+1": {
+    maxLength: 10,
+    placeholder: "201 555 0123",
+  },
+  "+971": {
+    maxLength: 9,
+    placeholder: "50 123 4567",
+  },
+  "+64": {
+    maxLength: 9,
+    placeholder: "21 123 4567",
+  },
+  "+61": {
+    maxLength: 9,
+    placeholder: "412 345 678",
+  },
+  "+974": {
+    maxLength: 8,
+    placeholder: "3312 3456",
+  },
+};
+
+const TOTAL_STEPS = 3;
+
+/* =========================================
+   ICONS
+========================================= */
+
+function UserIcon() {
+  return (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="8" r="3.5" stroke="currentColor" strokeWidth="1.7" />
+
+      <path
+        d="M4.5 20C5.5 16.2 8.4 14.5 12 14.5C15.6 14.5 18.5 16.2 19.5 20"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function MailIcon() {
+  return (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <rect
+        x="3.5"
+        y="5.5"
+        width="17"
+        height="13"
+        rx="2"
+        stroke="currentColor"
+        strokeWidth="1.7"
+      />
+
+      <path
+        d="M4.5 7L12 12.5L19.5 7"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function PhoneIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M6.5 3.5H9.5L11 8L8.5 9.5C9.4 11.6 11.4 13.6 13.5 14.5L15 12L19.5 13.5V16.5C19.5 17.6 18.6 18.5 17.5 18.5C11 18 5.5 12.5 5 6C5 4.9 5.9 3.5 6.5 3.5Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function GlobeIcon() {
+  return (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.6" />
+
+      <path
+        d="M3.5 12H20.5M12 3.5C14.2 6 15.2 9 15.2 12C15.2 15 14.2 18 12 20.5C9.8 18 8.8 15 8.8 12C8.8 9 9.8 6 12 3.5Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
+    </svg>
+  );
+}
+
+function BookOpenIcon() {
+  return (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M12 6.5C10.5 5 8 4.5 4 4.5V17.5C8 17.5 10.5 18 12 19.5C13.5 18 16 17.5 20 17.5V4.5C16 4.5 13.5 5 12 6.5Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+
+      <path
+        d="M12 6.5V19.5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function GraduationCapIcon() {
+  return (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M2 8L12 3.5L22 8L12 12.5L2 8Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+
+      <path
+        d="M6.5 10.2V15C6.5 16.5 9 18 12 18C15 18 17.5 16.5 17.5 15V10.2"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
+
+      <path
+        d="M21 9V15"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 export default function FreeQuranPopup() {
   const [open, setOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [step, setStep] = useState(1);
+  const [error, setError] = useState("");
+
   const [countryCode, setCountryCode] = useState("+44");
   const [countryOpen, setCountryOpen] = useState(false);
-  const countryFlags: Record<string, string> = {
-    "+44": "https://flagcdn.com/w80/gb.png",
-    "+1": "https://flagcdn.com/w80/us.png",
-    "+971": "https://flagcdn.com/w80/ae.png",
-    "+64": "https://flagcdn.com/w80/nz.png",
-    "+61": "https://flagcdn.com/w80/au.png",
-    "+974": "https://flagcdn.com/w80/qa.png",
-  };
+
+  const [values, setValues] = useState<FormValues>({
+    name: "",
+    email: "",
+    number: "",
+    country: "",
+    subject: "",
+    grade: "",
+  });
+
+  /* =========================================
+     OPEN POPUP
+  ========================================= */
 
   useEffect(() => {
     const submittedKey = "groomers-quran-contact-submitted";
+
     let hasSubmitted = false;
+
     try {
       hasSubmitted = window.localStorage.getItem(submittedKey) === "true";
     } catch {
       hasSubmitted = false;
     }
+
     if (hasSubmitted) return;
 
     const timer = window.setTimeout(() => {
       setOpen(true);
     }, 900);
+
     return () => window.clearTimeout(timer);
   }, []);
 
-  if (!open) return null;
+  /* =========================================
+     UPDATE FORM VALUE
+  ========================================= */
+
+  const updateValue = (field: keyof FormValues, value: string) => {
+    setValues((previous) => ({
+      ...previous,
+      [field]: value,
+    }));
+
+    setError("");
+  };
+
+  /* =========================================
+     VALIDATION
+  ========================================= */
+
+  const validateStep = (currentStep: number) => {
+    if (currentStep === 1) {
+      if (!values.name.trim()) {
+        setError("Please enter your name.");
+        return false;
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!values.email.trim() || !emailPattern.test(values.email)) {
+        setError("Please enter a valid email address.");
+        return false;
+      }
+    }
+
+    if (currentStep === 2) {
+      if (!values.number.trim()) {
+        setError("Please enter your WhatsApp number.");
+        return false;
+      }
+
+      if (!values.country) {
+        setError("Please select your country.");
+        return false;
+      }
+    }
+
+    if (currentStep === 3) {
+      if (!values.subject) {
+        setError("Please select a subject.");
+        return false;
+      }
+
+      if (!values.grade) {
+        setError("Please select a grade.");
+        return false;
+      }
+    }
+
+    return true;
+  };
+
+  /* =========================================
+     NEXT STEP
+  ========================================= */
+
+  const handleNext = () => {
+    if (!validateStep(step)) return;
+
+    setError("");
+
+    setStep((current) => Math.min(current + 1, TOTAL_STEPS));
+  };
+
+  /* =========================================
+     BACK STEP
+  ========================================= */
+
+  const handleBack = () => {
+    setError("");
+
+    setStep((current) => Math.max(current - 1, 1));
+  };
+
+  /* =========================================
+     SUBMIT
+  ========================================= */
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
+    if (!validateStep(3)) return;
+
     if (loading) return;
 
     setLoading(true);
-
-    const form = event.currentTarget;
-    const formData = new FormData(form);
-
-    const countryCode = formData.get("countryCode");
-    const number = formData.get("number");
 
     try {
       const response = await fetch("/api/quran-contact", {
@@ -57,8 +376,13 @@ export default function FreeQuranPopup() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
+          name: values.name.trim(),
+          email: values.email.trim(),
           countryCode,
-          number,
+          number: values.number.trim(),
+          country: values.country,
+          subject: values.subject,
+          grade: values.grade,
         }),
       });
 
@@ -83,8 +407,8 @@ export default function FreeQuranPopup() {
       window.setTimeout(() => {
         setOpen(false);
       }, 1800);
-    } catch (error) {
-      console.error("Submit Error:", error);
+    } catch (submitError) {
+      console.error("Submit Error:", submitError);
 
       toast.error("Something went wrong. Please try again.");
 
@@ -92,167 +416,454 @@ export default function FreeQuranPopup() {
     }
   };
 
+  if (!open) return null;
+
   return (
-    <div className="fixed inset-0 z-[10000] flex items-center justify-center overflow-hidden bg-slate-950/60 p-3 backdrop-blur-sm sm:p-4">
+    <div className="fixed inset-0 z-[10000] flex min-h-dvh items-center justify-center overflow-hidden bg-slate-950/60 p-3 backdrop-blur-sm sm:p-4">
+      {/* =========================================
+          POPUP
+      ========================================= */}
+
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="quran-popup-title"
-        className="relative my-auto max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl sm:max-h-[calc(100dvh-2rem)] sm:rounded-3xl"
+        className="relative max-h-[calc(100dvh-1.5rem)] w-full max-w-[900px] overflow-hidden rounded-2xl bg-white shadow-2xl sm:max-h-[calc(100dvh-2rem)] sm:rounded-3xl"
       >
-        <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-blue-100" />
-        <div className="absolute -bottom-20 -left-16 h-44 w-44 rounded-full bg-sky-100" />
+        {/* DECORATIVE CIRCLES */}
+
+        <div className="pointer-events-none absolute -right-16 -top-16 z-0 h-40 w-40 rounded-full bg-blue-100" />
+
+        <div className="pointer-events-none absolute -bottom-20 -left-16 z-0 h-44 w-44 rounded-full bg-sky-100" />
+
+        {/* CLOSE BUTTON */}
+
         <button
           type="button"
           onClick={() => setOpen(false)}
           aria-label="Close Quran teaching offer"
-          className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/80 text-xl text-slate-500 shadow-sm transition hover:bg-slate-100 hover:text-slate-900"
+          className="absolute right-4 top-4 z-30 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-xl text-slate-500 shadow-sm transition hover:bg-slate-100 hover:text-slate-900"
         >
           ×
         </button>
-        <div className="relative grid items-stretch md:grid-cols-2">
-          <div className="relative order-2 hidden min-h-0 overflow-hidden bg-blue-50 md:order-1 md:block md:h-auto md:min-h-[520px]">
-            <Image
-              src="/assets/img/quran-learning-new.png"
-              alt="Quran learning"
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover object-[77%_30%]"
-            />
-          </div>
-          <div className="relative order-1 flex min-h-0 flex-col justify-center px-4 py-5 text-center sm:px-8 sm:py-8 md:order-2">
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.25em] text-blue-700">
+
+        {/* =========================================
+            MAIN GRID
+
+            Content = wider
+            Image = smaller / controlled width
+        ========================================= */}
+
+        <div className="relative grid items-stretch md:grid-cols-[1.35fr_1fr]">
+          {/* =========================================
+              CONTENT SIDE
+          ========================================= */}
+
+          <div className="relative z-10 order-1 flex min-h-0 flex-col justify-center px-5 py-5 text-center sm:px-9 sm:py-6">
+            {/* LABEL */}
+
+            <p className="mb-1.5 text-[10px]! font-bold uppercase tracking-[0.25em] text-blue-700 bg-blue-50 w-fit m-auto px-3 rounded-full ">
               A special opportunity
             </p>
+
+            {/* TITLE */}
+
             <h2
               id="quran-popup-title"
-              className="text-[30px]! font-bold leading-tight tracking-tight text-slate-900 sm:text-2xl!"
+              className="text-[20px] font-bold leading-tight tracking-tight text-slate-900 sm:text-[30px]!"
             >
-              Give your child the gift of Quran learning
+              Quran Learning for Your Child
             </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-5 text-slate-600">
+
+            {/* DESCRIPTION */}
+
+            <p className="mx-auto mt-1.5 max-w-lg text-[13px] leading-5 text-slate-600">
               Start free one-to-one online Quran lessons with caring, qualified
               teachers—at a time that works for your family.
             </p>
-            <div className="mx-auto mt-2 grid w-full max-w-sm grid-cols-3 gap-1.5 text-[11px] font-semibold text-slate-700 sm:text-xs">
-              <span className="whitespace-nowrap rounded-xl bg-blue-50 px-1.5 py-2">
+
+            {/* FEATURES */}
+
+            <div className="mx-auto mt-2 grid w-full max-w-md grid-cols-3 gap-2 text-[11px] font-semibold text-slate-700 sm:text-xs">
+              <span className="whitespace-nowrap rounded-xl bg-blue-50 px-1.5 py-1.5">
                 Qualified
               </span>
-              <span className="whitespace-nowrap rounded-xl bg-sky-50 px-1.5 py-2">
+
+              <span className="whitespace-nowrap rounded-xl bg-sky-50 px-1.5 py-1.5">
                 Flexible
               </span>
-              <span className="whitespace-nowrap rounded-xl bg-indigo-50 px-1.5 py-2">
+
+              <span className="whitespace-nowrap rounded-xl bg-indigo-50 px-1.5 py-1.5">
                 1-to-1
               </span>
             </div>
+
+            {/* =========================================
+                SUCCESS MESSAGE
+            ========================================= */}
+
             {submitted ? (
               <p className="mt-5 rounded-xl bg-green-50 px-4 py-3 text-sm font-semibold text-green-700">
                 Thank you! We will contact you shortly.
               </p>
             ) : (
-              <form
-                onSubmit={handleSubmit}
-                className="mx-auto mt-3 w-full max-w-sm space-y-1 [&>button:first-of-type]:hidden"
-              >
-                <div className="flex gap-2">
-                  <span className="relative flex w-[72px] shrink-0 items-center rounded-xl border border-slate-200 bg-white sm:w-[80px]">
-                    <button
-                      type="button"
-                      aria-label="Choose country"
-                      aria-expanded={countryOpen}
-                      onClick={() => setCountryOpen((value) => !value)}
-                      className="flex w-full items-center justify-center px-1.5 py-2.5"
-                    >
-                      <img
-                        src={countryFlags[countryCode]}
-                        alt="Selected country flag"
-                        className="h-auto w-5 rounded-sm"
-                      />
-                      <span className="ml-1 text-xs text-slate-700">
-                        {countryCode}
-                      </span>
-                      <span className="ml-1 text-xs text-slate-400">⌄</span>
-                    </button>
-                    {countryOpen && (
-                      <div className="absolute bottom-full left-0 z-20 mb-1 flex w-[118px] flex-col rounded-xl border border-slate-200 bg-white p-1 shadow-xl">
-                        {Object.entries(countryFlags).map(([code, flag]) => (
+              <>
+                {/* =========================================
+                    STEP DOTS
+                ========================================= */}
+
+                <div className="mx-auto mt-3 flex w-full max-w-md items-center justify-center gap-2">
+                  {Array.from(
+                    {
+                      length: TOTAL_STEPS,
+                    },
+                    (_, index) => index + 1,
+                  ).map((dot) => (
+                    <span
+                      key={dot}
+                      className={`h-1.5 rounded-full transition-all ${
+                        dot === step
+                          ? "w-6 bg-blue-600"
+                          : dot < step
+                            ? "w-1.5 bg-blue-300"
+                            : "w-1.5 bg-slate-200"
+                      }`}
+                    />
+                  ))}
+
+                  <span className="ml-1 text-[10px] font-semibold text-slate-400">
+                    Step {step} of {TOTAL_STEPS}
+                  </span>
+                </div>
+
+                {/* ERROR */}
+
+                {error && (
+                  <p className="mx-auto mt-2 w-full max-w-md rounded-xl bg-red-50 px-3 py-1.5 text-xs font-medium text-red-600">
+                    {error}
+                  </p>
+                )}
+
+                {/* =========================================
+                    FORM
+                ========================================= */}
+
+                <form
+                  onSubmit={handleSubmit}
+                  className="mx-auto mt-2.5 w-full max-w-md space-y-2.5"
+                >
+                  {/* =====================================
+                      STEP 1
+                  ===================================== */}
+
+                  {step === 1 && (
+                    <>
+                      {/* NAME */}
+
+                      <div className="relative">
+                        <span className="pointer-events-none absolute left-4 top-1/2 z-10 flex -translate-y-1/2 items-center text-slate-400">
+                          <UserIcon />
+                        </span>
+
+                        <input
+                          required
+                          name="name"
+                          type="text"
+                          value={values.name}
+                          onChange={(event) =>
+                            updateValue("name", event.target.value)
+                          }
+                          placeholder="Full name"
+                          aria-label="Full name"
+                          className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-12 pr-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
+                        />
+                      </div>
+
+                      {/* EMAIL */}
+
+                      <div className="relative">
+                        <span className="pointer-events-none absolute left-4 top-1/2 z-10 flex -translate-y-1/2 items-center text-slate-400">
+                          <MailIcon />
+                        </span>
+
+                        <input
+                          required
+                          name="email"
+                          type="email"
+                          value={values.email}
+                          onChange={(event) =>
+                            updateValue("email", event.target.value)
+                          }
+                          placeholder="Email address"
+                          aria-label="Email address"
+                          className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-12 pr-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
+                        />
+                      </div>
+                    </>
+                  )}
+
+                  {/* =====================================
+                      STEP 2
+                  ===================================== */}
+
+                  {step === 2 && (
+                    <>
+                      {/* PHONE */}
+
+                      <div className="flex gap-2">
+                        {/* COUNTRY CODE */}
+
+                        <div className="relative flex w-[76px] shrink-0 items-center rounded-xl border border-slate-200 bg-white sm:w-[82px]">
                           <button
-                            key={code}
                             type="button"
-                            aria-label={`Select country code ${code}`}
-                            onClick={() => {
-                              setCountryCode(code);
-                              setCountryOpen(false);
-                            }}
-                            className="flex items-center gap-2 rounded-lg px-2 py-2 text-left text-xs text-slate-700 hover:bg-blue-50"
+                            aria-label="Choose country code"
+                            aria-expanded={countryOpen}
+                            onClick={() => setCountryOpen((value) => !value)}
+                            className="flex w-full items-center justify-center px-1.5 py-2.5"
                           >
                             <img
-                              src={flag}
-                              alt="Country flag"
+                              src={countryFlags[countryCode]}
+                              alt="Selected country flag"
                               className="h-auto w-5 rounded-sm"
                             />
-                            <span>{code}</span>
+
+                            <span className="ml-1 text-xs text-slate-700">
+                              {countryCode}
+                            </span>
+
+                            <span className="ml-1 text-xs text-slate-400">
+                              ⌄
+                            </span>
                           </button>
-                        ))}
+
+                          {/* COUNTRY DROPDOWN */}
+
+                          {countryOpen && (
+                            <div className="absolute bottom-full left-0 z-50 mb-1 flex w-[118px] flex-col rounded-xl border border-slate-200 bg-white p-1 shadow-xl">
+                              {Object.entries(countryFlags).map(
+                                ([code, flag]) => (
+                                  <button
+                                    key={code}
+                                    type="button"
+                                    aria-label={`Select country code ${code}`}
+                                    onClick={() => {
+                                      setCountryCode(code);
+
+                                      setCountryOpen(false);
+
+                                      updateValue("number", "");
+                                    }}
+                                    className="flex items-center gap-2 rounded-lg px-2 py-2 text-left text-xs text-slate-700 hover:bg-blue-50"
+                                  >
+                                    <img
+                                      src={flag}
+                                      alt="Country flag"
+                                      className="h-auto w-5 rounded-sm"
+                                    />
+
+                                    <span>{code}</span>
+                                  </button>
+                                ),
+                              )}
+                            </div>
+                          )}
+                        </div>
+
+                        {/* PHONE INPUT */}
+
+                        <div className="relative min-w-0 flex-1">
+                          <span className="pointer-events-none absolute left-4 top-1/2 z-10 flex -translate-y-1/2 items-center text-slate-400">
+                            <PhoneIcon />
+                          </span>
+
+                          <input
+                            required
+                            name="number"
+                            type="tel"
+                            inputMode="numeric"
+                            pattern="[0-9]*"
+                            maxLength={phonePatterns[countryCode]?.maxLength}
+                            value={values.number}
+                            onChange={(event) =>
+                              updateValue(
+                                "number",
+                                event.target.value
+                                  .replace(/\D/g, "")
+                                  .slice(
+                                    0,
+                                    phonePatterns[countryCode]?.maxLength,
+                                  ),
+                              )
+                            }
+                            placeholder={
+                              phonePatterns[countryCode]?.placeholder
+                            }
+                            aria-label="WhatsApp number"
+                            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-12 pr-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
+                          />
+                        </div>
                       </div>
-                    )}
-                    <select
-                      name="countryCode"
-                      aria-label="Country code"
-                      value={countryCode}
-                      onChange={(event) => setCountryCode(event.target.value)}
-                      className="hidden"
-                    >
-                      <option value="+44">🇬🇧 +44</option>
-                      <option value="+1">🇺🇸 +1</option>
-                      <option value="+971">🇦🇪 +971</option>
-                      <option value="+64">🇳🇿 +64</option>
-                      <option value="+61">🇦🇺 +61</option>
-                      <option value="+974">🇶🇦 +974</option>
-                    </select>
-                  </span>
-                  <input
-                    required
-                    name="number"
-                    type="tel"
-                    inputMode="numeric"
-                    pattern="[0-9]*"
-                    onInput={(event) => {
-                      event.currentTarget.value =
-                        event.currentTarget.value.replace(/\D/g, "");
-                    }}
-                    placeholder="Phone number"
-                    aria-label="Phone number"
-                    className="min-w-0 flex-1 rounded-xl border border-slate-200 px-4 py-3 text-[10px] text-slate-800 outline-none focus:border-blue-500"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="theme-btn theme-btn-big mt-2 inline-flex w-full items-center justify-center disabled:cursor-not-allowed disabled:opacity-70"
-                >
-                  {loading ? (
-                    <>
-                      <span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                      Sending...
+
+                      {/* COUNTRY */}
+
+                      <div className="relative">
+                        <span className="pointer-events-none absolute left-4 top-1/2 z-10 flex -translate-y-1/2 items-center text-slate-400">
+                          <GlobeIcon />
+                        </span>
+
+                        <select
+                          required
+                          name="country"
+                          value={values.country}
+                          onChange={(event) =>
+                            updateValue("country", event.target.value)
+                          }
+                          aria-label="Country"
+                          className="w-full appearance-none rounded-xl border border-slate-200 bg-white py-2.5 pl-12 pr-4 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
+                        >
+                          <option value="">Select your country</option>
+
+                          {countries.map((country) => (
+                            <option key={country} value={country}>
+                              {country}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
                     </>
-                  ) : (
-                    "Reserve your free lesson"
                   )}
-                </button>
-              </form>
+
+                  {/* =====================================
+                      STEP 3
+                  ===================================== */}
+
+                  {step === 3 && (
+                    <>
+                      {/* SUBJECT */}
+
+                      <div className="relative">
+                        <span className="pointer-events-none absolute left-4 top-1/2 z-10 flex -translate-y-1/2 items-center text-slate-400">
+                          <BookOpenIcon />
+                        </span>
+
+                        <select
+                          required
+                          name="subject"
+                          value={values.subject}
+                          onChange={(event) =>
+                            updateValue("subject", event.target.value)
+                          }
+                          aria-label="Subject"
+                          className="w-full appearance-none rounded-xl border border-slate-200 bg-white py-3 pl-12 pr-4 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
+                        >
+                          <option value="">Select subject</option>
+
+                          {subjects.map((subject) => (
+                            <option key={subject} value={subject}>
+                              {subject}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      {/* GRADE */}
+
+                      <div className="relative">
+                        <span className="pointer-events-none absolute left-4 top-1/2 z-10 flex -translate-y-1/2 items-center text-slate-400">
+                          <GraduationCapIcon />
+                        </span>
+
+                        <select
+                          required
+                          name="grade"
+                          value={values.grade}
+                          onChange={(event) =>
+                            updateValue("grade", event.target.value)
+                          }
+                          aria-label="Grade"
+                          className="w-full appearance-none rounded-xl border border-slate-200 bg-white py-3 pl-12 pr-4 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
+                        >
+                          <option value="">Select grade</option>
+
+                          {grades.map((grade) => (
+                            <option key={grade} value={grade}>
+                              {grade}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </>
+                  )}
+
+                  {/* =====================================
+                      BUTTONS
+                  ===================================== */}
+
+                  <div className="flex gap-2 pt-1">
+                    {/* BACK */}
+
+                    {step > 1 && (
+                      <button
+                        type="button"
+                        onClick={handleBack}
+                        disabled={loading}
+                        className="w-1/3 rounded-xl border border-slate-200 bg-white py-3 text-sm font-bold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+                      >
+                        Back
+                      </button>
+                    )}
+
+                    {/* CONTINUE */}
+
+                    {step < TOTAL_STEPS ? (
+                      <button
+                        type="button"
+                        onClick={handleNext}
+                        className="theme-btn theme-btn-big inline-flex flex-1 items-center justify-center"
+                      >
+                        Continue
+                      </button>
+                    ) : (
+                      <button
+                        type="submit"
+                        disabled={loading}
+                        className="theme-btn theme-btn-big inline-flex flex-1 items-center justify-center disabled:cursor-not-allowed disabled:opacity-70"
+                      >
+                        {loading ? (
+                          <>
+                            <span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                            Sending...
+                          </>
+                        ) : (
+                          "Reserve your free lesson"
+                        )}
+                      </button>
+                    )}
+                  </div>
+                </form>
+              </>
             )}
-            {/* The form above is the only popup action. */}
-            {/* <Link
-              href="/sign-up"
-              onClick={() => setOpen(false)}
-              className="mt-5 inline-flex items-center justify-center rounded-full bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/25 transition hover:-translate-y-0.5 hover:bg-blue-700"
-            >
-              Reserve your free lesson <span className="ml-2">↗</span>
-            </Link> */}
-            <p className="mt-1 text-xs text-slate-400">
+
+            {/* FOOTER TEXT */}
+
+            <p className="mt-3 text-xs text-slate-400">
               No commitment · Limited places available
             </p>
+          </div>
+
+          {/* =========================================
+              IMAGE SIDE
+          ========================================= */}
+
+          <div className="relative order-2 hidden min-h-0 overflow-hidden bg-blue-50 md:block md:min-h-[520px]">
+            <Image
+              src="/assets/img/quran-learning-new.png"
+              alt="Quran learning"
+              fill
+              sizes="(max-width: 768px) 100vw, 40vw"
+              className="object-cover object-[77%_30%]"
+              priority
+            />
           </div>
         </div>
       </div>
