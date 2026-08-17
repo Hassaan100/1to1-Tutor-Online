@@ -25,13 +25,10 @@ const countryFlags: Record<string, string> = {
 const countries = [
   "United Kingdom",
   "United States",
-  "Canada",
   "Australia",
   "New Zealand",
   "United Arab Emirates",
   "Qatar",
-  "Pakistan",
-  "Other",
 ];
 
 const subjects = ["Quran", "Qaida", "Tajweed", "Islamic Studies", "Arabic"];
@@ -266,13 +263,26 @@ export default function FreeQuranPopup() {
       hasSubmitted = false;
     }
 
-    if (hasSubmitted) return;
+    if (hasSubmitted) {
+      setSubmitted(true);
+      return;
+    }
 
     const timer = window.setTimeout(() => {
       setOpen(true);
     }, 900);
 
     return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const handleOpenRequest = () => setOpen(true);
+
+    window.addEventListener("open-quran-popup", handleOpenRequest);
+
+    return () => {
+      window.removeEventListener("open-quran-popup", handleOpenRequest);
+    };
   }, []);
 
   /* =========================================
@@ -462,7 +472,7 @@ export default function FreeQuranPopup() {
           <div className="relative z-10 order-1 flex min-h-0 flex-col justify-center px-5 py-5 text-center sm:px-9 sm:py-6">
             {/* LABEL */}
 
-            <p className="mb-1.5 text-[10px]! font-bold uppercase tracking-[0.25em] text-blue-700 bg-blue-50 w-fit m-auto px-3 rounded-full ">
+            <p className="mb-2 text-[10px]! font-bold uppercase tracking-[0.25em] text-blue-700 bg-blue-50 w-fit m-auto px-3 rounded-full ">
               A special opportunity
             </p>
 

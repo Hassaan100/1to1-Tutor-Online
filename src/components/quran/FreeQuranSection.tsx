@@ -1,14 +1,12 @@
+"use client";
 import Image from "next/image";
-import Link from "next/link";
 
 const FreeQuranSection = () => {
   return (
     <section className="relative overflow-hidden bg-[#f5f9ff] py-20 lg:py-28">
       <div className="relative mx-auto grid w-full max-w-[1320px] items-center gap-10 px-3 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
         <div className="order-2 lg:order-1">
-          <p className="section-subtitle">
-            Free Quran learning
-          </p>
+          <p className="section-subtitle">Free Quran learning</p>
           <h2 className="section-title mt-5 max-w-xl text-[30px] font-bold leading-[1.1] text-slate-900 sm:text-5xl">
             Help your child grow with the{" "}
             <span className="relative inline-block text-[#1268EB]">
@@ -40,12 +38,13 @@ const FreeQuranSection = () => {
               </div>
             ))}
           </div>
-          <Link
-            href="/contact"
-            className="theme-btn theme-btn-big mt-9 inline-flex w-fit items-center"
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("open-quran-popup"))}
+            className="theme-btn theme-btn-big mt-9 inline-flex w-fit items-center mt-4"
           >
             Book a free lesson <span className="ml-3">↗</span>
-          </Link>
+          </button>
         </div>
         <div className="relative order-1 min-h-[360px] overflow-hidden rounded-3xl lg:order-2 lg:min-h-[500px]">
           <Image
