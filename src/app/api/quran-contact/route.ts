@@ -16,9 +16,9 @@ export async function POST(request: Request) {
       grade,
     } = body;
 
-    // -----------------------------------------
+    // =========================================
     // VALIDATION
-    // -----------------------------------------
+    // =========================================
 
     if (!name || !email || !countryCode || !number) {
       return Response.json(
@@ -32,10 +32,9 @@ export async function POST(request: Request) {
 
     const fullPhone = `${countryCode}${number}`;
 
-    // -----------------------------------------
-    // SIMPLE HTML ESCAPE
-    // Prevent user input from breaking email HTML
-    // -----------------------------------------
+    // =========================================
+    // ESCAPE HTML
+    // =========================================
 
     const escapeHtml = (value: unknown) => {
       return String(value ?? "")
@@ -46,30 +45,48 @@ export async function POST(request: Request) {
         .replace(/'/g, "&#039;");
     };
 
+    // =========================================
+    // SAFE VALUES
+    // =========================================
+
     const safeName = escapeHtml(name);
     const safeEmail = escapeHtml(email);
     const safeCountryCode = escapeHtml(countryCode);
     const safeNumber = escapeHtml(number);
-    const safeCountry = escapeHtml(country || "Not provided");
-    const safeSubject = escapeHtml(subject || "Not provided");
-    const safeGrade = escapeHtml(grade || "Not provided");
+    const safeCountry = escapeHtml(
+      country || "Not provided"
+    );
+    const safeSubject = escapeHtml(
+      subject || "Not provided"
+    );
+    const safeGrade = escapeHtml(
+      grade || "Not provided"
+    );
     const safeFullPhone = escapeHtml(fullPhone);
 
-    // -----------------------------------------
+    // =========================================
     // SEND EMAIL
-    // -----------------------------------------
+    // =========================================
 
     const { data, error } = await resend.emails.send({
       from: "1to1 OnlineTutor <onboarding@resend.dev>",
+
       to: ["hassaanmehboob789@gmail.com"],
+
       subject: `New Free Quran Lesson Request — ${name}`,
 
       html: `
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
   <title>New Free Quran Lesson Request</title>
 </head>
 
@@ -83,18 +100,29 @@ export async function POST(request: Request) {
   "
 >
 
-  <!-- OUTER WRAPPER -->
+  <!-- =========================================
+       OUTER WRAPPER
+  ========================================== -->
+
   <table
     width="100%"
     cellpadding="0"
     cellspacing="0"
     border="0"
-    style="background:#f4f7fb;padding:40px 15px;"
+    style="
+      background:#f4f7fb;
+      padding:40px 15px;
+    "
   >
+
     <tr>
+
       <td align="center">
 
-        <!-- EMAIL CONTAINER -->
+        <!-- =====================================
+             EMAIL CONTAINER
+        ====================================== -->
+
         <table
           width="100%"
           cellpadding="0"
@@ -114,6 +142,7 @@ export async function POST(request: Request) {
           ====================================== -->
 
           <tr>
+
             <td
               style="
                 background:#1769e8;
@@ -152,11 +181,12 @@ export async function POST(request: Request) {
                   line-height:22px;
                 "
               >
-                A new student has requested a free
+                A new parent has requested a free
                 one-to-one Quran lesson.
               </div>
 
             </td>
+
           </tr>
 
 
@@ -165,6 +195,7 @@ export async function POST(request: Request) {
           ====================================== -->
 
           <tr>
+
             <td
               style="
                 padding:28px 34px 10px 34px;
@@ -198,14 +229,16 @@ export async function POST(request: Request) {
               </div>
 
             </td>
+
           </tr>
 
 
           <!-- =====================================
-               STUDENT / REQUEST INFORMATION
+               STUDENT INFORMATION
           ====================================== -->
 
           <tr>
+
             <td
               style="
                 padding:20px 34px 10px 34px;
@@ -220,11 +253,9 @@ export async function POST(request: Request) {
                   margin-bottom:18px;
                 "
               >
-                Student & Request Information
+                Student &amp; Request Information
               </div>
 
-
-              <!-- Parent / Guardian -->
 
               <table
                 width="100%"
@@ -232,6 +263,9 @@ export async function POST(request: Request) {
                 cellspacing="0"
                 border="0"
               >
+
+                <!-- Parent / Guardian -->
+
                 <tr>
 
                   <td
@@ -242,7 +276,7 @@ export async function POST(request: Request) {
                       font-size:13px;
                     "
                   >
-                    Student Name
+                    Parent / Guardian
                   </td>
 
                   <td
@@ -279,6 +313,7 @@ export async function POST(request: Request) {
                       font-size:14px;
                     "
                   >
+
                     <a
                       href="mailto:${safeEmail}"
                       style="
@@ -289,6 +324,7 @@ export async function POST(request: Request) {
                     >
                       ${safeEmail}
                     </a>
+
                   </td>
 
                 </tr>
@@ -376,51 +412,25 @@ export async function POST(request: Request) {
                   </td>
 
                 </tr>
-               <!-- Full Phone -->
-
-                <tr>
-
-                  <td
-                    style="
-                      padding:8px 0;
-                      color:#667085;
-                      font-size:13px;
-                    "
-                  >
-                    Phone Number
-                  </td>
-
-                  <td
-                    style="
-                      padding:8px 0;
-                      color:#172033;
-                      font-size:14px;
-                      font-weight:700;
-                    "
-                  >
-                    <a
-                      href="tel:${safeFullPhone}"
-                      style="
-                        color:#1769e8;
-                        text-decoration:none;
-                      "
-                    >
-                      ${safeFullPhone}
-                    </a>
-                  </td>
-
-                </tr>
 
               </table>
 
             </td>
+
           </tr>
 
 
-          <!-- DIVIDER -->
+          <!-- =====================================
+               DIVIDER
+          ====================================== -->
 
           <tr>
-            <td style="padding:10px 34px;">
+
+            <td
+              style="
+                padding:10px 34px;
+              "
+            >
 
               <div
                 style="
@@ -431,14 +441,139 @@ export async function POST(request: Request) {
               ></div>
 
             </td>
+
           </tr>
 
 
-        
+          <!-- =====================================
+               CONTACT INFORMATION
+          ====================================== -->
+
+          <tr>
+
+            <td
+              style="
+                padding:10px 34px 20px 34px;
+              "
+            >
+
+              <div
+                style="
+                  font-size:17px;
+                  font-weight:700;
+                  color:#172033;
+                  margin-bottom:18px;
+                "
+              >
+                Contact Information
+              </div>
+
+
+              <table
+                width="100%"
+                cellpadding="0"
+                cellspacing="0"
+                border="0"
+              >
+
+                <!-- Country Code -->
+
+                <tr>
+
+                  <td
+                    width="42%"
+                    style="
+                      padding:8px 0;
+                      color:#667085;
+                      font-size:13px;
+                    "
+                  >
+                    Country Code
+                  </td>
+
+                  <td
+                    style="
+                      padding:8px 0;
+                      color:#172033;
+                      font-size:14px;
+                      font-weight:600;
+                    "
+                  >
+                    ${safeCountryCode}
+                  </td>
+
+                </tr>
+
+
+                <!-- WhatsApp Number -->
+
+                <tr>
+
+                  <td
+                    style="
+                      padding:8px 0;
+                      color:#667085;
+                      font-size:13px;
+                    "
+                  >
+                    WhatsApp Number
+                  </td>
+
+                  <td
+                    style="
+                      padding:8px 0;
+                      color:#172033;
+                      font-size:14px;
+                      font-weight:600;
+                    "
+                  >
+                    ${safeNumber}
+                  </td>
+
+                </tr>
+
+
+                <!-- Full Phone -->
+
+                <tr>
+
+                  <td
+                    style="
+                      padding:8px 0;
+                      color:#667085;
+                      font-size:13px;
+                    "
+                  >
+                    Full Phone
+                  </td>
+
+                  <td
+                    style="
+                      padding:8px 0;
+                      color:#172033;
+                      font-size:14px;
+                      font-weight:700;
+                    "
+                  >
+
+                    <a
+                      href="tel:${safeFullPhone}"
+                      style="
+                        color:#1769e8;
+                        text-decoration:none;
+                      "
+                    >
+                      ${safeFullPhone}
+                    </a>
+
+                  </td>
+
+                </tr>
 
               </table>
 
             </td>
+
           </tr>
 
 
@@ -447,6 +582,7 @@ export async function POST(request: Request) {
           ====================================== -->
 
           <tr>
+
             <td
               style="
                 padding:5px 34px 28px 34px;
@@ -501,6 +637,7 @@ export async function POST(request: Request) {
               </table>
 
             </td>
+
           </tr>
 
 
@@ -509,6 +646,7 @@ export async function POST(request: Request) {
           ====================================== -->
 
           <tr>
+
             <td
               style="
                 background:#f8fafc;
@@ -545,6 +683,7 @@ export async function POST(request: Request) {
                   font-size:12px;
                 "
               >
+
                 <a
                   href="https://www.1to1tutoronline.com/"
                   style="
@@ -555,25 +694,30 @@ export async function POST(request: Request) {
                 >
                   Visit Website
                 </a>
+
               </div>
 
             </td>
+
           </tr>
 
         </table>
 
       </td>
+
     </tr>
+
   </table>
 
 </body>
+
 </html>
       `,
     });
 
-    // -----------------------------------------
+    // =========================================
     // RESEND ERROR
-    // -----------------------------------------
+    // =========================================
 
     if (error) {
       console.error("Resend Error:", error);
@@ -587,6 +731,10 @@ export async function POST(request: Request) {
         { status: 500 }
       );
     }
+
+    // =========================================
+    // SUCCESS
+    // =========================================
 
     console.log("Email sent:", data);
 
