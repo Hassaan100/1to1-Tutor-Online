@@ -51,8 +51,8 @@ export async function POST(request: Request) {
 
     const safeName = escapeHtml(name);
     const safeEmail = escapeHtml(email);
-    const safeCountryCode = escapeHtml(countryCode);
-    const safeNumber = escapeHtml(number);
+    // const safeCountryCode = escapeHtml(countryCode);
+    // const safeNumber = escapeHtml(number);
     const safeCountry = escapeHtml(
       country || "Not provided"
     );
