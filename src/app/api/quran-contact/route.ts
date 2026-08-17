@@ -181,7 +181,7 @@ export async function POST(request: Request) {
                   line-height:22px;
                 "
               >
-                A new parent has requested a free
+                A new student has requested a free
                 one-to-one Quran lesson.
               </div>
 
