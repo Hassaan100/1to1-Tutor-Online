@@ -69,7 +69,7 @@ export async function POST(request: Request) {
     // =========================================
 
     const { data, error } = await resend.emails.send({
-      from: "1to1 OnlineTutor <info@1to1tutoronline.com>",
+      from: "1to1 TutorOnline <info@1to1tutoronline.com>",
 
       to: ["info@1to1tutoronline.com"],
 
@@ -159,7 +159,7 @@ export async function POST(request: Request) {
                   margin-bottom:14px;
                 "
               >
-                1to1 OnlineTutor
+                1to1 TutorOnline
               </div>
 
               <div
@@ -457,47 +457,9 @@ export async function POST(request: Request) {
 
 
         
-          <!-- =====================================
-               CONTACT INFORMATION
-          ====================================== -->
+      
 
-          <tr>
-
-            <td
-              style="
-                padding:10px 34px 20px 34px;
-              "
-            >
-
-              <div
-                style="
-                  font-size:17px;
-                  font-weight:700;
-                  color:#172033;
-                  margin-bottom:18px;
-                "
-              >
-                Contact Information
-              </div>
-
-
-              <table
-                width="100%"
-                cellpadding="0"
-                cellspacing="0"
-                border="0"
-              >
-
-                
-
-
-               
-
-              </table>
-
-            </td>
-
-          </tr>
+         
 
 
           <!-- =====================================
@@ -587,7 +549,7 @@ export async function POST(request: Request) {
                   margin-bottom:6px;
                 "
               >
-                1to1 OnlineTutor
+                1to1 TutorOnline
               </div>
 
               <div

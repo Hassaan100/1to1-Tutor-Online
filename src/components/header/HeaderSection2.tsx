@@ -56,7 +56,7 @@ const HeaderSection2 = ({ variant }: Props) => {
                     <Link href="/">
                       <h4>
                         <span style={{ color: "#1268eb" }}>1to1 </span>
-                        OnlineTutor
+                        TutorOnline
                       </h4>
                     </Link>
                   </div>

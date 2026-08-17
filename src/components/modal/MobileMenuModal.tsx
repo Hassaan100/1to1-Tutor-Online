@@ -24,7 +24,7 @@ const MobileMenuModal = () => {
               <Link href="/" role="button" onClick={toggleMobileMenu}>
                 <h4 style={{ color: "white" }}>
                   <span style={{ color: "#1268eb" }}>1to1 </span>
-                  OnlineTutor
+                  TutorOnline
                 </h4>
               </Link>
             </div>

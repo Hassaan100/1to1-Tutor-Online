@@ -30,7 +30,7 @@ const AboutSection = () => {
                   Helping every learner move forward with confidence
                 </h2>
                 <p className="section-text">
-                  1to1OnlineTutor connects students with experienced online
+                  1to1TutorOnline connects students with experienced online
                   tutors for focused, live lessons built around the way they
                   learn best. We combine expert teaching, thoughtful guidance,
                   and flexible scheduling to make high-quality education more

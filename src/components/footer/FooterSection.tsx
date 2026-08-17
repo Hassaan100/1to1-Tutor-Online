@@ -26,7 +26,7 @@ const FooterSection = ({ style }: Props) => {
                   <Link href="/">
                     <h4 style={{ color: "white" }}>
                       <span style={{ color: "#1268eb" }}>1to1 </span>
-                      OnlineTutor
+                      TutorOnline
                     </h4>
                   </Link>
                 </div>
@@ -159,7 +159,7 @@ const FooterSection = ({ style }: Props) => {
               <div className="copyright-text">
                 <p>
                   Copyright © {new Date().getFullYear()} All Rights Reserved by
-                  1to1 OnlineTutor
+                  1to1 TutorOnline
                 </p>
               </div>
             </div>

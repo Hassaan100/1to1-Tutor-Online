@@ -7,9 +7,9 @@ export default function TopBar() {
             <a href="tel:+1234567890">
               <i className="fa-solid fa-phone" /> +1 (234) 567-890
             </a>
-            <a href="mailto:info@1to1onlinetutor.com">
+            <a href="mailto:info@1to1TutorOnline.com">
               <i className="fa-solid fa-envelope" />
-              info@1to1onlinetutor.com
+              info@1to1TutorOnline.com
             </a>
           </div>
           <div className="site-topbar-message">Learn today. Grow tomorrow.</div>

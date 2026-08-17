@@ -13,8 +13,8 @@ const AboutSection2 = () => {
         className="h2_about-top-shape"
       />
       <div className="container">
-      <div className="flex flex-wrap items-center">
-        <div className="w-full lg:w-1/2">
+        <div className="flex flex-wrap items-center">
+          <div className="w-full lg:w-1/2">
             <div className="h2_about-img mb-50">
               <div className="h2_about-inner-img">
                 <Image
@@ -88,7 +88,7 @@ const AboutSection2 = () => {
                 Learn, Grow & Succeed{" "}
               </h2>
               <p className="section-text">
-                At <b> 1to1OnlineTutor </b>, our dedicated tutors inspire
+                At <b> 1to1TutorOnline </b>, our dedicated tutors inspire
                 confidence, strengthen subject knowledge, and help students
                 achieve their academic goals. Every live online lesson is
                 tailored to individual learning needs, ensuring engaging,

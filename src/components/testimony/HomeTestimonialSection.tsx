@@ -7,7 +7,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 const stories = [
   {
     quote:
-      "My daughter struggled with Mathematics for months, but after joining 1to1OnlineTutor, her confidence and grades improved significantly. The tutor was patient, supportive, and always kept us updated on her progress.",
+      "My daughter struggled with Mathematics for months, but after joining 1to1TutorOnline, her confidence and grades improved significantly. The tutor was patient, supportive, and always kept us updated on her progress.",
     name: "Sarah Thompson",
     role: "Parent of a Grade 8 Student | United Kingdom",
   },
@@ -20,7 +20,7 @@ const stories = [
   },
   {
     quote:
-      "Finding a qualified online tutor was easy with 1to1OnlineTutor. The flexible class schedule fit perfectly with our family's routine, and the regular progress reports gave us complete peace of mind.",
+      "Finding a qualified online tutor was easy with 1to1TutorOnline. The flexible class schedule fit perfectly with our family's routine, and the regular progress reports gave us complete peace of mind.",
     name: "Emily Johnson",
     role: "Parent of a High School Student | Canada",
   },
