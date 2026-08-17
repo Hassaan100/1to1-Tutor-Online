@@ -105,7 +105,7 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
           </p>
         </motion.div>
 
-        <div className="relative mt-12 grid gap-4 sm:grid-cols-2">
+        <div className="relative mt-12 grid gap-4 grid-cols-1 md:grid-cols-2">
           {countries.map((country, index) => (
             <motion.article
               key={country.slug}
@@ -114,11 +114,12 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, delay: index * 0.06 }}
               whileHover={{ y: -2, scale: 1.005 }}
-              className="group relative flex flex-col items-stretch gap-4 rounded-2xl border border-slate-200 bg-[#f8faff] p-4 transition-all duration-300 hover:border-[var(--clr-theme-primary)] hover:bg-white hover:shadow-md sm:flex-row sm:items-center sm:gap-6 sm:p-5"
+              className="group relative grid grid-cols-1 items-stretch gap-4 rounded-2xl border border-slate-200 bg-[#f8faff] p-4 transition-all duration-300 hover:border-[var(--clr-theme-primary)] hover:bg-white hover:shadow-md lg:grid-cols-[auto_1fr_auto] lg:items-center lg:gap-4 lg:p-5"
             >
-              <div className="flex min-w-0 items-center! justify-center gap-4 sm:gap-5">
+              {/* Icon + number */}
+              <div className="flex items-center justify-center gap-4">
                 <span
-                  className="flex h-20 w-24 shrink-0 items-center! justify-center overflow-hidden rounded-xl border border-slate-100 bg-white p-2 shadow-sm"
+                  className="flex h-16 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-white p-2 shadow-sm sm:h-20 sm:w-24"
                   role="img"
                   aria-label={`${country.name} flag`}
                 >
@@ -132,12 +133,16 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
                   0{index + 1}
                 </span>
               </div>
-              <h2 className="flex min-w-0 items-center self-center truncate text-lg! font-bold text-slate-900! transition-colors group-hover:text-[var(--clr-theme-primary)]! sm:flex-1 sm:text-xl!">
+
+              {/* Title */}
+              <h2 className="min-w-0 text-center text-lg! font-bold leading-snug text-slate-900! transition-colors group-hover:text-[var(--clr-theme-primary)]! lg:text-left lg:text-xl!">
                 {country.name}
               </h2>
+
+              {/* CTA */}
               <Link
                 href={`/curriculum/${countryRoutes[country.slug]}`}
-                className="theme-btn inline-flex w-fit shrink-0 self-center items-center rounded-full bg-[#edf4ff]! px-5 py-2.5 text-sm font-bold text-slate-900! transition-colors group-hover:bg-[var(--clr-theme-primary)]! group-hover:text-white! hover:bg-[var(--clr-theme-primary)]! hover:text-white! sm:ml-auto"
+                className="theme-btn inline-flex w-fit shrink-0 items-center justify-self-center rounded-full bg-[#edf4ff]! px-5 py-2.5 text-sm font-bold text-slate-900! transition-colors group-hover:bg-[var(--clr-theme-primary)]! group-hover:text-white! hover:bg-[var(--clr-theme-primary)]! hover:text-white! lg:justify-self-end"
               >
                 Explore{" "}
                 <span className="ml-2 transition-transform group-hover:translate-x-1">
