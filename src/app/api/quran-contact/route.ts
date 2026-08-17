@@ -71,7 +71,7 @@ export async function POST(request: Request) {
     const { data, error } = await resend.emails.send({
       from: "1to1 OnlineTutor <onboarding@resend.dev>",
 
-      to: ["hassaanmehboob789@gmail.com"],
+      to: ["info@1to1tutoronline.com"],
 
       subject: `New Free Quran Lesson Request — ${name}`,
 
