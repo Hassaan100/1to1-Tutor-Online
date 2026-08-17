@@ -276,7 +276,7 @@ export async function POST(request: Request) {
                       font-size:13px;
                     "
                   >
-                    Parent / Guardian
+                    Name
                   </td>
 
                   <td
