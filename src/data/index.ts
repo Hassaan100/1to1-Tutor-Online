@@ -1180,6 +1180,11 @@ const menuData = [
     label: "Curriculum",
   },
   {
+    key: "Become A Tutor",
+    link: "/become-a-tutor",
+    label: "Become A Tutor",
+  },
+  {
     key: "contact",
     link: "/contact",
     label: "Contact",
