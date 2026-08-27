@@ -8,7 +8,7 @@ type FormValues = {
   name: string;
   email: string;
   number: string;
-  country: string;
+  timing: string;
   subject: string;
   grade: string;
 };
@@ -22,14 +22,7 @@ const countryFlags: Record<string, string> = {
   "+974": "https://flagcdn.com/w80/qa.png",
 };
 
-const countries = [
-  "United Kingdom",
-  "United States",
-  "Australia",
-  "New Zealand",
-  "United Arab Emirates",
-  "Qatar",
-];
+const timings = ["Morning", "Evening", "Night"];
 
 const subjects = ["Quran", "Qaida", "Tajweed", "Islamic Studies", "Arabic"];
 
@@ -148,7 +141,7 @@ function PhoneIcon() {
   );
 }
 
-function GlobeIcon() {
+function ClockIcon() {
   return (
     <svg
       width="17"
@@ -161,9 +154,11 @@ function GlobeIcon() {
       <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.6" />
 
       <path
-        d="M3.5 12H20.5M12 3.5C14.2 6 15.2 9 15.2 12C15.2 15 14.2 18 12 20.5C9.8 18 8.8 15 8.8 12C8.8 9 9.8 6 12 3.5Z"
+        d="M12 7.5V12L15 14"
         stroke="currentColor"
         strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -243,7 +238,7 @@ export default function FreeQuranPopup() {
     name: "",
     email: "",
     number: "",
-    country: "",
+    timing: "",
     subject: "",
     grade: "",
   });
@@ -323,8 +318,8 @@ export default function FreeQuranPopup() {
         return false;
       }
 
-      if (!values.country) {
-        setError("Please select your country.");
+      if (!values.timing) {
+        setError("Please select your preferred contact time.");
         return false;
       }
     }
@@ -385,12 +380,13 @@ export default function FreeQuranPopup() {
         headers: {
           "Content-Type": "application/json",
         },
+
         body: JSON.stringify({
           name: values.name.trim(),
           email: values.email.trim(),
           countryCode,
           number: values.number.trim(),
-          country: values.country,
+          timing: values.timing,
           subject: values.subject,
           grade: values.grade,
         }),
@@ -524,20 +520,19 @@ export default function FreeQuranPopup() {
             <p
               className="
                 mx-auto
-    mb-2
-    w-fit
-    
-    rounded-full
-    bg-blue-50
-    px-3
-    py-0.5
-    text-[9px]!
-    font-extrabold!
-    uppercase
-    tracking-[0.2em]
-    text-blue-700
-    sm:text-[10px]!
-    sm:tracking-[0.25em]
+                mb-2
+                w-fit
+                rounded-full
+                bg-blue-50
+                px-3
+                py-0.5
+                text-[9px]!
+                font-extrabold!
+                uppercase
+                tracking-[0.2em]
+                text-blue-700
+                sm:text-[10px]!
+                sm:tracking-[0.25em]
               "
             >
               A special opportunity
@@ -783,7 +778,7 @@ export default function FreeQuranPopup() {
                             </span>
                           </button>
 
-                          {/* COUNTRY DROPDOWN */}
+                          {/* COUNTRY CODE DROPDOWN */}
 
                           {countryOpen && (
                             <div className="absolute bottom-full left-0 z-50 mb-1 flex w-[118px] flex-col rounded-xl border border-slate-200 bg-white p-1 shadow-xl">
@@ -800,7 +795,18 @@ export default function FreeQuranPopup() {
 
                                       updateValue("number", "");
                                     }}
-                                    className="flex items-center gap-2 rounded-lg px-2 py-2 text-left text-xs text-slate-700 hover:bg-blue-50"
+                                    className="
+                                      flex
+                                      items-center
+                                      gap-2
+                                      rounded-lg
+                                      px-2
+                                      py-2
+                                      text-left
+                                      text-xs
+                                      text-slate-700
+                                      hover:bg-blue-50
+                                    "
                                   >
                                     <img
                                       src={flag}
@@ -869,21 +875,21 @@ export default function FreeQuranPopup() {
                         </div>
                       </div>
 
-                      {/* COUNTRY */}
+                      {/* PREFERRED CONTACT TIME */}
 
                       <div className="relative">
                         <span className="pointer-events-none absolute left-3.5 top-1/2 z-10 flex -translate-y-1/2 items-center text-slate-400 sm:left-4">
-                          <GlobeIcon />
+                          <ClockIcon />
                         </span>
 
                         <select
                           required
-                          name="country"
-                          value={values.country}
+                          name="timing"
+                          value={values.timing}
                           onChange={(event) =>
-                            updateValue("country", event.target.value)
+                            updateValue("timing", event.target.value)
                           }
-                          aria-label="Country"
+                          aria-label="Preferred contact time"
                           className="
                             w-full
                             appearance-none
@@ -901,15 +907,18 @@ export default function FreeQuranPopup() {
                             focus:border-blue-500
                             focus:ring-4
                             focus:ring-blue-50
+                            sm:py-3
                             sm:pl-12
                             sm:pr-4
                           "
                         >
-                          <option value="">Select your country</option>
+                          <option value="">
+                            Select preferred contact time
+                          </option>
 
-                          {countries.map((country) => (
-                            <option key={country} value={country}>
-                              {country}
+                          {timings.map((timing) => (
+                            <option key={timing} value={timing}>
+                              {timing}
                             </option>
                           ))}
                         </select>
@@ -1023,10 +1032,6 @@ export default function FreeQuranPopup() {
                       BUTTONS
                   ===================================== */}
 
-                  {/* =====================================
-    BUTTONS
-===================================== */}
-
                   <div className="flex items-stretch gap-2 pt-1">
                     {/* BACK */}
 
@@ -1036,53 +1041,52 @@ export default function FreeQuranPopup() {
                         onClick={handleBack}
                         disabled={loading}
                         className="
-        flex
-        h-14
-        min-h-12
-        
-        w-1/3
-        shrink-0
-        items-center
-        justify-center
-        rounded-lg!
-        border
-        border-slate-200
-        bg-white
-        px-3
-        text-sm
-        font-bold
-        leading-none
-        text-slate-700
-        transition
-        hover:bg-slate-50
-        disabled:cursor-not-allowed
-        disabled:opacity-60
-        sm:h-12
-        sm:min-h-12
-      "
+                          flex
+                          h-14
+                          min-h-12
+                          w-1/3
+                          shrink-0
+                          items-center
+                          justify-center
+                          rounded-lg!
+                          border
+                          border-slate-200
+                          bg-white
+                          px-3
+                          text-sm
+                          font-bold
+                          leading-none
+                          text-slate-700
+                          transition
+                          hover:bg-slate-50
+                          disabled:cursor-not-allowed
+                          disabled:opacity-60
+                          sm:h-12
+                          sm:min-h-12
+                        "
                       >
                         Back
                       </button>
                     )}
 
-                    {/* CONTINUE */}
+                    {/* CONTINUE / SUBMIT */}
 
                     {step < TOTAL_STEPS ? (
                       <button
                         type="button"
                         onClick={handleNext}
                         className="
-        theme-btn
-        theme-btn-big
-        inline-flex
-        h-12
-        min-h-12
-        flex-1
-        items-center
-        justify-center
-        !py-0
-        leading-none
-      "
+                          theme-btn
+                          theme-btn-big
+                          inline-flex
+                          h-12
+                          min-h-12
+                          flex-1
+                          items-center
+                          justify-center
+                          !py-0
+                          leading-none
+                        "
                       >
                         Continue
                       </button>
@@ -1091,19 +1095,19 @@ export default function FreeQuranPopup() {
                         type="submit"
                         disabled={loading}
                         className="
-        theme-btn
-        theme-btn-big
-        inline-flex
-        h-12
-        min-h-12
-        flex-1
-        items-center
-        justify-center
-        !py-0
-        leading-none
-        disabled:cursor-not-allowed
-        disabled:opacity-70
-      "
+                          theme-btn
+                          theme-btn-big
+                          inline-flex
+                          h-12
+                          min-h-12
+                          flex-1
+                          items-center
+                          justify-center
+                          !py-0
+                          leading-none
+                          disabled:cursor-not-allowed
+                          disabled:opacity-70
+                        "
                       >
                         {loading ? (
                           <>

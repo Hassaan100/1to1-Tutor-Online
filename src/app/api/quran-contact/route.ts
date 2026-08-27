@@ -11,7 +11,7 @@ export async function POST(request: Request) {
       email,
       countryCode,
       number,
-      country,
+      timing,
       subject,
       grade,
     } = body;
@@ -20,7 +20,7 @@ export async function POST(request: Request) {
     // VALIDATION
     // =========================================
 
-    if (!name || !email || !countryCode || !number) {
+    if (!name || !email || !countryCode || !number || !timing) {
       return Response.json(
         {
           success: false,
@@ -51,10 +51,8 @@ export async function POST(request: Request) {
 
     const safeName = escapeHtml(name);
     const safeEmail = escapeHtml(email);
-    // const safeCountryCode = escapeHtml(countryCode);
-    // const safeNumber = escapeHtml(number);
-    const safeCountry = escapeHtml(
-      country || "Not provided"
+    const safeTiming = escapeHtml(
+      timing || "Not provided"
     );
     const safeSubject = escapeHtml(
       subject || "Not provided"
@@ -264,7 +262,7 @@ export async function POST(request: Request) {
                 border="0"
               >
 
-                <!-- Parent / Guardian -->
+                <!-- Name -->
 
                 <tr>
 
@@ -330,7 +328,7 @@ export async function POST(request: Request) {
                 </tr>
 
 
-                <!-- Country -->
+                <!-- Preferred Contact Time -->
 
                 <tr>
 
@@ -341,7 +339,7 @@ export async function POST(request: Request) {
                       font-size:13px;
                     "
                   >
-                    Country
+                    Preferred Contact Time
                   </td>
 
                   <td
@@ -352,7 +350,7 @@ export async function POST(request: Request) {
                       font-weight:600;
                     "
                   >
-                    ${safeCountry}
+                    ${safeTiming}
                   </td>
 
                 </tr>
@@ -412,6 +410,8 @@ export async function POST(request: Request) {
                   </td>
 
                 </tr>
+
+
                 <!-- Phone Number -->
 
                 <tr>
@@ -426,7 +426,7 @@ export async function POST(request: Request) {
                     Phone Number
                   </td>
 
-                 <td
+                  <td
                     style="
                       padding:8px 0;
                       color:#172033;
@@ -454,12 +454,6 @@ export async function POST(request: Request) {
             </td>
 
           </tr>
-
-
-        
-      
-
-         
 
 
           <!-- =====================================
