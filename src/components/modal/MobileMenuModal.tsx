@@ -54,6 +54,16 @@ const MobileMenuModal = () => {
             </li>
           ))}
         </ul>
+        <div className="mobile-menu-cta">
+          <Link
+            href="/contact?trial=true"
+            className="theme-btn"
+            role="button"
+            onClick={toggleMobileMenu}
+          >
+            Book a Free Trial
+          </Link>
+        </div>
       </nav>
     </>
   );

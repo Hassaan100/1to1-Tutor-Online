@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { countries, getCountry } from "@/components/curriculum/countries";
+import CurriculumCountryExplorer from "@/components/curriculum/CurriculumCountryExplorer";
+import {
+  countries,
+  curriculumSubjects,
+  getCountry,
+  getCountryCurriculum,
+} from "@/components/curriculum/countries";
 
 export function generateStaticParams() {
   return countries.map(({ code }) => ({ country: code }));
@@ -31,7 +37,9 @@ export default async function CountryCurriculumPage({
 }) {
   const { country: code } = await params;
   const country = getCountry(code);
+  const countryCurriculum = getCountryCurriculum(code);
   if (!country) notFound();
+  if (!countryCurriculum) notFound();
   return (
     <main className="min-h-screen bg-[#f6f9fe] px-3 py-10 sm:px-6 lg:px-8 lg:py-15">
       <div className="mx-auto max-w-[1100px]">
@@ -106,7 +114,7 @@ export default async function CountryCurriculumPage({
             </div>
             <div className="rounded-2xl bg-[var(--clr-theme-primary-3)]/10 p-6">
               <h2 className="text-xl! font-bold text-slate-900!">
-                Popular support areas
+                Available subjects
               </h2>
               <ul className="mt-4 space-y-3 text-slate-700">
                 {country.subjects.map((subject) => (
@@ -121,6 +129,10 @@ export default async function CountryCurriculumPage({
             </div>
           </div>
         </section>
+        <CurriculumCountryExplorer
+          country={countryCurriculum}
+          subjects={curriculumSubjects}
+        />
         <section className="mt-5 rounded-3xl bg-white p-6 shadow-sm sm:mt-6 sm:p-10">
           <div className="text-center">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[var(--clr-theme-primary)]">

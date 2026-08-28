@@ -1,0 +1,255 @@
+{
+  "subjects": [
+    {
+      "slug": "english",
+      "title": "English",
+      "description": "Develop confident reading, writing, grammar, speaking, and comprehension skills through structured practice.",
+      "worksheetTopics": [
+        "Reading comprehension",
+        "Grammar and punctuation",
+        "Vocabulary building",
+        "Creative writing",
+        "Spelling and sentence structure"
+      ],
+      "learningPlanFocus": [
+        "Weekly reading fluency goals",
+        "Vocabulary and spelling routines",
+        "Writing structure checkpoints",
+        "Progress reviews with targeted practice"
+      ]
+    },
+    {
+      "slug": "mathematics",
+      "title": "Mathematics",
+      "description": "Strengthen number sense, problem-solving, reasoning, and exam confidence with clear step-by-step maths support.",
+      "worksheetTopics": [
+        "Number and place value",
+        "Addition, subtraction, multiplication, and division",
+        "Fractions, decimals, and percentages",
+        "Measurement and geometry",
+        "Word problems and reasoning"
+      ],
+      "learningPlanFocus": [
+        "Core skills revision sequence",
+        "Problem-solving strategy practice",
+        "Weekly arithmetic fluency targets",
+        "Assessment and mastery milestones"
+      ]
+    },
+    {
+      "slug": "science",
+      "title": "Science",
+      "description": "Explore biology, chemistry, physics, and scientific enquiry with age-appropriate explanations and practical learning goals.",
+      "worksheetTopics": [
+        "Living things and habitats",
+        "Materials and their properties",
+        "Forces, energy, and motion",
+        "Earth, space, and environment",
+        "Investigations and data handling"
+      ],
+      "learningPlanFocus": [
+        "Concept understanding by unit",
+        "Scientific vocabulary growth",
+        "Investigation and observation tasks",
+        "Revision plans for topic mastery"
+      ]
+    },
+    {
+      "slug": "social-studies",
+      "title": "Social Studies",
+      "description": "Build understanding of history, geography, citizenship, culture, and communities with engaging real-world topics.",
+      "worksheetTopics": [
+        "Communities and citizenship",
+        "World geography",
+        "History and timelines",
+        "Culture and society",
+        "Maps, sources, and interpretation"
+      ],
+      "learningPlanFocus": [
+        "Topic-based enquiry learning",
+        "Geography and history balance",
+        "Source analysis and discussion goals",
+        "Project and presentation milestones"
+      ]
+    },
+    {
+      "slug": "computing",
+      "title": "Computing",
+      "description": "Support digital literacy, coding logic, online safety, and computational thinking from beginner to advanced levels.",
+      "worksheetTopics": [
+        "Digital literacy",
+        "Algorithms and coding logic",
+        "Online safety and responsibility",
+        "Data and information",
+        "Problem-solving with technology"
+      ],
+      "learningPlanFocus": [
+        "Skill pathway from basics to coding",
+        "Project-based computing challenges",
+        "Digital safety checkpoints",
+        "Creative and logical problem-solving goals"
+      ]
+    },
+    {
+      "slug": "economics",
+      "title": "Economics",
+      "description": "Introduce economic thinking, financial literacy, markets, and decision-making with practical examples and guided progression.",
+      "worksheetTopics": [
+        "Needs, wants, and choices",
+        "Money and financial literacy",
+        "Producers, consumers, and markets",
+        "Saving, spending, and budgeting",
+        "Economic systems and global connections"
+      ],
+      "learningPlanFocus": [
+        "Foundational economic concepts",
+        "Case-study and discussion practice",
+        "Financial literacy routines",
+        "Long-term progression by topic strand"
+      ]
+    }
+  ],
+  "countries": [
+    {
+      "code": "gb",
+      "name": "United Kingdom",
+      "flagImage": "https://flagcdn.com/w160/gb.png",
+      "description": "Online tutoring for UK curriculum and exam prep.",
+      "curriculum": "British curriculum, GCSE and A-Level support",
+      "systemLabel": "Year",
+      "levels": [
+        "Year 1",
+        "Year 2",
+        "Year 3",
+        "Year 4",
+        "Year 5",
+        "Year 6",
+        "Year 7",
+        "Year 8",
+        "Year 9",
+        "Year 10",
+        "Year 11",
+        "Year 12",
+        "Year 13"
+      ]
+    },
+    {
+      "code": "us",
+      "name": "United States",
+      "flagImage": "https://flagcdn.com/w160/us.png",
+      "description": "Personalised support for American learners and tests.",
+      "curriculum": "American curriculum, Common Core and college readiness support",
+      "systemLabel": "Grade",
+      "levels": [
+        "Kindergarten",
+        "Grade 1",
+        "Grade 2",
+        "Grade 3",
+        "Grade 4",
+        "Grade 5",
+        "Grade 6",
+        "Grade 7",
+        "Grade 8",
+        "Grade 9",
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ]
+    },
+    {
+      "code": "ae",
+      "name": "United Arab Emirates",
+      "flagImage": "https://flagcdn.com/w160/ae.png",
+      "description": "Flexible tutoring for international school students.",
+      "curriculum": "International school and UAE-based curriculum support",
+      "systemLabel": "Year",
+      "levels": [
+        "FS 1",
+        "FS 2",
+        "Year 1",
+        "Year 2",
+        "Year 3",
+        "Year 4",
+        "Year 5",
+        "Year 6",
+        "Year 7",
+        "Year 8",
+        "Year 9",
+        "Year 10",
+        "Year 11",
+        "Year 12",
+        "Year 13"
+      ]
+    },
+    {
+      "code": "nz",
+      "name": "New Zealand",
+      "flagImage": "https://flagcdn.com/w160/nz.png",
+      "description": "Expert online guidance for every learning stage.",
+      "curriculum": "New Zealand Curriculum and NCEA support",
+      "systemLabel": "Year",
+      "levels": [
+        "Year 1",
+        "Year 2",
+        "Year 3",
+        "Year 4",
+        "Year 5",
+        "Year 6",
+        "Year 7",
+        "Year 8",
+        "Year 9",
+        "Year 10",
+        "Year 11",
+        "Year 12",
+        "Year 13"
+      ]
+    },
+    {
+      "code": "au",
+      "name": "Australia",
+      "flagImage": "https://flagcdn.com/w160/au.png",
+      "description": "One-to-one support for confidence and better results.",
+      "curriculum": "Australian Curriculum and senior secondary support",
+      "systemLabel": "Year",
+      "levels": [
+        "Foundation",
+        "Year 1",
+        "Year 2",
+        "Year 3",
+        "Year 4",
+        "Year 5",
+        "Year 6",
+        "Year 7",
+        "Year 8",
+        "Year 9",
+        "Year 10",
+        "Year 11",
+        "Year 12"
+      ]
+    },
+    {
+      "code": "qa",
+      "name": "Qatar",
+      "flagImage": "https://flagcdn.com/w160/qa.png",
+      "description": "Trusted academic support built around your schedule.",
+      "curriculum": "International curriculum support for Qatar-based learners",
+      "systemLabel": "Grade",
+      "levels": [
+        "KG 1",
+        "KG 2",
+        "Grade 1",
+        "Grade 2",
+        "Grade 3",
+        "Grade 4",
+        "Grade 5",
+        "Grade 6",
+        "Grade 7",
+        "Grade 8",
+        "Grade 9",
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ]
+    }
+  ]
+}
