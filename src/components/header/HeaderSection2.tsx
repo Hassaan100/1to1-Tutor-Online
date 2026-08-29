@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import HeaderMenu from "./HeaderMenu";
-import GoogleTranslate from "./GoogleTranslate";
+// import GoogleTranslate from "./GoogleTranslate";
 import { useCustomContext } from "@/context/context";
 
 interface Props {
@@ -59,14 +59,14 @@ const HeaderSection2 = ({ variant }: Props) => {
                 </div>
               </div>
 
-              <div className="d-none d-xl-flex h2_header-middle">
+              <div className="d-none d-xl-flex h2_header-middle gap-5">
                 <HeaderMenu
                   menuStyle={`h2_main-menu ${variant ? "h4_main-menu" : ""}`}
                 />
               </div>
 
-              <div className="h2_header-right">
-                <GoogleTranslate />
+              <div className="h2_header-right flex gap-3">
+                {/* <GoogleTranslate /> */}
                 <div className="h2_header-btn d-none d-sm-block">
                   <Link
                     href="/contact?trial=true"

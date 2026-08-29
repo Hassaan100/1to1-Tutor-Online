@@ -90,7 +90,7 @@ export default async function CountryCurriculumPage({
             </div>
           </div>
         </section>
-        <section className="mt-5 rounded-3xl bg-white p-6 shadow-sm sm:mt-6 sm:p-10">
+        {/* <section className="mt-5 rounded-3xl bg-white p-6 shadow-sm sm:mt-6 sm:p-10">
           <div className="grid gap-8 lg:grid-cols-[1.2fr_.8fr]">
             <div>
               <p className="text-sm font-bold uppercase tracking-[0.2em] text-[var(--clr-theme-primary)]">
@@ -128,7 +128,7 @@ export default async function CountryCurriculumPage({
               </ul>
             </div>
           </div>
-        </section>
+        </section> */}
         <CurriculumCountryExplorer
           country={countryCurriculum}
           subjects={curriculumSubjects}
