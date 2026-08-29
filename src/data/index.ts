@@ -57,7 +57,7 @@ const homeSevenBannerSlides = [
     thumbIconBg: "/assets/img/banner/7/thumb-1.jpg",
     thumbTitle: "Undergraduate Studies",
     thumbIcon: UniversityIcon,
-    title: "Welcome to <br /> 1to1 Online Tutor",
+    title: "Welcome to <br /> 1to1 Tutor Online",
     desc: "Cosmic is committed to providing learning opportunities tailored to support emerging career opportunities.",
   },
   {
@@ -66,7 +66,7 @@ const homeSevenBannerSlides = [
     thumbIconBg: "/assets/img/banner/7/thumb-2.jpg",
     thumbTitle: "Lifelong Learning",
     thumbIcon: MoleculeIcon,
-    title: "Welcome to <br /> 1to1 Online Tutor",
+    title: "Welcome to <br /> 1to1 Tutor Online",
     desc: "Cosmic is committed to providing learning opportunities tailored to support emerging career opportunities.",
   },
   {
@@ -75,7 +75,7 @@ const homeSevenBannerSlides = [
     thumbIconBg: "/assets/img/banner/7/thumb-3.jpg",
     thumbTitle: "Feldman Lab",
     thumbIcon: StudyIcon2,
-    title: "Welcome to <br /> 1to1 Online Tutor",
+    title: "Welcome to <br /> 1to1 Tutor Online",
     desc: "Cosmic is committed to providing learning opportunities tailored to support emerging career opportunities.",
   },
   {
@@ -84,7 +84,7 @@ const homeSevenBannerSlides = [
     thumbIconBg: "/assets/img/banner/7/thumb-4.jpg",
     thumbTitle: "Graduate Studies",
     thumbIcon: StudyIcon,
-    title: "Welcome to <br /> 1to1 Online Tutor",
+    title: "Welcome to <br /> 1to1 Tutor Online",
     desc: "Cosmic is committed to providing learning opportunities tailored to support emerging career opportunities.",
   },
 ];
@@ -2066,17 +2066,17 @@ const homeTenTestimonials = [
   {
     id: 1,
     testimony:
-      "One aspect that truly stood out for me was the personalised support. 1to1 Online Tutor gave me the confidence to work towards my goals with an expert tutor.",
+      "One aspect that truly stood out for me was the personalised support. 1to1 Tutor Online gave me the confidence to work towards my goals with an expert tutor.",
     name: "William Board",
-    position: "Student, 1to1 Online Tutor",
+    position: "Student, 1to1 Tutor Online",
     thumbImg: "/assets/img/testimonial/10/admin.jpg",
   },
   {
     id: 2,
     testimony:
-      "One aspect that truly stood out for me was the personalised support. 1to1 Online Tutor gave me the confidence to work towards my goals with an expert tutor.",
+      "One aspect that truly stood out for me was the personalised support. 1to1 Tutor Online gave me the confidence to work towards my goals with an expert tutor.",
     name: "William Board",
-    position: "Student, 1to1 Online Tutor",
+    position: "Student, 1to1 Tutor Online",
     thumbImg: "/assets/img/testimonial/10/admin-2.jpg",
   },
 ];

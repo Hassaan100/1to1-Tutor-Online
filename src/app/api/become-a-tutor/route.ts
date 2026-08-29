@@ -4,7 +4,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 const ADMIN_EMAIL = "info@1to1tutoronline.com";
 const FROM_EMAIL =
-  "1to1 Online Tutor <info@1to1tutoronline.com>";
+  "1to1 Tutor Online <info@1to1tutoronline.com>";
 
 interface TutorApplicationBody {
   firstName: string;
@@ -241,7 +241,7 @@ export async function POST(request: Request) {
             margin-bottom:8px;
           "
         >
-          1TO1 Online Tutor
+          1TO1 Tutor Online
         </div>
 
         <h1
@@ -913,7 +913,7 @@ export async function POST(request: Request) {
           "
         >
           This application was submitted through
-          the 1TO1 Online Tutor website.
+          the 1TO1 Tutor Online website.
         </p>
 
       </div>
@@ -994,7 +994,7 @@ export async function POST(request: Request) {
             font-weight:700;
           "
         >
-          1TO1 Online Tutor
+          1TO1 Tutor Online
         </div>
 
         <div
@@ -1035,7 +1035,7 @@ export async function POST(request: Request) {
         >
           Thank you for applying to become a
           tutor at
-          <strong>1TO1 Online Tutor</strong>.
+          <strong>1TO1 Tutor Online</strong>.
           We have successfully received your
           application.
         </p>
@@ -1185,7 +1185,7 @@ export async function POST(request: Request) {
           Best regards,<br />
 
           <strong style="color:#111827;">
-            1TO1 Online Tutor Team
+            1TO1 Tutor Online Team
           </strong>
         </p>
 
@@ -1211,7 +1211,7 @@ export async function POST(request: Request) {
           "
         >
           Thank you for choosing
-          1TO1 Online Tutor.
+          1TO1 Tutor Online.
         </p>
 
       </div>

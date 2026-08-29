@@ -5,7 +5,7 @@ import { FaLongArrowAltRight } from "react-icons/fa";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "Curriculum | 1to1 Online Tutor",
+  title: "Curriculum | 1to1 Tutor Online",
   description:
     "Find personalised tutoring for your curriculum and exam pathway.",
 };
@@ -33,7 +33,7 @@ export default function CurriculumPage() {
               </span>{" "}
             </h1>
             <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
-              One-to-one online tutoring personalized to match your school
+              One-to-one Tutor Onlineing personalized to match your school
               curriculum, your subjects, your learning style, and your academic
               goals, helping you build confidence, improve performance, and
               achieve lasting success at every step.

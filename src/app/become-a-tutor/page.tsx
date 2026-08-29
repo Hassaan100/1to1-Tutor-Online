@@ -2,9 +2,9 @@ import BecomeTutorForm from "@/components/tutor/BecomeTutorForm";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Become a Tutor | 1to1 Online Tutor",
+  title: "Become a Tutor | 1to1 Tutor Online",
   description:
-    "Apply to become a tutor at 1TO1 Online Tutor. Share your subjects, experience and availability — our team will get back to you shortly.",
+    "Apply to become a tutor at 1TO1 Tutor Online. Share your subjects, experience and availability — our team will get back to you shortly.",
 };
 
 const page = () => {

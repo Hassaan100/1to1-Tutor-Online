@@ -2,8 +2,8 @@ import PricingSection from "@/components/pricing/PricingSection";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Pricing | 1to1 Online Tutor",
-  description: "Explore flexible tutoring plans from 1TO1 Online Tutor.",
+  title: "Pricing | 1to1 Tutor Online",
+  description: "Explore flexible tutoring plans from 1TO1 Tutor Online.",
 };
 
 const page = () => {

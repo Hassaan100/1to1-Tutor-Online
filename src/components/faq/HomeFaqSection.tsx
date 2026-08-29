@@ -7,15 +7,15 @@ import {
 import Image from "next/image";
 const faqs = [
   [
-    "What is 1-to-1 online tutoring?",
-    "Our one-to-one online tutoring provides live, personalised lessons with expert tutors. Every session is tailored to the student's learning goals and academic level.",
+    "What is 1-to-1 Tutor Onlineing?",
+    "Our one-to-one Tutor Onlineing provides live, personalised lessons with expert tutors. Every session is tailored to the student's learning goals and academic level.",
   ],
   [
     "Which subjects do you offer?",
     "We offer Maths, English, Science, Computing, Social Studies, Economics, Finance, Business Studies, and more for different age groups.",
   ],
   [
-    "Who can join your online tutoring classes?",
+    "Who can join your Tutor Onlineing classes?",
     "Our tutoring is available for primary, secondary, and high school students, as well as learners preparing for exams worldwide.",
   ],
   [
@@ -40,11 +40,11 @@ const faqs = [
   ],
   [
     "Which countries do you support?",
-    "We provide online tutoring for students across the UK, USA, Canada, Australia, and many other countries with flexible scheduling.",
+    "We provide Tutor Onlineing for students across the UK, USA, Canada, Australia, and many other countries with flexible scheduling.",
   ],
   [
     "How do I get started?",
-    "Simply book your free assessment, choose your preferred subject and schedule, then begin learning with an experienced online tutor.",
+    "Simply book your free assessment, choose your preferred subject and schedule, then begin learning with an experienced Tutor Online.",
   ],
 ];
 export default function HomeFaqSection() {

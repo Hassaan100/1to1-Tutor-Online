@@ -5,8 +5,8 @@ const CategorySection2 = () => {
   return (
     <section className="h2_category-area">
       <div className="container">
-      <div className="flex flex-wrap">
-        <div className="w-full">
+        <div className="flex flex-wrap">
+          <div className="w-full">
             <div className="section-area-2 small-section-area-2 text-center">
               <span className="section-subtitle">Explore learning</span>
               <h2 className="section-title mb-15">
@@ -22,7 +22,7 @@ const CategorySection2 = () => {
                 </span>
               </h2>
               <p className="h2_category-intro">
-                Master every subject with expert one-to-one online tutors
+                Master every subject with expert one-to-one Tutor Onlines
                 dedicated to your academic success.
               </p>
             </div>

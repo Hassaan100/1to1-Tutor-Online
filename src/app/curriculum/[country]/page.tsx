@@ -22,8 +22,8 @@ export async function generateMetadata({
   const country = getCountry(code);
   return {
     title: country
-      ? `${country.name} Curriculum | 1to1 Online Tutor`
-      : "Curriculum | 1to1 Online Tutor",
+      ? `${country.name} Curriculum | 1to1 Tutor Online`
+      : "Curriculum | 1to1 Tutor Online",
     description: country
       ? `Explore ${country.name} curriculum tutoring and one-to-one academic support.`
       : undefined,

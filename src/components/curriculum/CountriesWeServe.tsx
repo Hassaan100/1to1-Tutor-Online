@@ -18,7 +18,7 @@ const countries: Country[] = [
     name: "United Kingdom",
     flag: "🇬🇧",
     flagImage: "https://flagcdn.com/w160/gb.png",
-    description: "Online tutoring for UK curriculum and exam prep.",
+    description: "Tutor Onlineing for UK curriculum and exam prep.",
     slug: "united-kingdom",
   },
   {

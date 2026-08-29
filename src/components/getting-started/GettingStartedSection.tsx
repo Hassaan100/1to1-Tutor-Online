@@ -45,7 +45,7 @@ const GettingStartedSection = () => {
           <p className="section-text">
             Start your learning journey in three simple steps. Book a free
             trial, share your academic goals, and begin personalised one-to-one
-            online tutoring with expert teachers who help you succeed.
+            Tutor Onlineing with expert teachers who help you succeed.
           </p>
         </div>
         <div className="getting-started-steps">

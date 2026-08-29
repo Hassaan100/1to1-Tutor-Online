@@ -20,7 +20,7 @@ const stories = [
   },
   {
     quote:
-      "Finding a qualified online tutor was easy with 1to1TutorOnline. The flexible class schedule fit perfectly with our family's routine, and the regular progress reports gave us complete peace of mind.",
+      "Finding a qualified Tutor Online was easy with 1to1TutorOnline. The flexible class schedule fit perfectly with our family's routine, and the regular progress reports gave us complete peace of mind.",
     name: "Emily Johnson",
     role: "Parent of a High School Student | Canada",
   },
@@ -63,7 +63,7 @@ export default function HomeTestimonialSection() {
               Stories
             </h2>
             <p>
-              Discover how our personalised one-to-one online tutoring has
+              Discover how our personalised one-to-one Tutor Onlineing has
               helped students improve their grades, build confidence, and
               achieve their academic goals.
             </p>

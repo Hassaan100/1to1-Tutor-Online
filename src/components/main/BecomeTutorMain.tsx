@@ -21,7 +21,7 @@ const steps = [
 ];
 
 const highlights = [
-  "Flexible online tutoring schedule",
+  "Flexible Tutor Onlineing schedule",
   "Teach students across multiple countries",
   "Focus on one-to-one personalised learning",
   "Work with English, Mathematics, Science, Social Studies, Computing, and Economics learners",
