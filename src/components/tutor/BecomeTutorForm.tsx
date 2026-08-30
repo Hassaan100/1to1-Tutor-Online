@@ -87,27 +87,27 @@ const TOTAL_STEPS = 5;
 const stepLabels = [
   {
     title: "Personal Info",
-    description: "Tell us about yourself",
+    // description: "Tell us about yourself",
     icon: "fa-user",
   },
   {
     title: "Teaching Profile",
-    description: "Your teaching expertise",
+    // description: "Your teaching expertise",
     icon: "fa-chalkboard-user",
   },
   {
     title: "Experience",
-    description: "Share your background",
+    // description: "Share your background",
     icon: "fa-star",
   },
   {
     title: "Availability",
-    description: "Choose your schedule",
+    // description: "Choose your schedule",
     icon: "fa-calendar-days",
   },
   {
     title: "Documents",
-    description: "Upload your application",
+    // description: "Upload your application",
     icon: "fa-file-lines",
   },
 ];
