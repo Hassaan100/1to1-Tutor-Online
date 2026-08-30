@@ -1056,9 +1056,9 @@ const BecomeTutorForm = () => {
                         {item.title}
                       </p>
 
-                      <p className="mt-1 hidden text-[11px] text-gray-400 sm:block">
+                      {/* <p className="mt-1 hidden text-[11px] text-gray-400 sm:block">
                         {item.description}
-                      </p>
+                      </p> */}
                     </div>
                   </div>
                 );
