@@ -100,8 +100,8 @@ const GoogleTranslate = () => {
         aria-label="Select language"
       >
         <option value="en">English</option>
-        <option value="ar">Arabic</option>
-        <option value="ur">Urdu</option>
+        <option value="ar">عربي</option>
+        <option value="ur">اردو</option>
       </select>
 
       <div id="google_translate_element" aria-hidden="true" />
