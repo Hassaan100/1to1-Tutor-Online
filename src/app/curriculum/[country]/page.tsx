@@ -70,7 +70,7 @@ export default async function CountryCurriculumPage({
               </p>
             </div>
           </div>
-          <div className="relative mt-10 grid grid-cols-2 gap-3 border-t border-white/15 pt-7 sm:grid-cols-4">
+          {/* <div className="relative mt-10 grid grid-cols-2 gap-3 border-t border-white/15 pt-7 sm:grid-cols-4">
             <div>
               <p className="text-2xl font-bold! text-white">1:1</p>
               <p className="mt-1 text-sm text-white">Personal tuition</p>
@@ -87,7 +87,7 @@ export default async function CountryCurriculumPage({
               <p className="text-2xl font-bold! text-white">Anytime</p>
               <p className="mt-1 text-sm text-white">Global support</p>
             </div>
-          </div>
+          </div> */}
         </section>
         {/* <section className="mt-5 rounded-3xl bg-white p-6 shadow-sm sm:mt-6 sm:p-10">
           <div className="grid gap-8 lg:grid-cols-[1.2fr_.8fr]">
