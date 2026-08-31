@@ -25,7 +25,7 @@ export default function CurriculumCountryExplorer({
     subjects.find((subject) => subject.slug === activeSubjectSlug) ?? null;
 
   return (
-    <section className="mt-6 rounded-[2rem] border border-slate-100 bg-white p-5 shadow-[0_10px_40px_rgba(15,23,42,0.04)] sm:mt-8 sm:p-8 lg:p-10">
+    <section className="mt-6 rounded-[2rem] border border-slate-100 bg-white p-5 shadow-[0_10px_40px_rgba(15,23,42,0.04)] sm:mt-8 sm:p-8 lg:p-10 ">
       {/* Header */}
       <div className="max-w-3xl">
         <h2 className="text-2xl! font-bold leading-tight text-slate-900! sm:text-3xl!">

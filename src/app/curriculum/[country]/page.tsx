@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import CurriculumCountryExplorer from "@/components/curriculum/CurriculumCountryExplorer";
 import {
@@ -41,14 +40,14 @@ export default async function CountryCurriculumPage({
   if (!country) notFound();
   if (!countryCurriculum) notFound();
   return (
-    <main className="min-h-screen bg-[#f6f9fe] px-3 py-10 sm:px-6 lg:px-8 lg:py-15">
-      <div className="mx-auto max-w-[1100px]">
-        <Link
+    <main className="min-h-screen bg-[#f6f9fe] px-3 py-10 sm:px-6 lg:px-8 lg:py-5">
+      <div className="mx-auto max-w-full">
+        {/* <Link
           href="/curriculum"
           className="text-sm font-bold text-[var(--clr-theme-primary)]"
         >
           ← All countries
-        </Link>
+        </Link> */}
         <section className="relative mt-6 overflow-hidden rounded-3xl bg-[var(--clr-theme-primary)] p-6 text-white shadow-xl sm:mt-8 sm:p-12">
           <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
           <div className="relative flex flex-col gap-8 sm:flex-row sm:items-center">
@@ -133,7 +132,7 @@ export default async function CountryCurriculumPage({
           country={countryCurriculum}
           subjects={curriculumSubjects}
         />
-        <section className="mt-5 rounded-3xl bg-white p-6 shadow-sm sm:mt-6 sm:p-10">
+        <section className="mt-5 rounded-3xl bg-white p-6 shadow-sm sm:mt-6 sm:p-10 ">
           <div className="text-center">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[var(--clr-theme-primary)]">
               Simple start

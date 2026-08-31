@@ -1,4 +1,7 @@
 import { Resend } from "resend";
+import dns from "dns/promises";
+import { connectDB } from "@/lib/mongodb";
+import TutorApplication from "@/models/TutorApplication";
 
 export const runtime = "nodejs";
 
@@ -70,6 +73,37 @@ async function fileToAttachment(
     filename: file.name,
     content: buffer.toString("base64"),
   };
+}
+
+/* =========================================================
+   EMAIL DOMAIN VALIDATION
+   
+   Ye function check karta hai ke email ke baad wala hissa
+   (domain, jaise "gmail.com") asal mai exist karta hai ya
+   nahi. Isse "abc@fakeword123xyz.com" jaisi fake emails
+   reject ho jayengi.
+
+   NOTE: Ye sirf domain check karta hai, exact mailbox
+   (jaise "abc") ka wajood confirm nahi karta.
+========================================================= */
+
+async function isRealEmailDomain(
+  email: string,
+): Promise<boolean> {
+  const domain = email.split("@")[1]; // "abc@gmail.com" -> "gmail.com"
+
+  if (!domain) {
+    return false;
+  }
+
+  try {
+    const mxRecords = await dns.resolveMx(domain);
+
+    return mxRecords.length > 0;
+  } catch {
+    // agar domain resolve hi nahi hua, matlab wo real nahi hai
+    return false;
+  }
 }
 
 /* =========================================================
@@ -469,7 +503,7 @@ export async function POST(
     }
 
     /* =======================================================
-       EMAIL VALIDATION
+       EMAIL FORMAT VALIDATION
     ======================================================== */
 
     const emailPattern =
@@ -483,6 +517,35 @@ export async function POST(
           success: false,
           message:
             "Please enter a valid email address.",
+        },
+        {
+          status: 400,
+        },
+      );
+    }
+
+    /* =======================================================
+       EMAIL DOMAIN VALIDATION (NEW)
+
+       Format sahi ho sakta hai lekin domain fake ho sakta
+       hai (jaise "abc@notarealdomain123.com"). Ye check
+       confirm karta hai ke domain ka mail server exist
+       karta hai.
+    ======================================================== */
+
+    const isValidDomain =
+      await isRealEmailDomain(email);
+
+    if (!isValidDomain) {
+      console.log(
+        "DEBUG: failed at email domain validation — domain has no MX record",
+      );
+
+      return Response.json(
+        {
+          success: false,
+          message:
+            "This email address doesn't seem valid. Please check and try again.",
         },
         {
           status: 400,
@@ -593,6 +656,48 @@ export async function POST(
 
     const finalPhone =
       `${phoneCountryCode} ${phone}`;
+
+    /* =======================================================
+       DUPLICATE CHECK (NEW — MongoDB)
+
+       Database se connect karte hain aur check karte hain
+       ke ye email ya phone number pehle se kisi application
+       mai to nahi hai.
+    ======================================================== */
+
+    await connectDB();
+
+    const existingApplication =
+      await TutorApplication.findOne({
+        $or: [
+          { email: email.toLowerCase() },
+          { phone: finalPhone },
+        ],
+      });
+
+    if (existingApplication) {
+      console.log(
+        "DEBUG: duplicate application found",
+      );
+
+      let duplicateMessage =
+        "An application with this email address already exists.";
+
+      if (existingApplication.phone === finalPhone) {
+        duplicateMessage =
+          "An application with this phone number already exists.";
+      }
+
+      return Response.json(
+        {
+          success: false,
+          message: duplicateMessage,
+        },
+        {
+          status: 409,
+        },
+      );
+    }
 
     /* =======================================================
        ESCAPED VALUES
@@ -1680,7 +1785,33 @@ Thank you for choosing
        * Admin email was already sent.
        * Don't tell the user that the entire
        * application failed.
+       *
+       * Lekin phir bhi data ko save kar lete hain
+       * taake application record ho jaye.
        */
+
+      await TutorApplication.create({
+        firstName,
+        lastName,
+        email: email.toLowerCase(),
+        phone: finalPhone,
+        country,
+        city,
+        gender,
+        nationality,
+        subjects,
+        qualification,
+        experienceYears,
+        experienceDetails,
+        introduction,
+        coverLetter,
+        availability,
+        preferredTime,
+        teachingTimeZone,
+        videoUrl,
+        profileImageName: profileImage.name,
+        cvFileName: cvFile.name,
+      });
 
       return Response.json(
         {
@@ -1698,6 +1829,40 @@ Thank you for choosing
     console.log(
       "Applicant email sent:",
       applicantResult.data,
+    );
+
+    /* =======================================================
+       SAVE TO MONGODB (NEW)
+
+       Dono emails successfully bhej di gayi hain, ab
+       application ko database mai save kar dete hain.
+    ======================================================== */
+
+    await TutorApplication.create({
+      firstName,
+      lastName,
+      email: email.toLowerCase(),
+      phone: finalPhone,
+      country,
+      city,
+      gender,
+      nationality,
+      subjects,
+      qualification,
+      experienceYears,
+      experienceDetails,
+      introduction,
+      coverLetter,
+      availability,
+      preferredTime,
+      teachingTimeZone,
+      videoUrl,
+      profileImageName: profileImage.name,
+      cvFileName: cvFile.name,
+    });
+
+    console.log(
+      "Application saved to MongoDB successfully.",
     );
 
     /* =======================================================

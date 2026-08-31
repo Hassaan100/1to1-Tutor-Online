@@ -57,11 +57,11 @@ export default async function SubjectWorksheetsPage({
 
   return (
     <main className="min-h-screen bg-[#f6f9fe] px-3 py-10 sm:px-6 lg:px-8 lg:py-15">
-      <div className="mx-auto max-w-[1100px]">
+      <div className="mx-auto max-w-full">
         {/* =====================================================
             BREADCRUMB
         ====================================================== */}
-        <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-slate-500">
+        {/* <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-slate-500">
           <Link
             href="/curriculum"
             className="transition-colors hover:text-[var(--clr-theme-primary)]"
@@ -81,7 +81,7 @@ export default async function SubjectWorksheetsPage({
           <span className="text-slate-300">/</span>
 
           <span className="text-slate-500">{subject.title} worksheets</span>
-        </div>
+        </div> */}
 
         {/* =====================================================
             HERO / HEADER
@@ -244,7 +244,7 @@ export default async function SubjectWorksheetsPage({
               {/* =================================================
                   WORKSHEET IMAGE
               ================================================== */}
-              <div className="mt-10">
+              <div className="mt-20">
                 <div className="overflow-hidden rounded-2xl border border-slate-100 bg-[#fffaf7] p-4 sm:p-6">
                   <div className="grid items-center gap-6 md:grid-cols-[1fr_280px]">
                     {/* Text */}

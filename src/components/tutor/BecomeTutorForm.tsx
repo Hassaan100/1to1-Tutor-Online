@@ -155,17 +155,12 @@ const countryOptions = [
 ========================================================= */
 
 const nationalityOptions = [
-  "Pakistani",
   "British",
   "American",
   "Emirati",
-  "Indian",
-  "Bangladeshi",
-  "Australian",
   "New Zealander",
+  "Australian",
   "Qatari",
-  "Canadian",
-  "Other",
 ];
 
 /* =========================================================
@@ -208,31 +203,17 @@ const subjectOptions = [
 ========================================================= */
 
 const timeZoneOptions = [
-  "UTC−12:00 — Baker Island",
-  "UTC−11:00 — American Samoa",
-  "UTC−10:00 — Hawaii",
-  "UTC−09:00 — Alaska",
-  "UTC−08:00 — Pacific Time",
-  "UTC−07:00 — Mountain Time",
-  "UTC−06:00 — Central Time",
-  "UTC−05:00 — Eastern Time",
-  "UTC−04:00 — Atlantic Time",
-  "UTC−03:00 — Argentina",
-  "UTC−02:00 — South Georgia",
-  "UTC−01:00 — Azores",
-  "UTC+00:00 — London / Lisbon",
-  "UTC+01:00 — Central European Time",
-  "UTC+02:00 — Eastern European Time",
-  "UTC+03:00 — Riyadh / Istanbul",
-  "UTC+04:00 — Dubai / Abu Dhabi",
-  "UTC+05:00 — Pakistan",
-  "UTC+05:30 — India",
-  "UTC+06:00 — Bangladesh",
-  "UTC+07:00 — Bangkok",
-  "UTC+08:00 — Singapore / China",
-  "UTC+09:00 — Japan",
-  "UTC+10:00 — Sydney",
+  "UTC+00:00 — United Kingdom",
+  "UTC−05:00 — United States (Eastern)",
+  "UTC−06:00 — United States (Central)",
+  "UTC−07:00 — United States (Mountain)",
+  "UTC−08:00 — United States (Pacific)",
+  "UTC+04:00 — United Arab Emirates",
   "UTC+12:00 — New Zealand",
+  "UTC+10:00 — Australia (Eastern)",
+  "UTC+09:30 — Australia (Central)",
+  "UTC+08:00 — Australia (Western)",
+  "UTC+03:00 — Qatar",
 ];
 
 /* =========================================================

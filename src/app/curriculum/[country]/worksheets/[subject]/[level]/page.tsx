@@ -92,11 +92,11 @@ export default async function WorksheetLevelDetailPage({
 
   return (
     <main className="min-h-screen bg-[#f6f9fe] px-3 py-10 sm:px-6 lg:px-8 lg:py-15">
-      <div className="mx-auto max-w-[1100px]">
+      <div className="mx-auto max-w-full">
         {/* =====================================================
             BREADCRUMB
         ====================================================== */}
-        <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-slate-500">
+        {/* <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-slate-500">
           <Link
             href="/curriculum"
             className="transition-colors hover:text-[var(--clr-theme-primary)]"
@@ -125,7 +125,7 @@ export default async function WorksheetLevelDetailPage({
           <span className="text-slate-300">/</span>
 
           <span>{level}</span>
-        </div>
+        </div> */}
 
         {/* =====================================================
             HERO
@@ -169,7 +169,7 @@ export default async function WorksheetLevelDetailPage({
             MAIN CONTENT
         ====================================================== */}
         <section className="mt-6 rounded-[2rem] border border-slate-100 bg-white p-5 shadow-[0_10px_40px_rgba(15,23,42,0.04)] sm:p-8 lg:p-10">
-          <div className="grid gap-8 lg:grid-cols-[210px_minmax(0,1fr)]">
+          <div className="grid gap-8 lg:grid-cols-[310px_minmax(0,1fr)]">
             {/* =================================================
                 SIDEBAR
             ================================================== */}
