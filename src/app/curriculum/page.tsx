@@ -21,7 +21,7 @@ export default function CurriculumPage() {
               className="mt-6 max-w-2xl text-4xl! font-extrabold leading-[1.12]! text-slate-900! sm:text-5xl! lg:text-[3.7rem]!"
             >
               Learn with the right support for your
-              <span className="relative inline-block text-[#1268EB]">
+              <span className="relative inline-block text-[var(--clr-theme-secondary)]">
                 curriculum.
                 <Image
                   src="/assets/img/banner/2/line.png"

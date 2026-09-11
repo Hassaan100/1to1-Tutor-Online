@@ -998,7 +998,7 @@
 
 // home 4 css start
 .h4_single-banner {
-  background-color: #36348e;
+  background-color: var(--clr-theme-primary);
   min-height: 950px;
   display: flex;
   align-items: center;
@@ -1510,7 +1510,7 @@
   }
 }
 .h8_banner-content-title span {
-  color: #395bdf;
+  color: var(--clr-theme-secondary);
 }
 .h8_banner-content-text {
   color: rgba(2, 25, 54, 0.7);
@@ -1708,7 +1708,7 @@
   background-color: #e1b12f;
 }
 .h9_slider-blue {
-  background-color: #307ad5;
+  background-color: var(--clr-theme-secondary);
 }
 .h9_slider-pink {
   background-color: #d94da6;

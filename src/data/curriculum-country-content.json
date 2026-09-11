@@ -1,4 +1,12 @@
 {
+  "breakdownOptions": [
+    "1 day a week",
+    "2 days a week",
+    "3 days a week",
+    "4 days a week",
+    "5 days a week",
+    "Weekend only"
+  ],
   "subjects": [
     {
       "slug": "english",
@@ -46,6 +54,13 @@
         "Forces, energy, and motion",
         "Earth, space, and environment",
         "Investigations and data handling"
+      ],
+      "curriculumTopics": [
+        { "title": "Living things and habitats", "items": ["Identify plants and animals", "Sort living and non-living things", "Describe habitats", "Understand food chains"] },
+        { "title": "Materials and their properties", "items": ["Name common materials", "Compare materials", "Describe material properties", "Choose materials for a purpose"] },
+        { "title": "Forces, energy, and motion", "items": ["Explore pushes and pulls", "Compare movement", "Recognise light and sound", "Investigate simple forces"] },
+        { "title": "Earth, space, and environment", "items": ["Observe seasonal change", "Identify the Sun and Moon", "Explore weather", "Care for the environment"] },
+        { "title": "Investigations and data handling", "items": ["Ask scientific questions", "Make simple observations", "Record results", "Share conclusions"] }
       ],
       "learningPlanFocus": [
         "Concept understanding by unit",

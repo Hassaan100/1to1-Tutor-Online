@@ -24,13 +24,37 @@
 @forward "./components/getting-started";
 @forward "./components/video";
 @forward "./components/footer";
+@forward "./components/curriculum";
 
 // Cross-device safety defaults.
-html,
+html {
+  max-width: 100%;
+  height: auto;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: scroll;
+}
+
 body {
   max-width: 100%;
-  overflow-x: hidden;
+  height: auto;
+  min-height: 100%;
+  overflow-x: visible;
+  overflow-y: visible !important;
 }
+
+/* Keep legacy utility classes on the same brand system as the refreshed site. */
+.text-blue-600 { color: var(--clr-theme-secondary) !important; }
+.text-blue-700 { color: var(--clr-theme-primary) !important; }
+.text-blue-300 { color: rgba(7, 183, 154, .72) !important; }
+.bg-blue-50, .bg-sky-50, .bg-indigo-50 { background-color: #eaf0f7 !important; }
+.bg-blue-100, .bg-sky-100 { background-color: #dce9f2 !important; }
+.bg-blue-600 { background-color: var(--clr-theme-primary) !important; }
+.border-blue-100, .border-blue-500 { border-color: var(--clr-theme-secondary) !important; }
+.text-green-600, .text-green-700, .text-green-800 { color: var(--clr-theme-secondary) !important; }
+.bg-green-50 { background-color: #e6fbf6 !important; }
+.hover\:bg-blue-50:hover { background-color: #e6fbf6 !important; }
+.focus\:border-blue-500:focus { border-color: var(--clr-theme-secondary) !important; }
 
 *,
 *::before,
@@ -320,7 +344,7 @@ canvas {
 
 
 .section-title span{
- color:  #1268EB;
+ color: var(--clr-theme-secondary);
 }
 
 // Section labels are intentionally hidden site-wide.
@@ -341,8 +365,8 @@ canvas {
   min-height: 34px;
   padding: 9px 18px 9px 28px;
   border-radius: 999px;
-  background: #dceaff;
-  color: #1268eb;
+  background: #eaf0f7;
+  color: var(--clr-theme-primary);
   font-size: 11px;
   font-weight: 700;
   line-height: 1;
@@ -365,7 +389,7 @@ canvas {
   margin-left: -14px;
   margin-right: 4px;
   border-radius: 50%;
-  background: #1268eb;
+  background: var(--clr-theme-primary);
 }
 
 .curriculum-page > section:first-child p.flex.items-center::before {

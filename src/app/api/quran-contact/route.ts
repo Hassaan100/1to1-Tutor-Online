@@ -143,7 +143,7 @@ export async function POST(request: Request) {
 
             <td
               style="
-                background:#1769e8;
+                background:#012454;
                 padding:30px 34px;
               "
             >
@@ -203,8 +203,8 @@ export async function POST(request: Request) {
               <div
                 style="
                   display:inline-block;
-                  background:#eaf2ff;
-                  color:#1769e8;
+                  background:#eaf0f7;
+                  color:#07B79A;
                   padding:7px 12px;
                   border-radius:30px;
                   font-size:12px;
@@ -315,7 +315,7 @@ export async function POST(request: Request) {
                     <a
                       href="mailto:${safeEmail}"
                       style="
-                        color:#1769e8;
+                        color:#07B79A;
                         text-decoration:none;
                         font-weight:600;
                       "
@@ -438,7 +438,7 @@ export async function POST(request: Request) {
                     <a
                       href="tel:${safeFullPhone}"
                       style="
-                        color:#1769e8;
+                        color:#07B79A;
                         text-decoration:none;
                       "
                     >
@@ -566,7 +566,7 @@ export async function POST(request: Request) {
                 <a
                   href="https://www.1to1tutoronline.com/"
                   style="
-                    color:#1769e8;
+                    color:#07B79A;
                     text-decoration:none;
                     font-weight:600;
                   "

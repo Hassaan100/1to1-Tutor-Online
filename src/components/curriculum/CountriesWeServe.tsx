@@ -87,7 +87,7 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
             id="countries-we-serve-title"
             className="mt-5 text-3xl! font-bold leading-tight text-slate-900! sm:text-4xl! lg:text-5xl!"
           >
-            <span className="relative inline-block text-[#1268EB]">
+            <span className="relative inline-block text-[var(--clr-theme-secondary)]">
               Support,{" "}
               <Image
                 src="/assets/img/banner/2/line.png"
@@ -142,7 +142,7 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
               {/* CTA */}
               <Link
                 href={`/curriculum/${countryRoutes[country.slug]}`}
-                className="theme-btn inline-flex w-fit shrink-0 items-center justify-self-center rounded-full bg-[#edf4ff]! px-5 py-2.5 text-sm font-bold text-slate-900! transition-colors group-hover:bg-[var(--clr-theme-primary)]! group-hover:text-white! hover:bg-[var(--clr-theme-primary)]! hover:text-white! lg:justify-self-end"
+                className="theme-btn inline-flex w-fit shrink-0 items-center justify-self-center rounded-full bg-[var(--clr-theme-primary)]! px-5 py-2.5 text-sm font-bold text-white! transition-colors group-hover:bg-[var(--clr-theme-secondary)]! hover:bg-[var(--clr-theme-secondary)]! lg:justify-self-end"
               >
                 Explore{" "}
                 <span className="ml-2 transition-transform group-hover:translate-x-1">

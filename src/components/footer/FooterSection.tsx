@@ -25,7 +25,7 @@ const FooterSection = ({ style }: Props) => {
                 <div className="footer-logo">
                   <Link href="/">
                     <h4 style={{ color: "white" }}>
-                      <span style={{ color: "#1268eb" }}>1to1 </span>
+                      <span style={{ color: "#012454" }}>1to1 </span>
                       TutorOnline
                     </h4>
                   </Link>

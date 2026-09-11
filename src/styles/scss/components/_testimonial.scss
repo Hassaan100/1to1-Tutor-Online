@@ -494,7 +494,7 @@
           font-size: 20px;
         }
         &:hover a {
-          color: #395bdf;
+          color: var(--clr-theme-secondary);
         }
       }
       span {
@@ -609,7 +609,7 @@
   .swiper-slide-thumb-active {
     .h9_testimonial-img {
       img {
-        border: 1px solid #1865f2;
+        border: 1px solid var(--clr-theme-primary);
         padding: 9px;
       }
     }
@@ -676,7 +676,7 @@
         height: 8px;
         width: 24px;
         height: 24px;
-        border: 1px solid #1865f2;
+        border: 1px solid var(--clr-theme-primary);
         border-radius: 50%;
         opacity: 0;
         visibility: hidden;
@@ -701,7 +701,7 @@
       }
     }
     .swiper-pagination-bullet-active {
-      background-color: #1865f2;
+      background-color: var(--clr-theme-primary);
       &::before {
         opacity: 1;
         visibility: visible;
@@ -746,7 +746,7 @@
       font-size: 14px;
       @include transition(0.3s);
       &:hover {
-        background: #1865f2;
+        background: var(--clr-theme-primary);
         color: #fff;
       }
       @media #{$md, $xs} {

@@ -5,6 +5,7 @@ import Link from "next/link";
 import HeaderMenu from "./HeaderMenu";
 // import GoogleTranslate from "./GoogleTranslate";
 import { useCustomContext } from "@/context/context";
+import Image from "next/image";
 
 interface Props {
   variant?: boolean;
@@ -50,12 +51,18 @@ const HeaderSection2 = ({ variant }: Props) => {
             <div className="h2_header-shell">
               <div className="h2_header-left">
                 <div className="h2_header-logo">
-                  <Link href="/">
+                  <Image
+                    width={250}
+                    height={150}
+                    src="/assets/img/logo.webp"
+                    alt="logo"
+                  />
+                  {/* <Link href="/">
                     <h4>
-                      <span style={{ color: "#1268eb" }}>1to1 </span>
+                      <span style={{ color: "#012454" }}>1to1 </span>
                       TutorOnline
                     </h4>
-                  </Link>
+                  </Link> */}
                 </div>
               </div>
 
@@ -80,7 +87,7 @@ const HeaderSection2 = ({ variant }: Props) => {
                     href="/sign-up"
                     className={`header-btn theme-btn ${
                       variant ? "theme-btn-4" : "theme-btn-medium"
-                    }`}
+                    } header-secondary-btn`}
                   >
                     {variant ? "Sign Up Now" : "Sign Up"}
                   </Link>

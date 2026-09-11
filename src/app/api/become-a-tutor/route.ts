@@ -861,7 +861,7 @@ New Tutor Application
 
 <div
   style="
-    background:#155DFC;
+    background:#012454;
     padding:32px;
   "
 >
@@ -1314,7 +1314,7 @@ Uploaded successfully
   style="
     display:inline-block;
     padding:12px 20px;
-    background:#155DFC;
+    background:#012454;
     color:#ffffff;
     text-decoration:none;
     border-radius:8px;
@@ -1429,7 +1429,7 @@ Application Received
 
 <div
   style="
-    background:#155DFC;
+    background:#012454;
     padding:32px;
     text-align:center;
   "

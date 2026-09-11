@@ -9,7 +9,7 @@ const FreeQuranSection = () => {
           <p className="section-subtitle">Free Quran learning</p>
           <h2 className="section-title mt-5 max-w-xl text-[30px] font-bold leading-[1.1] text-slate-900 sm:text-5xl">
             Help your child grow with the{" "}
-            <span className="relative inline-block text-[#1268EB]">
+            <span className="relative inline-block text-[var(--clr-theme-secondary)]">
               Light of Quran
               <Image
                 src="/assets/img/banner/2/line.png"
