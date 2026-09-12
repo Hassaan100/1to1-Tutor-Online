@@ -2,117 +2,265 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   curriculumBreakdownOptions,
   type CountryCurriculum,
   type CurriculumSubject,
 } from "@/components/curriculum/countries";
 
-type WorkspaceTab = "full" | "breakdown" | "enrollment";
+type Tab =
+  | "full"
+  | "breakdown"
+  | "enrollment"
+  | "books"
+  | "past-papers"
+  | "videos";
+type Resource = {
+  _id: string;
+  title: string;
+  description?: string;
+  kind: "pdf" | "book" | "video";
+  url: string;
+  coverUrl?: string;
+  reviews: {
+    name: string;
+    rating: number;
+    comment: string;
+    createdAt: string;
+  }[];
+};
 
-interface CurriculumWorkspaceProps {
+export default function CurriculumWorkspace({
+  country,
+  subject,
+  level,
+}: {
   country: CountryCurriculum;
   subject: CurriculumSubject;
   level: string;
-}
+}) {
+  const [tab, setTab] = useState<Tab>("full");
+  const [topic, setTopic] = useState("");
+  const [breakdown, setBreakdown] = useState("");
+  const [resources, setResources] = useState<Resource[]>([]);
+  const [selected, setSelected] = useState<Resource | null>(null);
+  const [review, setReview] = useState({ name: "", rating: 0, comment: "" });
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+  const groups =
+    subject.curriculumTopics ??
+    subject.worksheetTopics.map((item) => ({
+      title: item,
+      items: [`${item} worksheets`, `${item} practice`, `${item} review`],
+    }));
 
-export default function CurriculumWorkspace({ country, subject, level }: CurriculumWorkspaceProps) {
-  const [activeTab, setActiveTab] = useState<WorkspaceTab>("full");
-  const [selectedTopic, setSelectedTopic] = useState<string>("");
-  const [selectedBreakdown, setSelectedBreakdown] = useState<string>("");
-
-  const topicGroups = subject.curriculumTopics ?? subject.worksheetTopics.map((topic) => ({
-    title: topic,
-    items: [`${topic} worksheets`, `${topic} practice`, `${topic} review`],
-  }));
-
-  const openBreakdown = (topic: string) => {
-    setSelectedTopic(topic);
-    setActiveTab("breakdown");
+  useEffect(() => {
+    void (async () => {
+      try {
+        const res = await fetch(
+          `/api/curriculum-resources?country=${country.code}&subject=${subject.slug}&level=${encodeURIComponent(level)}`,
+        );
+        if (!res.ok) throw new Error();
+        setResources((await res.json()) as Resource[]);
+      } catch {
+        setError("Resources could not be loaded right now.");
+      } finally {
+        setLoading(false);
+      }
+    })();
+  }, [country.code, level, subject.slug]);
+  const books = useMemo(
+    () => resources.filter((item) => item.kind === "book"),
+    [resources],
+  );
+  const papers = useMemo(
+    () => resources.filter((item) => item.kind === "pdf"),
+    [resources],
+  );
+  const videos = useMemo(
+    () => resources.filter((item) => item.kind === "video"),
+    [resources],
+  );
+  const average = (item: Resource) =>
+    item.reviews.length
+      ? (
+          item.reviews.reduce((sum, reviewItem) => sum + reviewItem.rating, 0) /
+          item.reviews.length
+        ).toFixed(1)
+      : "0";
+  const embed = (url: string) => {
+    const match = url.match(/(?:youtu\.be\/|v=)([\w-]{11})/);
+    return match ? `https://www.youtube.com/embed/${match[1]}` : url;
   };
 
-  const chooseBreakdown = (breakdown: string) => {
-    setSelectedBreakdown(breakdown);
-    setActiveTab("enrollment");
+  const getPdfViewerUrl = (url: string) => {
+    const match = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+
+    if (match) {
+      const fileId = match[1];
+
+      return `https://drive.google.com/file/d/${fileId}/preview?embedded=true`;
+    }
+
+    return url;
   };
-  const activities = topicGroups.map((topic, index) => ({
-    title: topic.title,
-    detail: index % 2 === 0
-      ? `Core ${subject.title.toLowerCase()} practice for ${level.toLowerCase()} learners.`
-      : `Build confidence with ${topic.title.toLowerCase()} through guided activities.`,
-  }));
+
+  const list =
+    tab === "books" ? books : tab === "past-papers" ? papers : videos;
+
+  const saveReview = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!selected || selected.kind === "video" || review.rating === 0) return;
+    const response = await fetch(
+      `/api/curriculum-resources/${selected._id}/reviews`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(review),
+      },
+    );
+    const updated = response.ok
+      ? ((await response.json()) as Resource)
+      : {
+          ...selected,
+          reviews: [
+            ...selected.reviews,
+            { ...review, createdAt: new Date().toISOString() },
+          ],
+        };
+    setResources((items) =>
+      items.map((item) => (item._id === updated._id ? updated : item)),
+    );
+    setSelected(updated);
+    setReview({ name: "", rating: 0, comment: "" });
+  };
 
   return (
     <main className="curriculum-workspace-page">
       <div className="curriculum-workspace-shell">
         <div className="curriculum-workspace-breadcrumb">
-          <Link href="/curriculum">Curriculum</Link><span>›</span>
-          <Link href={`/curriculum/${country.code}`}>{country.name}</Link><span>›</span>
+          <Link href="/curriculum">Curriculum</Link>
+          <span>›</span>
+          <Link href={`/curriculum/${country.code}`}>{country.name}</Link>
+          <span>›</span>
           <span>{subject.title}</span>
         </div>
-
         <header className="curriculum-workspace-header">
           <div className="curriculum-workspace-identity">
-            <Image src={country.flagImage} alt={`${country.name} flag`} width={48} height={32} unoptimized />
+            <Image
+              src={country.flagImage}
+              alt={`${country.name} flag`}
+              width={48}
+              height={32}
+              unoptimized
+            />
             <div>
               <span>{country.name} curriculum</span>
-              <h1>{level} {subject.title}</h1>
+              <h1>
+                {level} {subject.title}
+              </h1>
             </div>
           </div>
           <div className="curriculum-workspace-meta">
-            <span className="curriculum-workspace-pill">{country.systemLabel} {level}</span>
-            <span className="curriculum-workspace-pill is-soft">{activities.length} learning topics</span>
+            <span className="curriculum-workspace-pill">
+              {country.systemLabel} {level}
+            </span>
+            <span className="curriculum-workspace-pill is-soft">
+              {groups.length} learning topics
+            </span>
           </div>
         </header>
-
         <div className="curriculum-workspace-layout">
           <aside className="curriculum-resource-rail">
             <div className="curriculum-resource-title">
               <span className="curriculum-resource-icon">✦</span>
-              <div><strong>{subject.title}</strong><small>{level} resources</small></div>
+              <div>
+                <strong>{subject.title}</strong>
+                <small>{level} resources</small>
+              </div>
             </div>
             <nav aria-label="Subject resources">
-              <button className={activeTab === "full" ? "is-active" : ""} type="button" onClick={() => setActiveTab("full")}><span>▦</span>Curriculum</button>
-              <button className={activeTab === "breakdown" ? "is-active" : ""} type="button" onClick={() => setActiveTab("breakdown")}><span>☷</span>Breakdown</button>
-              <button className={activeTab === "enrollment" ? "is-active" : ""} type="button" onClick={() => setActiveTab("enrollment")}><span>♙</span>Enrollment</button>
-              <Link href="#books"><span>▤</span>Books</Link>
-              <Link href="#quizzes"><span>✓</span>Quizzes</Link>
-              <Link href="#past-papers"><span>▣</span>Past papers</Link>
+              {(
+                [
+                  "full",
+                  "breakdown",
+                  "enrollment",
+                  "books",
+                  "past-papers",
+                  "videos",
+                ] as const
+              ).map((item) => (
+                <button
+                  key={item}
+                  className={tab === item ? "is-active" : ""}
+                  type="button"
+                  onClick={() => setTab(item)}
+                >
+                  {item === "full"
+                    ? "▦ Curriculum"
+                    : item === "past-papers"
+                      ? "▣ Past papers"
+                      : item === "videos"
+                        ? "▶ Videos"
+                        : item === "books"
+                          ? "▤ Books"
+                          : item.toUpperCase()}
+                </button>
+              ))}
             </nav>
-            <Link className="curriculum-resource-help" href="/contact?trial=true">
-              <small>Need extra support?</small><strong>Book a free trial →</strong>
-            </Link>
           </aside>
-
           <section className="curriculum-workspace-content">
-            <div className="curriculum-workspace-tabs" role="tablist" aria-label="Curriculum sections">
-              <button className={activeTab === "full" ? "is-active" : ""} type="button" role="tab" aria-selected={activeTab === "full"} onClick={() => setActiveTab("full")}>Full curriculum</button>
-              <button className={activeTab === "breakdown" ? "is-active" : ""} type="button" role="tab" aria-selected={activeTab === "breakdown"} onClick={() => setActiveTab("breakdown")}>Breakdown</button>
+            <div className="curriculum-workspace-tabs">
+              {(
+                ["full", "breakdown", "books", "past-papers", "videos"] as const
+              ).map((item) => (
+                <button
+                  key={item}
+                  className={tab === item ? "is-active" : ""}
+                  type="button"
+                  onClick={() => setTab(item)}
+                >
+                  {item === "past-papers" ? "Past papers" : item.toUpperCase()}
+                </button>
+              ))}
             </div>
-
-            {activeTab === "full" && (
+            {tab === "full" && (
               <div className="curriculum-tab-panel">
                 <div className="curriculum-content-heading">
                   <div>
                     <span className="curriculum-eyebrow">Full curriculum</span>
-                    <h2>{level} {subject.title}: full curriculum</h2>
-                    <p>Explore the topics and learning goals mapped to the {country.name} {country.systemLabel.toLowerCase()} system.</p>
+                    <h2>
+                      {level} {subject.title}: full curriculum
+                    </h2>
+                    <p>
+                      Explore the topics and learning goals mapped to the{" "}
+                      {country.name} curriculum.
+                    </p>
                   </div>
-                  <span className="curriculum-selected-context">{country.name} · {level}</span>
                 </div>
                 <div className="curriculum-topic-list">
-                  {topicGroups.map((topic, index) => (
-                    <div className="curriculum-topic-group" key={topic.title}>
+                  {groups.map((group, index) => (
+                    <div className="curriculum-topic-group" key={group.title}>
                       <div className="curriculum-topic-group-title">
-                        <span className="curriculum-topic-number">{String(index + 1).padStart(2, "0")}</span>
-                        <strong>{topic.title}</strong>
+                        <span className="curriculum-topic-number">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <strong>{group.title}</strong>
                       </div>
                       <ol>
-                        {topic.items.map((item) => (
+                        {group.items.map((item) => (
                           <li key={item}>
-                            <button type="button" onClick={() => openBreakdown(item)}>
-                              <span>{item}</span><small>worksheet</small><b>↗</b>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setTopic(item);
+                                setTab("breakdown");
+                              }}
+                            >
+                              <span>{item}</span>
+                              <small>worksheet</small>
+                              <b>↗</b>
                             </button>
                           </li>
                         ))}
@@ -122,58 +270,280 @@ export default function CurriculumWorkspace({ country, subject, level }: Curricu
                 </div>
               </div>
             )}
-
-            {activeTab === "breakdown" && (
+            {tab === "breakdown" && (
               <div className="curriculum-tab-panel">
-                  <div className="curriculum-content-heading">
+                <div className="curriculum-content-heading">
                   <div>
                     <span className="curriculum-eyebrow">Breakdown</span>
                     <h2>Choose your breakdown type</h2>
-                    <p>{selectedTopic} · {level} {subject.title}</p>
+                    <p>{topic}</p>
                   </div>
                 </div>
                 <div className="curriculum-breakdown-lines">
-                  {curriculumBreakdownOptions.map((breakdown, index) => (
-                    <button type="button" className="curriculum-breakdown-line" key={breakdown} onClick={() => chooseBreakdown(breakdown)}>
-                      <span>{index + 1}</span><strong>{breakdown}</strong><b>→</b>
+                  {curriculumBreakdownOptions.map((item, index) => (
+                    <button
+                      className="curriculum-breakdown-line"
+                      type="button"
+                      key={item}
+                      onClick={() => {
+                        setBreakdown(item);
+                        setTab("enrollment");
+                      }}
+                    >
+                      <span>{index + 1}</span>
+                      <strong>{item}</strong>
+                      <b>→</b>
                     </button>
                   ))}
                 </div>
               </div>
             )}
-
-            {activeTab === "enrollment" && (
+            {tab === "enrollment" && (
               <div className="curriculum-tab-panel">
                 <div className="curriculum-content-heading">
                   <div>
                     <span className="curriculum-eyebrow">Enrollment</span>
                     <h2>Start your learning journey</h2>
-                    <p>Tell us about the learner and our team will help you get started with the selected curriculum.</p>
                   </div>
                 </div>
-                <form className="curriculum-enrollment-form" onSubmit={(event) => event.preventDefault()}>
-                  <label>Country<input value={country.name} readOnly /></label>
-                  <label>Subject<input value={subject.title} readOnly /></label>
-                  <label>Class / {country.systemLabel}<input value={level} readOnly /></label>
-                  <label>Topic<input value={selectedTopic} placeholder="Select a topic first" readOnly required /></label>
-                  <label>Breakdown type<input value={selectedBreakdown} placeholder="Select a breakdown first" readOnly required /></label>
-                  <label>Student name<input placeholder="Enter student name" required /></label>
-                  <label>Email address<input type="email" placeholder="Enter email address" required /></label>
-                  <label>Phone number<input placeholder="Enter phone number" /></label>
-                  <label className="is-wide">Tell us what support you need<textarea rows={4} placeholder="Share any goals, topics, or questions" /></label>
-                  <button className="curriculum-primary-action is-wide" type="submit">Submit enrollment request →</button>
+                <form
+                  className="curriculum-enrollment-form"
+                  onSubmit={(event) => event.preventDefault()}
+                >
+                  <label>
+                    Country
+                    <input value={country.name} readOnly />
+                  </label>
+                  <label>
+                    Subject
+                    <input value={subject.title} readOnly />
+                  </label>
+                  <label>
+                    Class
+                    <input value={level} readOnly />
+                  </label>
+                  <label>
+                    Topic
+                    <input value={topic} readOnly />
+                  </label>
+                  <label>
+                    Breakdown
+                    <input value={breakdown} readOnly />
+                  </label>
+                  <label>
+                    Student name
+                    <input required placeholder="Enter student name" />
+                  </label>
+                  <label>
+                    Email
+                    <input required type="email" placeholder="Email address" />
+                  </label>
+                  <button
+                    className="curriculum-primary-action is-wide"
+                    type="submit"
+                  >
+                    Submit enrollment request →
+                  </button>
                 </form>
               </div>
             )}
-
-            <div className="curriculum-resource-notes" id="books">
-              <div><span className="curriculum-notes-icon">▤</span><strong>Books & printable practice</strong></div>
-              <p>Pair this pathway with worksheets, books, quizzes, and past papers as they are added by the admin.</p>
-              <Link href={`/curriculum/${country.code}/worksheets/${subject.slug}`}>View all {subject.title} resources →</Link>
-            </div>
+            {(tab === "books" || tab === "past-papers" || tab === "videos") && (
+              <div className="curriculum-tab-panel">
+                <div className="curriculum-content-heading">
+                  <div>
+                    <span className="curriculum-eyebrow">
+                      {tab === "books"
+                        ? "Books"
+                        : tab === "past-papers"
+                          ? "Past papers"
+                          : "Video lessons"}
+                    </span>
+                    <h2>
+                      {tab === "books"
+                        ? "Study books and guides"
+                        : tab === "past-papers"
+                          ? "Practice with past papers"
+                          : "Learn with video lessons"}
+                    </h2>
+                    <p>
+                      Resources added by the admin appear here automatically.
+                    </p>
+                  </div>
+                  <span className="curriculum-selected-context">
+                    {list.length} resources
+                  </span>
+                </div>
+                {loading && (
+                  <p className="curriculum-resource-status">
+                    Loading resources...
+                  </p>
+                )}
+                {error && (
+                  <p className="curriculum-resource-status is-error">{error}</p>
+                )}
+                {!loading && !error && (
+                  <div className="curriculum-resource-grid">
+                    {list.map((item) => (
+                      <article
+                        className="curriculum-resource-card"
+                        key={item._id}
+                      >
+                        {item.kind === "video" ? (
+                          <div className="curriculum-video-frame">
+                            <iframe
+                              src={embed(item.url)}
+                              title={item.title}
+                              loading="lazy"
+                              allowFullScreen
+                            />
+                          </div>
+                        ) : item.kind === "book" ? (
+                          <div className="curriculum-book-cover">
+                            <img
+                              src={
+                                item.coverUrl ||
+                                "https://placehold.co/600x800/062b5c/ffffff?text=Book"
+                              }
+                              alt={`${item.title} cover`}
+                            />
+                          </div>
+                        ) : (
+                          <div className="curriculum-pdf-icon">
+                            <i className="fa-solid fa-file-pdf" />
+                          </div>
+                        )}
+                        <div className="curriculum-resource-card-body">
+                          <h3>{item.title}</h3>
+                          <p>{item.description || "Curriculum resource"}</p>
+                          {item.kind !== "video" && (
+                            <div className="curriculum-resource-rating">
+                              <span className="curriculum-stars">
+                                {"★".repeat(Math.round(Number(average(item))))}
+                                <span className="is-empty">
+                                  {"★".repeat(
+                                    5 - Math.round(Number(average(item))),
+                                  )}
+                                </span>
+                              </span>
+                              <strong>{average(item)}</strong>
+                              <small>({item.reviews.length} reviews)</small>
+                            </div>
+                          )}
+                          {item.kind !== "video" && (
+                            <button
+                              type="button"
+                              className="curriculum-primary-action"
+                              onClick={() => {
+                                setSelected(item);
+                                setReview({ name: "", rating: 0, comment: "" });
+                              }}
+                            >
+                              {item.kind === "book"
+                                ? "Open book & review →"
+                                : "Open PDF & review →"}
+                            </button>
+                          )}
+                        </div>
+                      </article>
+                    ))}
+                    {!list.length && (
+                      <p className="curriculum-resource-status">
+                        No resources have been added yet.
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
           </section>
         </div>
       </div>
+      {selected && (
+        <div
+          className="curriculum-resource-modal"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="curriculum-resource-modal-inner">
+            <button
+              className="curriculum-modal-close"
+              type="button"
+              onClick={() => setSelected(null)}
+            >
+              ×
+            </button>
+            <div className="curriculum-pdf-viewer">
+              <iframe
+                key={selected.url}
+                src={getPdfViewerUrl(selected.url)}
+                title={selected.title}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  minHeight: "650px",
+                  border: "0",
+                  display: "block",
+                }}
+                allow="autoplay"
+                allowFullScreen
+              />
+            </div>
+            <div className="curriculum-review-panel">
+              <span className="curriculum-eyebrow">
+                Review this {selected.kind === "book" ? "book" : "paper"}
+              </span>
+              <h2>{selected.title}</h2>
+              <div className="curriculum-review-stars">
+                {[1, 2, 3, 4, 5].map((value) => (
+                  <button
+                    type="button"
+                    key={value}
+                    className={value <= review.rating ? "is-selected" : ""}
+                    onClick={() => setReview({ ...review, rating: value })}
+                  >
+                    ★
+                  </button>
+                ))}
+              </div>
+              <form onSubmit={(event) => void saveReview(event)}>
+                <input
+                  required
+                  placeholder="Your name"
+                  value={review.name}
+                  onChange={(event) =>
+                    setReview({ ...review, name: event.target.value })
+                  }
+                />
+                <textarea
+                  required
+                  rows={4}
+                  placeholder="What did you think?"
+                  value={review.comment}
+                  onChange={(event) =>
+                    setReview({ ...review, comment: event.target.value })
+                  }
+                />
+                <button
+                  className="curriculum-primary-action"
+                  disabled={!review.rating}
+                >
+                  Submit review
+                </button>
+              </form>
+              {selected.reviews.map((item, index) => (
+                <div
+                  className="curriculum-review-list"
+                  key={`${item.createdAt}-${index}`}
+                >
+                  <strong>{item.name}</strong>
+                  <span>{"★".repeat(item.rating)}</span>
+                  <p>{item.comment}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

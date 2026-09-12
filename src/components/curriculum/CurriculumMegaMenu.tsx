@@ -59,22 +59,6 @@ export default function CurriculumMegaMenu({
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >
-      {/* <div className="flex min-h-[98px] items-center justify-between border-b border-[#e8edf2] px-8 py-5">
-        <div className="flex items-center gap-5">
-          <div className="flex h-[54px] w-[54px] items-center justify-center rounded-[15px] bg-[#012454] text-[26px] text-white shadow-[0_8px_18px_rgba(1,36,84,0.18)]">
-            <span aria-hidden="true">▣</span>
-          </div>
-          <div>
-            <p className="m-0 text-[14px] font-bold uppercase tracking-[0.12em] text-[#07B79A]">Explore by curriculum</p>
-            <p className="m-0 mt-1 text-[20px] font-bold leading-7 text-[#012454]">Find the right learning path</p>
-          </div>
-        </div>
-        <p className="m-0 hidden text-[16px] text-[#71829a] lg:block">Choose a country, level, and subject to begin learning.</p>
-        <Link href="/curriculum" onClick={() => onNavigate?.()} className="flex shrink-0 items-center gap-2 rounded-[14px] bg-[#eaf0f8] px-6 py-4 text-[16px] font-bold text-[#012454] transition-colors hover:bg-[#dce7f3]">
-          View all <span aria-hidden="true">→</span>
-        </Link>
-      </div> */}
-
       <div className="grid grid-cols-[1fr_1fr_1.7fr]">
         <section className="min-w-0 border-r border-[#e8edf2] px-8 py-7">
           <div className={heading}>Countries</div>
