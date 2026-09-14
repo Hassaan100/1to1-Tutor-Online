@@ -6,7 +6,7 @@ interface Props {
 const CounterSection = ({ style }: Props) => {
   return (
     <div className={`counter-area ${style ? style : ""}`}>
-      <div className="container">
+      <div className="w-[90vw] m-auto">
         <div className="counter-wrap">
           <div className="flex flex-wrap">
             <div className="w-full sm:w-1/2 md:w-1/2 lg:w-1/4">

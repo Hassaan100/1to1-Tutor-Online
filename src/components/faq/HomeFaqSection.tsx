@@ -50,7 +50,7 @@ const faqs = [
 export default function HomeFaqSection() {
   return (
     <section className="home-faq-area pb-115">
-      <div className="container">
+      <div className="w-[90vw] m-auto">
         <div className="home-faq-heading">
           <h2 className="section-title mb-15">
             Frequently Asked Questions{" "}

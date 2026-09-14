@@ -4,7 +4,7 @@ import Image from "next/image";
 const FreeQuranSection = () => {
   return (
     <section className="relative overflow-hidden bg-[#f5f9ff] py-20 lg:py-28">
-      <div className="relative mx-auto grid w-full max-w-[1320px] items-center gap-10 px-3 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
+      <div className="relative mx-auto grid w-[90vw] max-w-[1320px] items-center gap-10 px-3 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
         <div className="order-2 lg:order-1">
           <p className="section-subtitle">Free Quran learning</p>
           <h2 className="section-title mt-5 max-w-xl text-[30px] font-bold leading-[1.1] text-slate-900 sm:text-5xl">

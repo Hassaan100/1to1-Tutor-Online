@@ -70,11 +70,11 @@ const countryRoutes: Record<string, string> = {
 const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
   return (
     <section
-      className={`${standalone ? "min-h-screen" : ""} relative overflow-hidden bg-white px-3 py-12 sm:px-6 lg:px-8 lg:py-20`}
+      className={`${standalone ? "min-h-screen" : ""}  overflow-hidden bg-white w-[90vw] m-auto py-12  lg:py-20`}
       aria-labelledby="countries-we-serve-title"
     >
       <div className="pointer-events-none absolute -right-32 top-10 h-80 w-80 rounded-full bg-blue-100/60 blur-3xl" />
-      <div className="pointer-events-none absolute -left-32 bottom-40 h-72 w-72 rounded-full bg-sky-100/70 blur-3xl" />
+      <div className="pointer-events-none absolute left-32 bottom-40 h-72 w-72 rounded-full bg-sky-100/70 blur-3xl" />
       <div className="mx-auto w-full max-w-[1320px]">
         <motion.div
           initial={{ opacity: 0, y: 24 }}

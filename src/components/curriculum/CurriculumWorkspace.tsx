@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import {
   curriculumBreakdownOptions,
@@ -137,17 +136,10 @@ export default function CurriculumWorkspace({
   };
 
   return (
-    <main className="curriculum-workspace-page">
+    <main className="curriculum-workspace-page ">
       <div className="curriculum-workspace-shell">
-        <div className="curriculum-workspace-breadcrumb">
-          <Link href="/curriculum">Curriculum</Link>
-          <span>›</span>
-          <Link href={`/curriculum/${country.code}`}>{country.name}</Link>
-          <span>›</span>
-          <span>{subject.title}</span>
-        </div>
-        <header className="curriculum-workspace-header">
-          <div className="curriculum-workspace-identity">
+        <header className="curriculum-workspace-header p-10! px-18! ">
+          <div className="curriculum-workspace-identity ">
             <Image
               src={country.flagImage}
               alt={`${country.name} flag`}
@@ -155,9 +147,9 @@ export default function CurriculumWorkspace({
               height={32}
               unoptimized
             />
-            <div>
-              <span>{country.name} curriculum</span>
-              <h1>
+            <div className="text-white!">
+              <span className="text-white!">{country.name} curriculum</span>
+              <h1 className="text-white!">
                 {level} {subject.title}
               </h1>
             </div>
@@ -174,17 +166,18 @@ export default function CurriculumWorkspace({
         <div className="curriculum-workspace-layout">
           <aside className="curriculum-resource-rail">
             <div className="curriculum-resource-title">
-              <span className="curriculum-resource-icon">✦</span>
               <div>
-                <strong>{subject.title}</strong>
-                <small>{level} resources</small>
+                <strong className="font-bold! text-white! text-[20px]!">
+                  {subject.title}
+                </strong>
+                <small className="text-[12px]!">{level} resources</small>
               </div>
             </div>
-            <nav aria-label="Subject resources">
+            <nav aria-label="Subject resources" className="flex flex-col gap-2">
               {(
                 [
                   "full",
-                  "breakdown",
+
                   "enrollment",
                   "books",
                   "past-papers",
@@ -193,7 +186,11 @@ export default function CurriculumWorkspace({
               ).map((item) => (
                 <button
                   key={item}
-                  className={tab === item ? "is-active" : ""}
+                  className={
+                    item === "full" && (tab === "full" || tab === "breakdown")
+                      ? "is-active"
+                      : ""
+                  }
                   type="button"
                   onClick={() => setTab(item)}
                 >
@@ -212,16 +209,14 @@ export default function CurriculumWorkspace({
           </aside>
           <section className="curriculum-workspace-content">
             <div className="curriculum-workspace-tabs">
-              {(
-                ["full", "breakdown", "books", "past-papers", "videos"] as const
-              ).map((item) => (
+              {(["full", "breakdown"] as const).map((item) => (
                 <button
                   key={item}
                   className={tab === item ? "is-active" : ""}
                   type="button"
                   onClick={() => setTab(item)}
                 >
-                  {item === "past-papers" ? "Past papers" : item.toUpperCase()}
+                  {item.toUpperCase()}
                 </button>
               ))}
             </div>

@@ -4,7 +4,7 @@ import Image from "next/image";
 
 const AboutSection2 = () => {
   return (
-    <section className="h2_about-area pt-[120px] pb-[50px]">
+    <section className="w-[90vw] m-auto  pt-[120px] pb-[50px]">
       <Image
         width={12}
         height={12}
@@ -12,7 +12,7 @@ const AboutSection2 = () => {
         alt="img"
         className="h2_about-top-shape"
       />
-      <div className="container">
+      <div className="">
         <div className="flex flex-wrap items-center">
           <div className="w-full lg:w-1/2">
             <div className="h2_about-img mb-50">

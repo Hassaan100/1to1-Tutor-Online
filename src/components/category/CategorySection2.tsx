@@ -4,7 +4,7 @@ import Image from "next/image";
 const CategorySection2 = () => {
   return (
     <section className="h2_category-area">
-      <div className="container">
+      <div className=" w-[90vw] m-auto">
         <div className="flex flex-wrap">
           <div className="w-full">
             <div className="section-area-2 small-section-area-2 text-center">

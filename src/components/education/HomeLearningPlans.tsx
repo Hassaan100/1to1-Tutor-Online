@@ -31,7 +31,7 @@ const plans = [
 export default function HomeLearningPlans() {
   return (
     <section className="home-learning-area pt-[115px] pb-[120px]">
-      <div className="container">
+      <div className="w-[90vw] m-auto">
         <div className="home-learning-heading">
           <span className="section-subtitle">Learn with confidence</span>
 

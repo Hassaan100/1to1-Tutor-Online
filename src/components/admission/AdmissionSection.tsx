@@ -5,7 +5,7 @@ import Image from "next/image";
 const AdmissionSection = () => {
   return (
     <section className="home-admission-area pt-[115px] pb-[115px]">
-      <div className="container">
+      <div className="w-[90vw] m-auto">
         <div className="flex flex-wrap">
           <div className="w-full lg:w-1/2">
             <div className="home-admission-copy mb-50">

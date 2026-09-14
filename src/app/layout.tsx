@@ -33,7 +33,7 @@ export default function RootLayout({
           {children}
           <Toaster position="top-right" richColors />
 
-          <FooterSection style="h2_footer-area" whiteLogo />
+          <FooterSection />
           <MobileMenuModal />
         </ContextProvider>
         <ToastContainer />

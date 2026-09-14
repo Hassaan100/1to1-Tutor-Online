@@ -3,9 +3,9 @@ import Link from "next/link";
 
 const BannerSection2 = () => {
   return (
-    <section className="h2_banner-area">
-      <div className="h2_single-banner">
-        <div className="container">
+    <section className=" ">
+      <div className="bg-[#F3F4FD]">
+        <div className=" w-[90vw]! m-auto py-10 ">
           <div className="flex flex-wrap items-center">
             <div className="w-full md:w-full lg:w-1/2">
               <div className="h2_banner-content">

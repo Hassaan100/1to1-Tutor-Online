@@ -44,7 +44,7 @@ const stories = [
 export default function HomeTestimonialSection() {
   return (
     <section className="home-testimonial-area pt-[115px] pb-[120px]">
-      <div className="container">
+      <div className="w-[90vw] m-auto">
         <div className="home-testimonial-header">
           <div>
             <span className="section-subtitle">REVIEWS</span>
