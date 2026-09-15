@@ -422,10 +422,12 @@ export default function CurriculumWorkspace({
                                 setTab("breakdown");
                               }}
                             >
-                              <span className="text-black! underline">
+                              <span className="text-black! underline text-[13px]!">
                                 {item}
                               </span>
-                              <small className="text-black">Breakdown</small>
+                              <small className="text-black text-[13px]!">
+                                Breakdown
+                              </small>
                               <b>↗</b>
                             </button>
                           </li>

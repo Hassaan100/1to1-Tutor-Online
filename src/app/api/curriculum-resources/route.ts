@@ -21,11 +21,11 @@ const starterVideos = [
 const starterPapers = [
   [
     "Year 8 Social Studies Mock Paper 2024",
-    "https://drive.google.com/file/d/1YBJ4Jd0iU7YX4yItTHPvDxVaAIhmw1gO/preview",
+    "https://www.rd.usda.gov/sites/default/files/pdf-sample_0.pdf",
   ],
   [
     "Year 8 Social Studies Revision Paper",
-    "https://drive.google.com/file/d/1YBJ4Jd0iU7YX4yItTHPvDxVaAIhmw1gO/preview",
+    "https://www.rd.usda.gov/sites/default/files/pdf-sample_0.pdf",
   ],
 ] as const;
 
