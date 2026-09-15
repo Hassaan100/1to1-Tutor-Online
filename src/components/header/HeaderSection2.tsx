@@ -106,6 +106,7 @@ const HeaderSection2 = ({ variant }: Props) => {
 
             sm:gap-1.5
             lg:gap-2
+            
           "
         >
           {/* ========================================= */}
@@ -115,6 +116,7 @@ const HeaderSection2 = ({ variant }: Props) => {
           <Link
             href="/contact?trial=true"
             className="
+            theme-btn
               hidden
               h-9
               items-center
@@ -122,13 +124,14 @@ const HeaderSection2 = ({ variant }: Props) => {
               whitespace-nowrap
               rounded-[7px]
               bg-[#012454]
-              px-2
-              text-[10px]
+             
+              px-3
+              text-[13px]!
               font-semibold
               text-white
               transition-all
               duration-200
-              hover:bg-[#07B79A]
+             
 
               lg:inline-flex
 
@@ -151,19 +154,20 @@ const HeaderSection2 = ({ variant }: Props) => {
             href="/sign-up"
             className="
               hidden
+             theme-btn 
               h-9
               items-center
               justify-center
               whitespace-nowrap
               rounded-[7px]
-              bg-[#07B79A]
-              px-2
-              text-[10px]
+              bg-[#07B79A]!
+           
               font-semibold
               text-white
               transition-all
               duration-200
-              hover:bg-[#012454]
+               px-3
+              text-[13px]!
 
               sm:inline-flex
 
@@ -172,6 +176,7 @@ const HeaderSection2 = ({ variant }: Props) => {
               xl:text-[11px]
 
               2xl:px-4
+              
               2xl:text-[12px]
             "
           >

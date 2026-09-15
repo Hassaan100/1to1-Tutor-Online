@@ -47,21 +47,21 @@ export default function HomeTestimonialSection() {
       <div className="w-[90vw] m-auto">
         <div className="home-testimonial-header">
           <div>
-            <span className="section-subtitle">REVIEWS</span>
-            <h2 className="section-title mb-15">
-              Student{" "}
-              <span className="relative inline-block  ">
-                Success
-                <Image
-                  src="/assets/img/banner/2/line.png"
-                  alt=""
-                  width={196}
-                  height={10}
-                  className="absolute left-0 -bottom-2 w-full"
-                />
-              </span>{" "}
-              Stories
-            </h2>
+            <div className="section-area-2 small-section-area-2 text-left">
+              <h2 className="section-title mb-15">
+                Student{" "}
+                <span>
+                  Success{" "}
+                  <Image
+                    width={196}
+                    height={10}
+                    src="/assets/img/banner/2/line.png"
+                    alt="img"
+                  />
+                </span>{" "}
+                Stories
+              </h2>
+            </div>
             <p>
               Discover how our personalised one-to-one Tutor Onlineing has
               helped students improve their grades, build confidence, and

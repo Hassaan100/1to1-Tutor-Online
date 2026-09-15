@@ -76,34 +76,25 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
       <div className="pointer-events-none absolute -right-32 top-10 h-80 w-80 rounded-full bg-blue-100/60 blur-3xl" />
       <div className="pointer-events-none absolute left-32 bottom-40 h-72 w-72 rounded-full bg-sky-100/70 blur-3xl" />
       <div className="mx-auto w-full max-w-[1320px]">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55 }}
-          className="mx-auto max-w-2xl text-center"
-        >
-          <h1
-            id="countries-we-serve-title"
-            className="mt-5 text-3xl! font-bold leading-tight text-slate-900! sm:text-4xl! lg:text-5xl!"
-          >
-            <span className="relative inline-block text-[var(--clr-theme-secondary)]">
-              Support,{" "}
+        <div className="section-area-2 small-section-area-2 text-center">
+          <span className="section-subtitle">Explore learning</span>
+          <h2 className="section-title mb-15">
+            <span>
+              Support,
               <Image
-                src="/assets/img/banner/2/line.png"
-                alt=""
                 width={196}
                 height={10}
-                className="absolute left-0 -bottom-2 w-full"
+                src="/assets/img/banner/2/line.png"
+                alt="img"
               />
             </span>{" "}
             wherever you are.
-          </h1>
-          <p className="mt-4 text-base leading-7 text-slate-600 sm:text-lg">
-            We connect students and families with expert tutoring across six
-            global learning communities.
+          </h2>
+          <p className="h2_category-intro">
+            Master every subject with expert one-to-one Tutor Onlines dedicated
+            to your academic success.
           </p>
-        </motion.div>
+        </div>
 
         <div className="relative mt-12 grid gap-4 grid-cols-1 md:grid-cols-2">
           {countries.map((country, index) => (
@@ -114,19 +105,19 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, delay: index * 0.06 }}
               whileHover={{ y: -2, scale: 1.005 }}
-              className="group relative grid grid-cols-1 items-stretch gap-4 rounded-2xl border border-slate-200 bg-[#f8faff] p-4 transition-all duration-300 hover:border-[var(--clr-theme-primary)] hover:bg-white hover:shadow-md lg:grid-cols-[auto_1fr_auto] lg:items-center lg:gap-4 lg:p-5"
+              className="group relative grid grid-cols-1 items-stretch gap-4 rounded-2xl border border-slate-200 bg-[#f8faff] px-3 transition-all duration-300 hover:border-[var(--clr-theme-primary)] hover:bg-white hover:shadow-sm lg:grid-cols-[auto_1fr_auto] lg:items-center lg:gap-4 lg:px-5 lg:py-4"
             >
               {/* Icon + number */}
               <div className="flex items-center justify-center gap-4">
                 <span
-                  className="flex h-16 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-white p-2 shadow-sm sm:h-20 sm:w-24"
+                  className="flex  items-center justify-center overflow-hidden    "
                   role="img"
                   aria-label={`${country.name} flag`}
                 >
                   <img
                     src={country.flagImage}
                     alt={`${country.name} flag`}
-                    className="block h-auto w-full rounded bg-white object-contain"
+                    className="block h-20 w-20 rounded bg-white object-contain"
                   />
                 </span>
                 <span className="text-sm font-bold text-slate-300">
@@ -135,14 +126,14 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
               </div>
 
               {/* Title */}
-              <h2 className="min-w-0 text-center text-lg! font-bold leading-snug text-slate-900! transition-colors group-hover:text-[var(--clr-theme-primary)]! lg:text-left lg:text-xl!">
+              <h2 className="min-w-0 text-center text-lg! font-bold leading-snug text-slate-900! transition-colors group-hover:text-[var(--clr-theme-primary)]! lg:text-left lg:text-lg!">
                 {country.name}
               </h2>
 
               {/* CTA */}
               <Link
                 href={`/curriculum/${countryRoutes[country.slug]}`}
-                className="theme-btn inline-flex w-fit shrink-0 items-center justify-self-center rounded-full bg-[var(--clr-theme-primary)]! px-5 py-2.5 text-sm font-bold text-white! transition-colors group-hover:bg-[var(--clr-theme-secondary)]! hover:bg-[var(--clr-theme-secondary)]! lg:justify-self-end"
+                className="inline-flex w-fit shrink-0 items-center justify-self-center rounded-lg bg-[var(--clr-theme-primary)]! px-5 py-2! text-sm font-bold text-white! transition-colors   lg:justify-self-end"
               >
                 Explore{" "}
                 <span className="ml-2 transition-transform group-hover:translate-x-1">

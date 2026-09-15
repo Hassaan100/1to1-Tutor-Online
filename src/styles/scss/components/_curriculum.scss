@@ -93,7 +93,7 @@
 .curriculum-resource-rail {
   align-self: start;
   position: sticky;
-  top: 24px;
+  top: 80px;
   padding: 14px;
   border: 1px solid #e9edf3;
   border-radius: 18px;
@@ -613,8 +613,8 @@
   align-items: center;
   justify-content: center;
   height: 130px;
-  background: #fff3f1;
-  color: #ef604f;
+  background: var(--clr-theme-primary);
+  color: var(--clr-theme-secondary);
   font-size: 48px;
 }
 .curriculum-book-cover {

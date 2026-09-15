@@ -33,25 +33,24 @@ export default function HomeLearningPlans() {
     <section className="home-learning-area pt-[115px] pb-[120px]">
       <div className="w-[90vw] m-auto">
         <div className="home-learning-heading">
-          <span className="section-subtitle">Learn with confidence</span>
-
-          <h2 className="section-title mb-15">
-            More support for every learning
-            <span className="relative inline-block  ">
-              journey
-              <Image
-                src="/assets/img/banner/2/line.png"
-                alt=""
-                width={196}
-                height={10}
-                className="absolute left-0 -bottom-2 w-full"
-              />
-            </span>{" "}
-          </h2>
-          <p>
-            Whether you are learning at home or supporting a whole school, our
-            programmes are designed to help students move forward.
-          </p>
+          <div className="section-area-2 small-section-area-2 text-center">
+            <h2 className="section-title mb-15">
+              More support for every learning{" "}
+              <span>
+                journey{" "}
+                <Image
+                  width={196}
+                  height={10}
+                  src="/assets/img/banner/2/line.png"
+                  alt="img"
+                />
+              </span>{" "}
+            </h2>
+            <p>
+              Whether you are learning at home or supporting a whole school, our
+              programmes are designed to help students move forward.
+            </p>
+          </div>
         </div>
         <div className="home-learning-grid">
           {plans.map((plan, index) => (
