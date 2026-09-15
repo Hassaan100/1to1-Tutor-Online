@@ -38,7 +38,7 @@ const BannerSection2 = () => {
                   </Link>
                   <Link
                     href="/sign-up"
-                    className="theme-btn theme-btn-big2 "
+                    className="theme-btn theme-btn-big2  "
                     style={{}}
                   >
                     Talk to an Advisor{" "}
