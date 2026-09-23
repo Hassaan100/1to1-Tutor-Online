@@ -27,6 +27,22 @@
 @forward "./components/curriculum";
 
 // Cross-device safety defaults.
+.container {
+  max-width: 100% !important;
+  padding-left: 50px !important;
+  padding-right: 50px !important;
+
+  @media (max-width: 1199px) {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  @media (max-width: 767px) {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+}
+
 html {
   max-width: 100%;
   height: auto;

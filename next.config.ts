@@ -1,26 +1,30 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Explicitly set the Turbopack root to this project directory so that
+  // Sass @forward partial imports resolve correctly even when a parent
+  // directory also contains a package-lock.json.
   turbopack: {
-    root: process.cwd(),
+    root: __dirname,
   },
+
+
   // Enable React Strict Mode for better development experience
   reactStrictMode: true,
 
   images: {
-    // Add only production external domains if needed
-    remotePatterns: [
-      // {
-      //   protocol: 'https',
-      //   hostname: 'example.com',
-      //   pathname: '/**',
-      // },
-    ],
+
     // Supported formats - Next.js will serve WebP/AVIF when possible
     formats: ["image/webp", "image/avif"],
     // Optional: Configure supported file types
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+      },
+    ],
   },
 
   // Next.js 15 specific caching configurations

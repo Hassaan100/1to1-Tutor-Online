@@ -394,40 +394,51 @@ const homeTwoCategories = [
   {
     id: 1,
     title: "Mathematics",
-    image: "/assets/img/category/2/1.webp",
-    items: "Build strong problem-solving skills with personalised online maths tutoring for every level.",
+    image: "/assets/img/category/2/covers/math.jpg",
+    items: "Build problem-solving skills with personalised online maths tutoring.",
   },
   {
     id: 2,
     title: "Science",
-    image: "/assets/img/category/2/2.webp",
+    image: "/assets/img/category/2/covers/science.jpg",
     items: "Explore Biology, Chemistry, and Physics through engaging live online lessons.",
   },
   {
     id: 3,
     title: "English",
-    image: "/assets/img/category/2/3.webp",
+    image: "/assets/img/category/2/covers/english.jpg",
     items: "Improve grammar, writing, reading, and speaking with experienced English tutors.",
   },
   {
     id: 4,
     title: "Social Studies",
-    image: "/assets/img/category/2/4.webp",
+    image: "/assets/img/category/2/covers/social_studies.jpg",
     items: "Learn history, geography, and global studies through interactive online classes.",
   },
   {
     id: 5,
     title: "Computing",
-    image: "/assets/img/category/2/5.webp",
+    image: "/assets/img/category/2/covers/computing.jpg",
     items: "Develop coding, programming, and digital skills with expert computing tutors.",
   },
   {
     id: 6,
     title: "Economics",
-    image: "/assets/img/category/2/6.webp",
+    image: "/assets/img/category/2/covers/economics.jpg",
     items: "Understand economic concepts, markets, and financial systems with confidence.",
   },
-
+  {
+    id: 7,
+    title: "Economics",
+    image: "/assets/img/category/2/covers/economics.jpg",
+    items: "Understand economic concepts, markets, and financial systems with confidence.",
+  },
+  {
+    id: 8,
+    title: "Economics",
+    image: "/assets/img/category/2/covers/economics.jpg",
+    items: "Understand economic concepts, markets, and financial systems with confidence.",
+  },
 ];
 
 const homeThreeCategories = [

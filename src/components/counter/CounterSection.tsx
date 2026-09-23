@@ -1,82 +1,76 @@
+"use client";
 import CountUp from "../utils/CountUp";
+import { motion } from "framer-motion";
 
 interface Props {
   style?: string;
 }
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: { staggerChildren: 0.15 },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 30 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } },
+};
+
+const counters = [
+  { id: 1, value: 34, suffix: "k", label: "Foreign Followers", icon: "fa-thin fa-globe" },
+  { id: 2, value: 12, suffix: "k", label: "Classes Complete", icon: "fa-thin fa-book-open" },
+  { id: 3, value: 214, suffix: "k", label: "Students Enrolled", icon: "fa-thin fa-user-group" },
+  { id: 4, value: 56, suffix: "k", label: "Certified Teachers", icon: "fa-thin fa-medal" },
+];
+
 const CounterSection = ({ style }: Props) => {
   return (
-    <div className={`counter-area ${style ? style : ""}`}>
-      <div className="container">
-        <div className="counter-wrap">
-          <div className="flex flex-wrap">
-            <div className="w-full sm:w-1/2 md:w-1/2 lg:w-1/4">
-              <div className="counter-item">
-                <div className="counter-icon">
-                  <i className="fa-thin fa-globe"></i>
+    <section className={`relative  pt-0! overflow-hidden ${style ? style : ""} bg-[#FBFCFD]`}>
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.1 }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/60  bg-white shadow-2xl shadow-[#10386D]/10 border border-slate-100 p-6 lg:p-8"
+        >
+          {counters.map((item) => (
+            <motion.div
+              key={item.id}
+              variants={itemVariants}
+              className="group relative flex items-center justify-start sm:justify-center py-0! px-4 lg:px-4"
+            >
+              <div className="flex flex-row items-center gap-4 transition-all duration-300 group-hover:-translate-y-1">
+                {/* Icon */}
+                <div className="flex-shrink-0 flex h-[64px] w-[64px] items-center justify-center rounded-2xl bg-[#108E85]/10 text-3xl text-[#108E85] transition-all duration-500 group-hover:scale-110 group-hover:bg-[#108E85] group-hover:text-white group-hover:shadow-lg group-hover:shadow-[#108E85]/30 ">
+                  <i className={item.icon}></i>
                 </div>
-                <div className="counter-info">
-                  <CountUp
-                    className="counter-info-title"
-                    value={34}
-                    spanClassName="odometer count_one"
-                    suffix="k"
-                  />
-                  <span className="counter-info-text">Foreign Followers</span>
-                </div>
-              </div>
-            </div>
-            <div className="w-full sm:w-1/2 md:w-1/2 lg:w-1/4">
-              <div className="counter-item">
-                <div className="counter-icon">
-                  <i className="fa-thin fa-book-open"></i>
-                </div>
-                <div className="counter-info">
-                  <CountUp
-                    className="counter-info-title"
-                    value={12}
-                    spanClassName="odometer count_one"
-                    suffix="k"
-                  />
-                  <span className="counter-info-text">Classes complete</span>
-                </div>
-              </div>
-            </div>
-            <div className="w-full sm:w-1/2 md:w-1/2 lg:w-1/4">
-              <div className="counter-item">
-                <div className="counter-icon">
-                  <i className="fa-thin fa-user-group"></i>
-                </div>
-                <div className="counter-info">
-                  <CountUp
-                    className="counter-info-title"
-                    value={214}
-                    spanClassName="odometer count_one"
-                    suffix="k"
-                  />
-                  <span className="counter-info-text">Students Enrolled</span>
+
+                {/* Content */}
+                <div className="flex flex-col text-left gap-0! p-0! m-0!">
+                  {/* Counter Number */}
+                  <div className="text-2xl! font-extrabold text-[#10386D]  transition-colors group-hover:text-[#108E85] leading-none ">
+                    <CountUp
+                      value={item.value}
+                      suffix={item.suffix}
+                      className="odometer"
+                    />
+                  </div>
+
+                  {/* Counter Text */}
+                  <p className="text-[14px]! font-semibold text-slate-500 capitalize tracking-wide font-sans leading-tight">
+                    {item.label}
+                  </p>
                 </div>
               </div>
-            </div>
-            <div className="w-full sm:w-1/2 md:w-1/2 lg:w-1/4">
-              <div className="counter-item">
-                <div className="counter-icon">
-                  <i className="fa-thin fa-medal"></i>
-                </div>
-                <div className="counter-info">
-                  <CountUp
-                    className="counter-info-title"
-                    value={56}
-                    spanClassName="odometer count_one"
-                    suffix="k"
-                  />
-                  <span className="counter-info-text">Certified teachers</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
-    </div>
+    </section>
   );
 };
 

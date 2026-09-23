@@ -56,11 +56,51 @@
         "Investigations and data handling"
       ],
       "curriculumTopics": [
-        { "title": "Living things and habitats", "items": ["Identify plants and animals", "Sort living and non-living things", "Describe habitats", "Understand food chains"] },
-        { "title": "Materials and their properties", "items": ["Name common materials", "Compare materials", "Describe material properties", "Choose materials for a purpose"] },
-        { "title": "Forces, energy, and motion", "items": ["Explore pushes and pulls", "Compare movement", "Recognise light and sound", "Investigate simple forces"] },
-        { "title": "Earth, space, and environment", "items": ["Observe seasonal change", "Identify the Sun and Moon", "Explore weather", "Care for the environment"] },
-        { "title": "Investigations and data handling", "items": ["Ask scientific questions", "Make simple observations", "Record results", "Share conclusions"] }
+        {
+          "title": "Living things and habitats",
+          "items": [
+            "Identify plants and animals",
+            "Sort living and non-living things",
+            "Describe habitats",
+            "Understand food chains"
+          ]
+        },
+        {
+          "title": "Materials and their properties",
+          "items": [
+            "Name common materials",
+            "Compare materials",
+            "Describe material properties",
+            "Choose materials for a purpose"
+          ]
+        },
+        {
+          "title": "Forces, energy, and motion",
+          "items": [
+            "Explore pushes and pulls",
+            "Compare movement",
+            "Recognise light and sound",
+            "Investigate simple forces"
+          ]
+        },
+        {
+          "title": "Earth, space, and environment",
+          "items": [
+            "Observe seasonal change",
+            "Identify the Sun and Moon",
+            "Explore weather",
+            "Care for the environment"
+          ]
+        },
+        {
+          "title": "Investigations and data handling",
+          "items": [
+            "Ask scientific questions",
+            "Make simple observations",
+            "Record results",
+            "Share conclusions"
+          ]
+        }
       ],
       "learningPlanFocus": [
         "Concept understanding by unit",
@@ -146,7 +186,9 @@
         "Year 11",
         "Year 12",
         "Year 13"
-      ]
+      ],
+      "phone": "[UNITED KINGDOM Phone Number]",
+      "email": "[UNITED KINGDOM Email]"
     },
     {
       "code": "us",
@@ -169,7 +211,9 @@
         "Grade 10",
         "Grade 11",
         "Grade 12"
-      ]
+      ],
+      "phone": "+1 (234) 567-890",
+      "email": "info@1to1TutorOnline.com"
     },
     {
       "code": "ae",
@@ -194,7 +238,9 @@
         "Year 11",
         "Year 12",
         "Year 13"
-      ]
+      ],
+      "phone": "[UNITED ARAB EMIRATES Phone Number]",
+      "email": "[UNITED ARAB EMIRATES Email]"
     },
     {
       "code": "nz",
@@ -217,7 +263,9 @@
         "Year 11",
         "Year 12",
         "Year 13"
-      ]
+      ],
+      "phone": "[NEW ZEALAND Phone Number]",
+      "email": "[NEW ZEALAND Email]"
     },
     {
       "code": "au",
@@ -240,7 +288,9 @@
         "Year 10",
         "Year 11",
         "Year 12"
-      ]
+      ],
+      "phone": "[AUSTRALIA Phone Number]",
+      "email": "[AUSTRALIA Email]"
     },
     {
       "code": "qa",
@@ -252,6 +302,32 @@
       "levels": [
         "KG 1",
         "KG 2",
+        "Grade 1",
+        "Grade 2",
+        "Grade 3",
+        "Grade 4",
+        "Grade 5",
+        "Grade 6",
+        "Grade 7",
+        "Grade 8",
+        "Grade 9",
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "phone": "[QATAR Phone Number]",
+      "email": "[QATAR Email]"
+    },
+    {
+      "code": "ca",
+      "name": "Canada",
+      "flagImage": "https://flagcdn.com/w160/ca.png",
+      "description": "Personalised support for Canadian learners and tests.",
+      "curriculum": "Canadian curriculum support",
+      "systemLabel": "Grade",
+      "phone": "[CANADA Phone Number]",
+      "email": "[CANADA Email]",
+      "levels": [
         "Grade 1",
         "Grade 2",
         "Grade 3",

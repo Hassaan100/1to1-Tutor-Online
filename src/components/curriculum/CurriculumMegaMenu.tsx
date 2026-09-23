@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
+import { useCountry } from "@/context/CountryContext";
 import {
   getCurriculumMegaMenuData,
   slugifyCurriculumLevel,
@@ -22,27 +22,20 @@ export default function CurriculumMegaMenu({
   onMouseEnter,
   onMouseLeave,
 }: CurriculumMegaMenuProps) {
-  const countries = useMemo(() => getCurriculumMegaMenuData(), []);
-  const [activeCountryCode, setActiveCountryCode] = useState(
-    countries[0]?.code ?? "",
-  );
-  const [activeLevelSlug, setActiveLevelSlug] = useState(
-    countries[0]?.levels[0]?.slug ?? "",
-  );
-  const activeCountry =
-    countries.find((country) => country.code === activeCountryCode) ??
-    countries[0];
-  const activeLevel =
-    activeCountry?.levels.find((level) => level.slug === activeLevelSlug) ??
-    activeCountry?.levels[0];
+  const { activeCountry: activeCountryContext, isLoading } = useCountry();
+  const megaMenuData = useMemo(() => getCurriculumMegaMenuData(), []);
+  const activeCountry = megaMenuData.find(c => c.code === activeCountryContext?.code) || megaMenuData[0];
+  const [activeLevelSlug, setActiveLevelSlug] = useState(activeCountry?.levels[0]?.slug ?? "");
 
-  if (!activeCountry || !activeLevel) return null;
+  useEffect(() => {
+    if (activeCountry) {
+      setActiveLevelSlug(activeCountry.levels[0]?.slug ?? "");
+    }
+  }, [activeCountry]);
 
-  const selectCountry = (code: string) => {
-    const country = countries.find((item) => item.code === code);
-    setActiveCountryCode(code);
-    setActiveLevelSlug(country?.levels[0]?.slug ?? "");
-  };
+  const activeLevel = activeCountry?.levels.find(level => level.slug === activeLevelSlug) ?? activeCountry?.levels[0];
+
+  if (isLoading || !activeCountry || !activeLevel) return null;
 
   const panelState = isOpen
     ? "visible pointer-events-auto translate-y-0 opacity-100"
@@ -59,46 +52,7 @@ export default function CurriculumMegaMenu({
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >
-      <div className="grid grid-cols-[1fr_1fr_1.7fr]">
-        <section className="min-w-0 border-r border-[#e8edf2] px-8 py-7">
-          <div className={heading}>Countries</div>
-          <p className="mb-4 mt-1 text-[14px] text-[#8190a4]">
-            Select your country
-          </p>
-          <div className="max-h-[380px] overflow-y-auto pr-3 [scrollbar-color:#aeb8c2_transparent] [scrollbar-width:thin]">
-            {countries.map((country) => {
-              const selected = country.code === activeCountry.code;
-              return (
-                <button
-                  key={country.code}
-                  type="button"
-                  onMouseEnter={() => selectCountry(country.code)}
-                  onFocus={() => selectCountry(country.code)}
-                  onClick={() => selectCountry(country.code)}
-                  className={`${listItem} gap-3 ${selected ? "border-l-4 border-[#07B79A] bg-[#eaf9f6] pl-3 font-bold text-[#012454]" : "pl-4"}`}
-                  aria-pressed={selected}
-                >
-                  <Image
-                    src={country.flagImage}
-                    alt=""
-                    width={38}
-                    height={25}
-                    className="h-[25px] w-[38px] shrink-0 rounded-[4px] object-cover shadow-sm"
-                    unoptimized
-                  />
-                  <span className="truncate">{country.name}</span>
-                  <span className="ml-auto text-[25px] font-normal leading-none text-[#8b9aab]">
-                    ›
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          {/* <p className="m-0 mt-4 text-[15px] font-bold text-[#7b8ca2]">
-            More countries ({countries.length}) <span className="ml-1">⌄</span>
-          </p> */}
-        </section>
-
+      <div className="grid grid-cols-[1fr_2fr]">
         <section className="min-w-0 border-r border-[#e8edf2] px-8 py-7">
           <div className={heading}>{activeCountry.systemLabel}s</div>
           <p className="mb-4 mt-1 text-[14px] text-[#8190a4]">

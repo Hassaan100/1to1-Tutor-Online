@@ -1,9 +1,11 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import { menuData } from "@/data";
 import { useCustomContext } from "@/context/context";
+import { useCountry } from "@/context/CountryContext";
 import {
   getCurriculumMegaMenuData,
   slugifyCurriculumLevel,
@@ -11,49 +13,53 @@ import {
 
 const MobileMenuModal = () => {
   const { isMenuOpen, toggleMobileMenu } = useCustomContext();
+  const { activeCountry: activeCountryContext } = useCountry();
   const countries = useMemo(() => getCurriculumMegaMenuData(), []);
+  const activeCountry = countries.find(c => c.code === activeCountryContext?.code) || countries[0];
   const [curriculumOpen, setCurriculumOpen] = useState(false);
-  const [activeCountryCode, setActiveCountryCode] = useState(countries[0]?.code ?? "");
-  const [activeLevelSlug, setActiveLevelSlug] = useState(countries[0]?.levels[0]?.slug ?? "");
-  const activeCountry = countries.find((country) => country.code === activeCountryCode) ?? countries[0];
-  const activeLevel = activeCountry?.levels.find((level) => level.slug === activeLevelSlug) ?? activeCountry?.levels[0];
+  const [activeLevelSlug, setActiveLevelSlug] = useState(activeCountry?.levels[0]?.slug ?? "");
 
-  const selectCountry = (code: string) => {
-    const country = countries.find((item) => item.code === code);
-    setActiveCountryCode(code);
-    setActiveLevelSlug(country?.levels[0]?.slug ?? "");
-  };
+  useEffect(() => {
+    if (activeCountry) {
+      setActiveLevelSlug(activeCountry.levels[0]?.slug ?? "");
+    }
+  }, [activeCountry]);
+
+  const activeLevel = activeCountry?.levels.find((level) => level.slug === activeLevelSlug) ?? activeCountry?.levels[0];
 
   return (
     <>
       <div
-        className={`ar-modal-overlay ${isMenuOpen ? "active" : ""}`}
+        className={`ar-modal-overlay !z-[10000] ${isMenuOpen ? "active" : ""}`}
         role="button"
         onClick={toggleMobileMenu}
       ></div>
       <nav
-        className={`main-menu mobile-menu d-block d-xl-none ${
-          isMenuOpen ? "active" : ""
+        className={`main-menu mobile-menu xl:hidden !p-5 !z-[10001] ${
+          isMenuOpen ? "active !block" : ""
         }`}
         id="mobile-menu"
       >
-        <div className="row align-items-center d-xl-none d-flex">
-          <div className="col-xl-6 col-8">
-            <div className="sidebar-logo">
-              <Link href="/" role="button" onClick={toggleMobileMenu}>
-                <Image src="/assets/img/logo.webp" alt="1to1 TutorOnline" width={190} height={70} className="h-auto w-[190px] object-contain" priority />
-              </Link>
-            </div>
+        <div className="flex items-center justify-between pb-1">
+          <div className="sidebar-logo flex-shrink-0 flex items-center">
+            <Link href="/" role="button" onClick={toggleMobileMenu} className="block w-full">
+              <Image 
+                src="/assets/img/logo.webp" 
+                alt="1to1 TutorOnline" 
+                width={160} 
+                height={50} 
+                className="h-auto w-[140px] sm:w-[160px] object-contain" 
+                priority 
+              />
+            </Link>
           </div>
-          <div className="col-xl-6 col-4">
-            <div className="sidebar-close-wrapper text-end">
-              <button
-                className="sidebar-close side-info-close"
-                onClick={toggleMobileMenu}
-              >
-                <i className="fal fa-times"></i>
-              </button>
-            </div>
+          <div className="sidebar-close-wrapper flex-shrink-0 ml-4">
+            <button
+              className="sidebar-close flex items-center justify-center w-10 h-10 rounded-md bg-[#f0f4f8] text-[#012454] hover:bg-[#07B79A] hover:text-white transition-colors"
+              onClick={toggleMobileMenu}
+            >
+              <i className="fa-solid fa-times text-xl"></i>
+            </button>
           </div>
         </div>
         <ul>
@@ -65,7 +71,7 @@ const MobileMenuModal = () => {
                 {isCurriculum ? (
                   <button
                     type="button"
-                    className="main-nav !flex w-full items-center justify-between border-0 bg-transparent !text-[#012454] text-left"
+                    className="main-nav !flex w-full items-center justify-between border-0 bg-transparent !text-[#012454] !text-left !px-0 !py-2.5"
                     onClick={() => setCurriculumOpen((open) => !open)}
                     aria-expanded={curriculumOpen}
                   >
@@ -73,7 +79,7 @@ const MobileMenuModal = () => {
                     <span className="text-[18px] text-[#07B79A]">{curriculumOpen ? "−" : "+"}</span>
                   </button>
                 ) : (
-                  <Link href={menu.link} className="main-nav" role="button" onClick={toggleMobileMenu}>
+                  <Link href={menu.link} className="main-nav block w-full !text-left !px-0 !py-2.5 !text-[#012454]" role="button" onClick={toggleMobileMenu}>
                     <span>{menu.label}</span>
                   </Link>
                 )}
@@ -89,19 +95,7 @@ const MobileMenuModal = () => {
                       </button>
                     </div>
 
-                    <p className="mb-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#8190a4]">Countries</p>
-                    <div className="max-h-40 space-y-1 overflow-y-auto">
-                      {countries.map((country) => {
-                        const selected = country.code === activeCountry.code;
-                        return (
-                          <button key={country.code} type="button" onClick={() => selectCountry(country.code)} className={`flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-[13px] ${selected ? "bg-[#e3f7f3] font-medium text-[#012454]" : "text-[#52647a]"}`}>
-                            <Image src={country.flagImage} alt="" width={24} height={16} className="h-4 w-6 rounded object-cover" unoptimized />
-                            <span className="truncate">{country.name}</span>
-                            <span className="ml-auto">›</span>
-                          </button>
-                        );
-                      })}
-                    </div>
+
 
                     <p className="mb-2 mt-4 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#8190a4]">{activeCountry.systemLabel}s</p>
                     <div className="max-h-36 space-y-1 overflow-y-auto">
@@ -132,15 +126,65 @@ const MobileMenuModal = () => {
             );
           })}
         </ul>
-        <div className="mobile-menu-cta">
-          <Link
-            href="/contact?trial=true"
-            className="theme-btn"
-            role="button"
-            onClick={toggleMobileMenu}
+        
+        <div className="mobile-menu-cta mt-0 flex flex-col items-start gap-2 px-0 pb-6 pt-4 border-t border-slate-100/50">
+          <motion.div
+            initial="initial"
+            whileHover="hover"
+            variants={{
+              initial: { scale: 1 },
+              hover: { scale: 1.02 },
+            }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
           >
-            Book a Free Trial
-          </Link>
+            <Link
+              href="/contact?trial=true"
+              onClick={toggleMobileMenu}
+              className="group relative inline-flex w-fit items-center justify-start gap-2 overflow-hidden bg-[var(--clr-theme-primary)] px-5 py-2.5 text-[13px] font-bold text-white shadow-sm shadow-[#10386D]/10 uppercase tracking-wide rounded-[4px]"
+            >
+              {/* BEFORE EFFECT (Secondary) */}
+              <motion.span
+                variants={{
+                  initial: { scaleX: 0, transformOrigin: "left" },
+                  hover: { scaleX: 1, transformOrigin: "left" },
+                }}
+                transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
+                className="absolute inset-0 bg-[var(--clr-theme-secondary)]"
+              />
+              <span className="relative z-10 flex items-center gap-2 whitespace-nowrap">
+                Book a Free Trial
+              </span>
+            </Link>
+          </motion.div>
+          
+          <motion.div
+            initial="initial"
+            whileHover="hover"
+            variants={{
+              initial: { scale: 1 },
+              hover: { scale: 1.02 },
+            }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+          >
+            <Link
+              href="/become-a-tutor"
+              onClick={toggleMobileMenu}
+              className="group relative inline-flex w-fit items-center justify-start gap-2 overflow-hidden bg-[var(--clr-theme-secondary)] px-5 py-2.5 text-[13px] font-bold text-white shadow-sm shadow-[#108E85]/10 uppercase tracking-wide rounded-[4px]"
+            >
+              {/* BEFORE EFFECT (Primary) */}
+              <motion.span
+                variants={{
+                  initial: { scaleX: 0, transformOrigin: "left" },
+                  hover: { scaleX: 1, transformOrigin: "left" },
+                }}
+                transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
+                className="absolute inset-0 bg-[var(--clr-theme-primary)]"
+              />
+              <span className="relative z-10 flex items-center gap-2 whitespace-nowrap">
+                Become a Tutor
+              </span>
+            </Link>
+          </motion.div>
         </div>
       </nav>
     </>

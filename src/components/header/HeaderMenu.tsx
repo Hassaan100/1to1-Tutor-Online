@@ -38,7 +38,7 @@ const HeaderMenu = ({ menuStyle }: Props) => {
 
   return (
     <nav
-      className={`${menuStyle} mobile-menu d-none d-xl-block`}
+      className={`${menuStyle} mobile-menu block w-full overflow-x-auto no-scrollbar`}
       id="mobile-menu"
     >
       <div className="row align-items-center d-xl-none d-flex">
@@ -65,11 +65,11 @@ const HeaderMenu = ({ menuStyle }: Props) => {
           </div>
         </div>
       </div>
-      <ul>
+      <ul className="flex items-center gap-4 sm:gap-6 lg:gap-8 m-0 p-0 w-max mx-auto">
         {menuData.map((menu) => (
           <li
             key={menu.key}
-            className={menu.key === "curriculum" ? "group static" : undefined}
+            className={menu.key === "curriculum" ? "group static list-none" : "list-none"}
             onMouseEnter={
               menu.key === "curriculum" ? openCurriculumMenu : undefined
             }
@@ -80,21 +80,19 @@ const HeaderMenu = ({ menuStyle }: Props) => {
           >
             <Link
               href={menu.link}
-              className={`main-nav relative group ${
-                pathname === menu.link
-                  ? "text-[var(--clr-theme-primary)]"
-                  : "text-gray-700"
-              }`}
+              className={`block  font-bold text-[13px] sm:text-[14px] lg:text-[15px]  tracking-wide relative group transition-colors duration-300 ${pathname === menu.link
+                ? "text-[var(--clr-theme-primary)]"
+                : "text-black hover:text-[var(--clr-theme-secondary)]"
+                }`}
             >
               <span
-                className={`relative inline-block transition-colors duration-200
-        after:content-[''] after:absolute after:left-0 after:-bottom-1
+                className={`relative inline-block py-2 font-[Oswald]! text-[16px]
+        after:content-[''] after:absolute after:left-0 after:bottom-0 tracking-[0.5px]
         after:h-[2px] after:bg-[var(--clr-theme-secondary)] after:transition-all after:duration-300
-        ${
-          pathname === menu.link
-            ? "after:w-full text-[var(--clr-theme-primary)]"
-            : "after:w-0 group-hover:after:w-full group-hover:text-[var(--clr-theme-secondary)]"
-        }`}
+        ${pathname === menu.link
+                    ? "after:w-full text-[var(--clr-theme-primary)]"
+                    : "after:w-0 group-hover:after:w-full group-hover:text-[var(--clr-theme-secondary)]"
+                  }`}
               >
                 {menu.label}
               </span>
