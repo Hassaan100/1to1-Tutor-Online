@@ -441,6 +441,7 @@
 // home 2 css start
 .h2_single-banner {
   background-color: var(--clr-color-lightPurple);
+ 
   min-height: 730px;
   display: flex;
   align-items: center;
@@ -450,6 +451,8 @@
   .h2_single-banner {
     min-height: auto;
     padding: 80px 0 70px;
+     width: 90vw;
+  margin: auto;
   }
 
   .h2_banner-content {

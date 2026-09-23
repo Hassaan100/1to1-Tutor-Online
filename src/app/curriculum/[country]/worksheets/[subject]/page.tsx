@@ -134,12 +134,12 @@ export default async function SubjectWorksheetsPage({
             ================================================== */}
             <aside className="lg:border-r lg:border-slate-100 lg:pr-7">
               <div className="lg:sticky lg:top-6">
-                <div className="rounded-2xl bg-[#fff7f3] p-4">
-                  <p className="text-sm font-bold text-slate-900">
+                <div className="rounded-2xl bg-[var(--clr-theme-primary)]! p-4">
+                  <p className="text-sm font-bold text-white">
                     {subject.title} Worksheets
                   </p>
 
-                  <p className="mt-1 text-xs leading-5 text-slate-500">
+                  <p className="mt-1 text-xs leading-5 text-white">
                     Choose your level
                   </p>
 
@@ -156,7 +156,7 @@ export default async function SubjectWorksheetsPage({
                           py-2
                           text-sm
                           font-semibold
-                          text-slate-600
+                          text-white
                           transition-all
                           hover:border-[var(--clr-theme-primary)]
                           hover:text-[var(--clr-theme-primary)]

@@ -23,8 +23,8 @@ const steps = [
 
 const GettingStartedSection = () => {
   return (
-    <section className="getting-started-section">
-      <div className="container">
+    <section className="">
+      <div className="w-[90vw] m-auto">
         <div className="getting-started-heading section-area-2">
           <span className="section-subtitle">Your next steps</span>
           <h2 className="section-title mb-15">

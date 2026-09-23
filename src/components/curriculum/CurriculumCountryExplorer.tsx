@@ -64,7 +64,7 @@ export default function CurriculumCountryExplorer({
                  after:hidden!
                   before:hidden!
                 sm:py-3.5
-                ${isActive ? "text-white" : "!bg-[#FEEDE6] !text-slate-800 "}
+                ${isActive ? "text-white" : "bg-[var(--clr-theme-secondary)]!  "}
               `}
             >
               {subject.title}

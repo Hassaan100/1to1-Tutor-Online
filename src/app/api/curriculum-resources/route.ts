@@ -21,23 +21,23 @@ const starterVideos = [
 const starterPapers = [
   [
     "Year 8 Social Studies Mock Paper 2024",
-    "https://drive.google.com/file/d/1YBJ4Jd0iU7YX4yItTHPvDxVaAIhmw1gO/preview",
+    "https://www.rd.usda.gov/sites/default/files/pdf-sample_0.pdf",
   ],
   [
     "Year 8 Social Studies Revision Paper",
-    "https://drive.google.com/file/d/1YBJ4Jd0iU7YX4yItTHPvDxVaAIhmw1gO/preview",
+    "https://www.rd.usda.gov/sites/default/files/pdf-sample_0.pdf",
   ],
 ] as const;
 
 const starterBooks = [
   [
     "Social Studies Essentials",
-    "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
-    "https://placehold.co/600x800/062b5c/ffffff?text=Social%20Studies%20Essentials",
+    "https://drive.google.com/file/d/1YBJ4Jd0iU7YX4yItTHPvDxVaAIhmw1gO/preview",
+    "https://drive.google.com/file/d/1YBJ4Jd0iU7YX4yItTHPvDxVaAIhmw1gO/preview",
   ],
   [
     "World Geography Study Guide",
-    "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+    "https://drive.google.com/file/d/1YBJ4Jd0iU7YX4yItTHPvDxVaAIhmw1gO/preview",
     "https://placehold.co/600x800/08b89f/ffffff?text=World%20Geography",
   ],
 ] as const;

@@ -46,13 +46,9 @@
     }
 }
 .theme-btn:hover {
-    background: var(--clr-theme-secondary);
+    // background: var(--clr-theme-secondary);
     color: #fff;
-    &::after {
-        opacity: .5;
-        transform-origin: 100px 100px;
-        transform: scale(1) translate(-10px, -100px);
-    }
+   
 }
 
 .theme-btn-big {
@@ -62,10 +58,10 @@
 }
 
 .theme-btn-big2{
-    border: 2px solid black;
+    border: 2px solid var(--clr-theme-secondary);
     height: 55px;
     width: fit;
-    background-color: black;
+    background-color: var(--clr-theme-secondary);
     
 }
 .theme-btn-medium {

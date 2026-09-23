@@ -40,7 +40,7 @@ export default async function CountryCurriculumPage({
   if (!country) notFound();
   if (!countryCurriculum) notFound();
   return (
-    <main className="min-h-screen bg-[#f6f9fe] px-3 py-10 sm:px-6 lg:px-8 lg:py-5">
+    <main className="min-h-screen bg-[#f6f9fe] ">
       <div className="mx-auto max-w-full">
         {/* <Link
           href="/curriculum"
@@ -48,7 +48,7 @@ export default async function CountryCurriculumPage({
         >
           ← All countries
         </Link> */}
-        <section className="relative mt-6 overflow-hidden rounded-3xl bg-[var(--clr-theme-primary)] p-6 text-white shadow-xl sm:mt-8 sm:p-12">
+        <section className="relative mt-6 overflow-hidden  bg-[var(--clr-theme-primary)] p-6 text-white shadow-xl sm:mt-8 sm:p-12">
           <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
           <div className="relative flex flex-col gap-8 sm:flex-row sm:items-center">
             <div className="flex h-28 w-32 shrink-0 items-center justify-center rounded-2xl bg-white p-4 shadow-sm">
@@ -128,56 +128,60 @@ export default async function CountryCurriculumPage({
             </div>
           </div>
         </section> */}
-        <CurriculumCountryExplorer
-          country={countryCurriculum}
-          subjects={curriculumSubjects}
-        />
-        <section className="mt-5 rounded-3xl bg-white p-6 shadow-sm sm:mt-6 sm:p-10 ">
-          <div className="text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[var(--clr-theme-primary)]">
-              Simple start
-            </p>
-            <h2 className="mt-3 text-2xl! font-bold text-slate-900! sm:text-3xl!">
-              How your learning journey works
-            </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-slate-600">
-              A clear, supportive path from your first conversation to confident
-              progress.
-            </p>
-          </div>
-          <div className="mt-9 grid gap-6 md:grid-cols-3">
-            {[
-              [
-                "01",
-                "Tell us your goals",
-                "Share your child’s level, curriculum, and the areas where they need support.",
-              ],
-              [
-                "02",
-                "Meet the right tutor",
-                "We match you with a caring subject specialist who fits your learning style.",
-              ],
-              [
-                "03",
-                "Grow with confidence",
-                "Enjoy focused lessons, regular feedback, and visible progress over time.",
-              ],
-            ].map(([number, title, text]) => (
-              <div
-                key={number}
-                className="relative rounded-2xl border border-slate-100 bg-slate-50 p-6"
-              >
-                <span className="text-3xl font-black text-[var(--clr-theme-primary)]/20">
-                  {number}
-                </span>
-                <h3 className="mt-4 text-lg! font-bold text-slate-900!">
-                  {title}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <div className="w-[90vw] m-auto ">
+          <CurriculumCountryExplorer
+            country={countryCurriculum}
+            subjects={curriculumSubjects}
+          />
+          <section className="mt-5 rounded-3xl bg-white p-6 shadow-sm sm:mt-6 sm:p-10 ">
+            <div className="text-center">
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[var(--clr-theme-primary)]">
+                Simple start
+              </p>
+              <h2 className="mt-3 text-2xl! font-bold text-slate-900! sm:text-3xl!">
+                How your learning journey works
+              </h2>
+              <p className="mx-auto mt-3 max-w-2xl text-slate-600">
+                A clear, supportive path from your first conversation to
+                confident progress.
+              </p>
+            </div>
+            <div className="mt-9 grid gap-6 md:grid-cols-3">
+              {[
+                [
+                  "01",
+                  "Tell us your goals",
+                  "Share your child’s level, curriculum, and the areas where they need support.",
+                ],
+                [
+                  "02",
+                  "Meet the right tutor",
+                  "We match you with a caring subject specialist who fits your learning style.",
+                ],
+                [
+                  "03",
+                  "Grow with confidence",
+                  "Enjoy focused lessons, regular feedback, and visible progress over time.",
+                ],
+              ].map(([number, title, text]) => (
+                <div
+                  key={number}
+                  className="relative rounded-2xl border border-slate-100 bg-slate-50 p-6"
+                >
+                  <span className="text-3xl font-black text-[var(--clr-theme-primary)]/20">
+                    {number}
+                  </span>
+                  <h3 className="mt-4 text-lg! font-bold text-slate-900!">
+                    {title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">
+                    {text}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
       </div>
     </main>
   );
