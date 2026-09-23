@@ -1,23 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const PRIMARY = "#012454";
 const SECONDARY = "#07B79A";
+const PRIMARY_BG = "#1e1e1e"; // "black like our headings" as requested
 
 export default function Footer() {
   return (
-    <footer className="w-full text-white" style={{ backgroundColor: PRIMARY }}>
+    <footer className="w-full text-white" style={{ backgroundColor: PRIMARY_BG }}>
       {/* =========================
           FOOTER MAIN
       ========================== */}
-      <div className="w-[90vw] mx-auto py-5 sm:py-14 lg:py-12">
+      <div className="w-[90vw] mx-auto py-12 sm:py-16 lg:py-20">
         <div
           className="
             grid
             grid-cols-1
             gap-12!
             sm:grid-cols-2
-            lg:grid-cols-[1.4fr_0.8fr_0.9fr_1.2fr]
+            lg:grid-cols-[1.4fr_0.8fr_1fr_1.2fr]
             lg:gap-10!
             xl:gap-16!
           "
@@ -29,7 +29,7 @@ export default function Footer() {
             <Link
               href="/"
               aria-label="1to1 Tutor Online"
-              className="inline-block"
+              className="inline-block mb-6!"
             >
               <Image
                 src="/assets/img/logo.png"
@@ -45,35 +45,34 @@ export default function Footer() {
                   sm:w-[190px]!
                   lg:w-[200px]!
                   xl:w-[215px]!
+                  bg-white rounded-lg p-2
                 "
               />
             </Link>
 
-            <p className=" mt-4 max-w-[380px] text-[14px] leading-7 text-white!">
+            <p className=" max-w-[380px] text-[15px]! leading-8! text-gray-300!">
               Through a combination of lectures, readings and discussions,
               students build a solid foundation for their academic goals.
             </p>
 
             {/* Social Icons */}
-            <div className="mt-7 flex items-center gap-3">
+            <div className="mt-8 flex items-center gap-4!">
               {/* Twitter */}
               <a
                 href="#"
                 aria-label="Twitter"
                 className="
-                  flex h-10 w-10 items-center justify-center
-                  rounded-lg
-                  border border-white/20
-                  text-white/80
-                  transition-all duration-200
-                  hover:border-[#07B79A]
-                  hover:bg-[#07B79A]
-                  hover:text-[#012454]
+                  flex h-11! w-11! items-center justify-center
+                  rounded-full!
+                  bg-white/10!
+                  text-white!
+                  transition-all duration-300!
+                  hover:bg-[#07B79A]!
+                  hover:text-white!
+                  hover:-translate-y-1!
                 "
               >
-                <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
-                  <path d="M23 4.9c-.8.4-1.7.6-2.6.8a4.5 4.5 0 0 0 2-2.5c-.9.5-1.9.9-2.9 1.1a4.5 4.5 0 0 0-7.7 4.1A12.8 12.8 0 0 1 2.5 3.7a4.5 4.5 0 0 0 1.4 6 4.4 4.4 0 0 1-2-.6v.1a4.5 4.5 0 0 0 3.6 4.4 4.5 4.5 0 0 1-2 .1 4.5 4.5 0 0 0 4.2 3.1A9 9 0 0 1 1 19.5a12.7 12.7 0 0 0 6.9 2c8.3 0 12.8-6.9 12.8-12.8v-.6c.9-.6 1.6-1.4 2.3-2.2z" />
-                </svg>
+                <i className="fa-brands fa-twitter text-lg!"></i>
               </a>
 
               {/* Facebook */}
@@ -81,19 +80,17 @@ export default function Footer() {
                 href="#"
                 aria-label="Facebook"
                 className="
-                  flex h-10 w-10 items-center justify-center
-                  rounded-lg
-                  border border-white/20
-                  text-white/80
-                  transition-all duration-200
-                  hover:border-[#07B79A]
-                  hover:bg-[#07B79A]
-                  hover:text-[#012454]
+                  flex h-11! w-11! items-center justify-center
+                  rounded-full!
+                  bg-white/10!
+                  text-white!
+                  transition-all duration-300!
+                  hover:bg-[#07B79A]!
+                  hover:text-white!
+                  hover:-translate-y-1!
                 "
               >
-                <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
-                  <path d="M13.5 22v-8.4h2.8l.4-3.3h-3.2V8.1c0-.9.3-1.6 1.7-1.6h1.7V3.5C16.6 3.4 15.5 3.3 14.3 3.3c-2.5 0-4.3 1.5-4.3 4.4v2.6H7.2v3.3H10V22h3.5z" />
-                </svg>
+                <i className="fa-brands fa-facebook-f text-lg!"></i>
               </a>
 
               {/* LinkedIn */}
@@ -101,19 +98,17 @@ export default function Footer() {
                 href="#"
                 aria-label="LinkedIn"
                 className="
-                  flex h-10 w-10 items-center justify-center
-                  rounded-lg
-                  border border-white/20
-                  text-white/80
-                  transition-all duration-200
-                  hover:border-[#07B79A]
-                  hover:bg-[#07B79A]
-                  hover:text-[#012454]
+                  flex h-11! w-11! items-center justify-center
+                  rounded-full!
+                  bg-white/10!
+                  text-white!
+                  transition-all duration-300!
+                  hover:bg-[#07B79A]!
+                  hover:text-white!
+                  hover:-translate-y-1!
                 "
               >
-                <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
-                  <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2.1 3.7-2.1 4 0 4.7 2.6 4.7 6V21h-4v-5.3c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z" />
-                </svg>
+                <i className="fa-brands fa-linkedin-in text-lg!"></i>
               </a>
             </div>
           </div>
@@ -122,97 +117,94 @@ export default function Footer() {
               USEFUL LINKS
           ========================== */}
           <div className="min-w-0">
-            <h3 className="relative mb-6 inline-block text-[20px]! font-bold text-white">
+            <h3 className="relative mb-8! inline-block text-[22px]! font-bold text-white! ff-heading!">
               Useful Links
               <span
-                className="absolute -bottom-2 left-0 h-[2px] w-9 rounded-full"
+                className="absolute -bottom-3 left-0 h-[3px]! w-12! rounded-full!"
                 style={{ backgroundColor: SECONDARY }}
               />
             </h3>
 
-            <ul className="space-y-4 text-[14px]">
+            <ul className="space-y-4! text-[15px]!">
               <li>
                 <Link
                   href="/about"
-                  className="group flex items-center gap-2 text-white/70 transition-colors duration-200 hover:text-[#07B79A]!"
+                  className="group relative inline-block text-gray-300! transition-colors duration-200 hover:text-[#07B79A]!"
                 >
-                  <span className="text-[12px]" style={{ color: SECONDARY }}>
-                    ›
-                  </span>
-                  About Us
+                  <span className="relative z-10">About Us</span>
+                  <span className="absolute left-0 -bottom-1 h-[2px] bg-[#07B79A] w-0 transition-all duration-300 group-hover:w-full"></span>
                 </Link>
               </li>
 
               <li>
                 <Link
                   href="/pricing"
-                  className="group flex items-center gap-2 text-white/70 transition-colors duration-200 hover:text-[#07B79A]!"
+                  className="group relative inline-block text-gray-300! transition-colors duration-200 hover:text-[#07B79A]!"
                 >
-                  <span className="text-[12px]" style={{ color: SECONDARY }}>
-                    ›
-                  </span>
-                  Pricing
+                  <span className="relative z-10">Pricing</span>
+                  <span className="absolute left-0 -bottom-1 h-[2px] bg-[#07B79A] w-0 transition-all duration-300 group-hover:w-full"></span>
                 </Link>
               </li>
 
               <li>
                 <Link
                   href="/curriculum"
-                  className="flex items-center gap-2 text-white/70 transition-colors duration-200 hover:text-[#07B79A]!"
+                  className="group relative inline-block text-gray-300! transition-colors duration-200 hover:text-[#07B79A]!"
                 >
-                  <span className="text-[12px]" style={{ color: SECONDARY }}>
-                    ›
-                  </span>
-                  Curriculum
+                  <span className="relative z-10">Curriculum</span>
+                  <span className="absolute left-0 -bottom-1 h-[2px] bg-[#07B79A] w-0 transition-all duration-300 group-hover:w-full"></span>
                 </Link>
               </li>
 
               <li>
                 <Link
                   href="/contact"
-                  className="flex items-center gap-2 text-white/70 transition-colors duration-200 hover:text-[#07B79A]!"
+                  className="group relative inline-block text-gray-300! transition-colors duration-200 hover:text-[#07B79A]!"
                 >
-                  <span className="text-[12px]" style={{ color: SECONDARY }}>
-                    ›
-                  </span>
-                  Contact
+                  <span className="relative z-10">Contact</span>
+                  <span className="absolute left-0 -bottom-1 h-[2px] bg-[#07B79A] w-0 transition-all duration-300 group-hover:w-full"></span>
                 </Link>
               </li>
             </ul>
           </div>
 
           {/* =========================
-              CATEGORIES
+              COUNTRIES
           ========================== */}
           <div className="min-w-0">
-            <h3 className="relative mb-6 inline-block text-[20px]! font-bold text-white">
+            <h3 className="relative mb-8! inline-block text-[22px]! font-bold text-white! ff-heading!">
               Countries
               <span
-                className="absolute -bottom-2 left-0 h-[2px] w-9 rounded-full"
+                className="absolute -bottom-3 left-0 h-[3px]! w-12! rounded-full!"
                 style={{ backgroundColor: SECONDARY }}
               />
             </h3>
 
-            <ul className="space-y-4 text-[14px]">
+            <ul className="space-y-4! text-[15px]!">
               {(
                 [
-                  ["United Kingdom", "/curriculum/gb"],
-                  ["United States", "/curriculum/us"],
-                  ["United Arab Emirates", "/curriculum/aeh"],
-                  ["New Zealand", "/curriculum/nz"],
-                  ["Australia", "/curriculum/au"],
-                  ["Qatar", "/curriculum/qa"],
+                  ["gb", "United Kingdom", "/curriculum/gb"],
+                  ["us", "United States", "/curriculum/us"],
+                  ["ae", "United Arab Emirates", "/curriculum/aeh"],
+                  ["nz", "New Zealand", "/curriculum/nz"],
+                  ["au", "Australia", "/curriculum/au"],
+                  ["qa", "Qatar", "/curriculum/qa"],
                 ] as const
-              ).map(([label, href]) => (
+              ).map(([countryCode, label, href]) => (
                 <li key={label}>
                   <Link
                     href={href}
-                    className="flex items-center gap-2 text-white/70 transition-colors duration-200 hover:text-[#07B79A]!"
+                    className="group relative inline-flex items-center gap-3! text-gray-300! transition-colors duration-200 hover:text-[#07B79A]!"
                   >
-                    <span className="text-[12px]" style={{ color: SECONDARY }}>
-                      ›
-                    </span>
-                    {label}
+                    <Image
+                      src={`https://flagcdn.com/w20/${countryCode}.png`}
+                      alt={label}
+                      width={20}
+                      height={15}
+                      className="rounded-[2px]"
+                    />
+                    <span className="relative z-10">{label}</span>
+                    <span className="absolute left-8 -bottom-1 h-[2px] bg-[#07B79A] w-0 transition-all duration-300 group-hover:w-[calc(100%-32px)]"></span>
                   </Link>
                 </li>
               ))}
@@ -223,65 +215,69 @@ export default function Footer() {
               GET IN TOUCH
           ========================== */}
           <div className="min-w-0">
-            <h3 className="relative mb-6 inline-block text-[20px]! font-bold text-white">
+            <h3 className="relative mb-8! inline-block text-[22px]! font-bold text-white! ff-heading!">
               Get in Touch
               <span
-                className="absolute -bottom-2 left-0 h-[2px] w-9 rounded-full"
+                className="absolute -bottom-3 left-0 h-[3px]! w-12! rounded-full!"
                 style={{ backgroundColor: SECONDARY }}
               />
             </h3>
 
-            <div className="space-y-6">
+            <div className="space-y-6!">
               {/* Email */}
-              <div>
-                <p className="mb-1 text-[12px] font-medium uppercase tracking-wider text-white">
-                  Email us
-                </p>
-
-                <a
-                  href="mailto:support@1to1tutoronline.com"
-                  className="break-all text-[14px] text-white/75 transition-colors duration-200 hover:text-[#07B79A]!"
-                >
-                  support@1to1tutoronline.com
-                </a>
+              <div className="flex items-start gap-4!">
+                <div className="mt-1 flex h-10! w-10! items-center justify-center rounded-full! bg-white/10! text-[#07B79A]! flex-shrink-0!">
+                  <i className="fa-thin fa-envelope text-lg!"></i>
+                </div>
+                <div>
+                  <p className="mb-1! text-[13px]! font-medium uppercase tracking-wider text-gray-400!">
+                    Email us
+                  </p>
+                  <a
+                    href="mailto:support@1to1tutoronline.com"
+                    className="block break-all text-[15px]! text-gray-200! transition-colors duration-200 hover:text-[#07B79A]!"
+                  >
+                    support@1to1tutoronline.com
+                  </a>
+                </div>
               </div>
 
               {/* Phone */}
-              <div>
-                <p className="mb-1 text-[12px] font-medium uppercase tracking-wider text-white">
-                  Call us
-                </p>
-
-                <a
-                  href="tel:+15551234567"
-                  className="text-[14px] text-white/75 transition-colors duration-200 hover:text-[#07B79A]!"
-                >
-                  +1 (555) 123-4567
-                </a>
+              <div className="flex items-start gap-4!">
+                <div className="mt-1 flex h-10! w-10! items-center justify-center rounded-full! bg-white/10! text-[#07B79A]! flex-shrink-0!">
+                  <i className="fa-thin fa-phone text-lg!"></i>
+                </div>
+                <div>
+                  <p className="mb-1! text-[13px]! font-medium uppercase tracking-wider text-gray-400!">
+                    Call us
+                  </p>
+                  <a
+                    href="tel:+15551234567"
+                    className="block text-[15px]! text-gray-200! transition-colors duration-200 hover:text-[#07B79A]!"
+                  >
+                    +1 (555) 123-4567
+                  </a>
+                </div>
+              </div>
+              {/* Address */}
+              <div className="flex items-start gap-4!">
+                <div className="mt-1 flex h-10! w-10! items-center justify-center rounded-full! bg-white/10! text-[#07B79A]! flex-shrink-0!">
+                  <i className="fa-thin fa-location-dot text-lg!"></i>
+                </div>
+                <div>
+                  <p className="mb-1! text-[13px]! font-medium uppercase tracking-wider text-gray-400!">
+                    Address
+                  </p>
+                  <a
+                    href="tel:+15551234567"
+                    className="block text-[15px]! text-gray-200! transition-colors duration-200 hover:text-[#07B79A]!"
+                  >
+                    FL , Unites States
+                  </a>
+                </div>
               </div>
 
-              {/* CTA */}
-              <Link
-                href="/contact"
-                className="
-                  inline-flex
-                  items-center
-                  justify-center
-                  rounded-md
-                  px-5
-                  py-2.5
-                  text-[13px]
-                  font-semibold
-                  text-white
-                  transition-all
-                  duration-200
-                  hover:-translate-y-0.5
-                "
-                style={{ backgroundColor: SECONDARY }}
-              >
-                Contact Us
-                <span className="ml-2">→</span>
-              </Link>
+
             </div>
           </div>
         </div>
@@ -290,43 +286,43 @@ export default function Footer() {
       {/* =========================
           COPYRIGHT
       ========================== */}
-      <div className="border-t border-white/10">
+      <div className="w-full bg-[#07B79A]! grid place-items-center! py-2!">
         <div
           className="
-            mx-auto
-            flex
-            w-[90vw]
-            flex-col
-            items-center
-            justify-between
-            gap-3
-            py-2
-            text-center
-            sm:flex-row
-            sm:text-left
-          "
+      mx-auto
+      flex
+      w-[90vw]
+      flex-col
+      items-center!
+      justify-center
+      gap-4!
+      text-center!
+      sm:flex-row
+      sm:justify-between
+      sm:text-left
+    "
         >
-          <p className="text-[14px]! text-white/60!">
+          <p className="text-[14px]! font-medium! text-white! m-0!">
             © 2026 1to1 TutorOnline. All rights reserved.
           </p>
 
-          <div className="flex flex-wrap justify-center gap-5 text-[12px]">
+          <div className="flex flex-wrap justify-center items-center! gap-6! text-[14px]! font-medium!">
             <Link
               href="/privacy-policy"
-              className="text-white/50 transition-colors hover:text-[#07B79A]!"
+              className="text-white! transition-colors hover:text-white/80!"
             >
               Privacy Policy
             </Link>
 
             <Link
               href="/terms-and-conditions"
-              className="text-white/50 transition-colors hover:text-[#07B79A]!"
+              className="text-white! transition-colors hover:text-white/80!"
             >
               Terms & Conditions
             </Link>
           </div>
         </div>
       </div>
-    </footer>
+    </footer >
   );
 }

@@ -409,36 +409,14 @@ const homeTwoCategories = [
     image: "/assets/img/category/2/covers/english.jpg",
     items: "Improve grammar, writing, reading, and speaking with experienced English tutors.",
   },
-  {
-    id: 4,
-    title: "Social Studies",
-    image: "/assets/img/category/2/covers/social_studies.jpg",
-    items: "Learn history, geography, and global studies through interactive online classes.",
-  },
+
   {
     id: 5,
     title: "Computing",
     image: "/assets/img/category/2/covers/computing.jpg",
     items: "Develop coding, programming, and digital skills with expert computing tutors.",
   },
-  {
-    id: 6,
-    title: "Economics",
-    image: "/assets/img/category/2/covers/economics.jpg",
-    items: "Understand economic concepts, markets, and financial systems with confidence.",
-  },
-  {
-    id: 7,
-    title: "Economics",
-    image: "/assets/img/category/2/covers/economics.jpg",
-    items: "Understand economic concepts, markets, and financial systems with confidence.",
-  },
-  {
-    id: 8,
-    title: "Economics",
-    image: "/assets/img/category/2/covers/economics.jpg",
-    items: "Understand economic concepts, markets, and financial systems with confidence.",
-  },
+
 ];
 
 const homeThreeCategories = [

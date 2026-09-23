@@ -26,10 +26,10 @@ const BannerSection2 = () => {
                 {/* Heading */}
                 <h1 className="text-[34px] font-extrabold leading-[1.15] tracking-tight text-[#10386D] sm:text-4xl! md:lg-text-5xl! lg:text-[62px]!">
                   World-Class Tutoring For{" "}
-                  <h1 className="relative inline-block font-extrabold! text-[var(--clr-theme-secondary)]! ">
+                  <span className="relative inline-block font-extrabold! text-[var(--clr-theme-secondary)]! ">
                     1to1 Online
 
-                  </h1>{" "}
+                  </span>{" "}
                   Learning
                 </h1>
 

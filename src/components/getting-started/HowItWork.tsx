@@ -23,7 +23,7 @@ const steps = [
     },
     {
         num: "04",
-        title: "Start Tutoring",
+        title: "Start Learning",
         description: "Join live one-to-one sessions, get continuous feedback, and build the confidence to excel.",
         icon: <FaGraduationCap className="text-2xl" />,
     },

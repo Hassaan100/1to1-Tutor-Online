@@ -1,11 +1,11 @@
 "use client";
 import Link from "next/link";
 import { useCustomContext } from "@/context/context";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { menuData } from "@/data";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import CurriculumMegaMenu from "@/components/curriculum/CurriculumMegaMenu";
+// import CurriculumMegaMenu from "@/components/curriculum/CurriculumMegaMenu";
 
 interface Props {
   menuStyle: string;
@@ -14,7 +14,7 @@ interface Props {
 const HeaderMenu = ({ menuStyle }: Props) => {
   const { toggleMobileMenu } = useCustomContext();
   const pathname = usePathname();
-  const [isCurriculumOpen, setIsCurriculumOpen] = useState(false);
+  // const [isCurriculumOpen, setIsCurriculumOpen] = useState(false);
   const curriculumCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(
     null,
   );
@@ -24,14 +24,14 @@ const HeaderMenu = ({ menuStyle }: Props) => {
       clearTimeout(curriculumCloseTimer.current);
       curriculumCloseTimer.current = null;
     }
-    setIsCurriculumOpen(true);
+    // setIsCurriculumOpen(true);
   };
 
   const closeCurriculumMenu = () => {
     if (curriculumCloseTimer.current)
       clearTimeout(curriculumCloseTimer.current);
     curriculumCloseTimer.current = setTimeout(() => {
-      setIsCurriculumOpen(false);
+      // setIsCurriculumOpen(false);
       curriculumCloseTimer.current = null;
     }, 220);
   };
@@ -97,14 +97,14 @@ const HeaderMenu = ({ menuStyle }: Props) => {
                 {menu.label}
               </span>
             </Link>
-            {menu.key === "curriculum" && (
+            {/* {menu.key === "curriculum" && (
               <CurriculumMegaMenu
                 isOpen={isCurriculumOpen}
                 onNavigate={closeCurriculumMenu}
                 onMouseEnter={openCurriculumMenu}
                 onMouseLeave={closeCurriculumMenu}
               />
-            )}
+            )} */}
           </li>
         ))}
       </ul>

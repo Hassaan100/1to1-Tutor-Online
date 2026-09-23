@@ -1,15 +1,12 @@
-import AboutSection from "@/components/about/AboutSection";
+import AboutSection2 from "@/components/about/AboutSection2";
 import AboutValues from "@/components/about/AboutValues";
-import BreadcrumbSection from "@/components/breadcrumb/BreadcrumbSection";
 import MainLayout from "@/components/layout/MainLayout";
 
 const AboutMain = () => {
   return (
     <MainLayout>
-      <BreadcrumbSection title="About Us" />
-      <AboutSection />
+      <AboutSection2 />
       <AboutValues />
-      {/* <BlogSection2 /> */}
     </MainLayout>
   );
 };

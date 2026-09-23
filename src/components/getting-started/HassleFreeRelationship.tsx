@@ -23,7 +23,7 @@ const features = [
     description: "Your child's safety, security, and data privacy remain our utmost priorities in every session.",
   },
   {
-    title: "Affordable Learning",
+    title: "Customize Learning",
     description: "Access high-quality, premium education tailored to your budget without compromising on standards.",
   },
 ];

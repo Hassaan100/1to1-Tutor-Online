@@ -5,7 +5,7 @@ const values = [
 ];
 
 const AboutValues = () => (
-  <section className="about-values-area pb-[120px]">
+  <section className="about-values-area py-[120px]">
     <div className="container">
       <div className="about-values-grid">
         {values.map(([number, title, text]) => (

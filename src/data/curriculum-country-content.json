@@ -187,8 +187,8 @@
         "Year 12",
         "Year 13"
       ],
-      "phone": "[UNITED KINGDOM Phone Number]",
-      "email": "[UNITED KINGDOM Email]"
+      "phone": "+44 7538 023657",
+      "email": "info@1to1TutorOnline.com"
     },
     {
       "code": "us",
@@ -240,7 +240,7 @@
         "Year 13"
       ],
       "phone": "[UNITED ARAB EMIRATES Phone Number]",
-      "email": "[UNITED ARAB EMIRATES Email]"
+      "email": "info@1to1TutorOnline.com"
     },
     {
       "code": "nz",
@@ -265,7 +265,7 @@
         "Year 13"
       ],
       "phone": "[NEW ZEALAND Phone Number]",
-      "email": "[NEW ZEALAND Email]"
+      "email": "info@1to1TutorOnline.com"
     },
     {
       "code": "au",
@@ -290,7 +290,7 @@
         "Year 12"
       ],
       "phone": "[AUSTRALIA Phone Number]",
-      "email": "[AUSTRALIA Email]"
+      "email": "info@1to1TutorOnline.com"
     },
     {
       "code": "qa",
@@ -316,7 +316,7 @@
         "Grade 12"
       ],
       "phone": "[QATAR Phone Number]",
-      "email": "[QATAR Email]"
+      "email": "info@1to1TutorOnline.com"
     },
     {
       "code": "ca",
@@ -326,7 +326,7 @@
       "curriculum": "Canadian curriculum support",
       "systemLabel": "Grade",
       "phone": "[CANADA Phone Number]",
-      "email": "[CANADA Email]",
+      "email": "info@1to1TutorOnline.com",
       "levels": [
         "Grade 1",
         "Grade 2",

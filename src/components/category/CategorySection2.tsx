@@ -62,10 +62,10 @@ const CategorySection2 = () => {
           </motion.div>
           <h2 className="text-[36px] font-extrabold  tracking-tight text-[#10386D] sm:text-4xl lg:text-[52px] ff-heading">
             Master Every Subject with{" "}
-            <h2 className="relative inline-block text-[var(--clr-theme-secondary)]! ">
+            <span className="relative inline-block text-[var(--clr-theme-secondary)]! ">
               Expert Tutors
 
-            </h2>
+            </span>
           </h2>
           <p className=" text-[16px] leading-relaxed text-slate-500 sm:text-[18px] max-w-xl mx-auto font-medium">
             Unlock your full academic potential with personalised one-to-one tutoring dedicated to your absolute success.
