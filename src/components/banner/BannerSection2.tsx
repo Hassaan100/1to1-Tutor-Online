@@ -1,139 +1,232 @@
+"use client";
 import Image from "next/image";
-import Link from "next/link";
+import { FaArrowRightLong } from "react-icons/fa6";
+import { motion } from "framer-motion";
+
+
 
 const BannerSection2 = () => {
   return (
-    <section className=" ">
-      <div className="bg-[#F3F4FD]">
-        <div className=" w-[90vw]! m-auto py-10 ">
-          <div className="flex flex-wrap items-center">
-            <div className="w-full md:w-full lg:w-1/2">
-              <div className="h2_banner-content">
-                <div className="section-area-2 mb-45 ">
-                  <h1 className="section-title">
-                    World-Class Tutoring for{" "}
-                    <span>
-                      1to1 Online{" "}
-                      <Image
-                        width={215}
-                        height={11}
-                        src="/assets/img/banner/2/line.png"
-                        alt="img"
-                      />
-                    </span>{" "}
-                  </h1>
-                  <p className="section-text">
-                    Unlock your full academic potential with personalised
-                    one-to-one Tutor Onlineing from experienced subject
-                    specialists. Our live, interactive lessons help students
-                    improve grades, build confidence, and achieve their learning
-                    goals through flexible, engaging, and results-driven
-                    education for learners around the world.
-                  </p>
+    <section className="h2_banner-area ">
+      <div className="h2_single-banner">
+        <div className="container">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-5">
+            <div className="w-full! md:w-full! ">
+              <div className="order-2 lg:order-1">
+                {/* Eyebrow badge */}
+                <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#108E85]/20 bg-[#108E85]/5 py-1.5 pl-1.5 pr-4">
+                  <span className="rounded-full bg-[#108E85] px-3 py-1 text-xs font-semibold text-white">
+                    New
+                  </span>
+                  <span className="text-sm font-medium text-[#10386D]">
+                    Empower Your Learning Journey
+                  </span>
                 </div>
-                <div className="h2_banner-actions">
-                  <Link href="/sign-up" className="theme-btn theme-btn-big">
-                    Book Free Trial Lesson{" "}
-                    <i className="fa-regular fa-arrow-right" />
-                  </Link>
-                  <Link
-                    href="/sign-up"
-                    className="theme-btn theme-btn-big2  "
-                    style={{}}
+
+                {/* Heading */}
+                <h1 className="text-[34px] font-extrabold leading-[1.15] tracking-tight text-[#10386D] sm:text-4xl! md:lg-text-5xl! lg:text-[62px]!">
+                  World-Class Tutoring For{" "}
+                  <h1 className="relative inline-block font-extrabold! text-[var(--clr-theme-secondary)]! ">
+                    1to1 Online
+
+                  </h1>{" "}
+                  Learning
+                </h1>
+
+                {/* Paragraph */}
+                <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-slate-600 sm:text-[17px]">
+                  Unlock your full academic potential with personalised one-to-one
+                  tutoring from experienced subject specialists. Our live,
+                  interactive lessons help students improve grades, build
+                  confidence, and achieve their learning goals — anytime,
+                  anywhere in the world.
+                </p>
+
+                {/* Checklist */}
+                <ul className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
+                  {["World's Top Instructors", "Skill-Based Training", "Future-Proof Your Career"].map(
+                    (item) => (
+                      <li key={item} className="flex items-center gap-2">
+                        <span className="flex h-5 w-5 flex-none items-center justify-center rounded-full bg-[#108E85]">
+                          <svg
+                            className="h-3 w-3 text-white"
+                            viewBox="0 0 12 12"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M2.5 6.5L4.8 8.8L9.5 3.5"
+                              stroke="currentColor"
+                              strokeWidth="1.6"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        </span>
+                        <span className="text-sm font-medium text-slate-700">
+                          {item}
+                        </span>
+                      </li>
+                    )
+                  )}
+                </ul>
+
+                {/* CTA buttons */}
+                <div className="mt-7 sm:mt-9 flex  gap-x-8 gap-y-3">
+                  <motion.button
+                    initial="initial"
+                    whileHover="hover"
+                    variants={{
+                      initial: { scale: 1 },
+                      hover: { scale: 1.03 },
+                    }}
+                    transition={{ duration: 0.3, ease: "easeOut" }}
+                    className="group relative inline-flex w-fit items-center gap-2 overflow-hidden bg-[var(--clr-theme-primary)] px-6 py-2 text-sm font-semibold text-white shadow-lg shadow-[#10386D]/20"
                   >
-                    Talk to an Advisor{" "}
-                    <i className="fa-regular fa-arrow-right" />
-                  </Link>
+                    {/* BEFORE */}
+                    <motion.span
+                      variants={{
+                        initial: {
+                          scaleX: 0,
+                          transformOrigin: "left",
+                        },
+                        hover: {
+                          scaleX: 1,
+                          transformOrigin: "left",
+                        },
+                      }}
+                      transition={{
+                        duration: 0.5,
+                        ease: [0.23, 1, 0.32, 1],
+                      }}
+                      className="absolute inset-0 bg-[var(--clr-theme-secondary)]"
+                    />
+
+                    {/* CONTENT */}
+                    <span className="relative z-10 flex items-center gap-2">
+                      Book Free Trial Lesson
+
+                      <motion.span
+                        variants={{
+                          initial: { x: 0 },
+                          hover: { x: 5 },
+                        }}
+                        transition={{ duration: 0.3 }}
+                        className="flex"
+                      >
+                        <FaArrowRightLong />
+                      </motion.span>
+                    </span>
+                  </motion.button>
+
+                  <motion.button
+                    initial="initial"
+                    whileHover="hover"
+                    variants={{
+                      initial: { scale: 1 },
+                      hover: { scale: 1.03 },
+                    }}
+                    transition={{ duration: 0.3, ease: "easeOut" }}
+                    className="group relative inline-flex w-fit   items-center gap-2 overflow-hidden bg-[var(--clr-theme-secondary)] px-6 py-2 text-sm font-semibold text-white shadow-lg shadow-[#10386D]/20"
+                  >
+                    {/* BEFORE */}
+                    <motion.span
+                      variants={{
+                        initial: {
+                          scaleX: 0,
+                          transformOrigin: "left",
+                        },
+                        hover: {
+                          scaleX: 1,
+                          transformOrigin: "left",
+                        },
+                      }}
+                      transition={{
+                        duration: 0.5,
+                        ease: [0.23, 1, 0.32, 1],
+                      }}
+                      className="absolute inset-0 bg-[var(--clr-theme-primary)]"
+                    />
+
+                    {/* CONTENT */}
+                    <span className="relative z-10 flex items-center gap-2">
+                      Talk to an Advisor
+
+                      <motion.span
+                        variants={{
+                          initial: { x: 0 },
+                          hover: { x: 5 },
+                        }}
+                        transition={{ duration: 0.3 }}
+                        className="flex"
+                      >
+                        <FaArrowRightLong />
+                      </motion.span>
+                    </span>
+                  </motion.button>
                 </div>
-                <div
-                  className="h2_banner-review-badges mt-7 flex items-center gap-3"
-                  aria-label="Customer reviews"
-                >
-                  <div className="h2_banner-review-badge flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+
+                {/* Review badges */}
+                <div className="mt-6 sm:mt-8 flex flex-row flex-nowrap items-center gap-3 w-full overflow-x-auto no-scrollbar pb-2">
+                  <div className="flex flex-shrink-0 items-center gap-2.5 sm:gap-3  border border-slate-200 bg-white px-3 py-2 sm:px-4 sm:py-3 shadow-sm">
                     <img
                       src="https://cdn.simpleicons.org/trustpilot/00B67A"
                       alt="Trustpilot"
-                      className="h-8 w-8"
+                      className="h-6 w-6 sm:h-8 sm:w-8"
                     />
-                    <span>
-                      <span className="block text-xs font-bold text-slate-500">
+                    <div>
+                      <span className="block text-[10px] sm:text-xs font-bold text-slate-500">
                         Trustpilot
                       </span>
-                      <span className="block text-sm font-bold text-slate-800">
-                        Excellent <span className="text-[#00b67a]">★★★★★</span>
+                      <span className="flex items-center gap-1 text-[11px] sm:text-sm font-bold text-slate-800">
+                        Excellent
+                        <span className="tracking-tight text-[#00b67a]">★★★★★</span>
                       </span>
-                    </span>
+                    </div>
                   </div>
-                  <div className="h2_banner-review-badge flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
-                    <i
-                      className="fa-brands fa-google text-2xl text-[#4285f4]"
-                      aria-hidden="true"
-                    />
-                    <span>
-                      <span className="block text-xs font-bold text-slate-500">
+
+                  <div className="flex flex-shrink-0 items-center gap-2.5 sm:gap-3 border border-slate-200 bg-white px-3 py-2 sm:px-4 sm:py-3 shadow-sm">
+                    <svg className="h-6 w-6 sm:h-7 sm:w-7" viewBox="0 0 48 48">
+                      <path
+                        fill="#FFC107"
+                        d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.6-6 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l5.7-5.7C34.9 6.1 29.7 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"
+                      />
+                      <path
+                        fill="#FF3D00"
+                        d="M6.3 14.7l6.6 4.8C14.6 15.9 18.9 13 24 13c3.1 0 5.8 1.1 8 3l5.7-5.7C34.9 6.1 29.7 4 24 4c-7.4 0-13.8 4.1-17.1 10.2z"
+                      />
+                      <path
+                        fill="#4CAF50"
+                        d="M24 44c5.6 0 10.7-2.1 14.5-5.6l-6.7-5.7c-2 1.5-4.6 2.4-7.8 2.4-5.3 0-9.7-3.4-11.3-8l-6.6 5.1C9.9 39.8 16.4 44 24 44z"
+                      />
+                      <path
+                        fill="#1976D2"
+                        d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4 5.5l6.7 5.7C39.9 37.1 44 31.5 44 24c0-1.3-.1-2.7-.4-3.5z"
+                      />
+                    </svg>
+                    <div>
+                      <span className="block text-[10px] sm:text-xs font-bold text-slate-500">
                         Google Reviews
                       </span>
-                      <span className="block text-sm font-bold text-slate-800">
-                        4.9 <span className="text-[#fbbc04]">★★★★★</span>
+                      <span className="flex items-center gap-1 text-[11px] sm:text-sm font-bold text-slate-800">
+                        4.9
+                        <span className="tracking-tight text-[#fbbc04]">★★★★★</span>
                       </span>
-                    </span>
+                    </div>
                   </div>
                 </div>
-                {/* <span className="h2_banner-content-text">
-                  Have any questions ? <a href="#">Get Free Example</a>
-                </span> */}
-                {/* <div className="h2_banner-tutor">
-                  <div className="h2_banner-tutor-img">
-                    <div className="h2_banner-inner-img">
-                      <Image
-                        width={45}
-                        height={45}
-                        src="/assets/img/banner/2/tutor-1.webp"
-                        alt="img"
-                      />
-                    </div>
-                    <div className="h2_banner-inner-img">
-                      <Image
-                        width={45}
-                        height={45}
-                        src="/assets/img/banner/2/tutor-2.webp"
-                        alt="img"
-                      />
-                    </div>
-                    <div className="h2_banner-inner-img">
-                      <Image
-                        width={45}
-                        height={45}
-                        src="/assets/img/banner/2/tutor-3.webp"
-                        alt="img"
-                      />
-                    </div>
-                    <div className="h2_banner-inner-img">
-                      <Image
-                        width={45}
-                        height={45}
-                        src="/assets/img/banner/2/tutor-4.webp"
-                        alt="img"
-                      />
-                      <span>2k+</span>
-                    </div>
-                  </div>
-                  <div className="h2_banner-tutor-text">
-                    <span>More Than</span>
-                    <span>2k+ Tutors</span>
-                  </div>
-                </div> */}
               </div>
             </div>
-            <div className="w-full md:w-full lg:w-1/2">
-              <div className="h2_banner-right pl-[80px]">
-                <div className="h2_banner-img">
+            <div className="hidden lg:block w-full md:w-full! ">
+              <div className="h2_banner-right pl-0 lg:pl-[80px] mx-auto max-w-[500px] lg:max-w-none">
+                <div className="h2_banner-img w-full">
                   <Image
                     width={550}
                     height={530}
-                    src="/assets/img/banner/2/banner-bg.webp"
+                    src="/assets/img/banner/2/banner-bg2.webp"
                     alt="img"
                     priority={true}
+                    className="w-full h-auto object-contain"
                   />
                 </div>
                 <div className="h2_banner-right-shape">
@@ -144,15 +237,7 @@ const BannerSection2 = () => {
                     src="/assets/img/banner/2/shape_1.png"
                     alt="img"
                   />
-                  <div className="inner-shpae-1">
-                    <Image
-                      width={118}
-                      height={71}
-                      className="h2_banner-shape-2"
-                      src="/assets/img/banner/2/shape_2.png"
-                      alt="img"
-                    />
-                  </div>
+
                 </div>
                 <div className="h2_banner-meta">
                   <div className="h2_banner-meta-info">

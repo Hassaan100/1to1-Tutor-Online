@@ -1,9 +1,12 @@
 "use client";
 
+import { useRef, useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import HeaderMenu from "./HeaderMenu";
 import { useCustomContext } from "@/context/context";
+import Image from "next/image";
+import clsx from "clsx";
+import { motion } from "framer-motion";
 
 interface Props {
   variant?: boolean;
@@ -11,214 +14,131 @@ interface Props {
 
 const HeaderSection2 = ({ variant }: Props) => {
   const { toggleMobileMenu } = useCustomContext();
+  const headerRef = useRef<HTMLElement>(null);
+  const [isSticky, setIsSticky] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 150) {
+        setIsSticky(true);
+      } else {
+        setIsSticky(false);
+      }
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <header
-      className="
-        sticky
-        top-0
-        z-[9999]
-        w-full
-        bg-white
-        shadow-[0_1px_8px_rgba(1,36,84,0.06)]
-      "
+      ref={headerRef}
+      className={clsx(
+        "w-full z-[999] transition-all duration-300 bg-white border-b border-slate-100 shadow-sm",
+        {
+          "fixed top-0 left-0 animate-fadeInDown shadow-md": isSticky,
+          "relative": !isSticky,
+        }
+      )}
     >
-      <div
-        className="
-          relative
-          mx-auto
-          flex
-          min-h-[64px]
-          w-[90vw]
-          items-center
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1400px]">
+        <div className="flex flex-row items-center justify-between h-[70px] lg:h-[75px]">
 
-          sm:min-h-[68px]
-          md:min-h-[70px]
-          lg:min-h-[72px]
-        "
-      >
-        {/* ========================================= */}
-        {/* LOGO - LEFT */}
-        {/* ========================================= */}
+          {/* Logo Section */}
+          <div className="flex-shrink-0 flex items-center h-full">
+            <Link href="/" className="relative flex items-center">
+              <Image
+                width={180}
+                height={55}
+                src="/assets/img/logo.webp"
+                alt="1to1 TutorOnline"
+                className="w-36 sm:w-44 object-contain"
+                priority
+              />
+            </Link>
+          </div>
 
-        <div className="flex shrink-0 items-center">
-          <Link href="/" aria-label="1to1 Tutor Online" className="block">
-            <Image
-              src="/assets/img/1to1tutoronline.png"
-              alt="1to1 Tutor Online"
-              width={250}
-              height={150}
-              priority
-              className="
-                block
-                h-auto
-                w-[115px]
-                object-contain
+          {/* Navigation Menu - Hidden on mobile/tablet, visible on xl+ */}
+          <div className="hidden xl:flex flex-1 justify-center items-center w-full h-full px-4">
+            <HeaderMenu menuStyle="" />
+          </div>
 
-                sm:w-[130px]
-                md:w-[140px]
-                lg:w-[150px]
-                xl:w-[170px]
-                2xl:w-[185px]
-              "
-            />
-          </Link>
-        </div>
+          {/* Action Buttons - Hidden on mobile/tablet, visible on xl+ */}
+          <div className="hidden xl:flex items-center gap-3">
 
-        {/* ========================================= */}
-        {/* CENTER MENU */}
-        {/* ========================================= */}
+            <motion.div
+              initial="initial"
+              whileHover="hover"
+              variants={{
+                initial: { scale: 1 },
+                hover: { scale: 1.03 },
+              }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
+            >
+              <Link
+                href="/contact?trial=true"
+                className="group relative inline-flex w-fit items-center justify-center gap-2 overflow-hidden bg-[var(--clr-theme-primary)]  px-5! py-1 text-[12px]! md:text-[13px]! lg:text-[14px]! font-bold text-white shadow-sm shadow-[#10386D]/10  tracking-wide "
+              >
+                {/* BEFORE EFFECT (Secondary) */}
+                <motion.span
+                  variants={{
+                    initial: { scaleX: 0, transformOrigin: "left" },
+                    hover: { scaleX: 1, transformOrigin: "left" },
+                  }}
+                  transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
+                  className="absolute inset-0 bg-[var(--clr-theme-secondary)]"
+                />
 
-        <div
-          className="
-            absolute
-            left-1/2
-            top-1/2
-            hidden
-            -translate-x-1/2
-            -translate-y-1/2
-            lg:flex
-            items-center
-            justify-center
-            whitespace-nowrap
-          "
-        >
-          <HeaderMenu
-            menuStyle={`
-              h2_main-menu
-              ${variant ? "h4_main-menu" : ""}
-            `}
-          />
-        </div>
+                <span className="relative z-10 flex items-center gap-2 whitespace-nowrap">
+                  Book a Free Trial
+                </span>
+              </Link>
+            </motion.div>
 
-        {/* ========================================= */}
-        {/* RIGHT SIDE */}
-        {/* ========================================= */}
+            <motion.div
+              initial="initial"
+              whileHover="hover"
+              variants={{
+                initial: { scale: 1 },
+                hover: { scale: 1.03 },
+              }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
+            >
+              <Link
+                href="/become-a-tutor"
+                className="group relative inline-flex w-fit items-center justify-center gap-2 overflow-hidden bg-[var(--clr-theme-secondary)] px-5! py-1 text-[12px]! md:text-[13px]! lg:text-[14px]! font-bold text-white shadow-sm shadow-[#108E85]/10  tracking-wide "
+              >
+                {/* BEFORE EFFECT (Primary) */}
+                <motion.span
+                  variants={{
+                    initial: { scaleX: 0, transformOrigin: "left" },
+                    hover: { scaleX: 1, transformOrigin: "left" },
+                  }}
+                  transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
+                  className="absolute inset-0 bg-[var(--clr-theme-primary)]"
+                />
 
-        <div
-          className="
-            ml-auto
-            flex
-            shrink-0
-            items-center
-            justify-end
-            gap-3
+                <span className="relative z-10 flex items-center gap-2 whitespace-nowrap">
+                  {variant ? "Become a Tutor Now" : "Become a Tutor"}
+                </span>
+              </Link>
+            </motion.div>
+          </div>
 
-            sm:gap-1.5
-            lg:gap-2
-            
-          "
-        >
-          {/* ========================================= */}
-          {/* BOOK FREE TRIAL */}
-          {/* ========================================= */}
-
-          <Link
-            href="/contact?trial=true"
-            className="
-            theme-btn
-              hidden
-              h-9
-              items-center
-              justify-center
-              whitespace-nowrap
-              rounded-[7px]
-              bg-[#012454]
-             
-              px-3
-              text-[13px]!
-              font-semibold
-              text-white
-              transition-all
-              duration-200
-             
-
-              lg:inline-flex
-
-              xl:h-10
-              xl:px-3
-              xl:text-[11px]
-
-              2xl:px-4
-              2xl:text-[12px]
-            "
-          >
-            Book a Free Trial
-          </Link>
-
-          {/* ========================================= */}
-          {/* SIGN UP */}
-          {/* ========================================= */}
-
-          <Link
-            href="/sign-up"
-            className="
-              hidden
-             theme-btn 
-              h-9
-              items-center
-              justify-center
-              whitespace-nowrap
-              rounded-[7px]
-              bg-[#07B79A]!
-           
-              font-semibold
-              text-white
-              transition-all
-              duration-200
-               px-3
-              text-[13px]!
-
-              sm:inline-flex
-
-              xl:h-10
-              xl:px-3
-              xl:text-[11px]
-
-              2xl:px-4
-              
-              2xl:text-[12px]
-            "
-          >
-            {variant ? "Sign Up Now" : "Sign Up"}
-          </Link>
-
-          {/* ========================================= */}
-          {/* MOBILE BURGER */}
-          {/* ========================================= */}
-
-          <button
-            type="button"
-            aria-label="Open mobile menu"
-            aria-haspopup="true"
-            onClick={(event) => {
-              event.preventDefault();
-              event.stopPropagation();
-              toggleMobileMenu();
+          {/* Mobile Menu Toggle - Visible below xl */}
+          <div
+            className="flex xl:hidden items-center justify-center w-10 h-10 rounded-md bg-[var(--clr-theme-primary)]/5 text-[var(--clr-theme-primary)] hover:bg-[var(--clr-theme-primary)] hover:text-white transition-colors cursor-pointer ml-auto"
+            role="button"
+            tabIndex={0}
+            onClick={toggleMobileMenu}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                toggleMobileMenu();
+              }
             }}
-            className="
-              flex
-              h-9
-              w-9
-              shrink-0
-              cursor-pointer
-              items-center
-              justify-center
-              rounded-md
-              border-0
-              bg-transparent
-              p-0
-              text-[21px]
-              text-[#012454]
-              transition-colors
-              duration-200
-              hover:text-[#07B79A]
-
-              lg:hidden
-            "
           >
-            <i className="fa-light fa-bars" />
-          </button>
+            <i className="fa-solid fa-bars text-xl"></i>
+          </div>
+
         </div>
       </div>
     </header>

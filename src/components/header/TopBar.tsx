@@ -1,172 +1,65 @@
+"use client";
+
 import GoogleTranslate from "./GoogleTranslate";
+import CountrySwitcher from "./CountrySwitcher";
+import { useCountry } from "@/context/CountryContext";
+
+
+
 
 export default function TopBar() {
+  const { activeCountry, isLoading } = useCountry();
+
+  const phone = isLoading ? "+1 (234) 567-890" : activeCountry?.phone || "+1 (234) 567-890";
+  const email = isLoading ? "info@1to1TutorOnline.com" : activeCountry?.email || "info@1to1TutorOnline.com";
+
+  // clean phone number for tel link (remove non-digits except +)
+  const telLink = `tel:${phone.replace(/[^\d+]/g, "")}`;
+
   return (
-    <div className="w-full bg-[#012454]">
-      <div className="mx-auto w-[90vw] max-w-[1440px]">
-        <div
-          className="
-            flex
-            
-            w-full
-            items-center
-            justify-between
-            gap-4
-            py-1
-
-            max-md:flex-wrap
-
-            max-sm:justify-center
-          "
-        >
-          {/* =====================================================
-              LEFT SIDE - CONTACT
-              ===================================================== */}
-
-          <div
-            className="
-              flex
-              items-center
-              gap-5
-
-              max-md:gap-4
-
-              max-sm:w-full
-              max-sm:justify-center
-              max-sm:gap-4
-            "
-          >
-            {/* Phone */}
-
+    <div className="site-topbar relative z-[9999]">
+      <div className="container">
+        <div className="flex flex-row items-center justify-between min-h-[40px] py-1.5 lg:py-0 gap-4">
+          {/* Left Contact - Hidden on Mobile and Tablet */}
+          <div className="hidden lg:flex items-center gap-5 whitespace-nowrap flex-shrink-0">
             <a
-              href="tel:+1234567890"
-              className="
-                inline-flex
-                items-center
-                gap-2
-
-                whitespace-nowrap
-
-                text-[16px]
-                font-normal
-                leading-none
-
-                text-white
-
-                transition-opacity
-                hover:opacity-80
-
-                max-md:text-[15px]
-
-                max-sm:text-[13px]
-              "
+              href={telLink}
+              className="inline-flex items-center gap-1.5 md:gap-2 text-[11px]! sm:text-[11px]! lg:text-[12px]! font-medium! text-white tracking-[0.5px]! cursor-pointer  leading-none hover:text-gray-200 transition-colors"
             >
-              <i
-                className="
-                  fa-solid
-                  fa-phone
-
-                  text-[12px]
-
-                  max-sm:text-[11px]
-                  xl:text-[13px]
-                "
-              />
-
-              <span className="sm:tet-[11px] xl:text-[13px]">
-                +1 (234) 567-890
-              </span>
+              <i className="fa-solid fa-phone text-[10px] md:text-[12px]" />
+              <span>{phone}</span>
             </a>
-
-            {/* Email */}
-
             <a
-              href="mailto:info@1to1TutorOnline.com"
-              className="
-                flex
-                items-center1
-                gap-2
-
-                whitespace-nowrap
-                justify-center
-
-                text-[16px]
-                font-normal
-                leading-none
-
-                text-white
-
-                transition-opacity
-                hover:opacity-80
-
-                max-md:text-[15px]
-
-                max-sm:text-[13px]
-              "
+              href={`mailto:${email}`}
+              className="inline-flex items-center gap-1.5 md:gap-2 text-[11px]! sm:text-[11px]! lg:text-[12px]! font-medium! text-white tracking-[0.5px]! cursor-pointer  leading-none hover:text-gray-200 transition-colors"
             >
-              <i
-                className="
-                  fa-solid
-                  fa-envelope
-
-                  text-[12px]
-
-                  max-sm:text-[11px]
-                  xl:text-[13px]
-                 
-                "
-              />
-
-              <span className="sm:tet-[11px] xl:text-[13px]">
-                info@1to1TutorOnline.com
-              </span>
+              <i className="fa-solid fa-envelope text-[10px] md:text-[12px]" />
+              <span>{email}</span>
             </a>
           </div>
 
-          {/* =====================================================
-              RIGHT SIDE
-              ===================================================== */}
+          {/* Right Side - Spread out on mobile/tablet, Right on Desktop */}
+          <div className="flex items-center justify-between lg:justify-end w-full lg:w-auto gap-2 sm:gap-4 flex-shrink-0 ml-auto h-full">
 
-          <div
-            className="
-              flex
-              items-center
-              justify-end
-              gap-4
+            {/* Dropdowns Group */}
+            <div className="flex items-center gap-1 sm:gap-2 h-full">
 
-              max-md:gap-3
+              {/* Language */}
+              <div className="flex items-center h-full scale-[0.85] sm:scale-95 lg:scale-100 origin-left lg:origin-right">
+                <GoogleTranslate />
+              </div>
 
-              max-sm:w-full
-              max-sm:justify-center
-            "
-          >
-            {/* Language */}
+              {/* Country */}
+              <div className="flex items-center h-full scale-[0.85] sm:scale-95 lg:scale-100 origin-left lg:origin-right">
+                <CountrySwitcher />
+              </div>
 
-            <div className="shrink-0">
-              <GoogleTranslate />
+              {/* Login / Register */}
+              <h3 className="flex items-center justify-center h-full m-0 text-[11px]! sm:text-[11px]! lg:text-[12px]! font-medium! text-white tracking-[0.5px]! cursor-pointer ">
+                Login | Register
+              </h3>
+
             </div>
-
-            {/* Message */}
-
-            <p
-              className="
-                m-0
-                whitespace-nowrap
-
-                text-[16px]
-                font-normal
-                leading-none
-
-                text-white
-
-               
-                xl:text-[13px]!
-
-                max-sm:hidden
-              "
-            >
-              Learn today. Grow tomorrow.
-            </p>
           </div>
         </div>
       </div>

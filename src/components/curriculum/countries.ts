@@ -23,6 +23,8 @@ export interface CountryCurriculum {
   description: string;
   curriculum: string;
   systemLabel: string;
+  phone: string;
+  email: string;
   levels: string[];
   /** Optional admin override: map a level label to the subject slugs it offers. */
   levelSubjects?: Record<string, string[]>;

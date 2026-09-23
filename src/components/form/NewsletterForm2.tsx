@@ -89,7 +89,7 @@ const NewsletterForm2 = () => {
 
       <form
         ref={formRef}
-        className="h2_cta-content-form"
+        className="relative flex flex-col sm:flex-row gap-4 w-full max-w-2xl mx-auto mt-10"
         action={formAction}
         aria-describedby="newsletter-form2-description"
       >
@@ -114,21 +114,25 @@ const NewsletterForm2 = () => {
             }))
           }
           required
+          className="flex-1 w-full px-8 py-5 rounded-full text-slate-800 bg-white border-2 border-transparent focus:border-[var(--clr-theme-secondary)] outline-none shadow-xl shadow-black/10 transition-all text-[16px] font-medium placeholder:text-slate-400"
         />
 
         <button
           type="submit"
-          className={clsx({
-            "is-pending": pending,
-          })}
+          className={clsx(
+            "whitespace-nowrap px-10 py-5 rounded-full bg-[var(--clr-theme-secondary)] text-white font-bold hover:bg-[#0c756e] transition-colors shadow-lg shadow-[#108E85]/30 disabled:opacity-70 disabled:cursor-not-allowed text-[16px]",
+            {
+              "opacity-70 cursor-not-allowed": pending,
+            }
+          )}
           aria-label="Start learning today"
           disabled={pending}
         >
           {pending ? (
-            <>
+            <span className="flex items-center gap-2">
               Getting Started{" "}
               <i className="fas fa-spinner fa-spin" aria-hidden="true"></i>
-            </>
+            </span>
           ) : (
             "Start Learning Today"
           )}

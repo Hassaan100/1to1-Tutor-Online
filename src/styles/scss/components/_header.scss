@@ -209,15 +209,15 @@ body { top: 0 !important; }
 // home 2 css start
 .h2_header {
   &-area {
-    padding: 22px 0;
+    padding: 10px 0;
     @media #{$md} {
-      padding: 17px 0;
+      padding: 10px 0;
     }
     @media #{$xs} {
-      padding: 12px 0;
+      padding: 8px 0;
     }
     @media #{$sm} {
-      padding: 15px 0;
+      padding: 8px 0;
     }
   }
   &-left {

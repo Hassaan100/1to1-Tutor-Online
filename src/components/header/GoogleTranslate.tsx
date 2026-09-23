@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 declare global {
   interface Window {
@@ -13,14 +13,26 @@ declare global {
   }
 }
 
-const GoogleTranslate = () => {
-  const [language, setLanguage] = useState("en");
+const languages = [
+  { code: "en", name: "English", flag: "🇬🇧" },
+  { code: "ar", name: "عربي", flag: "🇸🇦" },
+  { code: "ur", name: "اردو", flag: "🇵🇰" },
+];
 
-  const languageFlags: Record<string, string> = {
-    en: "🇬🇧",
-    ur: "🇵🇰",
-    ar: "🇸🇦",
-  };
+export default function GoogleTranslate() {
+  const [activeLang, setActiveLang] = useState(languages[0]);
+  const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   useEffect(() => {
     window.googleTranslateElementInit = () => {
@@ -37,26 +49,16 @@ const GoogleTranslate = () => {
         const setEnglishDefault = window.setInterval(() => {
           const languageSelect =
             document.querySelector<HTMLSelectElement>(".goog-te-combo");
-          const englishOption =
-            languageSelect &&
-            Array.from(languageSelect.options).find(
-              (option) => option.value === "en",
-            );
           if (languageSelect) {
-            const defaultOption = englishOption || languageSelect.options[0];
-            if (defaultOption) {
-              defaultOption.textContent = "English";
-              languageSelect.value = defaultOption.value;
-              languageSelect.selectedIndex = defaultOption.index;
-            }
-            setLanguage(languageSelect.value || "en");
-            languageSelect.blur();
+            const currentCode = languageSelect.value || "en";
+            const match = languages.find(l => l.code === currentCode) || languages[0];
+            setActiveLang(match);
+
             languageSelect.addEventListener("change", () => {
-              setLanguage(languageSelect.value || "en");
+              const newCode = languageSelect.value || "en";
+              const newMatch = languages.find(l => l.code === newCode) || languages[0];
+              setActiveLang(newMatch);
             });
-          }
-          if (languageSelect && (englishOption || languageSelect.options[0])) {
-            window.clearInterval(setEnglishDefault);
           }
           attempts += 1;
           if (attempts > 20) window.clearInterval(setEnglishDefault);
@@ -66,47 +68,74 @@ const GoogleTranslate = () => {
 
     if (!document.querySelector('script[src*="translate.google.com"]')) {
       const script = document.createElement("script");
-      script.src =
-        "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+      script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
       script.async = true;
       document.body.appendChild(script);
     } else {
-      window.googleTranslateElementInit();
+      if (window.googleTranslateElementInit) {
+        window.googleTranslateElementInit();
+      }
     }
-
     return () => {
       delete window.googleTranslateElementInit;
     };
   }, []);
 
-  const changeLanguage = (value: string) => {
-    setLanguage(value);
-    const googleSelect =
-      document.querySelector<HTMLSelectElement>(".goog-te-combo");
+  const changeLanguage = (lang: typeof languages[0]) => {
+    setActiveLang(lang);
+    setIsOpen(false);
+    const googleSelect = document.querySelector<HTMLSelectElement>(".goog-te-combo");
     if (googleSelect) {
-      googleSelect.value = value;
+      googleSelect.value = lang.code;
       googleSelect.dispatchEvent(new Event("change", { bubbles: true }));
     }
   };
 
   return (
-    <div className="google-translate-wrap" aria-label="Language selector">
-      <span className="google-translate-flag" aria-hidden="true">
-        {languageFlags[language] || "🌐"}
-      </span>
-      <select
-        value={language}
-        onChange={(event) => changeLanguage(event.target.value)}
-        aria-label="Select language"
-      >
-        <option value="en">English</option>
-        <option value="ar">عربي</option>
-        <option value="ur">اردو</option>
-      </select>
+    <>
+      <div className="relative inline-block text-left z-[9999]" ref={dropdownRef}>
+        <button
+          type="button"
+          className="inline-flex w-full items-center justify-center gap-x-1.5 rounded-md bg-transparent px-2 py-2 sm:px-3 sm:py-2 text-[12px] sm:text-sm font-semibold text-white hover:bg-white/10 whitespace-nowrap"
+          id="language-menu-button"
+          aria-expanded={isOpen}
+          aria-haspopup="true"
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          <span className="text-[14px] leading-none mr-1">{(activeLang?.flag || "")}</span>
+          <span className="whitespace-nowrap">{(activeLang?.name || "")}</span>
+          <i className={`fa-solid fa-chevron-down text-[10px] ml-1 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+        </button>
 
-      <div id="google_translate_element" aria-hidden="true" />
-    </div>
+        {isOpen && (
+          <div
+            className="absolute left-0 lg:right-0 lg:left-auto z-[10000] mt-2 w-48 origin-top-left lg:origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none"
+            role="menu"
+            aria-orientation="vertical"
+            aria-labelledby="language-menu-button"
+            tabIndex={-1}
+          >
+            <div className="py-1" role="none">
+              {languages.map((lang) => (
+                <button
+                  key={lang.code}
+                  className={`${activeLang?.code === lang.code
+                      ? "bg-gray-100 !text-gray-900 font-medium"
+                      : "!text-gray-700 hover:bg-gray-50"
+                    } group flex w-full items-center px-4 py-2 text-sm text-left`}
+                  role="menuitem"
+                  onClick={() => changeLanguage(lang)}
+                >
+                  <span className="text-[16px] mr-3 leading-none">{lang.flag}</span>
+                  <span className="!text-[#012454]">{lang.name}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+      {/* Hidden original google translate element */}
+      <div id="google_translate_element" className="hidden" aria-hidden="true" />
+    </>
   );
-};
-
-export default GoogleTranslate;
+}
