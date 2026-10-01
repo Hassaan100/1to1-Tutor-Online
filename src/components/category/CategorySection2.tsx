@@ -4,7 +4,6 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { FaArrowRightLong } from "react-icons/fa6";
 
-
 const CategorySection2 = () => {
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -38,7 +37,6 @@ const CategorySection2 = () => {
       <div className="pointer-events-none absolute -right-32 bottom-10 h-[500px] w-[500px] rounded-full bg-[#10386D]/5 blur-[100px]" />
 
       <div className="container relative mx-auto max-w-[1300px] px-4 sm:px-6 lg:px-8">
-
         {/* Header Section */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -57,24 +55,23 @@ const CategorySection2 = () => {
             <span className="h-2 w-2 rounded-full bg-[#108E85]" />
             <span className="text-sm font-bold uppercase tracking-wider text-[#108E85]">
               Explore Our Subjectss
-
             </span>
           </motion.div>
           <h2 className="text-[36px] font-extrabold  tracking-tight text-[#10386D] sm:text-4xl lg:text-[52px] ff-heading">
             Master Every Subject with{" "}
-            <span className="relative inline-block text-[var(--clr-theme-secondary)]! ">
+            <span className="relative inline-block text-[var(--clr-theme-secondary)]! font-[Oswald]! ">
               Expert Tutors
-
             </span>
           </h2>
           <p className=" text-[16px] leading-relaxed text-slate-500 sm:text-[18px] max-w-xl mx-auto font-medium">
-            Unlock your full academic potential with personalised one-to-one tutoring dedicated to your absolute success.
+            Unlock your full academic potential with personalised one-to-one
+            tutoring dedicated to your absolute success.
           </p>
         </motion.div>
 
         {/* Categories Grid */}
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 xl:gap-5!"
+          className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4  gap-3 lg:gap-4 xl:gap-5!"
           variants={containerVariants}
           initial="hidden"
           whileInView="show"
@@ -91,7 +88,6 @@ const CategorySection2 = () => {
                 whileHover="hover"
                 className="group relative z-10 flex h-full flex-col gap-0 overflow-hidden border border-slate-100 bg-white shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-[#10386D]/10"
               >
-
                 {/* Animated Top Border */}
                 {/* <motion.div
                   variants={{
@@ -110,7 +106,7 @@ const CategorySection2 = () => {
                 /> */}
 
                 {/* Image */}
-                <div className="relative h-52 w-full overflow-hidden border-b border-slate-100 bg-slate-50">
+                <div className="relative h-30 lg:h-52 w-full overflow-hidden border-b border-slate-100 bg-slate-50">
                   <motion.div
                     variants={{
                       initial: { scale: 1 },
@@ -146,13 +142,12 @@ const CategorySection2 = () => {
                 </div>
 
                 {/* Content */}
-                <div className="relative z-10 flex flex-1 flex-col bg-white px-6 py-3 text-start">
-
-                  <h3 className="mb-3 text-2xl! font-extrabold text-[#10386D] ff-heading">
+                <div className="relative z-10 flex flex-1 flex-col bg-white px-2 lg:px-6! py-3! lg:py-6! text-start">
+                  <h3 className="mb-3  text-[16px]! lg:text-2xl! font-extrabold text-[#10386D] ff-heading">
                     {category.title}
                   </h3>
 
-                  <p className="mb-0! line-clamp-3! text-[13px]! font-medium l text-slate-500  leading-relaxed!">
+                  <p className="mb-0! line-clamp-3! text-[10px]! lg:text-[13px]! font-medium l text-slate-500  leading-relaxed!">
                     {category.items}
                   </p>
 
@@ -172,15 +167,14 @@ const CategorySection2 = () => {
                         },
                       }}
                       className="
-            relative mt-4 flex shrink-0 items-center justify-center gap-3
-            overflow-hidden rounded-md
+            relative mt-3 lg:mt-4 flex shrink-0 items-center justify-center gap-3
+            overflow-hidden rounded-md  py-[10px]
             bg-[var(--clr-theme-primary)]
-            px-5! py-[12px]
-            text-base! font-semibold leading-none text-white
+            px-5! lg:py-[12px]!
+            text-[12px]! font-semibold leading-none text-white
             shadow-lg shadow-[#10386D]/20
           "
                     >
-
                       {/* Button Background */}
                       <motion.span
                         variants={{
@@ -229,11 +223,9 @@ const CategorySection2 = () => {
                       >
                         <FaArrowRightLong className="text-sm" />
                       </motion.span>
-
                     </motion.button>
                   </div>
                 </div>
-
               </motion.div>
             </motion.div>
           ))}

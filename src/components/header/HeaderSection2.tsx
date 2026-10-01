@@ -8,11 +8,7 @@ import Image from "next/image";
 import clsx from "clsx";
 import { motion } from "framer-motion";
 
-interface Props {
-  variant?: boolean;
-}
-
-const HeaderSection2 = ({ variant }: Props) => {
+const HeaderSection2 = () => {
   const { toggleMobileMenu } = useCustomContext();
   const headerRef = useRef<HTMLElement>(null);
   const [isSticky, setIsSticky] = useState(false);
@@ -41,7 +37,7 @@ const HeaderSection2 = ({ variant }: Props) => {
       )}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1400px]">
-        <div className="flex flex-row items-center justify-between h-[70px] lg:h-[75px]">
+        <div className="flex flex-row items-center justify-between gap-3 h-[64px] sm:h-[70px] lg:h-[75px]">
 
           {/* Logo Section */}
           <div className="flex-shrink-0 flex items-center h-full">
@@ -104,7 +100,7 @@ const HeaderSection2 = ({ variant }: Props) => {
               transition={{ duration: 0.3, ease: "easeOut" }}
             >
               <Link
-                href="/become-a-tutor"
+                href="/sign-in"
                 className="group relative inline-flex w-fit items-center justify-center gap-2 overflow-hidden bg-[var(--clr-theme-secondary)] px-5! py-1 text-[12px]! md:text-[13px]! lg:text-[14px]! font-bold text-white shadow-sm shadow-[#108E85]/10  tracking-wide "
               >
                 {/* BEFORE EFFECT (Primary) */}
@@ -118,7 +114,7 @@ const HeaderSection2 = ({ variant }: Props) => {
                 />
 
                 <span className="relative z-10 flex items-center gap-2 whitespace-nowrap">
-                  {variant ? "Become a Tutor Now" : "Become a Tutor"}
+                  Login / Register
                 </span>
               </Link>
             </motion.div>
@@ -126,7 +122,7 @@ const HeaderSection2 = ({ variant }: Props) => {
 
           {/* Mobile Menu Toggle - Visible below xl */}
           <div
-            className="flex xl:hidden items-center justify-center w-10 h-10 rounded-md bg-[var(--clr-theme-primary)]/5 text-[var(--clr-theme-primary)] hover:bg-[var(--clr-theme-primary)] hover:text-white transition-colors cursor-pointer ml-auto"
+            className="flex xl:hidden shrink-0 items-center justify-center w-10 h-10 rounded-md bg-[var(--clr-theme-primary)]/5 text-[var(--clr-theme-primary)] hover:bg-[var(--clr-theme-primary)] hover:text-white transition-colors cursor-pointer"
             role="button"
             tabIndex={0}
             onClick={toggleMobileMenu}

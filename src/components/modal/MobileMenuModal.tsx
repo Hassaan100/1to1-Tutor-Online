@@ -167,7 +167,7 @@ const MobileMenuModal = () => {
             transition={{ duration: 0.3, ease: "easeOut" }}
           >
             <Link
-              href="/become-a-tutor"
+              href="/sign-in"
               onClick={toggleMobileMenu}
               className="group relative inline-flex w-fit items-center justify-start gap-2 overflow-hidden bg-[var(--clr-theme-secondary)] px-5 py-2.5 text-[13px] font-bold text-white shadow-sm shadow-[#108E85]/10 uppercase tracking-wide rounded-[4px]"
             >
@@ -181,7 +181,7 @@ const MobileMenuModal = () => {
                 className="absolute inset-0 bg-[var(--clr-theme-primary)]"
               />
               <span className="relative z-10 flex items-center gap-2 whitespace-nowrap">
-                Become a Tutor
+                Login / Register
               </span>
             </Link>
           </motion.div>

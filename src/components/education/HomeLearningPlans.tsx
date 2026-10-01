@@ -33,10 +33,9 @@ const plans = [
 
 export default function HomeLearningPlans() {
   return (
-    <section className="bg-white py-16 lg:py-18 relative overflow-hidden">
+    <section className="bg-white py-16 lg:py-18 relative overflow-hidden px-2">
       {/* Reduced container max-width to make the boxes smaller overall */}
       <div className="container mx-auto max-w-[950px] px-4 sm:px-6 lg:px-8 relative z-10">
-
         {/* Header Section */}
         <div className="mx-auto mb-14 max-w-2xl text-center">
           <motion.div
@@ -49,7 +48,6 @@ export default function HomeLearningPlans() {
             <span className="h-2 w-2 rounded-full bg-[#108E85]" />
             <span className="text-sm font-bold uppercase tracking-wider text-[#108E85]">
               Learn With Confidence
-
             </span>
           </motion.div>
 
@@ -62,7 +60,9 @@ export default function HomeLearningPlans() {
           >
             More support for every <br className="hidden sm:block" />
             <span className="relative inline-block z-10">
-              <span className="relative z-10 text-[var(--clr-theme-secondary)] font-[oswald]!">learning journey</span>
+              <span className="relative z-10 text-[var(--clr-theme-secondary)] font-[oswald]!">
+                learning journey
+              </span>
             </span>
           </motion.h2>
 
@@ -91,7 +91,7 @@ export default function HomeLearningPlans() {
                 "rounded-none p-8 sm:p-10 flex flex-col h-full shadow-lg",
                 plan.isPrimary
                   ? "bg-[var(--clr-theme-primary)] text-white"
-                  : "bg-[var(--clr-theme-secondary)] text-white"
+                  : "bg-[var(--clr-theme-secondary)] text-white",
               )}
             >
               {/* Added gap between content elements */}
@@ -125,15 +125,14 @@ export default function HomeLearningPlans() {
                     "group relative inline-flex w-fit items-center justify-center gap-3 overflow-hidden px-8 py-2 font-bold text-[15px] shadow-lg transition-all duration-500 hover:-translate-y-1 hover:shadow-xl hover:text-black!",
                     plan.isPrimary
                       ? "bg-[var(--clr-theme-secondary)] "
-                      : "bg-[var(--clr-theme-primary)]"
+                      : "bg-[var(--clr-theme-primary)]",
                   )}
                 >
                   {/* Hover Background */}
                   <span
                     className={clsx(
                       "absolute inset-0 origin-left scale-x-0 transition-transform duration-500 ease-out group-hover:scale-x-100",
-                      "bg-white"
-
+                      "bg-white",
                     )}
                   />
 

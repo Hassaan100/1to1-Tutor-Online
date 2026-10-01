@@ -450,8 +450,8 @@
 @media #{$md, $sm, $xs} {
   .h2_single-banner {
     min-height: auto;
-    padding: 80px 0 70px;
-     width: 90vw;
+    padding: 80px 80px;
+    //  width: 90vw;
   margin: auto;
   }
 

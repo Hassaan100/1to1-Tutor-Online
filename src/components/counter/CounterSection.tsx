@@ -16,19 +16,49 @@ const containerVariants = {
 
 const itemVariants = {
   hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: "easeOut" as const },
+  },
 };
 
 const counters = [
-  { id: 1, value: 34, suffix: "k", label: "Foreign Followers", icon: "fa-thin fa-globe" },
-  { id: 2, value: 12, suffix: "k", label: "Classes Complete", icon: "fa-thin fa-book-open" },
-  { id: 3, value: 214, suffix: "k", label: "Students Enrolled", icon: "fa-thin fa-user-group" },
-  { id: 4, value: 56, suffix: "k", label: "Certified Teachers", icon: "fa-thin fa-medal" },
+  {
+    id: 1,
+    value: 34,
+    suffix: "k",
+    label: "Foreign Followers",
+    icon: "fa-thin fa-globe",
+  },
+  {
+    id: 2,
+    value: 12,
+    suffix: "k",
+    label: "Classes Complete",
+    icon: "fa-thin fa-book-open",
+  },
+  {
+    id: 3,
+    value: 214,
+    suffix: "k",
+    label: "Students Enrolled",
+    icon: "fa-thin fa-user-group",
+  },
+  {
+    id: 4,
+    value: 56,
+    suffix: "k",
+    label: "Certified Teachers",
+    icon: "fa-thin fa-medal",
+  },
 ];
 
 const CounterSection = ({ style }: Props) => {
   return (
-    <section className={`relative  pt-0! overflow-hidden ${style ? style : ""} bg-[#FBFCFD]`}>
+    <section
+      className={`relative  pt-0! overflow-hidden ${style ? style : ""} bg-[#FBFCFD]`}
+    >
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           variants={containerVariants}

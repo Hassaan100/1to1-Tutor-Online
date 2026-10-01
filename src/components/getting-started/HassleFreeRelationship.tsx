@@ -4,27 +4,33 @@ import { motion } from "framer-motion";
 const features = [
   {
     title: "Rescheduling",
-    description: "Easily reschedule your classes with flexible options that perfectly fit your family's busy life.",
+    description:
+      "Easily reschedule your classes with flexible options that perfectly fit your family's busy life.",
   },
   {
     title: "Tutor Replacement",
-    description: "Not the right match? We offer hassle-free tutor replacements at any time to ensure the best fit.",
+    description:
+      "Not the right match? We offer hassle-free tutor replacements at any time to ensure the best fit.",
   },
   {
     title: "Reporting",
-    description: "Track progress effortlessly with detailed monthly reports and regular parent-tutor feedback sessions.",
+    description:
+      "Track progress effortlessly with detailed monthly reports and regular parent-tutor feedback sessions.",
   },
   {
     title: "Payment",
-    description: "Enjoy secure, transparent, and flexible payment plans with absolutely no hidden charges.",
+    description:
+      "Enjoy secure, transparent, and flexible payment plans with absolutely no hidden charges.",
   },
   {
     title: "Privacy",
-    description: "Your child's safety, security, and data privacy remain our utmost priorities in every session.",
+    description:
+      "Your child's safety, security, and data privacy remain our utmost priorities in every session.",
   },
   {
     title: "Customize Learning",
-    description: "Access high-quality, premium education tailored to your budget without compromising on standards.",
+    description:
+      "Access high-quality, premium education tailored to your budget without compromising on standards.",
   },
 ];
 
@@ -38,7 +44,11 @@ const containerVariants = {
 
 const itemVariants = {
   hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 80, damping: 15 } },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { type: "spring" as const, stiffness: 80, damping: 15 },
+  },
 };
 
 const HassleFreeRelationship = () => {
@@ -49,10 +59,8 @@ const HassleFreeRelationship = () => {
       <div className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-[#10386D]/5 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="container mx-auto max-w-[1300px] px-4 sm:px-6 lg:px-8 relative z-10">
-
         {/* Header Section */}
         <div className="mx-auto mb-16 max-w-2xl text-center">
-
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -72,8 +80,9 @@ const HassleFreeRelationship = () => {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-[36px] font-extrabold text-[#10386D] sm:text-[42px] lg:text-[50px] ff-heading leading-[1.15]"
           >
-            Hassle Free <h2 className="text-[var(--clr-theme-secondary)]! relative inline-block">Relationship
-
+            Hassle Free{" "}
+            <h2 className="text-[var(--clr-theme-secondary)]! relative inline-block">
+              Relationship
             </h2>
           </motion.h2>
           <motion.p
@@ -83,7 +92,9 @@ const HassleFreeRelationship = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="mt-6 text-[17px] leading-relaxed text-slate-500 font-medium"
           >
-            We believe in providing a seamless, stress-free experience for parents and students alike. Focus on learning, we'll handle the rest.
+            We believe in providing a seamless, stress-free experience for
+            parents and students alike. Focus on learning, we'll handle the
+            rest.
           </motion.p>
         </div>
 
@@ -99,7 +110,7 @@ const HassleFreeRelationship = () => {
             <motion.div
               key={index}
               variants={itemVariants}
-              className="group relative flex flex-col overflow-hidden  bg-white  sm:p-5 shadow-sm border border-slate-100 transition-all duration-500 hover:shadow-2xl hover:shadow-[#108E85]/10 hover:-translate-y-2 z-10"
+              className="group relative flex flex-col overflow-hidden  bg-white p-3 sm:p-5 shadow-sm border border-slate-100 transition-all duration-500 hover:shadow-2xl hover:shadow-[#108E85]/10 hover:-translate-y-2 z-10"
             >
               {/* Hover Fill Effect (Before/After) */}
               <div className="absolute inset-0 bg-[var(--clr-theme-secondary)]! translate-y-[100%]   transition-transform duration-500 ease-out group-hover:translate-y-0 z-[-1]"></div>
@@ -127,9 +138,8 @@ const HassleFreeRelationship = () => {
             </motion.div>
           ))}
         </motion.div>
-
       </div>
-    </section >
+    </section>
   );
 };
 

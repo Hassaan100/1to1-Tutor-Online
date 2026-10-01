@@ -3,12 +3,10 @@ import Image from "next/image";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { motion } from "framer-motion";
 
-
-
 const BannerSection2 = () => {
   return (
     <section className="h2_banner-area ">
-      <div className="h2_single-banner">
+      <div className="h2_single-banner px-2">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-5">
             <div className="w-full! md:w-full! ">
@@ -24,55 +22,56 @@ const BannerSection2 = () => {
                 </div>
 
                 {/* Heading */}
-                <h1 className="text-[34px] font-extrabold leading-[1.15] tracking-tight text-[#10386D] sm:text-4xl! md:lg-text-5xl! lg:text-[62px]!">
+                <h1 className="text-[34px] font-extrabold leading-[1.15] tracking-tight text-[#10386D] sm:text-4xl! md:text-5xl! lg:text-[62px]!">
                   World-Class Tutoring For{" "}
                   <span className="relative inline-block font-extrabold! text-[var(--clr-theme-secondary)]! ">
                     1to1 Online
-
                   </span>{" "}
                   Learning
                 </h1>
 
                 {/* Paragraph */}
                 <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-slate-600 sm:text-[17px]">
-                  Unlock your full academic potential with personalised one-to-one
-                  tutoring from experienced subject specialists. Our live,
-                  interactive lessons help students improve grades, build
+                  Unlock your full academic potential with personalised
+                  one-to-one tutoring from experienced subject specialists. Our
+                  live, interactive lessons help students improve grades, build
                   confidence, and achieve their learning goals — anytime,
                   anywhere in the world.
                 </p>
 
                 {/* Checklist */}
                 <ul className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
-                  {["World's Top Instructors", "Skill-Based Training", "Future-Proof Your Career"].map(
-                    (item) => (
-                      <li key={item} className="flex items-center gap-2">
-                        <span className="flex h-5 w-5 flex-none items-center justify-center rounded-full bg-[#108E85]">
-                          <svg
-                            className="h-3 w-3 text-white"
-                            viewBox="0 0 12 12"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              d="M2.5 6.5L4.8 8.8L9.5 3.5"
-                              stroke="currentColor"
-                              strokeWidth="1.6"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                        </span>
-                        <span className="text-sm font-medium text-slate-700">
-                          {item}
-                        </span>
-                      </li>
-                    )
-                  )}
+                  {[
+                    "World's Top Instructors",
+                    "Skill-Based Training",
+                    "Future-Proof Your Career",
+                  ].map((item) => (
+                    <li key={item} className="flex items-center gap-2">
+                      <span className="flex h-5 w-5 flex-none items-center justify-center rounded-full bg-[#108E85]">
+                        <svg
+                          className="h-3 w-3 text-white"
+                          viewBox="0 0 12 12"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M2.5 6.5L4.8 8.8L9.5 3.5"
+                            stroke="currentColor"
+                            strokeWidth="1.6"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </span>
+                      <span className="text-sm font-medium text-slate-700">
+                        {item}
+                      </span>
+                    </li>
+                  ))}
                 </ul>
 
                 {/* CTA buttons */}
-                <div className="mt-7 sm:mt-9 flex  gap-x-8 gap-y-3">
+                <div className="mt-7 flex flex-wrap gap-3 sm:mt-9 sm:gap-x-8">
                   <motion.button
                     initial="initial"
                     whileHover="hover"
@@ -105,7 +104,6 @@ const BannerSection2 = () => {
                     {/* CONTENT */}
                     <span className="relative z-10 flex items-center gap-2">
                       Book Free Trial Lesson
-
                       <motion.span
                         variants={{
                           initial: { x: 0 },
@@ -151,7 +149,6 @@ const BannerSection2 = () => {
                     {/* CONTENT */}
                     <span className="relative z-10 flex items-center gap-2">
                       Talk to an Advisor
-
                       <motion.span
                         variants={{
                           initial: { x: 0 },
@@ -180,7 +177,9 @@ const BannerSection2 = () => {
                       </span>
                       <span className="flex items-center gap-1 text-[11px] sm:text-sm font-bold text-slate-800">
                         Excellent
-                        <span className="tracking-tight text-[#00b67a]">★★★★★</span>
+                        <span className="tracking-tight text-[#00b67a]">
+                          ★★★★★
+                        </span>
                       </span>
                     </div>
                   </div>
@@ -210,7 +209,9 @@ const BannerSection2 = () => {
                       </span>
                       <span className="flex items-center gap-1 text-[11px] sm:text-sm font-bold text-slate-800">
                         4.9
-                        <span className="tracking-tight text-[#fbbc04]">★★★★★</span>
+                        <span className="tracking-tight text-[#fbbc04]">
+                          ★★★★★
+                        </span>
                       </span>
                     </div>
                   </div>
@@ -237,7 +238,6 @@ const BannerSection2 = () => {
                     src="/assets/img/banner/2/shape_1.png"
                     alt="img"
                   />
-
                 </div>
                 <div className="h2_banner-meta">
                   <div className="h2_banner-meta-info">

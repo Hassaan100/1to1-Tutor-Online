@@ -6,26 +6,23 @@ import { FaArrowRightLong } from "react-icons/fa6";
 
 const CtaSection2 = () => {
   return (
-    <section className="bg-[var(--clr-theme-primary)] py-12 lg:py-16 relative overflow-hidden rounded-none">
-
+    <section className="bg-[var(--clr-theme-primary)] px-2 py-12 lg:py-16 relative overflow-hidden rounded-none">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1250px] relative z-10">
         <div className="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto">
-
           <h2 className="text-[32px] sm:text-[40px] lg:text-[46px] font-extrabold text-white! ff-heading leading-[1.15] mb-4">
             Are You Ready To Start{" "}
             <span className="relative inline-block mt-2 sm:mt-0 text-white">
               Your Course?
-
             </span>
           </h2>
 
           <p className="text-[16px] leading-relaxed text-white/90! font-medium mb-10 max-w-2xl mx-auto">
-            Join thousands of students globally and embark on a transformative learning journey tailored just for you.
+            Join thousands of students globally and embark on a transformative
+            learning journey tailored just for you.
           </p>
 
           {/* Buttons Row - Sharp Corporate Style */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto mt-2" >
-
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto mt-2">
             <motion.div
               initial="initial"
               whileHover="hover"
@@ -95,9 +92,7 @@ const CtaSection2 = () => {
                 </span>
               </Link>
             </motion.div>
-
           </div>
-
         </div>
       </div>
     </section>

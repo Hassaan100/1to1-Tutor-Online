@@ -103,7 +103,7 @@ export default function GoogleTranslate() {
           onClick={() => setIsOpen(!isOpen)}
         >
           <span className="text-[14px] leading-none mr-1">{(activeLang?.flag || "")}</span>
-          <span className="whitespace-nowrap">{(activeLang?.name || "")}</span>
+          <span className="hidden whitespace-nowrap min-[400px]:inline">{(activeLang?.name || "")}</span>
           <i className={`fa-solid fa-chevron-down text-[10px] ml-1 transition-transform ${isOpen ? "rotate-180" : ""}`} />
         </button>
 

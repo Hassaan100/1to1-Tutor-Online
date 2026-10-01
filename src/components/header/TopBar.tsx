@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import GoogleTranslate from "./GoogleTranslate";
 import CountrySwitcher from "./CountrySwitcher";
 import { useCountry } from "@/context/CountryContext";
@@ -54,10 +55,12 @@ export default function TopBar() {
                 <CountrySwitcher />
               </div>
 
-              {/* Login / Register */}
-              <h3 className="flex items-center justify-center h-full m-0 text-[11px]! sm:text-[11px]! lg:text-[12px]! font-medium! text-white tracking-[0.5px]! cursor-pointer ">
-                Login | Register
-              </h3>
+              <Link
+                href="/become-a-tutor"
+                className="flex items-center justify-center h-full whitespace-nowrap text-[11px]! sm:text-[11px]! lg:text-[12px]! font-medium! text-white tracking-[0.5px]! transition-colors hover:text-gray-200"
+              >
+                Become a Tutor
+              </Link>
 
             </div>
           </div>

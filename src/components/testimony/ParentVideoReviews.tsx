@@ -25,11 +25,10 @@ const videos = [
 
 const ParentVideoReviews = () => {
   return (
-    <section className="bg-white py-16  relative overflow-hidden">
-      <div className="container mx-auto max-w-[1250px] px-4 sm:px-6 lg:px-8 relative z-10">
-
+    <section className="bg-white py-16  relative overflow-hidden px-2">
+      <div className="container mx-auto max-w-[1250px] ] sm:px-6 lg:px-8 relative z-10">
         {/* Header Section */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 lg:gap-8 mb-8 lg:mb-16">
           <div className="max-w-2xl">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -41,7 +40,6 @@ const ParentVideoReviews = () => {
               <span className="h-2 w-2 rounded-full bg-[#108E85]" />
               <span className="text-sm font-bold uppercase tracking-wider text-[#108E85]">
                 Parent Stories
-
               </span>
             </motion.div>
             <motion.h2
@@ -51,7 +49,10 @@ const ParentVideoReviews = () => {
               transition={{ delay: 0.1 }}
               className="text-[36px]  sm:text-[44px] lg:text-[50px] font-extrabold text-[var(--clr-theme-primary)] ff-heading leading-[1.15]"
             >
-              Hear directly from <span className="text-[var(--clr-theme-secondary)] font-[Oswald]!">Parents</span>
+              Hear directly from{" "}
+              <span className="text-[var(--clr-theme-secondary)] font-[Oswald]!">
+                Parents
+              </span>
             </motion.h2>
           </div>
 
@@ -84,7 +85,7 @@ const ParentVideoReviews = () => {
               prevEl: ".video-prev",
               nextEl: ".video-next",
             }}
-            pagination={{ clickable: true, el: '.video-pagination' }}
+            pagination={{ clickable: true, el: ".video-pagination" }}
             spaceBetween={30}
             slidesPerView={1}
             loop={true}
@@ -111,7 +112,6 @@ const ParentVideoReviews = () => {
 
           {/* <div className="video-pagination flex justify-center gap-2 mt-6"></div> */}
         </motion.div>
-
       </div>
     </section>
   );

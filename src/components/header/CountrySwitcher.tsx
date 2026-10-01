@@ -37,7 +37,7 @@ export default function CountrySwitcher() {
   return (
     <>
       {isChangingCountry && typeof document !== "undefined" && createPortal(<PageLoader />, document.body)}
-      <div className="relative inline-block text-left ml-4 z-[9999]" ref={dropdownRef}>
+      <div className="relative z-[9999] ml-1 inline-block text-left sm:ml-4" ref={dropdownRef}>
         <button
           type="button"
           className="inline-flex w-full items-center justify-center gap-x-1.5 rounded-md bg-transparent px-2 py-2 sm:px-3 sm:py-2 text-[12px] sm:text-sm font-semibold text-white hover:bg-white/10 whitespace-nowrap"
@@ -54,7 +54,7 @@ export default function CountrySwitcher() {
             className="h-4 w-6 object-cover rounded-[2px]"
             unoptimized
           />
-          <span className="whitespace-nowrap">{activeCountry.name}</span>
+          <span className="hidden whitespace-nowrap min-[400px]:inline">{activeCountry.name}</span>
           <i className={`fa-solid fa-chevron-down text-[10px] ml-1 transition-transform ${isOpen ? "rotate-180" : ""}`} />
         </button>
 

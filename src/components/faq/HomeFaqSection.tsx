@@ -50,14 +50,13 @@ const itemVariants: any = {
 
 export default function HomeFaqSection() {
   return (
-    <section className="relative bg-[#F8FAFC] py-20 lg:py-28 overflow-hidden">
+    <section className="relative bg-[#F8FAFC] py-20 lg:py-28 overflow-hidden px-2">
       {/* Decorative Orbs */}
       <div className="absolute -top-40 right-10 h-[500px] w-[500px] rounded-full bg-[var(--clr-theme-primary)]/5 blur-[120px] pointer-events-none" />
       <div className="absolute -bottom-40 left-[-100px] h-[500px] w-[500px] rounded-full bg-[#10386D]/5 blur-[120px] pointer-events-none" />
 
       <div className="container relative mx-auto max-w-[1300px] px-4 sm:px-6 lg:px-8 z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
-
           {/* Left Column - Heading & Support Box */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -76,7 +75,6 @@ export default function HomeFaqSection() {
               <span className="h-2 w-2 rounded-full bg-[var(--clr-theme-secondary)]" />
               <span className="text-sm font-bold uppercase tracking-wider text-[var(--clr-theme-secondary)]">
                 FAQ
-
               </span>
             </motion.div>
 
@@ -84,13 +82,13 @@ export default function HomeFaqSection() {
               Frequently Asked <br className="hidden lg:block" />
               <span className="relative inline-block text-[var(--clr-theme-secondary)] font-[oswald]!">
                 Questions
-
               </span>
             </h2>
 
             <p className="mb-10 text-[15px]! leading-relaxed text-slate-500 font-medium max-w-lg">
               Find answers to common questions about our personalised online
-              tutoring services. Discover how we can help your child achieve academic excellence with expert guidance.
+              tutoring services. Discover how we can help your child achieve
+              academic excellence with expert guidance.
             </p>
 
             {/* Support Box to balance layout */}
@@ -101,9 +99,12 @@ export default function HomeFaqSection() {
                   <FaRegEnvelope className="text-xl" />
                 </div> */}
                 <div>
-                  <h4 className="mb-2 text-2xl! font-bold text-white! ff-heading">Still have questions?</h4>
+                  <h4 className="mb-2 text-2xl! font-bold text-white! ff-heading">
+                    Still have questions?
+                  </h4>
                   <p className=" text-[15px]! text-white font-medium">
-                    Can't find the answer you're looking for? Please chat to our friendly team.
+                    Can't find the answer you're looking for? Please chat to our
+                    friendly team.
                   </p>
                   <motion.button
                     initial="initial"
@@ -137,7 +138,6 @@ export default function HomeFaqSection() {
                     {/* CONTENT */}
                     <span className="relative z-10 flex items-center gap-2">
                       Contact Us
-
                       <motion.span
                         variants={{
                           initial: { x: 0 },
@@ -163,7 +163,12 @@ export default function HomeFaqSection() {
             viewport={{ once: true, amount: 0.1 }}
             className="lg:col-span-7"
           >
-            <Accordion type="single" collapsible defaultValue="faq-1" className="w-full flex flex-col gap-4">
+            <Accordion
+              type="single"
+              collapsible
+              defaultValue="faq-1"
+              className="w-full flex flex-col gap-4"
+            >
               {faqs.slice(0, 5).map(([question, answer], index) => (
                 <motion.div key={question} variants={itemVariants}>
                   <motion.div key={question} variants={itemVariants}>
@@ -190,7 +195,6 @@ export default function HomeFaqSection() {
       "
                       >
                         <div className="flex w-full items-center gap-4">
-
                           {/* Number */}
                           <span
                             className="
@@ -232,7 +236,6 @@ export default function HomeFaqSection() {
                           >
                             {question}
                           </h3>
-
                         </div>
                       </AccordionTrigger>
 
@@ -245,9 +248,8 @@ export default function HomeFaqSection() {
               ))}
             </Accordion>
           </motion.div>
-
         </div>
-      </div >
-    </section >
+      </div>
+    </section>
   );
 }
