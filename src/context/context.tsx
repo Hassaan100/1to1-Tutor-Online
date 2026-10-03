@@ -19,6 +19,9 @@ interface ContextData {
   showImageModal: boolean;
   openImageModal: (img: string) => void;
   closeImageModal: () => void;
+  isAssessmentModalOpen: boolean;
+  openAssessmentModal: () => void;
+  closeAssessmentModal: () => void;
   search: string;
   handleSearchChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   filteredCourses: CourseDataType[];
@@ -69,6 +72,17 @@ export const ContextProvider: React.FC<ContextProviderProps> = ({
     setShowImageModal(false);
   };
 
+  // Assessment Modal
+  const [isAssessmentModalOpen, setIsAssessmentModalOpen] = useState<boolean>(false);
+
+  const openAssessmentModal = () => {
+    setIsAssessmentModalOpen(true);
+  };
+
+  const closeAssessmentModal = () => {
+    setIsAssessmentModalOpen(false);
+  };
+
   // Course Filter
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
@@ -104,6 +118,9 @@ export const ContextProvider: React.FC<ContextProviderProps> = ({
     showImageModal,
     openImageModal,
     closeImageModal,
+    isAssessmentModalOpen,
+    openAssessmentModal,
+    closeAssessmentModal,
     search,
     handleSearchChange,
     filteredCourses,

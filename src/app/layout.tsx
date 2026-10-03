@@ -15,6 +15,7 @@ import { CountryProvider } from "@/context/CountryContext";
 import HeaderSection2 from "@/components/header/HeaderSection2";
 import FooterSection from "@/components/footer/FooterSection";
 import MobileMenuModal from "@/components/modal/MobileMenuModal";
+import AssessmentModal from "@/components/modal/AssessmentModal";
 import TopBar from "@/components/header/TopBar";
 import ScrollToTop from "@/components/utils/ScrollToTop";
 import { Toaster } from "sonner";
@@ -56,6 +57,7 @@ export default function RootLayout({
 
             <FooterSection />
             <MobileMenuModal />
+            <AssessmentModal />
           </ContextProvider>
         </CountryProvider>
         <ToastContainer />

@@ -12,7 +12,7 @@ import {
 } from "@/components/curriculum/countries";
 
 const MobileMenuModal = () => {
-  const { isMenuOpen, toggleMobileMenu } = useCustomContext();
+  const { isMenuOpen, toggleMobileMenu, openAssessmentModal } = useCustomContext();
   const { activeCountry: activeCountryContext } = useCountry();
   const countries = useMemo(() => getCurriculumMegaMenuData(), []);
   const activeCountry = countries.find(c => c.code === activeCountryContext?.code) || countries[0];
@@ -137,10 +137,13 @@ const MobileMenuModal = () => {
             }}
             transition={{ duration: 0.3, ease: "easeOut" }}
           >
-            <Link
-              href="/contact?trial=true"
-              onClick={toggleMobileMenu}
-              className="group relative inline-flex w-fit items-center justify-start gap-2 overflow-hidden bg-[var(--clr-theme-primary)] px-5 py-2.5 text-[13px] font-bold text-white shadow-sm shadow-[#10386D]/10 uppercase tracking-wide rounded-[4px]"
+            <button
+              type="button"
+              onClick={() => {
+                toggleMobileMenu();
+                openAssessmentModal();
+              }}
+              className="group relative inline-flex w-fit items-center justify-start gap-2 overflow-hidden bg-[var(--clr-theme-primary)] px-5 py-2.5 text-[13px] font-bold text-white shadow-sm shadow-[#10386D]/10 uppercase tracking-wide rounded-[4px] cursor-pointer"
             >
               {/* BEFORE EFFECT (Secondary) */}
               <motion.span
@@ -154,7 +157,7 @@ const MobileMenuModal = () => {
               <span className="relative z-10 flex items-center gap-2 whitespace-nowrap">
                 Book a Free Trial
               </span>
-            </Link>
+            </button>
           </motion.div>
           
           <motion.div

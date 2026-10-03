@@ -97,13 +97,36 @@ async function isRealEmailDomain(
   }
 
   try {
+    // First try MX records (most reliable for email)
     const mxRecords = await dns.resolveMx(domain);
-
-    return mxRecords.length > 0;
+    if (mxRecords.length > 0) {
+      return true;
+    }
   } catch {
-    // agar domain resolve hi nahi hua, matlab wo real nahi hai
-    return false;
+    // MX lookup failed — try fallback checks
   }
+
+  try {
+    // Fallback: check A records (some domains receive email without MX)
+    const aRecords = await dns.resolve4(domain);
+    if (aRecords.length > 0) {
+      return true;
+    }
+  } catch {
+    // A record lookup also failed
+  }
+
+  try {
+    // Final fallback: check AAAA records (IPv6)
+    const aaaaRecords = await dns.resolve6(domain);
+    if (aaaaRecords.length > 0) {
+      return true;
+    }
+  } catch {
+    // All DNS lookups failed — domain likely doesn't exist
+  }
+
+  return false;
 }
 
 /* =========================================================
@@ -525,31 +548,22 @@ export async function POST(
     }
 
     /* =======================================================
-       EMAIL DOMAIN VALIDATION (NEW)
+       EMAIL DOMAIN VALIDATION (SOFT CHECK)
 
        Format sahi ho sakta hai lekin domain fake ho sakta
        hai (jaise "abc@notarealdomain123.com"). Ye check
-       confirm karta hai ke domain ka mail server exist
-       karta hai.
+       sirf warning log karta hai — submission block nahi
+       karta, kyun ke DNS resolution har environment mein
+       reliable nahi hota.
     ======================================================== */
 
     const isValidDomain =
       await isRealEmailDomain(email);
 
     if (!isValidDomain) {
-      console.log(
-        "DEBUG: failed at email domain validation — domain has no MX record",
-      );
-
-      return Response.json(
-        {
-          success: false,
-          message:
-            "This email address doesn't seem valid. Please check and try again.",
-        },
-        {
-          status: 400,
-        },
+      console.warn(
+        "WARNING: email domain validation failed (DNS could not resolve domain). Allowing submission anyway. Email:",
+        email,
       );
     }
 

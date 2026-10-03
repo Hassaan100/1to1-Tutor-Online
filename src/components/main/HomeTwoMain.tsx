@@ -1,4 +1,3 @@
-import AboutSection2 from "@/components/about/AboutSection2";
 import BannerSection2 from "@/components/banner/BannerSection2";
 import CategorySection2 from "@/components/category/CategorySection2";
 import CounterSection from "@/components/counter/CounterSection";
@@ -8,7 +7,6 @@ import HomeFaqSection from "@/components/faq/HomeFaqSection";
 import HomeTestimonialSection from "@/components/testimony/HomeTestimonialSection";
 import ParentVideoReviews from "@/components/testimony/ParentVideoReviews";
 import HomeLearningPlans from "@/components/education/HomeLearningPlans";
-import AdmissionSection from "../admission/AdmissionSection";
 
 import FreeQuranSection from "@/components/quran/FreeQuranSection";
 import CountriesWeServe from "@/components/curriculum/CountriesWeServe";
@@ -28,7 +26,7 @@ const HomeTwoMain = () => {
         <CountriesWeServe />
 
         {/* <CourseSection2 /> */}
-        <AboutSection2 />
+        {/* <AboutSection2 /> */}
         {/* <BrandSection variant style="h6_brand-area pt-120" /> */}
 
         {/* <VideoModal /> */}
@@ -36,7 +34,7 @@ const HomeTwoMain = () => {
         <HowItWork />
         <HassleFreeRelationship />
         <PricingSection hideTabs />
-        <AdmissionSection />
+        {/* <AdmissionSection /> */}
         {/* <TeamSection /> */}
         <HomeTestimonialSection />
         <ParentVideoReviews />

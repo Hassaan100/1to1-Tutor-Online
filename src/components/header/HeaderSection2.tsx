@@ -9,7 +9,7 @@ import clsx from "clsx";
 import { motion } from "framer-motion";
 
 const HeaderSection2 = () => {
-  const { toggleMobileMenu } = useCustomContext();
+  const { toggleMobileMenu, openAssessmentModal } = useCustomContext();
   const headerRef = useRef<HTMLElement>(null);
   const [isSticky, setIsSticky] = useState(false);
 
@@ -70,9 +70,10 @@ const HeaderSection2 = () => {
               }}
               transition={{ duration: 0.3, ease: "easeOut" }}
             >
-              <Link
-                href="/contact?trial=true"
-                className="group relative inline-flex w-fit items-center justify-center gap-2 overflow-hidden bg-[var(--clr-theme-primary)]  px-5! py-1 text-[12px]! md:text-[13px]! lg:text-[14px]! font-bold text-white shadow-sm shadow-[#10386D]/10  tracking-wide "
+              <button
+                type="button"
+                onClick={openAssessmentModal}
+                className="group relative inline-flex w-fit items-center justify-center gap-2 overflow-hidden bg-[var(--clr-theme-primary)] px-5! py-1 text-[12px]! md:text-[13px]! lg:text-[14px]! font-bold text-white shadow-sm shadow-[#10386D]/10 tracking-wide cursor-pointer"
               >
                 {/* BEFORE EFFECT (Secondary) */}
                 <motion.span
@@ -87,7 +88,7 @@ const HeaderSection2 = () => {
                 <span className="relative z-10 flex items-center gap-2 whitespace-nowrap">
                   Book a Free Trial
                 </span>
-              </Link>
+              </button>
             </motion.div>
 
             <motion.div
