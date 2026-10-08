@@ -723,7 +723,7 @@ const AssessmentModal = () => {
                       </span>
                     </div>
                     <textarea
-                      rows={2}
+                      rows={5}
                       placeholder="Mention specific exam boards (e.g. Edexcel, Cambridge, AP), target grades, or preferred tutoring timings..."
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
@@ -751,16 +751,14 @@ const AssessmentModal = () => {
                         transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
                         className="absolute inset-0 bg-[#07B79A]"
                       />
-                      <span className="relative z-10 flex items-center gap-2">
+                      <span className="relative z-10 flex items-center gap-2 text-sm!" >
                         {loading ? (
                           <>
-                            <i className="fa-solid fa-spinner fa-spin text-xs" />
-                            <span>Booking Assessment...</span>
+                            <span className="text-xs! lg:text-[14px]!">Booking Assessment...</span>
                           </>
                         ) : (
                           <>
-                            <i className="fa-solid fa-calendar-check text-xs text-[#07B79A] group-hover:text-white transition-colors" />
-                            <span>Book Free Assessment & Trial</span>
+                            <span className="text-xs! lg:text-[14px]!">Book Free Assessment & Trial</span>
                           </>
                         )}
                       </span>
