@@ -26,21 +26,20 @@ const MobileMenuModal = () => {
         onClick={toggleMobileMenu}
       ></div>
       <nav
-        className={`main-menu mobile-menu xl:hidden !p-5 !z-[10001] ${
-          isMenuOpen ? "active !block" : ""
-        }`}
+        className={`main-menu mobile-menu xl:hidden !p-5 !z-[10001] ${isMenuOpen ? "active !block" : ""
+          }`}
         id="mobile-menu"
       >
         <div className="flex items-center justify-between pb-1">
           <div className="sidebar-logo flex-shrink-0 flex items-center">
             <Link href="/" role="button" onClick={toggleMobileMenu} className="block w-full">
-              <Image 
-                src="/assets/img/logo.webp" 
-                alt="1to1 TutorOnline" 
-                width={160} 
-                height={50} 
-                className="h-auto w-[140px] sm:w-[160px] object-contain" 
-                priority 
+              <Image
+                src="/assets/img/logo.webp"
+                alt="1to1 TutorOnline"
+                width={160}
+                height={50}
+                className="h-auto w-[140px] sm:w-[160px] object-contain"
+                priority
               />
             </Link>
           </div>
@@ -81,13 +80,7 @@ const MobileMenuModal = () => {
                       <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--clr-theme-secondary)]">
                         {activeCountry.name} Subjects
                       </span>
-                      <Link
-                        href="/curriculum"
-                        onClick={toggleMobileMenu}
-                        className="text-[11px] font-semibold text-[var(--clr-theme-primary)] underline"
-                      >
-                        All Countries
-                      </Link>
+
                     </div>
 
                     <div className="space-y-1">
@@ -109,7 +102,7 @@ const MobileMenuModal = () => {
             );
           })}
         </ul>
-        
+
         <div className="mobile-menu-cta mt-0 flex flex-col items-start gap-2 px-0 pb-6 pt-4 border-t border-slate-100/50">
           <motion.div
             initial="initial"
@@ -142,7 +135,7 @@ const MobileMenuModal = () => {
               </span>
             </button>
           </motion.div>
-          
+
           <motion.div
             initial="initial"
             whileHover="hover"

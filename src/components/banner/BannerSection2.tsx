@@ -164,28 +164,28 @@ const BannerSection2 = () => {
                 </div>
 
                 {/* Review badges */}
-                <div className="mt-6 sm:mt-8 flex flex-row flex-nowrap items-center gap-3 w-full overflow-x-auto no-scrollbar pb-2">
-                  <div className="flex flex-shrink-0 items-center gap-2.5 sm:gap-3  border border-slate-200 bg-white px-3 py-2 sm:px-4 sm:py-3 shadow-sm">
+                <div className="mt-6 sm:mt-8 grid grid-cols-2 gap-2 sm:gap-3.5 w-full max-w-[440px]">
+                  <div className="flex items-center gap-2 sm:gap-3 border border-slate-200 bg-white px-2.5 py-2 sm:px-4 sm:py-3 shadow-sm rounded-md">
                     <img
                       src="https://cdn.simpleicons.org/trustpilot/00B67A"
                       alt="Trustpilot"
-                      className="h-6 w-6 sm:h-8 sm:w-8"
+                      className="h-5 w-5 sm:h-7 sm:w-7 shrink-0"
                     />
-                    <div>
-                      <span className="block text-[10px] sm:text-xs font-bold text-slate-500">
+                    <div className="min-w-0">
+                      <span className="block text-[12px]! sm:text-xs! font-bold! text-slate-500">
                         Trustpilot
                       </span>
-                      <span className="flex items-center gap-1 text-[11px] sm:text-sm font-bold text-slate-800">
-                        Excellent
-                        <span className="tracking-tight text-[#00b67a]">
+                      <span className="flex flex-wrap items-center gap-1 text-[13px]! sm:text-sm! font-bold text-slate-800">
+                        <span>Excellent</span>
+                        <span className="tracking-tight text-[#00b67a] text-[10px] sm:text-xs">
                           ★★★★★
                         </span>
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex flex-shrink-0 items-center gap-2.5 sm:gap-3 border border-slate-200 bg-white px-3 py-2 sm:px-4 sm:py-3 shadow-sm">
-                    <svg className="h-6 w-6 sm:h-7 sm:w-7" viewBox="0 0 48 48">
+                  <div className="flex items-center gap-2 sm:gap-3 border border-slate-200 bg-white px-2.5 py-2 sm:px-4 sm:py-3 shadow-sm rounded-md">
+                    <svg className="h-5 w-5 sm:h-7 sm:w-7 shrink-0" viewBox="0 0 48 48">
                       <path
                         fill="#FFC107"
                         d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.6-6 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l5.7-5.7C34.9 6.1 29.7 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"
@@ -203,13 +203,13 @@ const BannerSection2 = () => {
                         d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4 5.5l6.7 5.7C39.9 37.1 44 31.5 44 24c0-1.3-.1-2.7-.4-3.5z"
                       />
                     </svg>
-                    <div>
-                      <span className="block text-[10px] sm:text-xs font-bold text-slate-500">
+                    <div className="min-w-0">
+                      <span className="block text-[12px]! sm:text-xs! font-bold text-slate-500 truncate">
                         Google Reviews
                       </span>
-                      <span className="flex items-center gap-1 text-[11px] sm:text-sm font-bold text-slate-800">
-                        4.9
-                        <span className="tracking-tight text-[#fbbc04]">
+                      <span className="flex flex-wrap items-center gap-1 text-[13px] sm:text-sm font-bold text-slate-800">
+                        <span>4.9</span>
+                        <span className="tracking-tight text-[#fbbc04] text-[10px] sm:text-xs">
                           ★★★★★
                         </span>
                       </span>

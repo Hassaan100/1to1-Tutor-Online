@@ -376,24 +376,24 @@ export default function IXLSubjectWorkspace({
           /* =========================================================================
              COMING SOON STATE (When data is not yet in MongoDB)
           ========================================================================== */
-          <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm sm:p-14">
+          <div className="relative overflow-hidden border border-slate-200 bg-white p-8 text-center shadow-sm sm:p-14">
             <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-[#e6fbf6] text-3xl shadow-inner text-[#07B79A]">
               {subjectIcons[subject.slug] || <FaAtom />}
             </div>
 
             <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-amber-50 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-amber-800 border border-amber-200">
-              <span className="h-2 w-2 rounded-full bg-amber-500 animate-ping" />
+              <span className="h-2 w-2 rounded-full bg-amber-500 " />
               <span>Curriculum Scope in Progress</span>
             </div>
 
-            <h2 className="mt-4 font-['Oswald'] text-3xl font-bold tracking-tight text-[#012454] sm:text-4xl">
+            <h2 className="mt-4 font-['Oswald'] text-3xl! font-bold tracking-tight text-[#012454] sm:text-4xl">
               {country.name} {subject.title} Curriculum
             </h2>
-            <p className="mt-2 font-['Oswald'] text-xl font-medium text-[#07B79A]">
+            <p className="mt-2 font-['Oswald'] text-xl! font-medium text-[#07B79A]">
               Coming Soon
             </p>
 
-            <p className="mt-4 mx-auto max-w-xl font-['Inter'] text-sm leading-relaxed text-slate-600 sm:text-base">
+            <p className="mt-4 mx-auto max-w-xl font-['Inter'] text-sm! leading-relaxed text-slate-600 sm:text-base">
               We are currently indexing the complete {country.name} curriculum
               objectives for {subject.title}. You can request a custom learning
               plan or explore our available subjects.
@@ -417,7 +417,7 @@ export default function IXLSubjectWorkspace({
                       subject: subject.title,
                     })
                   }
-                  className="group relative inline-flex items-center justify-center gap-2.5 overflow-hidden bg-[var(--clr-theme-primary)] px-7 py-3 text-sm font-bold text-white shadow-md shadow-[#10386D]/15 cursor-pointer rounded-none!"
+                  className="group relative inline-flex items-center justify-center gap-2.5 overflow-hidden bg-[var(--clr-theme-primary)] px-5! py-3! text-sm! font-bold text-white shadow-md shadow-[#10386D]/15 cursor-pointer rounded-none!"
                 >
                   <motion.span
                     variants={{

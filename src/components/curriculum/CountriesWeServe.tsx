@@ -28,9 +28,8 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
 
   return (
     <section
-      className={`${
-        standalone ? "min-h-screen" : ""
-      } relative overflow-hidden bg-[#f4f7fc] px-4 py-16 sm:px-6 lg:px-8 lg:py-24`}
+      className={`${standalone ? "min-h-screen" : ""
+        } relative overflow-hidden bg-[#f4f7fc] px-4 py-16 sm:px-6 lg:px-8 lg:py-24`}
       aria-labelledby="countries-we-serve-title"
     >
       <div className="pointer-events-none absolute -right-32 top-10 h-96 w-96 rounded-full bg-blue-200/40 blur-[100px]" />
@@ -74,35 +73,33 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
             <motion.article
               key={country.code}
               variants={itemVariants}
-              className="group relative flex flex-col justify-between gap-5 rounded-2xl bg-white p-7 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-blue-900/5 border border-transparent hover:border-blue-50"
+              className="group relative flex flex-col bg-white p-6 sm:p-7 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-blue-900/5 border border-transparent hover:border-blue-50"
             >
-              <div>
-                {/* Card Header: Flag & Title */}
-                <div className="flex items-center gap-4">
-                  <div className="relative flex h-11 w-16 shrink-0 items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-slate-100 shadow-2xs">
-                    <Image
-                      src={country.flagImage}
-                      alt={`${country.name} flag`}
-                      width={64}
-                      height={44}
-                      className="h-full w-full object-cover"
-                      unoptimized
-                    />
-                  </div>
-                  <h3 className="text-2xl! font-bold text-[#012454] ff-heading transition-colors group-hover:text-[var(--clr-theme-secondary)]">
-                    {country.name}
-                  </h3>
+              {/* Card Header: Flag & Title */}
+              <div className="flex items-center gap-4">
+                <div className="relative flex h-11 w-16 shrink-0 items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-slate-100 shadow-2xs">
+                  <Image
+                    src={country.flagImage}
+                    alt={`${country.name} flag`}
+                    width={64}
+                    height={44}
+                    className="h-full w-full object-cover"
+                    unoptimized
+                  />
                 </div>
-
-                {/* Description */}
-                <p className="mt-4 text-sm leading-relaxed text-slate-500">
-                  {country.description}
-                </p>
+                <h3 className="text-2xl! font-bold text-[#012454] ff-heading transition-colors group-hover:text-[var(--clr-theme-secondary)]">
+                  {country.name}
+                </h3>
               </div>
 
+              {/* Description */}
+              <p className="mt-3.5! text-xs! sm:text-sm! leading-relaxed! text-slate-500">
+                {country.description}
+              </p>
+
               {/* Action Area */}
-              <div className="flex items-center justify-between pt-4 border-t border-slate-100">
-                <span className="text-xs font-bold uppercase tracking-wider text-[var(--clr-theme-secondary)]">
+              <div className="flex items-center justify-between border-t border-slate-100 pt-4">
+                <span className="text-xs! font-bold! uppercase! tracking-wider! text-[var(--clr-theme-secondary)]">
                   Explore Curriculum
                 </span>
                 <span

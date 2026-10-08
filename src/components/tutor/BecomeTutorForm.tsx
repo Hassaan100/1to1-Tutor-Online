@@ -806,7 +806,7 @@ export default function BecomeTutorForm() {
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#108E85]/10 px-4 py-2 mb-4 w-fit!"
             >
               <span className="h-2 w-2 rounded-full bg-[#108E85]" />
-              <span className="text-sm font-bold uppercase tracking-wider text-[#108E85]">
+              <span className="text-xs! lg:text-sm! font-bold! uppercase! tracking-wider! text-[#108E85]">
                 Join Our Educator Network
               </span>
             </motion.div>

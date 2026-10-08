@@ -12,7 +12,6 @@ import FreeQuranSection from "@/components/quran/FreeQuranSection";
 import CountriesWeServe from "@/components/curriculum/CountriesWeServe";
 import HowItWork from "../getting-started/HowItWork";
 import HassleFreeRelationship from "../getting-started/HassleFreeRelationship";
-import PricingSection from "../pricing/PricingSection";
 
 const HomeTwoMain = () => {
   return (
@@ -33,7 +32,7 @@ const HomeTwoMain = () => {
         {/* <GettingStartedSection /> */}
         <HowItWork />
         <HassleFreeRelationship />
-        <PricingSection hideTabs />
+        {/* <PricingSection hideTabs /> */}
         {/* <AdmissionSection /> */}
         {/* <TeamSection /> */}
         <HomeTestimonialSection />

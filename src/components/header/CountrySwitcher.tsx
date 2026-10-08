@@ -9,6 +9,19 @@ import PageLoader from "@/components/loaders/PageLoader";
 
 import { usePathname, useRouter } from "next/navigation";
 
+const getShortCountryName = (name: string, code?: string) => {
+  if (code?.toLowerCase() === "sa" || name.toLowerCase().includes("saudi")) return "KSA";
+  if (code?.toLowerCase() === "ae" || name.toLowerCase().includes("emirates")) return "UAE";
+  if (code?.toLowerCase() === "us" || name.toLowerCase().includes("united states")) return "USA";
+  if (code?.toLowerCase() === "gb" || name.toLowerCase().includes("united kingdom")) return "UK";
+
+  const words = name.trim().split(/\s+/);
+  if (words.length > 2) {
+    return words.map((w) => w[0]).join("").toUpperCase();
+  }
+  return name;
+};
+
 export default function CountrySwitcher() {
   const { activeCountry, setCountry, isLoading } = useCountry();
   const [isOpen, setIsOpen] = useState(false);
@@ -54,10 +67,10 @@ export default function CountrySwitcher() {
   return (
     <>
       {isChangingCountry && typeof document !== "undefined" && createPortal(<PageLoader />, document.body)}
-      <div className="relative z-[9999] ml-1 inline-block text-left sm:ml-4" ref={dropdownRef}>
+      <div className="relative z-[9999] inline-block text-left" ref={dropdownRef}>
         <button
           type="button"
-          className="inline-flex w-full items-center justify-center gap-x-1.5 rounded-md bg-transparent px-2 py-2 sm:px-3 sm:py-2 text-[12px] sm:text-sm font-semibold text-white hover:bg-white/10 whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-1.5 rounded-md bg-transparent px-1.5 py-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-white hover:bg-white/10 whitespace-nowrap cursor-pointer"
           id="country-menu-button"
           aria-expanded={isOpen}
           aria-haspopup="true"
@@ -66,13 +79,13 @@ export default function CountrySwitcher() {
           <Image
             src={activeCountry.flagImage}
             alt={activeCountry.name}
-            width={24}
-            height={16}
-            className="h-4 w-6 object-cover rounded-[2px]"
+            width={20}
+            height={14}
+            className="h-3.5 w-5 object-cover rounded-[2px]"
             unoptimized
           />
-          <span className="hidden whitespace-nowrap min-[400px]:inline">{activeCountry.name}</span>
-          <i className={`fa-solid fa-chevron-down text-[10px] ml-1 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+          <span className="whitespace-nowrap inline-block text-[11px] sm:text-xs font-medium">{getShortCountryName(activeCountry.name, activeCountry.code)}</span>
+          <i className={`fa-solid fa-chevron-down text-[8px] sm:text-[10px] ml-0.5 transition-transform ${isOpen ? "rotate-180" : ""}`} />
         </button>
 
         {isOpen && (

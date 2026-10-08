@@ -39,29 +39,29 @@ export default function TopBar() {
             </a>
           </div>
 
-          {/* Right Side - Spread out on mobile/tablet, Right on Desktop */}
-          <div className="flex items-center justify-between lg:justify-end w-full lg:w-auto gap-2 sm:gap-4 flex-shrink-0 ml-auto h-full">
-
-            {/* Dropdowns Group */}
+          {/* Controls Bar: On Mobile: Left (Language & Country) & Right (Become a Tutor) */}
+          <div className="flex items-center justify-between w-full lg:w-auto lg:justify-end gap-2 sm:gap-4 flex-shrink-0 lg:ml-auto h-full">
+            {/* Left Side: Language & Country Switcher */}
             <div className="flex items-center gap-1 sm:gap-2 h-full">
-
               {/* Language */}
-              <div className="flex items-center h-full scale-[0.85] sm:scale-95 lg:scale-100 origin-left lg:origin-right">
+              <div className="flex items-center h-full">
                 <GoogleTranslate />
               </div>
 
               {/* Country */}
-              <div className="flex items-center h-full scale-[0.85] sm:scale-95 lg:scale-100 origin-left lg:origin-right">
+              <div className="flex items-center h-full">
                 <CountrySwitcher />
               </div>
+            </div>
 
+            {/* Right Side: Become a Tutor with Underline */}
+            <div className="flex items-center h-full shrink-0 ml-auto lg:ml-2">
               <Link
                 href="/become-a-tutor"
-                className="flex items-center justify-center h-full whitespace-nowrap text-[11px]! sm:text-[11px]! lg:text-[12px]! font-medium! text-white tracking-[0.5px]! transition-colors hover:text-gray-200"
+                className="flex items-center justify-center h-full whitespace-nowrap text-[11px]! sm:text-[11px]! lg:text-[12px]! font-medium! text-white underline underline-offset-3 decoration-white/90 hover:decoration-white tracking-[0.5px]! transition-colors hover:text-gray-200"
               >
                 Become a Tutor
               </Link>
-
             </div>
           </div>
         </div>

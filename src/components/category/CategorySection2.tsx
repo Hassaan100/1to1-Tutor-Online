@@ -54,7 +54,7 @@ const CategorySection2 = () => {
           >
             <span className="h-2 w-2 rounded-full bg-[#108E85]" />
             <span className="text-sm font-bold uppercase tracking-wider text-[#108E85]">
-              Explore Our Subjectss
+              Explore Our Subjects
             </span>
           </motion.div>
           <h2 className="text-[36px] font-extrabold  tracking-tight text-[#10386D] sm:text-4xl lg:text-[52px] ff-heading">

@@ -96,15 +96,15 @@ export default function GoogleTranslate() {
       <div className="relative inline-block text-left z-[9999]" ref={dropdownRef}>
         <button
           type="button"
-          className="inline-flex w-full items-center justify-center gap-x-1.5 rounded-md bg-transparent px-2 py-2 sm:px-3 sm:py-2 text-[12px] sm:text-sm font-semibold text-white hover:bg-white/10 whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-1 rounded-md bg-transparent px-1.5 py-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-white hover:bg-white/10 whitespace-nowrap cursor-pointer"
           id="language-menu-button"
           aria-expanded={isOpen}
           aria-haspopup="true"
           onClick={() => setIsOpen(!isOpen)}
         >
-          <span className="text-[14px] leading-none mr-1">{(activeLang?.flag || "")}</span>
-          <span className="hidden whitespace-nowrap min-[400px]:inline">{(activeLang?.name || "")}</span>
-          <i className={`fa-solid fa-chevron-down text-[10px] ml-1 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+          <span className="text-[13px] leading-none mr-0.5">{(activeLang?.flag || "")}</span>
+          <span className="whitespace-nowrap inline-block text-[11px] sm:text-xs font-medium">{(activeLang?.name || "")}</span>
+          <i className={`fa-solid fa-chevron-down text-[8px] sm:text-[10px] ml-0.5 transition-transform ${isOpen ? "rotate-180" : ""}`} />
         </button>
 
         {isOpen && (
