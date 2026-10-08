@@ -1,70 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { FaLongArrowAltRight } from "react-icons/fa";
-
-interface Country {
-  name: string;
-  flag: string;
-  flagImage: string;
-  description: string;
-  slug: string;
-}
-
-const countries: Country[] = [
-  {
-    name: "United Kingdom",
-    flag: "🇬🇧",
-    flagImage: "https://flagcdn.com/w160/gb.png",
-    description: "Personalised online tutoring for UK curriculum, exams, and academic success.",
-    slug: "united-kingdom",
-  },
-  {
-    name: "United States",
-    flag: "🇺🇸",
-    flagImage: "https://flagcdn.com/w160/us.png",
-    description: "Personalised online tutoring for American curriculum, tests, and academic success.",
-    slug: "united-states",
-  },
-  {
-    name: "United Arab Emirates",
-    flag: "🇦🇪",
-    flagImage: "https://flagcdn.com/w160/ae.png",
-    description: "Personalised online tutoring for international schools, exams, and academic success.",
-    slug: "united-arab-emirates",
-  },
-  {
-    name: "New Zealand",
-    flag: "🇳🇿",
-    flagImage: "https://flagcdn.com/w160/nz.png",
-    description: "Personalised online tutoring for every learning stage, exams, and academic success.",
-    slug: "new-zealand",
-  },
-  {
-    name: "Australia",
-    flag: "🇦🇺",
-    flagImage: "https://flagcdn.com/w160/au.png",
-    description: "Personalised online tutoring for better confidence, exams, and academic success.",
-    slug: "australia",
-  },
-  {
-    name: "Qatar",
-    flag: "🇶🇦",
-    flagImage: "https://flagcdn.com/w160/qa.png",
-    description: "Personalised online tutoring for flexible learning, exams, and academic success.",
-    slug: "qatar",
-  },
-];
-
-const countryRoutes: Record<string, string> = {
-  "united-kingdom": "gb",
-  "united-states": "us",
-  "united-arab-emirates": "ae",
-  "new-zealand": "nz",
-  australia: "au",
-  qatar: "qa",
-};
+import { countries } from "@/components/curriculum/countries";
 
 const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
   const containerVariants = {
@@ -72,19 +12,25 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
     show: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1,
+        staggerChildren: 0.08,
       },
     },
   };
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" as const } },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.4, ease: "easeOut" as const },
+    },
   };
 
   return (
     <section
-      className={`${standalone ? "min-h-screen" : ""} relative overflow-hidden bg-[#f4f7fc] px-4 py-16 sm:px-6 lg:px-8 lg:py-24`}
+      className={`${
+        standalone ? "min-h-screen" : ""
+      } relative overflow-hidden bg-[#f4f7fc] px-4 py-16 sm:px-6 lg:px-8 lg:py-24`}
       aria-labelledby="countries-we-serve-title"
     >
       <div className="pointer-events-none absolute -right-32 top-10 h-96 w-96 rounded-full bg-blue-200/40 blur-[100px]" />
@@ -98,22 +44,21 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
           transition={{ duration: 0.55 }}
           className="mx-auto max-w-2xl text-center mb-16"
         >
-          <span className="text-[#108E85] font-bold tracking-[0.15em] uppercase text-xs mb-3 block">
+          <span className="text-[#07B79A] font-bold tracking-[0.15em] uppercase text-xs mb-3 block">
             Global Reach
           </span>
           <h2
             id="countries-we-serve-title"
-            className="text-[32px] font-extrabold leading-[1.15] tracking-tight text-[#10386D] sm:text-4xl lg:text-[46px] ff-heading"
+            className="text-[32px] font-extrabold leading-[1.15] tracking-tight text-[#012454] sm:text-4xl lg:text-[46px] ff-heading"
           >
             Support,{" "}
-            <h2 className="relative inline-block text-[var(--clr-theme-primary)]">
+            <span className="relative inline-block text-[var(--clr-theme-secondary)]">
               wherever
-
-            </h2>{" "}
+            </span>{" "}
             you are.
           </h2>
           <p className="mt-6 text-[15px] leading-relaxed text-slate-600 sm:text-[17px]">
-            We connect students and families with expert tutoring across six
+            We connect students and families with expert tutoring across 9
             global learning communities. Find your curriculum today.
           </p>
         </motion.div>
@@ -127,46 +72,52 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
         >
           {countries.map((country) => (
             <motion.article
-              key={country.slug}
+              key={country.code}
               variants={itemVariants}
-              className="group relative flex flex-col gap-5! rounded-lg bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-blue-900/5 border border-transparent hover:border-blue-50"
+              className="group relative flex flex-col justify-between gap-5 rounded-2xl bg-white p-7 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-blue-900/5 border border-transparent hover:border-blue-50"
             >
-              {/* Card Header: Flag & Title */}
-              <div className="flex items-center gap-4">
-                <div className="relative flex h-12! w-17! shrink-0 items-center justify-center overflow-hidden rounded-none px-2 border-2 border-slate-50 bg-slate-100 shadow-inner">
-                  <img
-                    src={country.flagImage}
-                    alt={`${country.name} flag`}
-                    className="h-full w-full object-cover"
-                  />
+              <div>
+                {/* Card Header: Flag & Title */}
+                <div className="flex items-center gap-4">
+                  <div className="relative flex h-11 w-16 shrink-0 items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-slate-100 shadow-2xs">
+                    <Image
+                      src={country.flagImage}
+                      alt={`${country.name} flag`}
+                      width={64}
+                      height={44}
+                      className="h-full w-full object-cover"
+                      unoptimized
+                    />
+                  </div>
+                  <h3 className="text-2xl! font-bold text-[#012454] ff-heading transition-colors group-hover:text-[var(--clr-theme-secondary)]">
+                    {country.name}
+                  </h3>
                 </div>
-                <h3 className="text-2xl! font-bold text-[#10386D] ff-heading transition-colors group-hover:text-[#108E85]">
-                  {country.name}
-                </h3>
+
+                {/* Description */}
+                <p className="mt-4 text-sm leading-relaxed text-slate-500">
+                  {country.description}
+                </p>
               </div>
 
-              {/* Description */}
-              <p className=" text-sm!  text-slate-500 ">
-                {country.description}
-              </p>
-
               {/* Action Area */}
-              <div className=" flex items-center justify-between pt-4 border-t border-slate-100  ">
-                <span className="text-sm font-semibold text-[#108E85] ">View Curriculum</span>
-                <Link
-                  href={`/curriculum/${countryRoutes[country.slug]}`}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-50 text-[#10386D] transition-all duration-300 group-hover:bg-[#108E85] group-hover:text-white! group-hover:rotate-[-45deg]"
+              <div className="flex items-center justify-between pt-4 border-t border-slate-100">
+                <span className="text-xs font-bold uppercase tracking-wider text-[var(--clr-theme-secondary)]">
+                  Explore Curriculum
+                </span>
+                <span
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-50 text-[#012454] transition-all duration-300 group-hover:bg-[var(--clr-theme-secondary)] group-hover:text-white! group-hover:rotate-[-45deg]"
                   aria-label={`Explore ${country.name} Curriculum`}
                 >
                   <FaLongArrowAltRight />
-                </Link>
+                </span>
               </div>
 
-              {/* Subtle clickable overlay for the whole card */}
+              {/* Clickable overlay for whole card */}
               <Link
-                href={`/curriculum/${countryRoutes[country.slug]}`}
+                href={`/curriculum/${country.code}`}
                 className="absolute inset-0 z-10"
-                aria-hidden="true"
+                aria-label={`Go to ${country.name} Curriculum`}
               >
                 <span className="sr-only">Go to {country.name}</span>
               </Link>
@@ -183,20 +134,20 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
             viewport={{ once: true }}
             className="rounded-2xl bg-white p-6 shadow-sm sm:p-8 lg:p-10 border border-slate-100"
           >
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#108E85]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--clr-theme-secondary)]">
               Simple start
             </span>
-            <h2 className="mt-3 text-left text-2xl! font-bold text-[#10386D] sm:text-3xl! ff-heading">
+            <h2 className="mt-3 text-left text-2xl! font-bold text-[#012454] sm:text-3xl! ff-heading">
               How your learning journey works
             </h2>
             <div className="mt-6 flex flex-col gap-4 sm:grid sm:grid-cols-3 lg:flex lg:flex-col">
               {[
-                "Choose your region",
-                "Meet your tutor",
-                "Start making progress",
+                "Choose your region & subject",
+                "Meet your qualified tutor",
+                "Make confident, steady progress",
               ].map((step, index) => (
                 <div key={step} className="flex gap-4 items-center">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#108E85]/10 text-lg font-bold text-[#108E85]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#07B79A]/10 text-lg font-bold text-[var(--clr-theme-secondary)]">
                     {index + 1}
                   </span>
                   <p className="font-semibold text-slate-700">{step}</p>
@@ -209,9 +160,9 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="rounded-2xl bg-[#10386D] p-6 text-white shadow-lg shadow-[#10386D]/20 sm:p-8 lg:p-10"
+            className="rounded-2xl bg-[#012454] p-6 text-white shadow-lg shadow-[#012454]/20 sm:p-8 lg:p-10"
           >
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#108E85]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--clr-theme-secondary)]">
               Built around you
             </span>
             <h2 className="mt-3 text-left text-2xl! font-bold text-white! ff-heading">
@@ -224,7 +175,7 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-[#108E85] px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:bg-[#0c6b64]"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--clr-theme-secondary)] px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:bg-[#069c83]"
               >
                 Get Started
                 <FaLongArrowAltRight />

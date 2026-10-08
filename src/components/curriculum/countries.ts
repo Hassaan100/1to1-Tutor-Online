@@ -1,19 +1,11 @@
 import curriculumCountryContent from "@/data/curriculum-country-content.json";
 
-export type ResourceKind = "worksheets" | "learningPlans";
-
-export interface CurriculumTopicGroup {
-  title: string;
-  items: string[];
-}
-
 export interface CurriculumSubject {
   slug: string;
   title: string;
+  icon?: string;
+  shortCode?: string;
   description: string;
-  worksheetTopics: string[];
-  learningPlanFocus: string[];
-  curriculumTopics?: CurriculumTopicGroup[];
 }
 
 export interface CountryCurriculum {
@@ -22,27 +14,10 @@ export interface CountryCurriculum {
   flagImage: string;
   description: string;
   curriculum: string;
-  systemLabel: string;
+  systemLabel: string; // "Year" or "Grade"
   phone: string;
   email: string;
   levels: string[];
-  /** Optional admin override: map a level label to the subject slugs it offers. */
-  levelSubjects?: Record<string, string[]>;
-}
-
-export interface MegaMenuSubject {
-  slug: string;
-  title: string;
-}
-
-export interface MegaMenuLevel {
-  slug: string;
-  label: string;
-  subjects: MegaMenuSubject[];
-}
-
-export interface MegaMenuCountry extends Omit<CountryCurriculum, "levels"> {
-  levels: MegaMenuLevel[];
 }
 
 export interface Country extends CountryCurriculum {
@@ -57,27 +32,39 @@ interface CurriculumCountryContent {
 
 const content = curriculumCountryContent as CurriculumCountryContent;
 
-export const curriculumSubjects = content.subjects;
-export const curriculumBreakdownOptions = content.breakdownOptions;
+export const curriculumSubjects: CurriculumSubject[] = content.subjects;
+export const curriculumBreakdownOptions: string[] = content.breakdownOptions;
 
-export const countries = content.countries.map((country) => ({
+export const countries: Country[] = content.countries.map((country) => ({
   ...country,
   subjects: curriculumSubjects.map((subject) => subject.title),
-})) as [Country, Country, ...Country[]];
+}));
 
-export function getCountry(code: string) {
-  return countries.find((country) => country.code === code.toLowerCase());
+export function getCountry(code?: string): Country | undefined {
+  if (!code) return countries.find((c) => c.code === "gb");
+  const cleanCode = code.toLowerCase().trim();
+  // Handle common aliases: uk -> gb, ksa -> sa, usa -> us, uae -> ae
+  const codeMap: Record<string, string> = {
+    uk: "gb",
+    ksa: "sa",
+    usa: "us",
+    uae: "ae",
+  };
+  const resolvedCode = codeMap[cleanCode] || cleanCode;
+  return countries.find((c) => c.code === resolvedCode) || countries.find((c) => c.code === "gb");
 }
 
-export function getCountryCurriculum(code: string) {
-  return content.countries.find((country) => country.code === code.toLowerCase());
+export function getCountryCurriculum(code?: string): CountryCurriculum | undefined {
+  return getCountry(code);
 }
 
-export function getCurriculumSubject(subjectSlug: string) {
-  return curriculumSubjects.find((subject) => subject.slug === subjectSlug);
+export function getCurriculumSubject(subjectSlug?: string): CurriculumSubject | undefined {
+  if (!subjectSlug) return undefined;
+  const cleanSlug = subjectSlug.toLowerCase().trim();
+  return curriculumSubjects.find((s) => s.slug === cleanSlug);
 }
 
-export function slugifyCurriculumLevel(level: string) {
+export function slugifyCurriculumLevel(level: string): string {
   return level
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
@@ -86,28 +73,16 @@ export function slugifyCurriculumLevel(level: string) {
 
 export function getCurriculumLevelBySlug(
   country: CountryCurriculum,
-  levelSlug: string,
-) {
+  levelSlug: string
+): string | undefined {
   return country.levels.find(
-    (level) => slugifyCurriculumLevel(level) === levelSlug.toLowerCase(),
+    (level) => slugifyCurriculumLevel(level) === levelSlug.toLowerCase()
   );
 }
 
-/**
- * Converts the admin-friendly JSON shape into the nested shape used by the
- * header. Adding countries, levels, or subjects to the JSON automatically
- * changes the mega menu without a second menu configuration to maintain.
- */
-export function getCurriculumMegaMenuData(): MegaMenuCountry[] {
-  return content.countries.map((country) => ({
+export function getCurriculumMegaMenuData() {
+  return countries.map((country) => ({
     ...country,
-    levels: country.levels.map((label) => ({
-      label,
-      slug: slugifyCurriculumLevel(label),
-      subjects: (country.levelSubjects?.[label]
-        ?.map((subjectSlug) => curriculumSubjects.find((subject) => subject.slug === subjectSlug))
-        .filter((subject): subject is CurriculumSubject => Boolean(subject)) ?? curriculumSubjects
-      ).map(({ slug, title }) => ({ slug, title })),
-    })),
+    subjects: curriculumSubjects,
   }));
 }

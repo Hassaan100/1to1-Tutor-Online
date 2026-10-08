@@ -7,11 +7,15 @@ import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import PageLoader from "@/components/loaders/PageLoader";
 
+import { usePathname, useRouter } from "next/navigation";
+
 export default function CountrySwitcher() {
   const { activeCountry, setCountry, isLoading } = useCountry();
   const [isOpen, setIsOpen] = useState(false);
   const [isChangingCountry, setIsChangingCountry] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -29,6 +33,19 @@ export default function CountrySwitcher() {
     setIsOpen(false);
     setIsChangingCountry(true);
     setCountry(code);
+
+    // If user is currently on a curriculum page (e.g. /curriculum/us/biology), switch to /curriculum/<newCode>/biology
+    if (pathname && pathname.startsWith("/curriculum")) {
+      const parts = pathname.split("/").filter(Boolean); // ['curriculum', 'us', 'biology']
+      if (parts.length >= 3) {
+        const currentSubject = parts[2];
+        const search = typeof window !== "undefined" ? window.location.search : "";
+        router.push(`/curriculum/${code.toLowerCase()}/${currentSubject}${search}`);
+      } else if (parts.length === 2) {
+        router.push(`/curriculum/${code.toLowerCase()}`);
+      }
+    }
+
     setTimeout(() => {
       setIsChangingCountry(false);
     }, 1200); // Show loader for 1.2s to simulate transition

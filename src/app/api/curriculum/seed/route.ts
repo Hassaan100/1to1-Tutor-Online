@@ -1,0 +1,36 @@
+import { NextRequest, NextResponse } from "next/server";
+import { connectDB } from "@/lib/mongodb";
+import Curriculum from "@/models/Curriculum";
+import { allSeedCurriculum } from "@/data/curriculumSeedData";
+
+export async function POST(_request: NextRequest) {
+  try {
+    await connectDB();
+
+    const seededItems = [];
+    for (const item of allSeedCurriculum) {
+      const doc = await Curriculum.findOneAndUpdate(
+        { countryCode: item.countryCode, subjectSlug: item.subjectSlug },
+        { $set: item },
+        { upsert: true, new: true, setDefaultsOnInsert: true }
+      );
+      seededItems.push(`${doc.countryName} - ${doc.subjectName}`);
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: "Curriculum seeded successfully!",
+      count: seededItems.length,
+      seeded: seededItems,
+    });
+  } catch (error) {
+    console.error("Seed API error:", error);
+    return NextResponse.json(
+      {
+        error: "Failed to seed curriculum data",
+        details: error instanceof Error ? error.message : "Unknown error",
+      },
+      { status: 500 }
+    );
+  }
+}

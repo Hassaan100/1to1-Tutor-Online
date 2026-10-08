@@ -62,12 +62,12 @@ export default function CurriculumWorkspace({
   const [loading, setLoading] = useState(true);
   const [submittingEnrollment, setSubmittingEnrollment] = useState(false);
 
-  const groups =
-    subject.curriculumTopics ??
-    subject.worksheetTopics.map((item) => ({
-      title: item,
-      items: [`${item} worksheets`, `${item} practice`, `${item} review`],
-    }));
+  const groups: { title: string; items: string[] }[] = [
+    {
+      title: "Core Curriculum Units",
+      items: ["Foundational Concepts", "Key Principles", "Practice Exercises", "Assessment Revision"],
+    },
+  ];
 
   useEffect(() => {
     void (async () => {

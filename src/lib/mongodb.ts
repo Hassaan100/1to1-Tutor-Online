@@ -1,4 +1,12 @@
 import mongoose from "mongoose";
+import dns from "dns";
+
+// Fix Node.js SRV record lookup on Windows and restricted DNS networks for MongoDB Atlas
+try {
+  dns.setServers(["8.8.8.8", "1.1.1.1", "8.8.4.4"]);
+} catch {
+  // Ignore in environments where setting DNS servers is not permitted
+}
 
 const MONGODB_URI = process.env.MONGODB_URI as string;
 
@@ -44,11 +52,18 @@ export async function connectDB() {
     return cached.conn;
   }
 
+  // Ensure DNS is configured before connection attempts
+  try {
+    dns.setServers(["8.8.8.8", "1.1.1.1", "8.8.4.4"]);
+  } catch {}
+
   // Agar connection process already chal rahi hai, usi promise ka wait karo
   if (!cached.promise) {
     cached.promise = mongoose
       .connect(MONGODB_URI, {
         bufferCommands: false,
+        serverSelectionTimeoutMS: 10000,
+        connectTimeoutMS: 10000,
       })
       .then((mongooseInstance) => {
         console.log("MongoDB connected!");

@@ -1,108 +1,103 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, useEffect } from "react";
 import { useCountry } from "@/context/CountryContext";
+import { curriculumSubjects } from "@/components/curriculum/countries";
 import {
-  getCurriculumMegaMenuData,
-  slugifyCurriculumLevel,
-  type MegaMenuLevel,
-} from "@/components/curriculum/countries";
+  FaDna,
+  FaFlask,
+  FaBookOpen,
+  FaAtom,
+  FaCalculator,
+  FaBolt,
+  FaChevronRight,
+} from "react-icons/fa";
 
 interface CurriculumMegaMenuProps {
-  onNavigate?: () => void;
   isOpen?: boolean;
+  onNavigate?: () => void;
   onMouseEnter?: () => void;
   onMouseLeave?: () => void;
 }
 
+const subjectIcons: Record<string, { icon: React.ReactNode; bg: string }> = {
+  biology: {
+    icon: <FaDna className="text-emerald-600" />,
+    bg: "bg-emerald-50 text-emerald-600 group-hover:bg-emerald-100",
+  },
+  chemistry: {
+    icon: <FaFlask className="text-purple-600" />,
+    bg: "bg-purple-50 text-purple-600 group-hover:bg-purple-100",
+  },
+  english: {
+    icon: <FaBookOpen className="text-amber-600" />,
+    bg: "bg-amber-50 text-amber-600 group-hover:bg-amber-100",
+  },
+  "general-science": {
+    icon: <FaAtom className="text-cyan-600" />,
+    bg: "bg-cyan-50 text-cyan-600 group-hover:bg-cyan-100",
+  },
+  mathematics: {
+    icon: <FaCalculator className="text-blue-600" />,
+    bg: "bg-blue-50 text-blue-600 group-hover:bg-blue-100",
+  },
+  physics: {
+    icon: <FaBolt className="text-orange-600" />,
+    bg: "bg-orange-50 text-orange-600 group-hover:bg-orange-100",
+  },
+};
+
 export default function CurriculumMegaMenu({
-  onNavigate,
   isOpen = false,
+  onNavigate,
   onMouseEnter,
   onMouseLeave,
 }: CurriculumMegaMenuProps) {
-  const { activeCountry: activeCountryContext, isLoading } = useCountry();
-  const megaMenuData = useMemo(() => getCurriculumMegaMenuData(), []);
-  const activeCountry = megaMenuData.find(c => c.code === activeCountryContext?.code) || megaMenuData[0];
-  const [activeLevelSlug, setActiveLevelSlug] = useState(activeCountry?.levels[0]?.slug ?? "");
+  const { activeCountry, isLoading } = useCountry();
 
-  useEffect(() => {
-    if (activeCountry) {
-      setActiveLevelSlug(activeCountry.levels[0]?.slug ?? "");
-    }
-  }, [activeCountry]);
-
-  const activeLevel = activeCountry?.levels.find(level => level.slug === activeLevelSlug) ?? activeCountry?.levels[0];
-
-  if (isLoading || !activeCountry || !activeLevel) return null;
+  if (isLoading || !activeCountry) return null;
 
   const panelState = isOpen
-    ? "visible pointer-events-auto translate-y-0 opacity-100"
-    : "invisible pointer-events-none translate-y-2 opacity-0";
-  const listItem =
-    "flex min-h-[54px] w-full items-center border-b border-[#e8edf2] text-left !text-[12px] !font-medium leading-5 text-[b#0000] transition-colors duration-150 hover:text-[#012454]";
-  const heading = "m-0 !text-[16px] !font-semibold leading-6 text-[#012454]";
+    ? "visible pointer-events-auto translate-y-0 opacity-100 scale-100"
+    : "invisible pointer-events-none -translate-y-1 opacity-0 scale-95";
 
   return (
     <div
-      className={`absolute left-1/2 top-30 z-[120] h-[450px] w-[min(1240px,calc(100vw-32px))] -translate-x-1/2 overflow-hidden rounded-[20px] border border-[#e3eaf0] bg-white shadow-[0_24px_60px_rgba(1,36,84,0.16)] transition-all duration-200 ${panelState}`}
+      className={`absolute left-0 top-full z-[999] mt-2 w-[280px] overflow-hidden rounded-2xl border border-slate-100 bg-white p-2.5 shadow-[0_18px_45px_rgba(1,36,84,0.14)] transition-all duration-200 ease-out origin-top ${panelState}`}
       role="region"
-      aria-label="Curriculum explorer"
+      aria-label="Curriculum subjects dropdown"
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >
-      <div className="grid grid-cols-[1fr_2fr]">
-        <section className="min-w-0 border-r border-[#e8edf2] px-8 py-7">
-          <div className={heading}>{activeCountry.systemLabel}s</div>
-          <p className="mb-4 mt-1 text-[14px] text-[#8190a4]">
-            Select {activeCountry.systemLabel.toLowerCase()}
-          </p>
-          <div className="max-h-[380px] overflow-y-auto pr-3 [scrollbar-color:#aeb8c2_transparent] [scrollbar-width:thin]">
-            {activeCountry.levels.map((level: MegaMenuLevel) => {
-              const selected = level.slug === activeLevel.slug;
-              return (
-                <button
-                  key={level.slug}
-                  type="button"
-                  onMouseEnter={() => setActiveLevelSlug(level.slug)}
-                  onFocus={() => setActiveLevelSlug(level.slug)}
-                  onClick={() => setActiveLevelSlug(level.slug)}
-                  className={`${listItem} ${selected ? "border-l-4 border-[#07B79A] bg-[#eaf9f6] pl-4 font-bold text-[#012454]" : "pl-5"}`}
-                  aria-pressed={selected}
-                >
-                  {level.label}
-                  <span className="ml-auto text-[25px] font-normal leading-none text-[#8b9aab]">
-                    ›
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          {/* <p className="m-0 mt-4 text-[15px] font-bold text-[#7b8ca2]">
-            More {activeCountry.systemLabel.toLowerCase()}s (
-            {activeCountry.levels.length}) <span className="ml-1">⌄</span>
-          </p> */}
-        </section>
+      <div className="flex flex-col gap-1">
+        {curriculumSubjects.map((subject) => {
+          const itemMeta = subjectIcons[subject.slug] || {
+            icon: <FaAtom className="text-teal-600" />,
+            bg: "bg-teal-50 text-teal-600",
+          };
 
-        <section className="min-w-0 px-8 py-7">
-          <div className={heading}>Subjects</div>
-          <p className="mb-4 mt-1 text-[14px] text-[#8190a4]">
-            {activeLevel.label}
-          </p>
-          <div className="grid max-h-[380px] grid-cols-3 gap-x-10 overflow-y-auto pr-3 [scrollbar-color:#aeb8c2_transparent] [scrollbar-width:thin]">
-            {activeLevel.subjects.map((subject) => (
-              <Link
-                key={subject.slug}
-                href={`/curriculum/${activeCountry.code}/worksheets/${subject.slug}/${slugifyCurriculumLevel(activeLevel.label)}`}
-                onClick={() => onNavigate?.()}
-                className="flex min-h-[49px] items-start! text-[14px]! font-normal! leading-5 text-[#40516a] underline! decoration-[#b8c4d0] underline-offset-4 transition-colors hover:text-[#07B79A]! hover:decoration-[#07B79A]!"
-              >
-                {subject.title}
-              </Link>
-            ))}
-          </div>
-        </section>
+          return (
+            <Link
+              key={subject.slug}
+              href={`/curriculum/${activeCountry.code}/${subject.slug}`}
+              onClick={() => onNavigate?.()}
+              className="group flex items-center justify-between rounded-xl px-3 py-2.5 text-slate-700 transition-all duration-150 hover:bg-[#e6fbf6]/60 hover:text-[var(--clr-theme-secondary)]"
+            >
+              <div className="flex items-center gap-3">
+                <div
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm transition-transform duration-200 group-hover:scale-110 ${itemMeta.bg}`}
+                >
+                  {itemMeta.icon}
+                </div>
+                <span className="font-['Oswald'] text-[15px] font-bold tracking-wide text-[#012454] transition-colors group-hover:text-[var(--clr-theme-secondary)]">
+                  {subject.title}
+                </span>
+              </div>
+
+              <FaChevronRight className="text-[10px] text-slate-300 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[var(--clr-theme-secondary)]" />
+            </Link>
+          );
+        })}
       </div>
     </div>
   );

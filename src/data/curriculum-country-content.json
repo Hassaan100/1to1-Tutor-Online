@@ -9,159 +9,46 @@
   ],
   "subjects": [
     {
+      "slug": "biology",
+      "title": "Biology",
+      "icon": "fa-dna",
+      "shortCode": "BIO",
+      "description": "Explore cell biology, human physiology, genetics, ecology, and evolutionary science."
+    },
+    {
+      "slug": "chemistry",
+      "title": "Chemistry",
+      "icon": "fa-flask-round-potion",
+      "shortCode": "CHEM",
+      "description": "Master atomic structure, chemical bonding, organic reactions, energetics, and quantitative calculations."
+    },
+    {
       "slug": "english",
       "title": "English",
-      "description": "Develop confident reading, writing, grammar, speaking, and comprehension skills through structured practice.",
-      "worksheetTopics": [
-        "Reading comprehension",
-        "Grammar and punctuation",
-        "Vocabulary building",
-        "Creative writing",
-        "Spelling and sentence structure"
-      ],
-      "learningPlanFocus": [
-        "Weekly reading fluency goals",
-        "Vocabulary and spelling routines",
-        "Writing structure checkpoints",
-        "Progress reviews with targeted practice"
-      ]
+      "icon": "fa-book-open-reader",
+      "shortCode": "ENG",
+      "description": "Develop confident reading comprehension, literary analysis, grammar, vocabulary, and creative writing."
+    },
+    {
+      "slug": "general-science",
+      "title": "General Science",
+      "icon": "fa-atom",
+      "shortCode": "SCI",
+      "description": "Build foundational understanding of life, chemical, and physical sciences through enquiry and experiments."
     },
     {
       "slug": "mathematics",
       "title": "Mathematics",
-      "description": "Strengthen number sense, problem-solving, reasoning, and exam confidence with clear step-by-step maths support.",
-      "worksheetTopics": [
-        "Number and place value",
-        "Addition, subtraction, multiplication, and division",
-        "Fractions, decimals, and percentages",
-        "Measurement and geometry",
-        "Word problems and reasoning"
-      ],
-      "learningPlanFocus": [
-        "Core skills revision sequence",
-        "Problem-solving strategy practice",
-        "Weekly arithmetic fluency targets",
-        "Assessment and mastery milestones"
-      ]
+      "icon": "fa-calculator",
+      "shortCode": "MATH",
+      "description": "Strengthen number fluency, algebra, geometry, calculus, and mathematical problem-solving skills."
     },
     {
-      "slug": "science",
-      "title": "Science",
-      "description": "Explore biology, chemistry, physics, and scientific enquiry with age-appropriate explanations and practical learning goals.",
-      "worksheetTopics": [
-        "Living things and habitats",
-        "Materials and their properties",
-        "Forces, energy, and motion",
-        "Earth, space, and environment",
-        "Investigations and data handling"
-      ],
-      "curriculumTopics": [
-        {
-          "title": "Living things and habitats",
-          "items": [
-            "Identify plants and animals",
-            "Sort living and non-living things",
-            "Describe habitats",
-            "Understand food chains"
-          ]
-        },
-        {
-          "title": "Materials and their properties",
-          "items": [
-            "Name common materials",
-            "Compare materials",
-            "Describe material properties",
-            "Choose materials for a purpose"
-          ]
-        },
-        {
-          "title": "Forces, energy, and motion",
-          "items": [
-            "Explore pushes and pulls",
-            "Compare movement",
-            "Recognise light and sound",
-            "Investigate simple forces"
-          ]
-        },
-        {
-          "title": "Earth, space, and environment",
-          "items": [
-            "Observe seasonal change",
-            "Identify the Sun and Moon",
-            "Explore weather",
-            "Care for the environment"
-          ]
-        },
-        {
-          "title": "Investigations and data handling",
-          "items": [
-            "Ask scientific questions",
-            "Make simple observations",
-            "Record results",
-            "Share conclusions"
-          ]
-        }
-      ],
-      "learningPlanFocus": [
-        "Concept understanding by unit",
-        "Scientific vocabulary growth",
-        "Investigation and observation tasks",
-        "Revision plans for topic mastery"
-      ]
-    },
-    {
-      "slug": "social-studies",
-      "title": "Social Studies",
-      "description": "Build understanding of history, geography, citizenship, culture, and communities with engaging real-world topics.",
-      "worksheetTopics": [
-        "Communities and citizenship",
-        "World geography",
-        "History and timelines",
-        "Culture and society",
-        "Maps, sources, and interpretation"
-      ],
-      "learningPlanFocus": [
-        "Topic-based enquiry learning",
-        "Geography and history balance",
-        "Source analysis and discussion goals",
-        "Project and presentation milestones"
-      ]
-    },
-    {
-      "slug": "computing",
-      "title": "Computing",
-      "description": "Support digital literacy, coding logic, online safety, and computational thinking from beginner to advanced levels.",
-      "worksheetTopics": [
-        "Digital literacy",
-        "Algorithms and coding logic",
-        "Online safety and responsibility",
-        "Data and information",
-        "Problem-solving with technology"
-      ],
-      "learningPlanFocus": [
-        "Skill pathway from basics to coding",
-        "Project-based computing challenges",
-        "Digital safety checkpoints",
-        "Creative and logical problem-solving goals"
-      ]
-    },
-    {
-      "slug": "economics",
-      "title": "Economics",
-      "description": "Introduce economic thinking, financial literacy, markets, and decision-making with practical examples and guided progression.",
-      "worksheetTopics": [
-        "Needs, wants, and choices",
-        "Money and financial literacy",
-        "Producers, consumers, and markets",
-        "Saving, spending, and budgeting",
-        "Economic systems and global connections"
-      ],
-      "learningPlanFocus": [
-        "Foundational economic concepts",
-        "Case-study and discussion practice",
-        "Financial literacy routines",
-        "Long-term progression by topic strand"
-      ]
+      "slug": "physics",
+      "title": "Physics",
+      "icon": "fa-bolt-lightning",
+      "shortCode": "PHY",
+      "description": "Understand mechanics, waves, thermodynamics, electricity, electromagnetism, and astrophysics."
     }
   ],
   "countries": [
@@ -169,7 +56,7 @@
       "code": "gb",
       "name": "United Kingdom",
       "flagImage": "https://flagcdn.com/w160/gb.png",
-      "description": "Tutor Onlineing for UK curriculum and exam prep.",
+      "description": "Tutoring for UK National Curriculum, GCSE, and A-Level support.",
       "curriculum": "British curriculum, GCSE and A-Level support",
       "systemLabel": "Year",
       "levels": [
@@ -191,35 +78,10 @@
       "email": "info@1to1TutorOnline.com"
     },
     {
-      "code": "us",
-      "name": "United States",
-      "flagImage": "https://flagcdn.com/w160/us.png",
-      "description": "Personalised support for American learners and tests.",
-      "curriculum": "American curriculum, Common Core and college readiness support",
-      "systemLabel": "Grade",
-      "levels": [
-        "Kindergarten",
-        "Grade 1",
-        "Grade 2",
-        "Grade 3",
-        "Grade 4",
-        "Grade 5",
-        "Grade 6",
-        "Grade 7",
-        "Grade 8",
-        "Grade 9",
-        "Grade 10",
-        "Grade 11",
-        "Grade 12"
-      ],
-      "phone": "+1 (234) 567-890",
-      "email": "info@1to1TutorOnline.com"
-    },
-    {
       "code": "ae",
-      "name": "United Arab Emirates",
+      "name": "UAE",
       "flagImage": "https://flagcdn.com/w160/ae.png",
-      "description": "Flexible tutoring for international school students.",
+      "description": "Flexible tutoring for international schools and UAE curriculum.",
       "curriculum": "International school and UAE-based curriculum support",
       "systemLabel": "Year",
       "levels": [
@@ -239,14 +101,105 @@
         "Year 12",
         "Year 13"
       ],
-      "phone": "[UNITED ARAB EMIRATES Phone Number]",
+      "phone": "+971 50 123 4567",
+      "email": "info@1to1TutorOnline.com"
+    },
+    {
+      "code": "sa",
+      "name": "Kingdom of Saudi Arabia (KSA)",
+      "flagImage": "https://flagcdn.com/w160/sa.png",
+      "description": "Expert tutoring tailored for Saudi Arabia curriculum and international schools.",
+      "curriculum": "Saudi Arabia Ministry of Education and International school support",
+      "systemLabel": "Grade",
+      "levels": [
+        "Grade 1",
+        "Grade 2",
+        "Grade 3",
+        "Grade 4",
+        "Grade 5",
+        "Grade 6",
+        "Grade 7",
+        "Grade 8",
+        "Grade 9",
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "phone": "+966 50 123 4567",
+      "email": "info@1to1TutorOnline.com"
+    },
+    {
+      "code": "us",
+      "name": "USA",
+      "flagImage": "https://flagcdn.com/w160/us.png",
+      "description": "Personalised support for American Common Core, AP, and college readiness.",
+      "curriculum": "American curriculum, Common Core, AP and college readiness support",
+      "systemLabel": "Grade",
+      "levels": [
+        "Kindergarten",
+        "Grade 1",
+        "Grade 2",
+        "Grade 3",
+        "Grade 4",
+        "Grade 5",
+        "Grade 6",
+        "Grade 7",
+        "Grade 8",
+        "Grade 9",
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "phone": "+1 (234) 567-8901",
+      "email": "info@1to1TutorOnline.com"
+    },
+    {
+      "code": "ca",
+      "name": "Canada",
+      "flagImage": "https://flagcdn.com/w160/ca.png",
+      "description": "Personalised support for Canadian provincial curricula and exams.",
+      "curriculum": "Canadian curriculum and provincial exam support",
+      "systemLabel": "Grade",
+      "levels": [
+        "Grade 1",
+        "Grade 2",
+        "Grade 3",
+        "Grade 4",
+        "Grade 5",
+        "Grade 6",
+        "Grade 7",
+        "Grade 8",
+        "Grade 9",
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "phone": "+1 (416) 555-0199",
+      "email": "info@1to1TutorOnline.com"
+    },
+    {
+      "code": "ie",
+      "name": "Ireland",
+      "flagImage": "https://flagcdn.com/w160/ie.png",
+      "description": "Tutoring for Junior Cycle, Senior Cycle, and Leaving Certificate.",
+      "curriculum": "Irish National Curriculum, Junior Cycle & Leaving Cert support",
+      "systemLabel": "Year",
+      "levels": [
+        "1st Year",
+        "2nd Year",
+        "3rd Year",
+        "4th Year (TY)",
+        "5th Year",
+        "6th Year"
+      ],
+      "phone": "+353 1 234 5678",
       "email": "info@1to1TutorOnline.com"
     },
     {
       "code": "nz",
       "name": "New Zealand",
       "flagImage": "https://flagcdn.com/w160/nz.png",
-      "description": "Expert online guidance for every learning stage.",
+      "description": "Expert online guidance for New Zealand Curriculum and NCEA support.",
       "curriculum": "New Zealand Curriculum and NCEA support",
       "systemLabel": "Year",
       "levels": [
@@ -264,39 +217,14 @@
         "Year 12",
         "Year 13"
       ],
-      "phone": "[NEW ZEALAND Phone Number]",
-      "email": "info@1to1TutorOnline.com"
-    },
-    {
-      "code": "au",
-      "name": "Australia",
-      "flagImage": "https://flagcdn.com/w160/au.png",
-      "description": "One-to-one support for confidence and better results.",
-      "curriculum": "Australian Curriculum and senior secondary support",
-      "systemLabel": "Year",
-      "levels": [
-        "Foundation",
-        "Year 1",
-        "Year 2",
-        "Year 3",
-        "Year 4",
-        "Year 5",
-        "Year 6",
-        "Year 7",
-        "Year 8",
-        "Year 9",
-        "Year 10",
-        "Year 11",
-        "Year 12"
-      ],
-      "phone": "[AUSTRALIA Phone Number]",
+      "phone": "+64 9 123 4567",
       "email": "info@1to1TutorOnline.com"
     },
     {
       "code": "qa",
       "name": "Qatar",
       "flagImage": "https://flagcdn.com/w160/qa.png",
-      "description": "Trusted academic support built around your schedule.",
+      "description": "Trusted academic support for Qatar national and international curriculum.",
       "curriculum": "International curriculum support for Qatar-based learners",
       "systemLabel": "Grade",
       "levels": [
@@ -315,32 +243,33 @@
         "Grade 11",
         "Grade 12"
       ],
-      "phone": "[QATAR Phone Number]",
+      "phone": "+974 4412 3456",
       "email": "info@1to1TutorOnline.com"
     },
     {
-      "code": "ca",
-      "name": "Canada",
-      "flagImage": "https://flagcdn.com/w160/ca.png",
-      "description": "Personalised support for Canadian learners and tests.",
-      "curriculum": "Canadian curriculum support",
-      "systemLabel": "Grade",
-      "phone": "[CANADA Phone Number]",
-      "email": "info@1to1TutorOnline.com",
+      "code": "au",
+      "name": "Australia",
+      "flagImage": "https://flagcdn.com/w160/au.png",
+      "description": "One-to-one support for Australian Curriculum, HSC, VCE, and ATAR.",
+      "curriculum": "Australian Curriculum and senior secondary support",
+      "systemLabel": "Year",
       "levels": [
-        "Grade 1",
-        "Grade 2",
-        "Grade 3",
-        "Grade 4",
-        "Grade 5",
-        "Grade 6",
-        "Grade 7",
-        "Grade 8",
-        "Grade 9",
-        "Grade 10",
-        "Grade 11",
-        "Grade 12"
-      ]
+        "Foundation",
+        "Year 1",
+        "Year 2",
+        "Year 3",
+        "Year 4",
+        "Year 5",
+        "Year 6",
+        "Year 7",
+        "Year 8",
+        "Year 9",
+        "Year 10",
+        "Year 11",
+        "Year 12"
+      ],
+      "phone": "+61 2 9876 5432",
+      "email": "info@1to1TutorOnline.com"
     }
   ]
 }

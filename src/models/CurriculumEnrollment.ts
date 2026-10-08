@@ -4,10 +4,14 @@ export interface ICurriculumEnrollment {
   country: string;
   subject: string;
   level: string;
-  topic: string;
-  breakdown: string;
+  category?: string;
+  topic?: string;
+  breakdown?: string;
   studentName: string;
   email: string;
+  phone?: string;
+  parentOrStudent?: string;
+  notes?: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -20,42 +24,56 @@ const CurriculumEnrollmentSchema =
         required: true,
         trim: true,
       },
-
       subject: {
         type: String,
         required: true,
         trim: true,
       },
-
       level: {
         type: String,
         required: true,
         trim: true,
       },
-
+      category: {
+        type: String,
+        required: false,
+        trim: true,
+      },
       topic: {
         type: String,
-        required: true,
+        required: false,
         trim: true,
       },
-
       breakdown: {
         type: String,
-        required: true,
+        required: false,
         trim: true,
       },
-
       studentName: {
         type: String,
         required: true,
         trim: true,
       },
-
       email: {
         type: String,
         required: true,
         trim: true,
         lowercase: true,
+      },
+      phone: {
+        type: String,
+        required: false,
+        trim: true,
+      },
+      parentOrStudent: {
+        type: String,
+        required: false,
+        trim: true,
+      },
+      notes: {
+        type: String,
+        required: false,
+        trim: true,
       },
     },
     {

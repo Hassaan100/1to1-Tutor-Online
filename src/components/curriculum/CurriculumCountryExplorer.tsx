@@ -144,12 +144,12 @@ export default function CurriculumCountryExplorer({
                   ))}
                 </div> */}
 
-                {/* Worksheet Button */}
+                {/* Subject Button */}
                 <Link
-                  href={`/curriculum/${country.code}/worksheets/${activeSubject.slug}`}
+                  href={`/curriculum/${country.code}/${activeSubject.slug}`}
                   className="theme-btn mt-6 inline-flex rounded-full px-6 py-3 font-bold text-white"
                 >
-                  Open Worksheets
+                  Explore {activeSubject.title}
                   <span className="ml-2">→</span>
                 </Link>
               </div>

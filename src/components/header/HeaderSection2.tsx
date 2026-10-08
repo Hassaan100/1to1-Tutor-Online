@@ -72,7 +72,7 @@ const HeaderSection2 = () => {
             >
               <button
                 type="button"
-                onClick={openAssessmentModal}
+                onClick={() => openAssessmentModal()}
                 className="group relative inline-flex w-fit items-center justify-center gap-2 overflow-hidden bg-[var(--clr-theme-primary)] px-5! py-1 text-[12px]! md:text-[13px]! lg:text-[14px]! font-bold text-white shadow-sm shadow-[#10386D]/10 tracking-wide cursor-pointer"
               >
                 {/* BEFORE EFFECT (Secondary) */}

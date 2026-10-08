@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import CountriesWeServe from "@/components/curriculum/CountriesWeServe";
 import { FaLongArrowAltRight } from "react-icons/fa";
 import Image from "next/image";
 
@@ -17,7 +16,7 @@ export default function CurriculumPage() {
         <div className="container grid items-center gap-10 lg:grid-cols-[1.15fr_.85fr]">
           <div>
             <h1
-              id="countries-we-serve-title"
+              id="curriculum-title"
               className="mt-6 max-w-2xl text-4xl! font-extrabold leading-[1.12]! text-slate-900! sm:text-5xl! lg:text-[3.7rem]!"
             >
               Learn with the right support for your
@@ -33,17 +32,17 @@ export default function CurriculumPage() {
               </span>{" "}
             </h1>
             <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
-              One-to-one Tutor Onlineing personalized to match your school
+              One-to-one tutoring personalized to match your school
               curriculum, your subjects, your learning style, and your academic
               goals, helping you build confidence, improve performance, and
               achieve lasting success at every step.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <Link
-                href="#countries"
+                href="/curriculum/us/english"
                 className="theme-btn inline-flex rounded-full px-7 py-3.5 font-bold shadow-md"
               >
-                Choose your country{" "}
+                Explore Subjects{" "}
                 <span className="ml-2">
                   <FaLongArrowAltRight />
                 </span>
@@ -90,9 +89,8 @@ export default function CurriculumPage() {
           </div>
         </div>
       </section>
-      <div id="countries">
-        <CountriesWeServe standalone />
-      </div>
+
+      {/* Why 1to1 tutoring */}
       <section className="bg-white px-2 py-12 sm:px-6 lg:px-8 lg:py-20">
         <div className="container text-center">
           <p className="section-subtitle">Why 1to1 tutoring</p>
@@ -126,6 +124,7 @@ export default function CurriculumPage() {
           </div>
         </div>
       </section>
+
       <section className="px-5 py-12 sm:px-6 lg:px-8 lg:py-20">
         <div className="container flex flex-col items-start justify-between gap-6 rounded-2xl bg-[var(--clr-theme-primary)] p-8 text-white sm:flex-row sm:items-center sm:p-10">
           <div>

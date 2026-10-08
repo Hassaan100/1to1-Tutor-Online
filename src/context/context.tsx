@@ -9,6 +9,14 @@ import {
 import { courses as allCourses } from "../data";
 import type { CourseDataType } from "../types";
 
+export interface AssessmentInitialData {
+  country?: string;
+  subject?: string;
+  grade?: string;
+  category?: string;
+  topic?: string;
+}
+
 interface ContextData {
   isMenuOpen: boolean;
   toggleMobileMenu: () => void;
@@ -20,7 +28,8 @@ interface ContextData {
   openImageModal: (img: string) => void;
   closeImageModal: () => void;
   isAssessmentModalOpen: boolean;
-  openAssessmentModal: () => void;
+  assessmentData: AssessmentInitialData | null;
+  openAssessmentModal: (data?: AssessmentInitialData) => void;
   closeAssessmentModal: () => void;
   search: string;
   handleSearchChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
@@ -74,8 +83,12 @@ export const ContextProvider: React.FC<ContextProviderProps> = ({
 
   // Assessment Modal
   const [isAssessmentModalOpen, setIsAssessmentModalOpen] = useState<boolean>(false);
+  const [assessmentData, setAssessmentData] = useState<AssessmentInitialData | null>(null);
 
-  const openAssessmentModal = () => {
+  const openAssessmentModal = (data?: AssessmentInitialData) => {
+    if (data) {
+      setAssessmentData(data);
+    }
     setIsAssessmentModalOpen(true);
   };
 
@@ -119,6 +132,7 @@ export const ContextProvider: React.FC<ContextProviderProps> = ({
     openImageModal,
     closeImageModal,
     isAssessmentModalOpen,
+    assessmentData,
     openAssessmentModal,
     closeAssessmentModal,
     search,

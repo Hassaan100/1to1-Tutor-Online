@@ -40,10 +40,14 @@ export async function POST(request: Request) {
       country,
       subject,
       level,
+      category,
       topic,
       breakdown,
       studentName,
       email,
+      phone,
+      parentOrStudent,
+      notes,
     } = body;
 
     // -----------------------------
@@ -54,15 +58,13 @@ export async function POST(request: Request) {
       !country ||
       !subject ||
       !level ||
-      !topic ||
-      !breakdown ||
       !studentName ||
       !email
     ) {
       return Response.json(
         {
           success: false,
-          message: "Please complete all required fields.",
+          message: "Please complete all required fields (Name, Email, Country, Subject, Grade).",
         },
         {
           status: 400,
@@ -96,10 +98,14 @@ export async function POST(request: Request) {
         country,
         subject,
         level,
-        topic,
-        breakdown,
+        category: category || "General Curriculum",
+        topic: topic || "Full Subject Assessment & Trial",
+        breakdown: breakdown || notes || "Complimentary 1-to-1 Trial & Assessment",
         studentName,
         email: email.toLowerCase(),
+        phone: phone || "",
+        parentOrStudent: parentOrStudent || "Student",
+        notes: notes || "",
       });
 
     // -----------------------------
@@ -247,7 +253,7 @@ export async function POST(request: Request) {
                 >
                   <strong>Student Name</strong>
                   <div style="margin-top:5px;">
-                    ${escapeHtml(studentName)}
+                    ${escapeHtml(studentName)} (${escapeHtml(parentOrStudent || "Student")})
                   </div>
                 </div>
 
@@ -260,9 +266,9 @@ export async function POST(request: Request) {
                     margin-bottom:10px;
                   "
                 >
-                  <strong>Email</strong>
+                  <strong>Email & Phone</strong>
                   <div style="margin-top:5px;">
-                    ${escapeHtml(email)}
+                    ${escapeHtml(email)} ${phone ? `· ${escapeHtml(phone)}` : ""}
                   </div>
                 </div>
 
@@ -290,12 +296,13 @@ export async function POST(request: Request) {
                     margin-bottom:10px;
                   "
                 >
-                  <strong>Subject</strong>
+                  <strong>Subject & Level</strong>
                   <div style="margin-top:5px;">
-                    ${escapeHtml(subject)}
+                    ${escapeHtml(subject)} — ${escapeHtml(level)}
                   </div>
                 </div>
 
+                ${category ? `
                 <div
                   style="
                     padding:14px 16px;
@@ -305,12 +312,13 @@ export async function POST(request: Request) {
                     margin-bottom:10px;
                   "
                 >
-                  <strong>Class / Level</strong>
+                  <strong>Category / Domain</strong>
                   <div style="margin-top:5px;">
-                    ${escapeHtml(level)}
+                    ${escapeHtml(category)}
                   </div>
-                </div>
+                </div>` : ""}
 
+                ${topic ? `
                 <div
                   style="
                     padding:14px 16px;
@@ -320,12 +328,13 @@ export async function POST(request: Request) {
                     margin-bottom:10px;
                   "
                 >
-                  <strong>Topic</strong>
+                  <strong>Topic / Skill</strong>
                   <div style="margin-top:5px;">
                     ${escapeHtml(topic)}
                   </div>
-                </div>
+                </div>` : ""}
 
+                ${notes ? `
                 <div
                   style="
                     padding:14px 16px;
@@ -335,11 +344,11 @@ export async function POST(request: Request) {
                     margin-bottom:10px;
                   "
                 >
-                  <strong>Breakdown</strong>
+                  <strong>Learning Goals & Notes</strong>
                   <div style="margin-top:5px;">
-                    ${escapeHtml(breakdown)}
+                    ${escapeHtml(notes)}
                   </div>
-                </div>
+                </div>` : ""}
 
               </div>
 

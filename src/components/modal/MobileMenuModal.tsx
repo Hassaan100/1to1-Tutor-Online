@@ -1,14 +1,14 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { menuData } from "@/data";
 import { useCustomContext } from "@/context/context";
 import { useCountry } from "@/context/CountryContext";
 import {
+  curriculumSubjects,
   getCurriculumMegaMenuData,
-  slugifyCurriculumLevel,
 } from "@/components/curriculum/countries";
 
 const MobileMenuModal = () => {
@@ -17,15 +17,6 @@ const MobileMenuModal = () => {
   const countries = useMemo(() => getCurriculumMegaMenuData(), []);
   const activeCountry = countries.find(c => c.code === activeCountryContext?.code) || countries[0];
   const [curriculumOpen, setCurriculumOpen] = useState(false);
-  const [activeLevelSlug, setActiveLevelSlug] = useState(activeCountry?.levels[0]?.slug ?? "");
-
-  useEffect(() => {
-    if (activeCountry) {
-      setActiveLevelSlug(activeCountry.levels[0]?.slug ?? "");
-    }
-  }, [activeCountry]);
-
-  const activeLevel = activeCountry?.levels.find((level) => level.slug === activeLevelSlug) ?? activeCountry?.levels[0];
 
   return (
     <>
@@ -84,41 +75,33 @@ const MobileMenuModal = () => {
                   </Link>
                 )}
 
-                {isCurriculum && curriculumOpen && activeCountry && activeLevel && (
-                  <div className="fixed left-3 right-3 top-20 z-[1001] max-h-[calc(100vh-96px)] overflow-y-auto rounded-2xl border border-[#dce7ee] bg-[#f7fbfc] p-4 pb-12 text-left shadow-[0_18px_45px_rgba(1,36,84,0.22)] [scrollbar-color:#07B79A_#e5edf0] [scrollbar-width:thin]">
-                    <div className="mb-3 flex items-center justify-between gap-3">
-                      <Link href="/curriculum" onClick={toggleMobileMenu} className="block !text-[12px] font-semibold uppercase tracking-[0.08em] !text-[#07B79A]">
-                        Explore curriculum →
+                {isCurriculum && curriculumOpen && activeCountry && (
+                  <div className="my-2 rounded-xl border border-[#dce7ee] bg-[#f7fbfc] p-3 text-left shadow-sm">
+                    <div className="mb-2 flex items-center justify-between border-b border-slate-200 pb-2">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--clr-theme-secondary)]">
+                        {activeCountry.name} Subjects
+                      </span>
+                      <Link
+                        href="/curriculum"
+                        onClick={toggleMobileMenu}
+                        className="text-[11px] font-semibold text-[var(--clr-theme-primary)] underline"
+                      >
+                        All Countries
                       </Link>
-                      <button type="button" aria-label="Close curriculum menu" onClick={() => setCurriculumOpen(false)} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#d3e0e5] bg-white !text-[22px] !font-normal leading-none !text-[#012454] shadow-sm">
-                        ×
-                      </button>
                     </div>
 
-
-
-                    <p className="mb-2 mt-4 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#8190a4]">{activeCountry.systemLabel}s</p>
-                    <div className="max-h-36 space-y-1 overflow-y-auto">
-                      {activeCountry.levels.map((level) => {
-                        const selected = level.slug === activeLevel.slug;
-                        return (
-                          <button key={level.slug} type="button" onClick={() => setActiveLevelSlug(level.slug)} className={`flex w-full items-center justify-between rounded-lg px-2 py-2 text-left text-[13px] ${selected ? "bg-[#e3f7f3] font-medium text-[#012454]" : "text-[#52647a]"}`}>
-                            {level.label}<span>›</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <p className="mb-2 mt-4 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#8190a4]">Subjects · {activeLevel.label}</p>
-                    <div className="grid grid-cols-2 gap-x-3 gap-y-1">
-                      {activeLevel.subjects.map((subject) => (
-                        <Link key={subject.slug} href={`/curriculum/${activeCountry.code}/worksheets/${subject.slug}/${slugifyCurriculumLevel(activeLevel.label)}`} onClick={toggleMobileMenu} className="py-1 !text-[13px] !text-[#40516a] underline underline-offset-2 hover:!text-[#07B79A]">
-                          {subject.title}
+                    <div className="space-y-1">
+                      {curriculumSubjects.map((subject) => (
+                        <Link
+                          key={subject.slug}
+                          href={`/curriculum/${activeCountry.code}/${subject.slug}`}
+                          onClick={toggleMobileMenu}
+                          className="flex items-center justify-between rounded-lg px-2.5 py-2 text-[13px] font-medium text-[#012454] transition-colors hover:bg-[#e6fbf6] hover:text-[var(--clr-theme-secondary)]"
+                        >
+                          <span>{subject.title}</span>
+                          <span className="text-xs text-[var(--clr-theme-secondary)]">→</span>
                         </Link>
                       ))}
-                    </div>
-                    <div className="pointer-events-none sticky bottom-0 -mx-4 -mb-12 mt-3 flex h-12 items-end justify-center bg-gradient-to-t from-[#f7fbfc] via-[#f7fbfc]/90 to-transparent pb-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#8190a4]">
-                      Swipe to explore ↓
                     </div>
                   </div>
                 )}
