@@ -29,528 +29,1372 @@ export interface SubjectCurriculumSeed {
 }
 
 export const ukMathematicsData: SubjectCurriculumSeed = {
-  countryCode: "gb",
-  countryName: "United Kingdom",
-  subjectSlug: "mathematics",
-  subjectName: "Mathematics",
-  systemLabel: "Year",
-  description: "Comprehensive UK National Curriculum for Mathematics from Key Stage 1 to Key Stage 5 (A-Levels).",
-  levels: [
+  "countryCode": "gb",
+  "countryName": "United Kingdom",
+  "subjectSlug": "mathematics",
+  "subjectName": "Mathematics",
+  "systemLabel": "Year",
+  "description": "Comprehensive UK National Curriculum for Mathematics from Key Stage 1 to Key Stage 5 (A-Levels).",
+  "levels": [
     {
-      levelNumber: "1",
-      levelLabel: "Year 1",
-      levelSlug: "year-1",
-      shortCode: "1",
-      description: "Foundational mathematics for pupils aged 5–6.",
-      categories: [
+      "levelNumber": "1",
+      "levelLabel": "Year 1",
+      "levelSlug": "year-1",
+      "shortCode": "1",
+      "description": "Foundational mathematics for pupils aged 5–6.",
+      "categories": [
         {
-          categoryName: "A. Number and Place Value",
-          topics: [
-            { code: "A.1", name: "Counting to 100 forwards and backwards", description: "Count reliably to and across 100, forwards and backwards." },
-            { code: "A.2", name: "Count in multiples of 2, 5, and 10", description: "Count in multiples of twos, fives and tens from zero." },
-            { code: "A.3", name: "One more and one less", description: "Identify one more and one less than a given number up to 100." },
-            { code: "A.4", name: "Read and write numbers from 1 to 20 in numerals and words", description: "Convert between numerals and written English words." },
-            { code: "A.5", name: "Compare numbers using equal to, more than, less than", description: "Use mathematical language equal to, more than, less than (most, least)." },
-          ],
+          "categoryName": "A. Number and place value",
+          "topics": [
+            {
+              "code": "A.1",
+              "name": "Count forwards and backwards within 100, starting from different numbers."
+            },
+            {
+              "code": "A.2",
+              "name": "Read, write and represent numbers to 20 using objects, pictures, number lines and numerals."
+            },
+            {
+              "code": "A.3",
+              "name": "Identify one more and one less; compare and order numbers using greater than, less than and equal to."
+            },
+            {
+              "code": "A.4",
+              "name": "Recognise zero as a number and understand its role in counting and place value."
+            },
+            {
+              "code": "A.5",
+              "name": "Count in multiples of 2, 5 and 10; recognise odd and even numbers in practical contexts."
+            }
+          ]
         },
         {
-          categoryName: "B. Addition and Subtraction",
-          topics: [
-            { code: "B.1", name: "Read, write, and interpret statements involving +, - and =", description: "Understand mathematical symbols and equations." },
-            { code: "B.2", name: "Number bonds and related subtraction facts to 20", description: "Represent and use number bonds and related subtraction facts within 20." },
-            { code: "B.3", name: "Add and subtract one-digit and two-digit numbers to 20", description: "Add and subtract one-digit and two-digit numbers to 20, including zero." },
-            { code: "B.4", name: "Solve one-step addition and subtraction word problems", description: "Solve practical problems using concrete objects and pictorial representations." },
-          ],
+          "categoryName": "B. Addition and subtraction",
+          "topics": [
+            {
+              "code": "B.1",
+              "name": "Represent addition and subtraction using objects, bar models, number tracks and number lines."
+            },
+            {
+              "code": "B.2",
+              "name": "Recall and use number bonds within 10 and begin bonds to 20."
+            },
+            {
+              "code": "B.3",
+              "name": "Add and subtract one-digit numbers and solve missing-number problems."
+            },
+            {
+              "code": "B.4",
+              "name": "Understand addition as combining and subtraction as taking away or finding a difference."
+            },
+            {
+              "code": "B.5",
+              "name": "Solve simple one-step problems in familiar contexts and explain methods."
+            }
+          ]
         },
         {
-          categoryName: "C. Multiplication and Division",
-          topics: [
-            { code: "C.1", name: "Count in equal groups of 2, 5, and 10", description: "Explore grouping and arrays using visual objects." },
-            { code: "C.2", name: "Doubles and halves of numbers to 20", description: "Calculate doubling and halving of small quantities." },
-            { code: "C.3", name: "Solve one-step problems using arrays and repeated addition", description: "Solve one-step multiplication problems with teacher support." },
-          ],
+          "categoryName": "C. Multiplication, division and fractions",
+          "topics": [
+            {
+              "code": "C.1",
+              "name": "Count in twos, fives and tens; make equal groups and arrays."
+            },
+            {
+              "code": "C.2",
+              "name": "Recognise and find a half of a shape or quantity; explore sharing equally."
+            },
+            {
+              "code": "C.3",
+              "name": "Use practical language for equal groups, doubling and repeated addition."
+            }
+          ]
         },
         {
-          categoryName: "D. Fractions",
-          topics: [
-            { code: "D.1", name: "Recognise, find and name a half (1/2) of an object or shape", description: "Understand half as one of two equal parts." },
-            { code: "D.2", name: "Recognise, find and name a quarter (1/4) of an object or quantity", description: "Understand quarter as one of four equal parts." },
-          ],
+          "categoryName": "D. Measurement",
+          "topics": [
+            {
+              "code": "D.1",
+              "name": "Compare, describe and solve practical problems involving length, height, mass, capacity and time."
+            },
+            {
+              "code": "D.2",
+              "name": "Measure using non-standard and simple standard units; begin using centimetres."
+            },
+            {
+              "code": "D.3",
+              "name": "Recognise and know the value of common coins and notes; combine small amounts practically."
+            },
+            {
+              "code": "D.4",
+              "name": "Sequence events; use days of the week, months and language such as before, after, yesterday and tomorrow."
+            },
+            {
+              "code": "D.5",
+              "name": "Tell the time to the hour and half-hour; draw hands on a clock face."
+            }
+          ]
         },
         {
-          categoryName: "E. Measurement and Geometry",
-          topics: [
-            { code: "E.1", name: "Compare, describe and solve practical problems for lengths and heights", description: "Use language like long/short, longer/shorter, tall/short." },
-            { code: "E.2", name: "Tell the time to the hour and half past the hour", description: "Draw the hands on a clock face to show these times." },
-            { code: "E.3", name: "Recognise and name common 2D and 3D shapes", description: "Identify rectangles, squares, circles, triangles, cuboids, pyramids, spheres." },
-          ],
-        },
-      ],
+          "categoryName": "E. Geometry and data",
+          "topics": [
+            {
+              "code": "E.1",
+              "name": "Recognise and name common 2-D shapes and 3-D solids; describe simple properties."
+            },
+            {
+              "code": "E.2",
+              "name": "Describe position, direction and movement, including whole, half, quarter and three-quarter turns."
+            },
+            {
+              "code": "E.3",
+              "name": "Sort objects and shapes using one criterion; answer questions about simple lists and pictograms."
+            }
+          ]
+        }
+      ]
     },
     {
-      levelNumber: "2",
-      levelLabel: "Year 2",
-      levelSlug: "year-2",
-      shortCode: "2",
-      description: "Key Stage 1 progression for pupils aged 6–7.",
-      categories: [
+      "levelNumber": "2",
+      "levelLabel": "Year 2",
+      "levelSlug": "year-2",
+      "shortCode": "2",
+      "description": "Key Stage 1 mathematics for pupils aged 6–7.",
+      "categories": [
         {
-          categoryName: "A. Number and Place Value",
-          topics: [
-            { code: "A.1", name: "Count in steps of 2, 3, and 5 from 0, and in tens from any number", description: "Master skip counting forward and backward." },
-            { code: "A.2", name: "Recognise place value in two-digit numbers (tens and ones)", description: "Partition 2-digit numbers into tens and ones." },
-            { code: "A.3", name: "Compare and order numbers from 0 up to 100", description: "Use <, > and = signs correctly." },
-            { code: "A.4", name: "Read and write numbers to at least 100 in numerals and in words", description: "Spelling and numeral consistency." },
-          ],
+          "categoryName": "A. Number and place value",
+          "topics": [
+            {
+              "code": "A.1",
+              "name": "Read, write, partition and compare numbers to at least 100; understand tens and ones."
+            },
+            {
+              "code": "A.2",
+              "name": "Estimate numbers on a number line and use place-value knowledge to solve problems."
+            },
+            {
+              "code": "A.3",
+              "name": "Count in steps of 2, 3, 5 and 10; recognise patterns and odd/even numbers."
+            },
+            {
+              "code": "A.4",
+              "name": "Use ordinal numbers and place-value language accurately."
+            }
+          ]
         },
         {
-          categoryName: "B. Addition and Subtraction",
-          topics: [
-            { code: "B.1", name: "Recall and use addition and subtraction facts to 20 fluently", description: "Derive and use related facts up to 100." },
-            { code: "B.2", name: "Add and subtract 2-digit numbers and tens", description: "Add and subtract multiples of ten and 2-digit numbers." },
-            { code: "B.3", name: "Show that addition of two numbers can be done in any order (commutative)", description: "Understand inverse relationship between addition and subtraction." },
-          ],
+          "categoryName": "B. Addition and subtraction",
+          "topics": [
+            {
+              "code": "B.1",
+              "name": "Recall and use addition and subtraction facts to 20; derive related facts to 100."
+            },
+            {
+              "code": "B.2",
+              "name": "Add and subtract two-digit numbers and ones, tens, and two two-digit numbers using efficient strategies."
+            },
+            {
+              "code": "B.3",
+              "name": "Understand exchange and regrouping with concrete and pictorial representations."
+            },
+            {
+              "code": "B.4",
+              "name": "Solve one- and two-step problems, including missing-number and comparison problems."
+            }
+          ]
         },
         {
-          categoryName: "C. Multiplication and Division",
-          topics: [
-            { code: "C.1", name: "Recall and use multiplication and division facts for 2, 5 and 10 tables", description: "Calculate mathematical statements for multiplication and division." },
-            { code: "C.2", name: "Recognise odd and even numbers", description: "Determine parity of whole numbers." },
-            { code: "C.3", name: "Solve multiplication and division word problems", description: "Use arrays, repeated addition, mental methods, and facts." },
-          ],
+          "categoryName": "C. Multiplication, division and fractions",
+          "topics": [
+            {
+              "code": "C.1",
+              "name": "Recall multiplication and division facts for 2, 5 and 10 times tables."
+            },
+            {
+              "code": "C.2",
+              "name": "Use arrays, equal groups, repeated addition and grouping to represent multiplication and division."
+            },
+            {
+              "code": "C.3",
+              "name": "Recognise, find, name and write 1/3, 1/4, 2/4 and 3/4 of shapes and quantities."
+            },
+            {
+              "code": "C.4",
+              "name": "Understand that two quarters make a half and three thirds make one whole; explore simple equivalence."
+            }
+          ]
         },
         {
-          categoryName: "D. Fractions",
-          topics: [
-            { code: "D.1", name: "Recognise, find, name and write fractions 1/3, 1/4, 2/4 and 3/4", description: "Identify fractions of lengths, shapes, or discrete sets." },
-            { code: "D.2", name: "Write simple fraction equivalence, e.g., 2/4 = 1/2", description: "Understand simple equivalent fractions." },
-          ],
+          "categoryName": "D. Measurement",
+          "topics": [
+            {
+              "code": "D.1",
+              "name": "Choose and use appropriate units and tools for length, mass, temperature and capacity."
+            },
+            {
+              "code": "D.2",
+              "name": "Compare and calculate amounts of money; find change and solve practical money problems."
+            },
+            {
+              "code": "D.3",
+              "name": "Tell and write time to five minutes, including quarter past and quarter to; know minutes in an hour and hours in a day."
+            },
+            {
+              "code": "D.4",
+              "name": "Use calendars and solve simple duration problems."
+            }
+          ]
         },
         {
-          categoryName: "E. Geometry and Statistics",
-          topics: [
-            { code: "E.1", name: "Identify and describe properties of 2D and 3D shapes", description: "Count sides, vertices, edges, faces, and lines of symmetry." },
-            { code: "E.2", name: "Interpret and construct simple pictograms, tally charts, block diagrams and tables", description: "Ask and answer simple questions by counting objects in categories." },
-          ],
-        },
-      ],
+          "categoryName": "E. Geometry and data",
+          "topics": [
+            {
+              "code": "E.1",
+              "name": "Identify properties of 2-D shapes and 3-D solids, including sides, vertices, faces and edges."
+            },
+            {
+              "code": "E.2",
+              "name": "Describe movement, turns and position using mathematical vocabulary."
+            },
+            {
+              "code": "E.3",
+              "name": "Interpret and construct tally charts, tables, block diagrams and pictograms with simple scales."
+            }
+          ]
+        }
+      ]
     },
     {
-      levelNumber: "3",
-      levelLabel: "Year 3",
-      levelSlug: "year-3",
-      shortCode: "3",
-      description: "Key Stage 2 foundational mathematics for pupils aged 7–8.",
-      categories: [
+      "levelNumber": "3",
+      "levelLabel": "Year 3",
+      "levelSlug": "year-3",
+      "shortCode": "3",
+      "description": "Lower Key Stage 2 mathematics for pupils aged 7–8.",
+      "categories": [
         {
-          categoryName: "A. Number and Place Value",
-          topics: [
-            { code: "A.1", name: "Count from 0 in multiples of 4, 8, 50 and 100", description: "Find 10 or 100 more or less than a given number." },
-            { code: "A.2", name: "Recognise the place value of each digit in a three-digit number", description: "Hundreds, tens, and units breakdown." },
-            { code: "A.3", name: "Compare and order numbers up to 1,000", description: "Read and write numbers up to 1,000 in numerals and words." },
-          ],
+          "categoryName": "A. Number and place value",
+          "topics": [
+            {
+              "code": "A.1",
+              "name": "Read, write, compare and order numbers to 1,000; identify hundreds, tens and ones."
+            },
+            {
+              "code": "A.2",
+              "name": "Partition numbers in different ways and use number lines to estimate and locate values."
+            },
+            {
+              "code": "A.3",
+              "name": "Count in multiples of 4, 8, 50 and 100; recognise place-value patterns."
+            },
+            {
+              "code": "A.4",
+              "name": "Round two- and three-digit numbers to the nearest 10 or 100."
+            }
+          ]
         },
         {
-          categoryName: "B. Addition and Subtraction",
-          topics: [
-            { code: "B.1", name: "Add and subtract numbers mentally (3-digit and ones/tens/hundreds)", description: "Develop fast mental arithmetic strategies." },
-            { code: "B.2", name: "Formal column addition and subtraction with up to 3 digits", description: "Columnar addition and subtraction methods." },
-            { code: "B.3", name: "Estimate the answer to a calculation and use inverse operations to check", description: "Check calculations with inverse operations." },
-          ],
+          "categoryName": "B. Addition and subtraction",
+          "topics": [
+            {
+              "code": "B.1",
+              "name": "Add and subtract numbers mentally, including three-digit numbers and ones or tens."
+            },
+            {
+              "code": "B.2",
+              "name": "Use formal written column methods for three-digit addition and subtraction, including exchange."
+            },
+            {
+              "code": "B.3",
+              "name": "Estimate answers and use inverse operations to check calculations."
+            },
+            {
+              "code": "B.4",
+              "name": "Solve missing-number, comparison and multi-step problems."
+            }
+          ]
         },
         {
-          categoryName: "C. Multiplication and Division",
-          topics: [
-            { code: "C.1", name: "Recall and use multiplication and division facts for 3, 4 and 8 tables", description: "Build speed and accuracy across 3, 4, 8 multiplication tables." },
-            { code: "C.2", name: "Write and calculate mathematical statements for multiplication (2-digit by 1-digit)", description: "Use mental methods and progressing to formal written methods." },
-          ],
+          "categoryName": "C. Multiplication and division",
+          "topics": [
+            {
+              "code": "C.1",
+              "name": "Recall and use 3, 4 and 8 multiplication tables and related division facts."
+            },
+            {
+              "code": "C.2",
+              "name": "Multiply two-digit numbers by one-digit numbers using partitioning and written layouts."
+            },
+            {
+              "code": "C.3",
+              "name": "Understand remainders in practical grouping problems; check with multiplication."
+            },
+            {
+              "code": "C.4",
+              "name": "Solve problems involving scaling, grouping, arrays and correspondence."
+            }
+          ]
         },
         {
-          categoryName: "D. Fractions",
-          topics: [
-            { code: "D.1", name: "Count up and down in tenths", description: "Recognise that tenths arise from dividing an object into 10 equal parts." },
-            { code: "D.2", name: "Add and subtract fractions with the same denominator within one whole", description: "e.g., 5/7 + 1/7 = 6/7." },
-            { code: "D.3", name: "Recognise and show equivalent fractions with small denominators", description: "Visual and numerical equivalence." },
-          ],
+          "categoryName": "D. Fractions",
+          "topics": [
+            {
+              "code": "D.1",
+              "name": "Recognise and use unit and non-unit fractions; place fractions on number lines."
+            },
+            {
+              "code": "D.2",
+              "name": "Find fractions of amounts and sets; compare and order unit fractions."
+            },
+            {
+              "code": "D.3",
+              "name": "Recognise simple equivalent fractions and add or subtract fractions with the same denominator."
+            },
+            {
+              "code": "D.4",
+              "name": "Connect tenths to dividing one whole into ten equal parts and to decimal notation."
+            }
+          ]
         },
         {
-          categoryName: "E. Measurement and Statistics",
-          topics: [
-            { code: "E.1", name: "Measure, compare, add and subtract: lengths, mass, volume/capacity", description: "Use mm, cm, m; g, kg; ml, l." },
-            { code: "E.2", name: "Tell and write time from 12-hour and 24-hour clocks", description: "Use Roman numerals from I to XII and calculate durations." },
-            { code: "E.3", name: "Interpret and present data using bar charts, pictograms and tables", description: "Solve one-step and two-step data questions." },
-          ],
+          "categoryName": "E. Measurement",
+          "topics": [
+            {
+              "code": "E.1",
+              "name": "Measure, compare, add and subtract lengths, mass and capacity using standard units."
+            },
+            {
+              "code": "E.2",
+              "name": "Measure perimeter of simple 2-D shapes; understand perimeter as distance around."
+            },
+            {
+              "code": "E.3",
+              "name": "Tell and write time to the nearest minute; use 12-hour and 24-hour clocks and calculate durations."
+            },
+            {
+              "code": "E.4",
+              "name": "Add and subtract money, convert pounds and pence, and solve practical problems."
+            }
+          ]
         },
-      ],
+        {
+          "categoryName": "F. Geometry and statistics",
+          "topics": [
+            {
+              "code": "F.1",
+              "name": "Recognise angles as turns; identify right angles and compare other angles to a right angle."
+            },
+            {
+              "code": "F.2",
+              "name": "Identify horizontal, vertical, parallel and perpendicular lines; draw 2-D shapes."
+            },
+            {
+              "code": "F.3",
+              "name": "Recognise and describe 3-D shapes and their properties."
+            },
+            {
+              "code": "F.4",
+              "name": "Interpret and present data in bar charts, pictograms and tables; solve one- and two-step questions."
+            }
+          ]
+        }
+      ]
     },
     {
-      levelNumber: "4",
-      levelLabel: "Year 4",
-      levelSlug: "year-4",
-      shortCode: "4",
-      description: "Key Stage 2 intermediate mathematics for pupils aged 8–9.",
-      categories: [
+      "levelNumber": "4",
+      "levelLabel": "Year 4",
+      "levelSlug": "year-4",
+      "shortCode": "4",
+      "description": "Lower Key Stage 2 mathematics for pupils aged 8–9.",
+      "categories": [
         {
-          categoryName: "A. Number and Place Value",
-          topics: [
-            { code: "A.1", name: "Count in multiples of 6, 7, 9, 25 and 1,000", description: "Find 1,000 more or less than a given number." },
-            { code: "A.2", name: "Count backwards through zero to include negative numbers", description: "Understand negative numbers on a number line." },
-            { code: "A.3", name: "Recognise place value of each digit in a 4-digit number", description: "Order and compare numbers beyond 1,000." },
-            { code: "A.4", name: "Round any number to the nearest 10, 100 or 1,000", description: "Master rounding strategies for estimation." },
-            { code: "A.5", name: "Read Roman numerals to 100 (I to C)", description: "Understand historical numeral notation." },
-          ],
+          "categoryName": "A. Number and place value",
+          "topics": [
+            {
+              "code": "A.1",
+              "name": "Read, write, compare and order numbers beyond 10,000; understand each place value."
+            },
+            {
+              "code": "A.2",
+              "name": "Round to the nearest 10, 100 and 1,000; count in multiples of 6, 7, 9, 25 and 1,000."
+            },
+            {
+              "code": "A.3",
+              "name": "Recognise Roman numerals to 100 and understand the historical number system."
+            },
+            {
+              "code": "A.4",
+              "name": "Solve increasingly complex number and place-value problems."
+            }
+          ]
         },
         {
-          categoryName: "B. Addition and Subtraction",
-          topics: [
-            { code: "B.1", name: "Add and subtract numbers with up to 4 digits using formal columnar methods", description: "Regrouping and exchanging across columns." },
-            { code: "B.2", name: "Estimate and use inverse operations in multi-step problems", description: "Solve addition and subtraction two-step problems in context." },
-          ],
+          "categoryName": "B. Addition and subtraction",
+          "topics": [
+            {
+              "code": "B.1",
+              "name": "Use efficient mental strategies and formal column addition and subtraction for numbers with up to four digits."
+            },
+            {
+              "code": "B.2",
+              "name": "Estimate and check calculations using inverse operations and reasonableness."
+            }
+          ]
         },
         {
-          categoryName: "C. Multiplication and Division",
-          topics: [
-            { code: "C.1", name: "Recall multiplication and division facts for tables up to 12 × 12", description: "Full fluency in the times tables check." },
-            { code: "C.2", name: "Multiply 2-digit and 3-digit numbers by a 1-digit number", description: "Use formal written layout." },
-            { code: "C.3", name: "Factor pairs and commutativity in mental calculations", description: "Identify common factor pairs." },
-          ],
+          "categoryName": "C. Multiplication and division",
+          "topics": [
+            {
+              "code": "C.1",
+              "name": "Recall multiplication and division facts up to 12 × 12 and use related facts."
+            },
+            {
+              "code": "C.2",
+              "name": "Multiply two- and three-digit numbers by one-digit numbers using written methods."
+            },
+            {
+              "code": "C.3",
+              "name": "Divide up to three-digit numbers by one-digit numbers, interpreting remainders appropriately."
+            },
+            {
+              "code": "C.4",
+              "name": "Solve problems involving factors, multiples, scaling and integer correspondence."
+            }
+          ]
         },
         {
-          categoryName: "D. Fractions and Decimals",
-          topics: [
-            { code: "D.1", name: "Recognise and write decimal equivalents of any number of tenths or hundredths", description: "Decimal place value to hundredths." },
-            { code: "D.2", name: "Recognise and write decimal equivalents to 1/4, 1/2, 3/4", description: "Benchmark fractional and decimal equivalences." },
-            { code: "D.3", name: "Find the effect of dividing a 1- or 2-digit number by 10 and 100", description: "Understanding shift in place value." },
-            { code: "D.4", name: "Round decimals with one decimal place to nearest whole number", description: "Rounding tenths to integer values." },
-          ],
+          "categoryName": "D. Fractions and decimals",
+          "topics": [
+            {
+              "code": "D.1",
+              "name": "Recognise families of equivalent fractions and simplify using common factors in practical examples."
+            },
+            {
+              "code": "D.2",
+              "name": "Count in hundredths; understand hundredths as dividing by 100 and as tenths divided by 10."
+            },
+            {
+              "code": "D.3",
+              "name": "Add and subtract fractions with the same denominator; find fractions of quantities."
+            },
+            {
+              "code": "D.4",
+              "name": "Recognise and write decimal equivalents of tenths and hundredths; divide one- and two-digit numbers by 10 and 100."
+            },
+            {
+              "code": "D.5",
+              "name": "Compare and round decimals to two decimal places; relate decimals to money and measurement."
+            }
+          ]
         },
         {
-          categoryName: "E. Geometry, Perimeter and Area",
-          topics: [
-            { code: "E.1", name: "Measure and calculate perimeter of rectilinear figures in cm and m", description: "Perimeter of composite shapes." },
-            { code: "E.2", name: "Find area of rectilinear shapes by counting squares", description: "Area fundamentals." },
-            { code: "E.3", name: "Identify acute and obtuse angles and compare angles", description: "Classify angles up to 180 degrees." },
-          ],
+          "categoryName": "E. Measurement",
+          "topics": [
+            {
+              "code": "E.1",
+              "name": "Convert between units of length, mass, volume and time, including kilometres/metres and hours/minutes."
+            },
+            {
+              "code": "E.2",
+              "name": "Find area by counting squares; distinguish area from perimeter."
+            },
+            {
+              "code": "E.3",
+              "name": "Calculate perimeter of rectilinear figures; solve money and time problems."
+            }
+          ]
         },
-      ],
+        {
+          "categoryName": "F. Geometry and statistics",
+          "topics": [
+            {
+              "code": "F.1",
+              "name": "Compare and classify acute, obtuse and right angles; identify symmetry in 2-D shapes."
+            },
+            {
+              "code": "F.2",
+              "name": "Identify lines of symmetry and complete symmetrical figures."
+            },
+            {
+              "code": "F.3",
+              "name": "Describe positions on a grid using coordinates in the first quadrant where appropriate."
+            },
+            {
+              "code": "F.4",
+              "name": "Interpret and present discrete and continuous data using appropriate charts; solve comparison and sum questions."
+            }
+          ]
+        }
+      ]
     },
     {
-      levelNumber: "5",
-      levelLabel: "Year 5",
-      levelSlug: "year-5",
-      shortCode: "5",
-      description: "Key Stage 2 upper primary mathematics for pupils aged 9–10.",
-      categories: [
+      "levelNumber": "5",
+      "levelLabel": "Year 5",
+      "levelSlug": "year-5",
+      "shortCode": "5",
+      "description": "Upper Key Stage 2 mathematics for pupils aged 9–10.",
+      "categories": [
         {
-          categoryName: "A. Number and Place Value",
-          topics: [
-            { code: "A.1", name: "Read, write, order and compare numbers to at least 1,000,000", description: "Determine the value of each digit in 7-digit numbers." },
-            { code: "A.2", name: "Count forwards or backwards in steps of powers of 10", description: "Multiples of 10, 100, 1,000, 10,000, 100,000." },
-            { code: "A.3", name: "Interpret negative numbers in context (e.g., temperature)", description: "Calculate intervals across zero." },
-            { code: "A.4", name: "Read Roman numerals to 1,000 (M) and recognise years written in Roman numerals", description: "Understand historic notation." },
-          ],
+          "categoryName": "A. Number and place value",
+          "topics": [
+            {
+              "code": "A.1",
+              "name": "Read, write, order and compare numbers to at least 1,000,000 and determine place value."
+            },
+            {
+              "code": "A.2",
+              "name": "Round to powers of 10; interpret negative numbers in context and count through zero."
+            },
+            {
+              "code": "A.3",
+              "name": "Read Roman numerals to 1,000 and recognise years written in Roman numerals."
+            },
+            {
+              "code": "A.4",
+              "name": "Solve multi-step problems involving number, estimation and place value."
+            }
+          ]
         },
         {
-          categoryName: "B. Addition, Subtraction, Multiplication & Division",
-          topics: [
-            { code: "B.1", name: "Add and subtract whole numbers with more than 4 digits", description: "Formal columnar addition and subtraction." },
-            { code: "B.2", name: "Multiply numbers up to 4 digits by a 1- or 2-digit number (long multiplication)", description: "Master standard long multiplication algorithm." },
-            { code: "B.3", name: "Divide numbers up to 4 digits by a 1-digit number (short division)", description: "Interpret remainders appropriately for the context." },
-            { code: "B.4", name: "Identify multiples, factors, prime numbers, prime factors and composite numbers", description: "Establish prime numbers up to 100." },
-            { code: "B.5", name: "Recognise and use square numbers and cube numbers", description: "Understand index notation for squares (2) and cubes (3)." },
-          ],
+          "categoryName": "B. Four operations",
+          "topics": [
+            {
+              "code": "B.1",
+              "name": "Use formal written methods for addition and subtraction with large numbers and decimals."
+            },
+            {
+              "code": "B.2",
+              "name": "Multiply numbers up to four digits by one- or two-digit numbers using efficient written methods."
+            },
+            {
+              "code": "B.3",
+              "name": "Divide up to four-digit numbers by a one-digit number, interpreting remainders as fractions, decimals or rounded answers."
+            },
+            {
+              "code": "B.4",
+              "name": "Identify multiples, factors, prime numbers, square numbers and cube numbers; use factor pairs."
+            },
+            {
+              "code": "B.5",
+              "name": "Use order of operations in simple expressions; solve multi-step problems and check solutions."
+            }
+          ]
         },
         {
-          categoryName: "C. Fractions, Decimals and Percentages",
-          topics: [
-            { code: "C.1", name: "Compare and order fractions whose denominators are all multiples of the same number", description: "Find common denominators." },
-            { code: "C.2", name: "Convert improper fractions to mixed numbers and vice-versa", description: "Fraction forms and conversions." },
-            { code: "C.3", name: "Add and subtract fractions with denominators that are multiples of the same number", description: "Calculate fractions with common multiples." },
-            { code: "C.4", name: "Multiply proper fractions and mixed numbers by whole numbers", description: "Fraction multiplication." },
-            { code: "C.5", name: "Understand percentages as a fraction with denominator 100", description: "Solve percentage problems with decimal and fraction equivalence." },
-          ],
+          "categoryName": "C. Fractions, decimals and percentages",
+          "topics": [
+            {
+              "code": "C.1",
+              "name": "Compare and order fractions whose denominators are multiples of the same number; recognise equivalent fractions."
+            },
+            {
+              "code": "C.2",
+              "name": "Convert improper fractions to mixed numbers and vice versa; add and subtract fractions with related denominators."
+            },
+            {
+              "code": "C.3",
+              "name": "Multiply proper fractions by whole numbers and find fractions of quantities."
+            },
+            {
+              "code": "C.4",
+              "name": "Read, write, order and compare decimals to three decimal places; round decimals and solve decimal problems."
+            },
+            {
+              "code": "C.5",
+              "name": "Recognise percentage as parts per hundred and link common fractions, decimals and percentages."
+            }
+          ]
         },
         {
-          categoryName: "D. Measurement, Geometry and Statistics",
-          topics: [
-            { code: "D.1", name: "Convert between different units of metric measure", description: "km and m; cm and m; cm and mm; g and kg; l and ml." },
-            { code: "D.2", name: "Calculate area of rectangles using standard units (cm2 and m2)", description: "Estimate area of irregular shapes." },
-            { code: "D.3", name: "Identify 3D shapes from 2D representations (nets)", description: "Recognise prisms, pyramids, and cylinders." },
-            { code: "D.4", name: "Complete, read and interpret information in tables and line graphs", description: "Solve comparison, sum and difference problems using information presented in a line graph." },
-          ],
+          "categoryName": "D. Measurement",
+          "topics": [
+            {
+              "code": "D.1",
+              "name": "Convert between metric units and use approximate equivalences between metric and common imperial units."
+            },
+            {
+              "code": "D.2",
+              "name": "Calculate perimeter and area of rectangles and compound rectilinear shapes; estimate area of irregular shapes."
+            },
+            {
+              "code": "D.3",
+              "name": "Calculate volume by counting cubes and solve capacity and measurement problems."
+            },
+            {
+              "code": "D.4",
+              "name": "Solve problems involving timetables, 24-hour time, duration and money."
+            }
+          ]
         },
-      ],
+        {
+          "categoryName": "E. Geometry and statistics",
+          "topics": [
+            {
+              "code": "E.1",
+              "name": "Identify and classify regular and irregular polygons; distinguish 2-D and 3-D properties."
+            },
+            {
+              "code": "E.2",
+              "name": "Measure and draw angles in degrees; estimate and compare angles, including reflex angles."
+            },
+            {
+              "code": "E.3",
+              "name": "Use reflection and translation on coordinate grids; describe positions in the first quadrant."
+            },
+            {
+              "code": "E.4",
+              "name": "Complete, read and interpret tables, line graphs and timetables; solve questions involving data."
+            }
+          ]
+        }
+      ]
     },
     {
-      levelNumber: "6",
-      levelLabel: "Year 6",
-      levelSlug: "year-6",
-      shortCode: "6",
-      description: "Key Stage 2 SATs preparation and advanced primary maths for pupils aged 10–11.",
-      categories: [
+      "levelNumber": "6",
+      "levelLabel": "Year 6",
+      "levelSlug": "year-6",
+      "shortCode": "6",
+      "description": "Upper Key Stage 2 mathematics for pupils aged 10–11 preparing for KS2 SATs.",
+      "categories": [
         {
-          categoryName: "A. Number, Calculations and Algebra",
-          topics: [
-            { code: "A.1", name: "Read, write, order and compare numbers up to 10,000,000", description: "Place value mastery with large integers." },
-            { code: "A.2", name: "Multiply multi-digit numbers up to 4 digits by a 2-digit whole number", description: "Fluent long multiplication." },
-            { code: "A.3", name: "Divide numbers up to 4 digits by a 2-digit whole number (long division)", description: "Interpret remainders as whole numbers, fractions, or decimals." },
-            { code: "A.4", name: "Order of operations: BIDMAS / BODMAS", description: "Use brackets and priority of arithmetic operations." },
-            { code: "A.5", name: "Use simple algebraic formulae and express missing number problems algebraically", description: "Find pairs of numbers that satisfy an equation with two unknowns." },
-          ],
+          "categoryName": "A. Number and calculation",
+          "topics": [
+            {
+              "code": "A.1",
+              "name": "Read, write, order and compare numbers up to 10,000,000; use negative numbers in context."
+            },
+            {
+              "code": "A.2",
+              "name": "Use the four operations with large numbers, decimals and multi-step problems; apply order of operations."
+            },
+            {
+              "code": "A.3",
+              "name": "Identify common factors, common multiples and prime numbers; use divisibility tests and prime factorisation informally."
+            },
+            {
+              "code": "A.4",
+              "name": "Use estimation, inverse operations and checking strategies to assess the reasonableness of answers."
+            }
+          ]
         },
         {
-          categoryName: "B. Fractions, Decimals and Percentages",
-          topics: [
-            { code: "B.1", name: "Use common factors to simplify fractions and find common denominators", description: "Fraction simplification to lowest terms." },
-            { code: "B.2", name: "Add and subtract fractions with different denominators and mixed numbers", description: "Use the concept of equivalent fractions." },
-            { code: "B.3", name: "Multiply simple pairs of proper fractions, writing answer in simplest form", description: "e.g., 1/4 × 1/2 = 1/8." },
-            { code: "B.4", name: "Divide proper fractions by whole numbers", description: "e.g., 1/3 ÷ 2 = 1/6." },
-            { code: "B.5", name: "Calculate percentages of amounts", description: "e.g., 15% of 360 and percentage increase/decrease." },
-          ],
+          "categoryName": "B. Fractions, decimals and percentages",
+          "topics": [
+            {
+              "code": "B.1",
+              "name": "Use common factors to simplify fractions and common multiples to express fractions with a common denominator."
+            },
+            {
+              "code": "B.2",
+              "name": "Compare and order fractions; add, subtract, multiply and divide fractions, including fractions by fractions."
+            },
+            {
+              "code": "B.3",
+              "name": "Associate fractions with division; calculate decimal fraction equivalents and solve problems involving three decimal places."
+            },
+            {
+              "code": "B.4",
+              "name": "Solve percentage problems, including finding percentages of amounts and using equivalences."
+            },
+            {
+              "code": "B.5",
+              "name": "Solve ratio and proportion problems using scaling, recipes and similar contexts."
+            }
+          ]
         },
         {
-          categoryName: "C. Ratio and Proportion",
-          topics: [
-            { code: "C.1", name: "Solve problems involving relative sizes of two quantities", description: "Sharing into a given ratio a:b." },
-            { code: "C.2", name: "Solve problems involving scale factors in shapes", description: "Enlargement and similar figures." },
-            { code: "C.3", name: "Solve problems involving unequal sharing and grouping", description: "Proportional reasoning applications." },
-          ],
+          "categoryName": "C. Algebra and sequences",
+          "topics": [
+            {
+              "code": "C.1",
+              "name": "Use simple formulae and express missing-number problems algebraically."
+            },
+            {
+              "code": "C.2",
+              "name": "Generate and describe linear number sequences; find term-to-term rules and simple nth-term patterns."
+            },
+            {
+              "code": "C.3",
+              "name": "Find pairs of values that satisfy equations with two unknowns in simple contexts."
+            },
+            {
+              "code": "C.4",
+              "name": "Use symbols and letters to represent unknowns and variables."
+            }
+          ]
         },
         {
-          categoryName: "D. Geometry, Measurement and Statistics",
-          topics: [
-            { code: "D.1", name: "Calculate area of parallelograms and triangles", description: "Use formulae 1/2 × base × height and base × height." },
-            { code: "D.2", name: "Calculate, estimate and compare volume of cubes and cuboids", description: "Use cm3 and m3." },
-            { code: "D.3", name: "Draw and translate shapes on the full coordinate grid (all 4 quadrants)", description: "Reflect shapes across axes." },
-            { code: "D.4", name: "Interpret and construct pie charts and line graphs", description: "Calculate and interpret the mean as an average." },
-          ],
+          "categoryName": "D. Measurement",
+          "topics": [
+            {
+              "code": "D.1",
+              "name": "Convert between standard units, including miles/kilometres and pounds/kilograms; use decimal notation to record measures."
+            },
+            {
+              "code": "D.2",
+              "name": "Calculate area of triangles and parallelograms; calculate volume of cubes and cuboids."
+            },
+            {
+              "code": "D.3",
+              "name": "Recognise when to use perimeter, area or volume and solve problems involving each."
+            },
+            {
+              "code": "D.4",
+              "name": "Interpret timetables and solve complex time and money problems."
+            }
+          ]
         },
-      ],
+        {
+          "categoryName": "E. Geometry and statistics",
+          "topics": [
+            {
+              "code": "E.1",
+              "name": "Draw and interpret coordinates in all four quadrants; translate and reflect shapes."
+            },
+            {
+              "code": "E.2",
+              "name": "Recognise, estimate, measure and draw angles; use angle facts at a point, on a straight line and in triangles."
+            },
+            {
+              "code": "E.3",
+              "name": "Classify 2-D and 3-D shapes using properties; recognise nets and construct 3-D models."
+            },
+            {
+              "code": "E.4",
+              "name": "Interpret and construct pie charts and line graphs; calculate and interpret the mean as an average."
+            },
+            {
+              "code": "E.5",
+              "name": "Develop mathematical reasoning, explain solutions and communicate methods clearly."
+            }
+          ]
+        }
+      ]
     },
     {
-      levelNumber: "7",
-      levelLabel: "Year 7",
-      levelSlug: "year-7",
-      shortCode: "7",
-      description: "Key Stage 3 secondary mathematics foundations for pupils aged 11–12.",
-      categories: [
+      "levelNumber": "7",
+      "levelLabel": "Year 7",
+      "levelSlug": "year-7",
+      "shortCode": "7",
+      "description": "Key Stage 3 mathematics for pupils aged 11–12.",
+      "categories": [
         {
-          categoryName: "A. Number and Arithmetic Fluency",
-          topics: [
-            { code: "A.1", name: "Calculations with directed numbers (positive and negative integers)", description: "Four operations with negative numbers." },
-            { code: "A.2", name: "Prime factor decomposition, HCF and LCM", description: "Venn diagrams for Highest Common Factor and Lowest Common Multiple." },
-            { code: "A.3", name: "Standard index form and powers of 10", description: "Express large and small numbers in scientific notation." },
-            { code: "A.4", name: "Rounding and significant figures", description: "Estimate calculations using rounding to 1 significant figure." },
-          ],
+          "categoryName": "A. Number",
+          "topics": [
+            {
+              "code": "A.1",
+              "name": "Consolidate integers, place value, ordering, rounding and estimation; use negative numbers in calculations."
+            },
+            {
+              "code": "A.2",
+              "name": "Apply written and mental methods for all four operations, including decimals and directed numbers."
+            },
+            {
+              "code": "A.3",
+              "name": "Identify factors, multiples, primes, squares, cubes and roots; use prime factorisation and index notation."
+            },
+            {
+              "code": "A.4",
+              "name": "Understand and apply order of operations, including brackets and powers."
+            }
+          ]
         },
         {
-          categoryName: "B. Algebraic Expressions and Equations",
-          topics: [
-            { code: "B.1", name: "Algebraic notation, simplifying and collecting like terms", description: "Multiply and divide terms algebraically." },
-            { code: "B.2", name: "Expanding single brackets and factorising linear expressions", description: "Distributive law applications." },
-            { code: "B.3", name: "Solve linear equations with one unknown", description: "Equations with unknowns on one and both sides." },
-            { code: "B.4", name: "Generate terms of a sequence from an nth term rule", description: "Linear arithmetic sequences." },
-          ],
+          "categoryName": "B. Fractions, decimals, percentages and ratio",
+          "topics": [
+            {
+              "code": "B.1",
+              "name": "Simplify, compare and calculate with fractions, including mixed numbers and improper fractions."
+            },
+            {
+              "code": "B.2",
+              "name": "Convert fluently between fractions, decimals and percentages; calculate percentage of an amount."
+            },
+            {
+              "code": "B.3",
+              "name": "Use ratio notation, simplify ratios and divide quantities in a given ratio."
+            },
+            {
+              "code": "B.4",
+              "name": "Solve proportion problems involving recipes, scale, unitary method and best buys."
+            }
+          ]
         },
         {
-          categoryName: "C. Proportional Reasoning and Statistics",
-          topics: [
-            { code: "C.1", name: "Ratio notation, simplifying and dividing into a ratio", description: "Unitary method for proportion." },
-            { code: "C.2", name: "Fractions, decimals and percentage conversions and calculations", description: "Percentage change and reverse percentages." },
-            { code: "C.3", name: "Averages and spread: Mean, Median, Mode, and Range", description: "Compare distributions from grouped and ungrouped data." },
-            { code: "C.4", name: "Angle facts: angles on a line, at a point, and in triangles/quadrilaterals", description: "Parallel line angle rules: alternate, corresponding, co-interior." },
-          ],
+          "categoryName": "C. Algebra",
+          "topics": [
+            {
+              "code": "C.1",
+              "name": "Use algebraic notation; substitute into expressions and formulae."
+            },
+            {
+              "code": "C.2",
+              "name": "Simplify expressions by collecting like terms; expand a single bracket and factorise simple expressions."
+            },
+            {
+              "code": "C.3",
+              "name": "Form and solve one-step and two-step linear equations; represent inequalities on number lines."
+            },
+            {
+              "code": "C.4",
+              "name": "Generate sequences from term-to-term and position-to-term rules; plot simple linear relationships."
+            }
+          ]
         },
-      ],
+        {
+          "categoryName": "D. Geometry and measure",
+          "topics": [
+            {
+              "code": "D.1",
+              "name": "Use angle facts on a line, around a point and in triangles; classify polygons and quadrilaterals."
+            },
+            {
+              "code": "D.2",
+              "name": "Construct and measure angles; use ruler, compass and protractor accurately."
+            },
+            {
+              "code": "D.3",
+              "name": "Calculate perimeter and area of rectangles, triangles and parallelograms; introduce compound shapes."
+            },
+            {
+              "code": "D.4",
+              "name": "Convert metric units; calculate time, speed in simple contexts and volume of cuboids."
+            },
+            {
+              "code": "D.5",
+              "name": "Describe transformations: reflection, rotation and translation; use coordinates in four quadrants."
+            }
+          ]
+        },
+        {
+          "categoryName": "E. Statistics and probability",
+          "topics": [
+            {
+              "code": "E.1",
+              "name": "Collect, organise and represent data using tables, bar charts, line graphs and pie charts."
+            },
+            {
+              "code": "E.2",
+              "name": "Calculate and interpret mean, median, mode and range; select appropriate averages."
+            },
+            {
+              "code": "E.3",
+              "name": "Understand probability scales from impossible to certain; list outcomes and conduct experiments."
+            },
+            {
+              "code": "E.4",
+              "name": "Compare experimental and theoretical probability; communicate conclusions from data."
+            }
+          ]
+        }
+      ]
     },
     {
-      levelNumber: "8",
-      levelLabel: "Year 8",
-      levelSlug: "year-8",
-      shortCode: "8",
-      description: "Key Stage 3 intermediate secondary maths for pupils aged 12–13.",
-      categories: [
+      "levelNumber": "8",
+      "levelLabel": "Year 8",
+      "levelSlug": "year-8",
+      "shortCode": "8",
+      "description": "Key Stage 3 mathematics for pupils aged 12–13.",
+      "categories": [
         {
-          categoryName: "A. Advanced Algebra and Graphs",
-          topics: [
-            { code: "A.1", name: "Plotting linear graphs y = mx + c", description: "Identify gradient m and y-intercept c." },
-            { code: "A.2", name: "Expanding double brackets (binomial expansion)", description: "e.g., (x + 3)(x - 5) = x2 - 2x - 15." },
-            { code: "A.3", name: "Factorising quadratic expressions x2 + bx + c", description: "Find integer factor pairs." },
-            { code: "A.4", name: "Rearranging formulae to change the subject", description: "Make a chosen variable the subject." },
-          ],
+          "categoryName": "A. Number and proportional reasoning",
+          "topics": [
+            {
+              "code": "A.1",
+              "name": "Calculate with positive and negative integers, decimals and fractions, including order of operations."
+            },
+            {
+              "code": "A.2",
+              "name": "Use powers, roots, standard form introduction and laws of indices for integer powers."
+            },
+            {
+              "code": "A.3",
+              "name": "Apply percentage change, reverse percentages in accessible contexts, repeated proportional change and financial mathematics."
+            },
+            {
+              "code": "A.4",
+              "name": "Solve direct proportion and unit-rate problems; use ratio in recipes, maps and scale drawings."
+            }
+          ]
         },
         {
-          categoryName: "B. Ratio, Rates of Change and Compound Measures",
-          topics: [
-            { code: "B.1", name: "Compound units: Speed, Distance, Time", description: "Formula triangles and unit conversions (m/s to km/h)." },
-            { code: "B.2", name: "Density, Mass, Volume and Pressure, Force, Area", description: "Solve scientific compound measure problems." },
-            { code: "B.3", name: "Direct and inverse proportion calculations", description: "Algebraic and graphical representations of proportion." },
-          ],
+          "categoryName": "B. Algebra and graphs",
+          "topics": [
+            {
+              "code": "B.1",
+              "name": "Expand and factorise expressions involving single brackets; simplify expressions with powers."
+            },
+            {
+              "code": "B.2",
+              "name": "Solve linear equations with brackets and unknowns on both sides; form equations from contexts."
+            },
+            {
+              "code": "B.3",
+              "name": "Rearrange simple formulae and use inequalities; represent solution sets on number lines."
+            },
+            {
+              "code": "B.4",
+              "name": "Plot and interpret linear graphs; understand gradient and intercept informally; explore real-life graphs."
+            },
+            {
+              "code": "B.5",
+              "name": "Generate and analyse sequences, including linear and simple quadratic patterns."
+            }
+          ]
         },
         {
-          categoryName: "C. Geometry and Probability",
-          topics: [
-            { code: "C.1", name: "Area and circumference of circles", description: "Use πr2 and 2πr or πd." },
-            { code: "C.2", name: "Pythagoras' theorem in 2D right-angled triangles", description: "Calculate hypotenuse and shorter sides: a2 + b2 = c2." },
-            { code: "C.3", name: "Theoretical and experimental probability", description: "Sample space diagrams, Venn diagrams and two-way tables." },
-          ],
+          "categoryName": "C. Geometry and measure",
+          "topics": [
+            {
+              "code": "C.1",
+              "name": "Apply angle properties of parallel lines, polygons and triangles; use interior and exterior angle sums."
+            },
+            {
+              "code": "C.2",
+              "name": "Use Pythagoras’ theorem in right-angled triangles as an introduction or extension, depending on readiness."
+            },
+            {
+              "code": "C.3",
+              "name": "Calculate area and circumference of circles; find areas of compound shapes and surface area of prisms."
+            },
+            {
+              "code": "C.4",
+              "name": "Calculate volume of prisms and cuboids; solve problems involving units and compound measures."
+            },
+            {
+              "code": "C.5",
+              "name": "Apply congruence, similarity, enlargement and scale factors; use bearings and loci in practical contexts."
+            }
+          ]
         },
-      ],
+        {
+          "categoryName": "D. Statistics and probability",
+          "topics": [
+            {
+              "code": "D.1",
+              "name": "Construct and interpret grouped frequency tables, scatter graphs and comparative charts."
+            },
+            {
+              "code": "D.2",
+              "name": "Use averages and spread to compare distributions and discuss data limitations."
+            },
+            {
+              "code": "D.3",
+              "name": "Use sample spaces, mutually exclusive events and experimental probability."
+            },
+            {
+              "code": "D.4",
+              "name": "Interpret misleading graphs and consider sampling, bias and reliability."
+            }
+          ]
+        }
+      ]
     },
     {
-      levelNumber: "9",
-      levelLabel: "Year 9",
-      levelSlug: "year-9",
-      shortCode: "9",
-      description: "Key Stage 3 to GCSE transition mathematics for pupils aged 13–14.",
-      categories: [
+      "levelNumber": "9",
+      "levelLabel": "Year 9",
+      "levelSlug": "year-9",
+      "shortCode": "9",
+      "description": "Key Stage 3 mathematics for pupils aged 13–14 building foundations for GCSE.",
+      "categories": [
         {
-          categoryName: "A. GCSE Foundation & Higher Algebra",
-          topics: [
-            { code: "A.1", name: "Simultaneous linear equations (elimination and substitution)", description: "Solve algebraic pairs with two variables." },
-            { code: "A.2", name: "Solving quadratic equations by factorising and quadratic formula", description: "x = (-b ± √(b2 - 4ac)) / 2a." },
-            { code: "A.3", name: "Linear and quadratic inequalities on number lines", description: "Represent solution sets algebraically and graphically." },
-            { code: "A.4", name: "Index laws with negative and fractional powers", description: "Evaluate expressions with roots and reciprocal powers." },
-          ],
+          "categoryName": "A. Number and proportion",
+          "topics": [
+            {
+              "code": "A.1",
+              "name": "Consolidate calculations with rational numbers, recurring decimals, bounds and standard form."
+            },
+            {
+              "code": "A.2",
+              "name": "Apply percentage multipliers, reverse percentages, compound interest and depreciation."
+            },
+            {
+              "code": "A.3",
+              "name": "Use ratio, rates and proportion in multi-step problems, including recipes, maps and best-value comparisons."
+            },
+            {
+              "code": "A.4",
+              "name": "Use surds and exact values as enrichment or preparation for advanced pathways."
+            }
+          ]
         },
         {
-          categoryName: "B. Trigonometry and Advanced Geometry",
-          topics: [
-            { code: "B.1", name: "Right-angled trigonometry: SOH CAH TOA", description: "Calculate missing lengths and angles using Sine, Cosine and Tangent." },
-            { code: "B.2", name: "Surface area and volume of cylinders, cones, and spheres", description: "Apply 3D geometric formulae." },
-            { code: "B.3", name: "Transformations: Rotations, Reflections, Translations, and Enlargements", description: "Fractional and negative scale factors." },
-          ],
+          "categoryName": "B. Algebra and functions",
+          "topics": [
+            {
+              "code": "B.1",
+              "name": "Expand and factorise double brackets; simplify algebraic fractions where appropriate."
+            },
+            {
+              "code": "B.2",
+              "name": "Solve linear equations and inequalities; form and solve simultaneous linear equations."
+            },
+            {
+              "code": "B.3",
+              "name": "Solve quadratic equations by factorisation and graphical methods as an introduction."
+            },
+            {
+              "code": "B.4",
+              "name": "Use sequences, nth-term rules and function notation; interpret and sketch linear and quadratic graphs."
+            },
+            {
+              "code": "B.5",
+              "name": "Rearrange formulae and model real-life situations algebraically."
+            }
+          ]
         },
         {
-          categoryName: "C. Probability Trees and Statistical Graphs",
-          topics: [
-            { code: "C.1", name: "Probability tree diagrams with and without replacement", description: "Independent and conditional probability." },
-            { code: "C.2", name: "Cumulative frequency curves and Box plots", description: "Find median, interquartile range (IQR), and outliers." },
-            { code: "C.3", name: "Scatter graphs and correlation", description: "Line of best fit, interpolation, and extrapolation." },
-          ],
+          "categoryName": "C. Geometry and measures",
+          "topics": [
+            {
+              "code": "C.1",
+              "name": "Apply angle theorems, circle terminology and geometric reasoning with clear written proofs."
+            },
+            {
+              "code": "C.2",
+              "name": "Use Pythagoras’ theorem and trigonometric ratios in right-angled triangles."
+            },
+            {
+              "code": "C.3",
+              "name": "Calculate arc length, sector area, surface area and volume of common solids."
+            },
+            {
+              "code": "C.4",
+              "name": "Apply similarity, congruence, transformations, vectors or bearings as appropriate to pathway."
+            },
+            {
+              "code": "C.5",
+              "name": "Use loci, constructions and coordinate geometry to solve problems."
+            }
+          ]
         },
-      ],
+        {
+          "categoryName": "D. Statistics and probability",
+          "topics": [
+            {
+              "code": "D.1",
+              "name": "Construct and interpret cumulative frequency, box plots and histograms as preparation for GCSE-level work."
+            },
+            {
+              "code": "D.2",
+              "name": "Calculate averages from frequency tables and compare distributions using spread."
+            },
+            {
+              "code": "D.3",
+              "name": "Use tree diagrams, Venn diagrams and systematic listing for combined events."
+            },
+            {
+              "code": "D.4",
+              "name": "Interpret conditional probability informally and critique statistical claims."
+            }
+          ]
+        },
+        {
+          "categoryName": "E. Transition to upper secondary",
+          "topics": [
+            {
+              "code": "E.1",
+              "name": "Practise multi-step reasoning, mathematical communication and non-calculator strategies."
+            },
+            {
+              "code": "E.2",
+              "name": "Identify strengths and gaps to support GCSE, National Qualifications or other national pathways."
+            }
+          ]
+        }
+      ]
     },
     {
-      levelNumber: "10",
-      levelLabel: "Year 10",
-      levelSlug: "year-10",
-      shortCode: "10",
-      description: "GCSE Year 1 (Edexcel, AQA, OCR) for pupils aged 14–15.",
-      categories: [
+      "levelNumber": "10",
+      "levelLabel": "Year 10",
+      "levelSlug": "year-10",
+      "shortCode": "10",
+      "description": "Key Stage 4 GCSE mathematics for pupils aged 14–15.",
+      "categories": [
         {
-          categoryName: "A. Number and Surds",
-          topics: [
-            { code: "A.1", name: "Surds: Simplifying, multiplying, and rationalising denominators", description: "Manipulate exact root expressions." },
-            { code: "A.2", name: "Recurring decimals to exact fractions", description: "Algebraic proof and conversion." },
-            { code: "A.3", name: "Upper and lower bounds with error intervals", description: "Calculations involving truncated and rounded numbers." },
-          ],
+          "categoryName": "A. Number and calculation",
+          "topics": [
+            {
+              "code": "A.1",
+              "name": "Use integers, decimals, fractions, recurring decimals, surds and standard form as required by specification."
+            },
+            {
+              "code": "A.2",
+              "name": "Apply bounds, error intervals, estimation and accuracy in measurement and calculation."
+            },
+            {
+              "code": "A.3",
+              "name": "Use prime factors, HCF, LCM, indices and laws of indices; solve problems involving powers and roots."
+            },
+            {
+              "code": "A.4",
+              "name": "Apply ratio, proportion, rates of change, direct and inverse proportion, and percentage change."
+            }
+          ]
         },
         {
-          categoryName: "B. Functions, Graphs and Quadratics",
-          topics: [
-            { code: "B.1", name: "Completing the square and turning points of parabolas", description: "Express in form a(x + p)2 + q." },
-            { code: "B.2", name: "Algebraic fractions: addition, subtraction, multiplication and simplification", description: "Factorising numerators and denominators." },
-            { code: "B.3", name: "Cubic, reciprocal, exponential, and circle graphs (x2 + y2 = r2)", description: "Sketch non-linear curves and tangents." },
-          ],
+          "categoryName": "B. Algebra",
+          "topics": [
+            {
+              "code": "B.1",
+              "name": "Manipulate expressions, including expanding and factorising single and double brackets and algebraic fractions."
+            },
+            {
+              "code": "B.2",
+              "name": "Solve linear, quadratic and simultaneous equations; solve inequalities and represent regions graphically."
+            },
+            {
+              "code": "B.3",
+              "name": "Use sequences, nth-term formulae, functions and iteration where specified."
+            },
+            {
+              "code": "B.4",
+              "name": "Interpret and sketch linear, quadratic, cubic and reciprocal graphs; use gradients and intercepts."
+            },
+            {
+              "code": "B.5",
+              "name": "Rearrange formulae and form mathematical models from contextual information."
+            }
+          ]
         },
         {
-          categoryName: "C. Advanced Geometry and Circle Theorems",
-          topics: [
-            { code: "C.1", name: "Circle theorems: 8 fundamental rules and geometric proofs", description: "Angles at centre/circumference, cyclic quadrilaterals, alternate segment theorem." },
-            { code: "C.2", name: "Sine Rule and Cosine Rule for non-right angled triangles", description: "Calculate unknown sides and angles; Area = 1/2 ab sin C." },
-            { code: "C.3", name: "Vectors: Column vectors, geometric proofs, and collinearity", description: "Express journeys in terms of vectors a and b." },
-          ],
+          "categoryName": "C. Geometry and measures",
+          "topics": [
+            {
+              "code": "C.1",
+              "name": "Apply angle rules, circle theorems, constructions, loci, congruence and similarity."
+            },
+            {
+              "code": "C.2",
+              "name": "Use Pythagoras’ theorem and trigonometry, including exact values and 3-D problems where specified."
+            },
+            {
+              "code": "C.3",
+              "name": "Calculate perimeter, area, surface area, volume, arc length and sector area."
+            },
+            {
+              "code": "C.4",
+              "name": "Use vectors and geometric proof; apply transformations and coordinate geometry."
+            },
+            {
+              "code": "C.5",
+              "name": "Work with units, compound measures, scale drawings, bearings and rates."
+            }
+          ]
         },
-      ],
+        {
+          "categoryName": "D. Statistics and probability",
+          "topics": [
+            {
+              "code": "D.1",
+              "name": "Represent data using histograms, cumulative frequency, box plots, scatter graphs and time series as specified."
+            },
+            {
+              "code": "D.2",
+              "name": "Calculate and interpret averages, quartiles, interquartile range and other measures of spread."
+            },
+            {
+              "code": "D.3",
+              "name": "Use sample spaces, tree diagrams, Venn diagrams and conditional probability."
+            },
+            {
+              "code": "D.4",
+              "name": "Critically interpret statistical diagrams, sampling methods and claims."
+            }
+          ]
+        },
+        {
+          "categoryName": "E. Assessment and mathematical practice",
+          "topics": [
+            {
+              "code": "E.1",
+              "name": "Develop written reasoning, proof, interpretation and multi-step problem solving."
+            },
+            {
+              "code": "E.2",
+              "name": "Practise calculator and non-calculator techniques aligned with the chosen qualification."
+            },
+            {
+              "code": "E.3",
+              "name": "Use feedback and specification checklists to plan revision and close learning gaps."
+            }
+          ]
+        }
+      ]
     },
     {
-      levelNumber: "11",
-      levelLabel: "Year 11",
-      levelSlug: "year-11",
-      shortCode: "11",
-      description: "GCSE Final Year & Exam Mastery for pupils aged 15–16.",
-      categories: [
+      "levelNumber": "11",
+      "levelLabel": "Year 11",
+      "levelSlug": "year-11",
+      "shortCode": "11",
+      "description": "Key Stage 4 GCSE mathematics for pupils aged 15–16.",
+      "categories": [
         {
-          categoryName: "A. Higher GCSE Algebraic Topics",
-          topics: [
-            { code: "A.1", name: "Composite and inverse functions f(g(x)) and f-1(x)", description: "Function notation and transformations f(x + a), af(x)." },
-            { code: "A.2", name: "Algebraic proof and deductive reasoning", description: "Prove conjectures for odd/even, consecutive, and square numbers." },
-            { code: "A.3", name: "Iteration and numerical methods for solving equations", description: "Find approximate roots using iterative formulae." },
-            { code: "A.4", name: "Non-linear simultaneous equations (one linear, one quadratic)", description: "Intersection points of lines and curves." },
-          ],
+          "categoryName": "A. Consolidation and advanced application",
+          "topics": [
+            {
+              "code": "A.1",
+              "name": "Revisit number, algebra, ratio, geometry, measures, probability and statistics through mixed-topic problems."
+            },
+            {
+              "code": "A.2",
+              "name": "Apply multi-step reasoning and choose efficient strategies without prompts."
+            },
+            {
+              "code": "A.3",
+              "name": "Strengthen proof, exact calculation, bounds, proportional reasoning and interpretation."
+            },
+            {
+              "code": "A.4",
+              "name": "Practise higher-demand topics from the selected GCSE, National 5 or equivalent specification."
+            }
+          ]
         },
         {
-          categoryName: "B. Rates of Change, Area under Curves & Histograms",
-          topics: [
-            { code: "B.1", name: "Estimating gradient by drawing tangents to curves", description: "Instantaneous rate of change." },
-            { code: "B.2", name: "Estimating area under curves using trapeziums", description: "Total distance from velocity-time graphs." },
-            { code: "B.3", name: "Histograms with unequal class widths", description: "Frequency density calculations and area representations." },
-          ],
+          "categoryName": "B. Problem solving and modelling",
+          "topics": [
+            {
+              "code": "B.1",
+              "name": "Translate unfamiliar contexts into mathematical representations, equations, graphs or diagrams."
+            },
+            {
+              "code": "B.2",
+              "name": "Interpret solutions in context, state assumptions and evaluate whether answers are reasonable."
+            },
+            {
+              "code": "B.3",
+              "name": "Compare alternative methods and communicate concise, logically ordered reasoning."
+            }
+          ]
         },
         {
-          categoryName: "C. GCSE Exam Techniques and Multi-topic Problems",
-          topics: [
-            { code: "C.1", name: "Multi-step reasoning and problem solving", description: "Combine trigonometry, algebra, and ratio." },
-            { code: "C.2", name: "Targeted past paper exam walk-throughs", description: "Full marks strategies for Edexcel, AQA and OCR." },
-          ],
-        },
-      ],
+          "categoryName": "C. Examination readiness",
+          "topics": [
+            {
+              "code": "C.1",
+              "name": "Complete timed papers and topic-based retrieval practice for the relevant national qualification."
+            },
+            {
+              "code": "C.2",
+              "name": "Review errors by concept and method; maintain a personal revision and formula checklist."
+            },
+            {
+              "code": "C.3",
+              "name": "Practise calculator, non-calculator, data interpretation and extended-response questions."
+            },
+            {
+              "code": "C.4",
+              "name": "Develop time management and confidence with unfamiliar problem formats."
+            }
+          ]
+        }
+      ]
     },
     {
-      levelNumber: "12",
-      levelLabel: "Year 12",
-      levelSlug: "year-12",
-      shortCode: "12",
-      description: "A-Level Year 1 (AS-Level Pure & Applied Mathematics) for pupils aged 16–17.",
-      categories: [
+      "levelNumber": "12",
+      "levelLabel": "Year 12",
+      "levelSlug": "year-12",
+      "shortCode": "12",
+      "description": "Key Stage 5 / AS and A-Level mathematics for students aged 16–17.",
+      "categories": [
         {
-          categoryName: "A. Pure Mathematics (Algebra, Calculus & Coordinate Geometry)",
-          topics: [
-            { code: "A.1", name: "Coordinate Geometry of circles and lines", description: "Equations of circles (x - a)2 + (y - b)2 = r2, tangents, and normals." },
-            { code: "A.2", name: "Differentiation from first principles and basic calculus rules", description: "Find gradients, stationary points, tangents, and normals." },
-            { code: "A.3", name: "Integration as inverse of differentiation and definite integrals", description: "Find area bounded by curves and the x-axis." },
-            { code: "A.4", name: "Exponentials and Logarithms: laws, solving ax = b, and natural logs ln(x)", description: "Exponential growth, decay, and linear reduction." },
-            { code: "A.5", name: "Binomial Expansion for positive integer powers (a + b)n", description: "Use nCr notation and Pascal's triangle." },
-          ],
+          "categoryName": "A. Pure mathematics",
+          "topics": [
+            {
+              "code": "A.1",
+              "name": "Develop algebraic fluency: indices, surds, polynomials, partial fractions and algebraic manipulation as specified."
+            },
+            {
+              "code": "A.2",
+              "name": "Study functions, composite and inverse functions, transformations and graphs."
+            },
+            {
+              "code": "A.3",
+              "name": "Develop coordinate geometry, straight lines, circles and proof."
+            },
+            {
+              "code": "A.4",
+              "name": "Study sequences and series, including arithmetic and geometric progressions."
+            },
+            {
+              "code": "A.5",
+              "name": "Develop trigonometric identities, equations, radians and graphs."
+            },
+            {
+              "code": "A.6",
+              "name": "Study differentiation and integration, including applications to gradients, rates of change, areas and motion."
+            },
+            {
+              "code": "A.7",
+              "name": "Explore exponentials, logarithms and numerical methods according to the chosen course."
+            }
+          ]
         },
         {
-          categoryName: "B. Applied Mathematics (Statistics & Mechanics)",
-          topics: [
-            { code: "B.1", name: "Statistical sampling, large data set, and hypothesis testing", description: "Binomial distribution hypothesis testing." },
-            { code: "B.2", name: "Kinematics: Constant acceleration equations (SUVAT)", description: "Motion in 1D and 2D with vector calculus." },
-            { code: "B.3", name: "Newton's laws of motion and connected particles", description: "Forces, pulleys, and friction on inclined planes." },
-          ],
-        },
-      ],
-    },
-    {
-      levelNumber: "13",
-      levelLabel: "Year 13",
-      levelSlug: "year-13",
-      shortCode: "13",
-      description: "A-Level Year 2 (Full A-Level Pure & Applied Mathematics) for pupils aged 17–18.",
-      categories: [
-        {
-          categoryName: "A. Advanced Pure Mathematics",
-          topics: [
-            { code: "A.1", name: "Parametric equations, implicit differentiation, and chain/product/quotient rules", description: "Advanced differential calculus." },
-            { code: "A.2", name: "Advanced Integration: substitution, by parts, partial fractions, and differential equations", description: "Solve first order differential equations." },
-            { code: "A.3", name: "Trigonometric identities: double angle, compound angle, sec, cosec, cot, and R-addition", description: "Solve trigonometric equations in radians." },
-            { code: "A.4", name: "Vectors in 3D: dot product, equations of lines, and geometric intersections", description: "3D vector geometry." },
-          ],
+          "categoryName": "B. Applied mathematics: statistics",
+          "topics": [
+            {
+              "code": "B.1",
+              "name": "Plan data collection and sampling; understand populations, samples, bias and data presentation."
+            },
+            {
+              "code": "B.2",
+              "name": "Study measures of location and spread, distributions and correlation."
+            },
+            {
+              "code": "B.3",
+              "name": "Use probability rules, conditional probability and probability distributions, including the binomial distribution where specified."
+            },
+            {
+              "code": "B.4",
+              "name": "Apply hypothesis testing and interpret conclusions with appropriate limitations."
+            }
+          ]
         },
         {
-          categoryName: "B. Applied Mathematics: Normal Distribution & Advanced Mechanics",
-          topics: [
-            { code: "B.1", name: "The Normal Distribution and hypothesis testing with known/unknown variance", description: "Standardising z-scores and central limit theorem." },
-            { code: "B.2", name: "Moments of forces and rigid bodies in equilibrium", description: "Tilting, ladders, and non-uniform rods." },
-            { code: "B.3", name: "Projectiles in 2D with gravity and variable acceleration calculus", description: "Trajectory equations, range, and time of flight." },
-          ],
+          "categoryName": "C. Applied mathematics: mechanics",
+          "topics": [
+            {
+              "code": "C.1",
+              "name": "Use quantities, units, vectors and modelling assumptions in mechanics."
+            },
+            {
+              "code": "C.2",
+              "name": "Study kinematics: displacement, velocity, acceleration and motion graphs."
+            },
+            {
+              "code": "C.3",
+              "name": "Apply forces, Newton’s laws, equilibrium and connected-particle models as specified."
+            },
+            {
+              "code": "C.4",
+              "name": "Use constant-acceleration formulae and interpret mathematical models in physical contexts."
+            }
+          ]
         },
-      ],
-    },
-  ],
+        {
+          "categoryName": "D. Academic and independent mathematical practice",
+          "topics": [
+            {
+              "code": "D.1",
+              "name": "Construct clear mathematical arguments, proofs and multi-step solutions."
+            },
+            {
+              "code": "D.2",
+              "name": "Use technology and graphical tools critically to explore and check results."
+            },
+            {
+              "code": "D.3",
+              "name": "Connect pure and applied ideas; interpret results and state assumptions."
+            },
+            {
+              "code": "D.4",
+              "name": "Prepare for the selected A-level, Higher/Advanced Higher or other post-16 specification, recognising that course content and sequencing vary across UK nations."
+            }
+          ]
+        }
+      ]
+    }
+  ]
 };
 
 export const ukEnglishData: SubjectCurriculumSeed = {
@@ -569,19 +1413,45 @@ export const ukEnglishData: SubjectCurriculumSeed = {
       description: "Phonics, early reading and writing composition.",
       categories: [
         {
-          categoryName: "A. Phonics and Reading",
+          categoryName: "Reading: word recognition and fluency",
           topics: [
-            { code: "A.1", name: "Apply phonic knowledge to decode regular words", description: "Blend sounds in unfamiliar words using the 44 phonemes." },
-            { code: "A.2", name: "Read common exception words (tricky words)", description: "Recognise words with irregular spelling patterns." },
-            { code: "A.3", name: "Listening to and discussing a wide range of stories and poems", description: "Express personal responses to illustrated texts." },
+            { code: "A.1", name: "Develop phonological awareness: rhyme, syllables, initial and final sounds." },
+            { code: "A.2", name: "Apply systematic synthetic phonics to decode unfamiliar words; blend and segment phonemes." },
+            { code: "A.3", name: "Read common exception words and age-appropriate decodable texts." },
+            { code: "A.4", name: "Build accuracy, expression, rereading stamina and enjoyment of books." },
           ],
         },
         {
-          categoryName: "B. Writing and Grammar",
+          categoryName: "Reading: comprehension",
           topics: [
-            { code: "B.1", name: "Letter formation: lowercase and capital letters", description: "Form letters correctly and leave finger spaces between words." },
-            { code: "B.2", name: "Use capital letters and full stops to demarcate sentences", description: "Basic sentence punctuation." },
-            { code: "B.3", name: "Join words and clauses using 'and'", description: "Compound sentences using coordinating conjunctions." },
+            { code: "B.1", name: "Discuss characters, settings, events and personal responses to stories." },
+            { code: "B.2", name: "Retell familiar stories in sequence; predict what might happen next." },
+            { code: "B.3", name: "Recognise key information in simple non-fiction and captions." },
+            { code: "B.4", name: "Learn and use new vocabulary through talk and shared reading." },
+          ],
+        },
+        {
+          categoryName: "Writing: transcription",
+          topics: [
+            { code: "C.1", name: "Form lower-case letters correctly; learn capital letters and digits." },
+            { code: "C.2", name: "Use phoneme-grapheme knowledge to spell simple words and common exception words." },
+            { code: "C.3", name: "Separate words with spaces; begin sentence punctuation with capital letters and full stops." },
+          ],
+        },
+        {
+          categoryName: "Writing: composition",
+          topics: [
+            { code: "D.1", name: "Say a sentence aloud before writing; sequence two or more sentences." },
+            { code: "D.2", name: "Write simple narratives, recounts, labels, captions and instructions." },
+            { code: "D.3", name: "Reread writing to check that it makes sense; make simple improvements." },
+          ],
+        },
+        {
+          categoryName: "Spoken language and language study",
+          topics: [
+            { code: "E.1", name: "Listen and respond; take turns in conversation and ask relevant questions." },
+            { code: "E.2", name: "Rehearse ideas orally, perform rhymes and retell stories." },
+            { code: "E.3", name: "Explore how words, sentences and punctuation communicate meaning." },
           ],
         },
       ],
@@ -594,18 +1464,45 @@ export const ukEnglishData: SubjectCurriculumSeed = {
       description: "Key Stage 1 reading fluency, grammar, and creative writing.",
       categories: [
         {
-          categoryName: "A. Reading Comprehension",
+          categoryName: "Reading: word recognition and fluency",
           topics: [
-            { code: "A.1", name: "Accurate and fluent reading without overt sounding out", description: "Read aloud books matched to phonic knowledge." },
-            { code: "A.2", name: "Making inferences on the basis of what is being said and done", description: "Answer who, what, why questions about texts." },
+            { code: "A.1", name: "Consolidate phonics and apply spelling patterns to increasingly unfamiliar words." },
+            { code: "A.2", name: "Read common exception words and words with suffixes and contractions." },
+            { code: "A.3", name: "Develop fluent reading with attention to punctuation and expression." },
           ],
         },
         {
-          categoryName: "B. Grammar, Punctuation and Spelling",
+          categoryName: "Reading: comprehension",
           topics: [
-            { code: "B.1", name: "Use question marks (?) and exclamation marks (!)", description: "Sentence types: statements, questions, exclamations, commands." },
-            { code: "B.2", name: "Expanded noun phrases for description and specification", description: "e.g., 'the blue butterfly with sparkling wings'." },
-            { code: "B.3", name: "Use subordinating and coordinating conjunctions (when, if, that, because)", description: "Complex sentence development." },
+            { code: "B.1", name: "Discuss sequence, motives, feelings and causes in stories." },
+            { code: "B.2", name: "Make simple inferences and justify them with details from the text." },
+            { code: "B.3", name: "Compare versions of stories; identify information, headings and glossaries in non-fiction." },
+            { code: "B.4", name: "Explain meanings of vocabulary and discuss favourite authors and books." },
+          ],
+        },
+        {
+          categoryName: "Writing: transcription",
+          topics: [
+            { code: "C.1", name: "Form letters consistently and develop joined handwriting where appropriate." },
+            { code: "C.2", name: "Spell words using common prefixes, suffixes, homophones and spelling rules." },
+            { code: "C.3", name: "Use apostrophes for contractions and singular possession; spell common exception words." },
+          ],
+        },
+        {
+          categoryName: "Writing: composition",
+          topics: [
+            { code: "D.1", name: "Write coherent narratives, recounts, poetry, explanations and instructions." },
+            { code: "D.2", name: "Plan by talking and noting ideas; organise writing into linked sentences." },
+            { code: "D.3", name: "Evaluate and edit for meaning, grammar, spelling and punctuation." },
+            { code: "D.4", name: "Use expanded noun phrases, varied verbs and conjunctions to add detail." },
+          ],
+        },
+        {
+          categoryName: "Grammar and spoken language",
+          topics: [
+            { code: "E.1", name: "Use statements, questions, commands and exclamations appropriately." },
+            { code: "E.2", name: "Use present and past tense consistently; understand nouns, verbs and adjectives." },
+            { code: "E.3", name: "Participate in discussion, present ideas and explain opinions." },
           ],
         },
       ],
@@ -618,18 +1515,37 @@ export const ukEnglishData: SubjectCurriculumSeed = {
       description: "Key Stage 2 lower primary English literacy.",
       categories: [
         {
-          categoryName: "A. Reading Comprehension",
+          categoryName: "Reading",
           topics: [
-            { code: "A.1", name: "Identify themes and conventions in fairy tales, myths, and legends", description: "Compare characters, settings, and plots." },
-            { code: "A.2", name: "Retrieve and record information from non-fiction texts", description: "Use indexes, glossaries, and subheadings." },
+            { code: "A.1", name: "Read a wider range of myths, fables, traditional tales, poetry and information texts." },
+            { code: "A.2", name: "Retrieve and record information; infer characters’ thoughts and feelings using evidence." },
+            { code: "A.3", name: "Identify themes, patterns, language choices and how illustrations contribute." },
+            { code: "A.4", name: "Read independently with growing fluency and discuss books critically." },
           ],
         },
         {
-          categoryName: "B. Grammar and Composition",
+          categoryName: "Writing and composition",
           topics: [
-            { code: "B.1", name: "Express time, place and cause using conjunctions, adverbs, and prepositions", description: "e.g., before, after, during, in, because." },
-            { code: "B.2", name: "Introduction to inverted commas (speech marks) for direct speech", description: "Punctuating dialogue accurately." },
-            { code: "B.3", name: "Organise paragraphs around a central theme", description: "Structure longer fictional and non-fictional texts." },
+            { code: "B.1", name: "Plan stories with a clear beginning, build-up, problem and resolution." },
+            { code: "B.2", name: "Write diaries, letters, reports, instructions, explanations and poems for a purpose." },
+            { code: "B.3", name: "Use paragraphs to group related material; develop settings and characters." },
+            { code: "B.4", name: "Draft, proofread and revise vocabulary, sentence structure and organisation." },
+          ],
+        },
+        {
+          categoryName: "Grammar, punctuation and spelling",
+          topics: [
+            { code: "C.1", name: "Use conjunctions, adverbs and prepositions to express time, place and cause." },
+            { code: "C.2", name: "Use present perfect alongside past tense; maintain consistent tense." },
+            { code: "C.3", name: "Use inverted commas to punctuate direct speech; introduce headings and subheadings." },
+            { code: "C.4", name: "Apply prefixes, suffixes, word families, homophones and dictionary skills." },
+          ],
+        },
+        {
+          categoryName: "Spoken language",
+          topics: [
+            { code: "D.1", name: "Prepare and deliver short presentations; ask questions and build on others’ ideas." },
+            { code: "D.2", name: "Use drama, role-play and performance to explore language and viewpoint." },
           ],
         },
       ],
@@ -642,18 +1558,37 @@ export const ukEnglishData: SubjectCurriculumSeed = {
       description: "Developing expressive vocabulary and grammatical precision.",
       categories: [
         {
-          categoryName: "A. Reading and Literary Appreciation",
+          categoryName: "Reading",
           topics: [
-            { code: "A.1", name: "Deduce character motives and feelings from textual evidence", description: "In-depth character analysis." },
-            { code: "A.2", name: "Explain how language and figurative devices enhance meaning", description: "Similes, metaphors, and onomatopoeia." },
+            { code: "A.1", name: "Read increasingly complex fiction, poetry, plays and non-fiction across subjects." },
+            { code: "A.2", name: "Infer meaning and justify interpretations with precise textual evidence." },
+            { code: "A.3", name: "Summarise paragraphs; identify main ideas, themes, structure and authorial choices." },
+            { code: "A.4", name: "Compare texts and discuss how vocabulary and structure affect the reader." },
           ],
         },
         {
-          categoryName: "B. Grammar and Punctuation",
+          categoryName: "Writing and composition",
           topics: [
-            { code: "B.1", name: "Use fronted adverbials followed by a comma", description: "e.g., 'Later that evening, the storm began.'" },
-            { code: "B.2", name: "Possessive apostrophes with plural nouns", description: "e.g., the girls' coats vs. the child's toy." },
-            { code: "B.3", name: "Use standard English verb inflections (we were vs we was)", description: "Maintain formal tone and agreement." },
+            { code: "B.1", name: "Create settings, characters and plots with deliberate narrative choices." },
+            { code: "B.2", name: "Write persuasive letters, balanced reports, recounts, explanations and poetry." },
+            { code: "B.3", name: "Organise ideas into paragraphs around a theme and use a wider range of cohesive devices." },
+            { code: "B.4", name: "Edit for clarity, audience, purpose, cohesion and effect." },
+          ],
+        },
+        {
+          categoryName: "Grammar, punctuation and spelling",
+          topics: [
+            { code: "C.1", name: "Use fronted adverbials and commas after fronted adverbials." },
+            { code: "C.2", name: "Use noun phrases, pronouns and possessive pronouns accurately." },
+            { code: "C.3", name: "Use apostrophes for plural possession; punctuate direct speech consistently." },
+            { code: "C.4", name: "Explore standard English, word classes, prefixes, suffixes and spelling patterns." },
+          ],
+        },
+        {
+          categoryName: "Spoken language",
+          topics: [
+            { code: "D.1", name: "Present information in a structured way; adapt volume and vocabulary to audience." },
+            { code: "D.2", name: "Take part in debates and collaborative problem-solving; listen and respond thoughtfully." },
           ],
         },
       ],
@@ -666,18 +1601,37 @@ export const ukEnglishData: SubjectCurriculumSeed = {
       description: "Upper KS2 reading analysis, formal writing, and complex grammar.",
       categories: [
         {
-          categoryName: "A. Critical Reading",
+          categoryName: "Reading",
           topics: [
-            { code: "A.1", name: "Summarise main ideas drawn from more than one paragraph", description: "Synthesise textual details accurately." },
-            { code: "A.2", name: "Distinguish between statements of fact and opinion", description: "Evaluate bias and authorial intent." },
+            { code: "A.1", name: "Read challenging novels, historical fiction, poetry, plays and non-fiction." },
+            { code: "A.2", name: "Make inferences about implicit meaning and support interpretations with quotations or precise references." },
+            { code: "A.3", name: "Analyse structure, viewpoint, figurative language, vocabulary and author intent." },
+            { code: "A.4", name: "Distinguish fact, opinion and evidence; compare how sources present information." },
           ],
         },
         {
-          categoryName: "B. Advanced Grammar and Cohesion",
+          categoryName: "Writing and composition",
           topics: [
-            { code: "B.1", name: "Relative clauses beginning with who, which, where, when, whose, that", description: "Embed relative clauses using commas or dashes." },
-            { code: "B.2", name: "Modal verbs (might, should, will, must) to indicate degrees of possibility", description: "Modal auxiliaries and adverbs of certainty." },
-            { code: "B.3", name: "Use brackets, dashes, or commas to indicate parenthesis", description: "Add non-essential information with correct punctuation." },
+            { code: "B.1", name: "Write for varied audiences: narratives, arguments, formal letters, reports, biographies and explanations." },
+            { code: "B.2", name: "Use dialogue, description, pacing and shifts in viewpoint to shape narratives." },
+            { code: "B.3", name: "Use paragraphs, cohesive devices and deliberate sentence variation to guide readers." },
+            { code: "B.4", name: "Plan, draft, evaluate, edit and publish; make purposeful vocabulary choices." },
+          ],
+        },
+        {
+          categoryName: "Grammar, punctuation and spelling",
+          topics: [
+            { code: "C.1", name: "Use relative clauses, modal verbs and adverbs to express possibility and certainty." },
+            { code: "C.2", name: "Use brackets, dashes and commas to clarify parenthesis; use commas to avoid ambiguity." },
+            { code: "C.3", name: "Apply prefixes, suffixes, silent letters, word roots and spelling conventions." },
+            { code: "C.4", name: "Use dictionaries and thesauruses critically; distinguish formal and informal registers." },
+          ],
+        },
+        {
+          categoryName: "Spoken language",
+          topics: [
+            { code: "D.1", name: "Prepare speeches and presentations; summarise and evaluate contributions." },
+            { code: "D.2", name: "Participate in structured discussion, debate and performance with clear reasoning." },
           ],
         },
       ],
@@ -690,18 +1644,37 @@ export const ukEnglishData: SubjectCurriculumSeed = {
       description: "KS2 SATs mastery and high school transition literacy.",
       categories: [
         {
-          categoryName: "A. SATs Reading Comprehension",
+          categoryName: "Reading",
           topics: [
-            { code: "A.1", name: "Explain and comment on writer's use of language, structure, and presentation", description: "3-mark extended inference questions." },
-            { code: "A.2", name: "Provide reasoned justifications for views using direct quotation", description: "Point, Evidence, Explanation (PEE) structure." },
+            { code: "A.1", name: "Read widely and independently, including literary heritage, contemporary writing and non-fiction." },
+            { code: "A.2", name: "Analyse how language, structure and presentation create effects and shape viewpoint." },
+            { code: "A.3", name: "Make reasoned inferences, summarise across a text and compare writers’ perspectives." },
+            { code: "A.4", name: "Evaluate reliability, bias, evidence and purpose in age-appropriate sources." },
           ],
         },
         {
-          categoryName: "B. Punctuation, Passive Voice and Formal Register",
+          categoryName: "Writing and composition",
           topics: [
-            { code: "B.1", name: "Use semicolons, colons, and dashes to mark boundaries between independent clauses", description: "Sophisticated clause punctuation." },
-            { code: "B.2", name: "Recognise and use active and passive voice", description: "Shift focus and register in formal reports." },
-            { code: "B.3", name: "Hyphens to avoid ambiguity (e.g., man eating shark vs man-eating shark)", description: "Punctuation precision." },
+            { code: "B.1", name: "Produce sustained narratives, balanced arguments, formal reports, explanations and reviews." },
+            { code: "B.2", name: "Control cohesion within and across paragraphs; select vocabulary and sentence structures for effect." },
+            { code: "B.3", name: "Use dialogue, description and organisational devices purposefully." },
+            { code: "B.4", name: "Revise for precision, impact and consistency; proofread accurately for publication." },
+          ],
+        },
+        {
+          categoryName: "Grammar, punctuation and spelling",
+          topics: [
+            { code: "C.1", name: "Use a range of sentence structures, including passive voice and subjunctive forms where appropriate." },
+            { code: "C.2", name: "Use colons, semi-colons, dashes and hyphens accurately and purposefully." },
+            { code: "C.3", name: "Maintain consistent tense and person; use punctuation to clarify meaning." },
+            { code: "C.4", name: "Consolidate spelling patterns, morphology, etymology and proofreading strategies." },
+          ],
+        },
+        {
+          categoryName: "Spoken language and transition",
+          topics: [
+            { code: "D.1", name: "Deliver presentations and arguments with evidence; respond to questions confidently." },
+            { code: "D.2", name: "Prepare for secondary English through independent reading, annotation and extended writing." },
           ],
         },
       ],
@@ -714,17 +1687,42 @@ export const ukEnglishData: SubjectCurriculumSeed = {
       description: "KS3 English: Intro to Shakespeare, modern prose, and analytical writing.",
       categories: [
         {
-          categoryName: "A. Literary Analysis",
+          categoryName: "Reading: literature",
           topics: [
-            { code: "A.1", name: "Introduction to Shakespearean theatre, context, and language", description: "Study plays such as A Midsummer Night's Dream or The Tempest." },
-            { code: "A.2", name: "Analyzing narrative voice, setting, and atmosphere in 19th & 20th century novels", description: "Explore genre conventions in Gothic and adventure prose." },
+            { code: "A.1", name: "Study a range of prose, poetry and drama from different periods, cultures and traditions." },
+            { code: "A.2", name: "Explore characterisation, setting, plot, theme, conflict and narrative perspective." },
+            { code: "A.3", name: "Analyse imagery, symbolism, sound, form, structure and writers’ language choices." },
+            { code: "A.4", name: "Use relevant textual evidence to develop interpretations and compare texts." },
           ],
         },
         {
-          categoryName: "B. Creative and Transactional Writing",
+          categoryName: "Reading: non-fiction and media",
           topics: [
-            { code: "B.1", name: "Descriptive writing: sensory imagery, motif, and structural variety", description: "Craft evocative descriptive paragraphs." },
-            { code: "B.2", name: "Persuasive writing: speeches, articles, and rhetoric (DAFOREST)", description: "Direct address, alliteration, facts, opinions, rhetorical questions, emotive language." },
+            { code: "B.1", name: "Analyse purpose, audience, form, viewpoint and rhetorical choices in non-fiction." },
+            { code: "B.2", name: "Evaluate how headlines, images, layout and language influence readers." },
+            { code: "B.3", name: "Distinguish fact, opinion, inference and persuasive technique." },
+          ],
+        },
+        {
+          categoryName: "Writing",
+          topics: [
+            { code: "C.1", name: "Craft descriptive and narrative writing using structure, imagery, sentence variety and deliberate viewpoint." },
+            { code: "C.2", name: "Write explanations, articles, letters, reviews and persuasive pieces for specified audiences." },
+            { code: "C.3", name: "Develop paragraphs with topic focus, evidence and links; edit for cohesion and register." },
+            { code: "C.4", name: "Build accurate spelling, punctuation and grammar, including sentence boundaries and clauses." },
+          ],
+        },
+        {
+          categoryName: "Speaking and listening",
+          topics: [
+            { code: "D.1", name: "Participate in discussion, debate, role-play and presentations." },
+            { code: "D.2", name: "Use evidence to support viewpoints; listen actively and respond constructively." },
+          ],
+        },
+        {
+          categoryName: "Language knowledge",
+          topics: [
+            { code: "E.1", name: "Explore word origins, register, dialect, standard English and how language varies by context." },
           ],
         },
       ],
@@ -737,17 +1735,42 @@ export const ukEnglishData: SubjectCurriculumSeed = {
       description: "KS3 English: Poetry analysis, dramatic monologue, and rhetoric.",
       categories: [
         {
-          categoryName: "A. Poetry and Drama",
+          categoryName: "Reading: literature",
           topics: [
-            { code: "A.1", name: "Analyzing poetic form, meter, rhyme, enjambment, and stanza structure", description: "Explore romantic, war, and contemporary poetry." },
-            { code: "A.2", name: "Character development and dramatic irony in stage drama", description: "Explore tragedy and conflict in Blood Brothers or Julius Caesar." },
+            { code: "A.1", name: "Study increasingly challenging novels, short stories, plays and poetry, including Shakespeare and writers from varied backgrounds." },
+            { code: "A.2", name: "Analyse how context, genre and form shape meaning and audience response." },
+            { code: "A.3", name: "Compare themes, character arcs, narrative voices and dramatic techniques." },
+            { code: "A.4", name: "Develop close-reading skills, selecting concise evidence and explaining effects." },
           ],
         },
         {
-          categoryName: "B. Critical Essay Writing",
+          categoryName: "Reading: non-fiction and media",
           topics: [
-            { code: "B.1", name: "Writing structured literary essays (What, How, Why framework)", description: "Evaluate authorial message and social themes." },
-            { code: "B.2", name: "Compare two viewpoints and synthesise perspectives across texts", description: "Comparative reading skills." },
+            { code: "B.1", name: "Analyse argument, rhetoric, bias, representation and reliability across sources." },
+            { code: "B.2", name: "Explore how language, structure and visual choices position audiences." },
+            { code: "B.3", name: "Compare viewpoints and assess how evidence is selected and presented." },
+          ],
+        },
+        {
+          categoryName: "Writing",
+          topics: [
+            { code: "C.1", name: "Write sustained fiction with controlled pace, characterisation, atmosphere and structure." },
+            { code: "C.2", name: "Create discursive and persuasive texts using claims, evidence, counterargument and rhetorical devices." },
+            { code: "C.3", name: "Use varied sentence forms, cohesive paragraphs and precise vocabulary." },
+            { code: "C.4", name: "Redraft for impact, accuracy, audience and purpose; develop an individual writing voice." },
+          ],
+        },
+        {
+          categoryName: "Speaking and listening",
+          topics: [
+            { code: "D.1", name: "Deliver formal presentations; take part in debates and collaborative interpretation." },
+            { code: "D.2", name: "Adapt register and rhetorical choices to context; evaluate spoken contributions." },
+          ],
+        },
+        {
+          categoryName: "Language knowledge",
+          topics: [
+            { code: "E.1", name: "Study grammar choices, semantic fields, connotation, figurative language and language change." },
           ],
         },
       ],
@@ -760,17 +1783,42 @@ export const ukEnglishData: SubjectCurriculumSeed = {
       description: "GCSE English readiness: 19th-century fiction and persuasive rhetoric.",
       categories: [
         {
-          categoryName: "A. 19th Century Prose and Unseen Texts",
+          categoryName: "Reading: literature",
           topics: [
-            { code: "A.1", name: "Unseen fiction analysis: Victorian social context and stylistic features", description: "Dickens, Conan Doyle, and Bronte excerpts." },
-            { code: "A.2", name: "Evaluating language effects: semantic fields, symbolism, and juxtaposition", description: "Close reading analysis." },
+            { code: "A.1", name: "Study a broad range of challenging texts, including Shakespeare, pre-1914 literature, modern works and poetry." },
+            { code: "A.2", name: "Analyse complex themes, ambiguity, structure, voice, form and contextual influences." },
+            { code: "A.3", name: "Compare writers’ methods and develop coherent, evidence-led interpretations." },
+            { code: "A.4", name: "Explore literary movements, genre conventions and different critical readings." },
           ],
         },
         {
-          categoryName: "B. Transactional and Opinion Writing",
+          categoryName: "Reading: non-fiction and media",
           topics: [
-            { code: "B.1", name: "Writing broadsheet newspaper columns and opinion editorials", description: "Maintain a sophisticated authorial persona." },
-            { code: "B.2", name: "Crafting impactful opening hooks and circular narrative endings", description: "Advanced structural techniques." },
+            { code: "B.1", name: "Evaluate rhetoric, bias, misinformation, representation and source credibility." },
+            { code: "B.2", name: "Analyse how audiences are positioned through language, structure and multimodal features." },
+          ],
+        },
+        {
+          categoryName: "Writing",
+          topics: [
+            { code: "C.1", name: "Produce crafted narratives, descriptive pieces, essays, articles, speeches and formal correspondence." },
+            { code: "C.2", name: "Develop a clear line of argument, integrate evidence and address alternative interpretations." },
+            { code: "C.3", name: "Control cohesion, paragraph sequencing, sentence variety and register." },
+            { code: "C.4", name: "Edit independently for precision, technical accuracy and deliberate effect." },
+          ],
+        },
+        {
+          categoryName: "Speaking and listening",
+          topics: [
+            { code: "D.1", name: "Lead and contribute to seminars, debates and presentations with reasoned responses." },
+            { code: "D.2", name: "Use listening, questioning and evidence to refine ideas." },
+          ],
+        },
+        {
+          categoryName: "Preparation for Key Stage 4 and equivalents",
+          topics: [
+            { code: "E.1", name: "Build analytical essay structure, quotation selection, planning and timed-writing strategies." },
+            { code: "E.2", name: "Consolidate grammar, spelling, punctuation and independent reading habits." },
           ],
         },
       ],
@@ -783,18 +1831,29 @@ export const ukEnglishData: SubjectCurriculumSeed = {
       description: "GCSE English Language & Literature (AQA / Edexcel / OCR).",
       categories: [
         {
-          categoryName: "A. GCSE English Literature Texts",
+          categoryName: "Literature study",
           topics: [
-            { code: "A.1", name: "Shakespeare Tragedy: Macbeth or Romeo and Juliet in full depth", description: "Tragic flaw, hubris, soliloquies, and Jacobean context." },
-            { code: "A.2", name: "19th-Century Novel: A Christmas Carol / Jekyll & Hyde / Frankenstein", description: "Allegory, morality, Victorian poverty, and duality." },
-            { code: "A.3", name: "Modern Drama/Prose: An Inspector Calls or Lord of the Flies", description: "Socialism vs capitalism, responsibility, and human nature." },
+            { code: "A.1", name: "Study set texts appropriate to the national qualification: Shakespeare, a 19th-century novel, modern drama/prose and poetry where required." },
+            { code: "A.2", name: "Analyse character, theme, form, structure, language, context and writer’s purpose." },
+            { code: "A.3", name: "Develop interpretations supported by concise textual references and relevant contextual understanding." },
+            { code: "A.4", name: "Compare poems and texts, considering similarities, contrasts and alternative readings." },
           ],
         },
         {
-          categoryName: "B. GCSE English Language Paper 1",
+          categoryName: "Language study",
           topics: [
-            { code: "B.1", name: "Explorations in Creative Reading: Language (Q2), Structure (Q3), Evaluation (Q4)", description: "Systematic question-by-question mastery." },
-            { code: "B.2", name: "Creative Writing: Descriptive or narrative writing from an image prompt (Q5)", description: "Original vocabulary, structural shifts, and punctuation variety." },
+            { code: "B.1", name: "Read and analyse fiction and non-fiction from different periods and contexts." },
+            { code: "B.2", name: "Evaluate viewpoints, perspectives, methods and effects; synthesise information across sources." },
+            { code: "B.3", name: "Write descriptive, narrative, transactional and persuasive responses for specified audiences." },
+            { code: "B.4", name: "Develop accurate, purposeful control of vocabulary, grammar, sentence structure and paragraphing." },
+          ],
+        },
+        {
+          categoryName: "Assessment and study skills",
+          topics: [
+            { code: "C.1", name: "Practise close analysis, extended essays, source comparison and timed responses." },
+            { code: "C.2", name: "Use assessment criteria to review work and set precise improvement targets." },
+            { code: "C.3", name: "Build independent revision routines, quotation banks and reading fluency." },
           ],
         },
       ],
@@ -807,17 +1866,28 @@ export const ukEnglishData: SubjectCurriculumSeed = {
       description: "GCSE Final Year: Poetry Anthology, Unseen Poetry & Language Paper 2.",
       categories: [
         {
-          categoryName: "A. Power and Conflict / Love and Relationships Poetry",
+          categoryName: "Literature and language consolidation",
           topics: [
-            { code: "A.1", name: "Comparison of Anthology poems (Ozymandias, Remains, War Photographer, Exposure)", description: "Compare presentation of theme, tone, and technique." },
-            { code: "A.2", name: "Unseen Poetry: 24-mark single poem and 8-mark comparative analysis", description: "Fast analysis of unfamiliar contemporary poems." },
+            { code: "A.1", name: "Complete and revisit required qualification texts and literary forms." },
+            { code: "A.2", name: "Refine analysis of language, structure, form, context and writer’s methods." },
+            { code: "A.3", name: "Strengthen comparative responses, argument development and evidence selection." },
+            { code: "A.4", name: "Practise the full range of required writing tasks, including audience, purpose and form." },
           ],
         },
         {
-          categoryName: "B. GCSE English Language Paper 2 (Writers' Viewpoints & Perspectives)",
+          categoryName: "Technical accuracy and independence",
           topics: [
-            { code: "B.1", name: "Synthesising differences (Q2), language analysis (Q3), and comparative methods (Q4)", description: "Comparing 19th-century non-fiction and 21st-century articles." },
-            { code: "B.2", name: "Writing to present a point of view: speeches, letters, articles (Q5)", description: "Passionate rhetorical argument with high-level vocabulary." },
+            { code: "B.1", name: "Proofread for spelling, punctuation, grammar, cohesion and clarity under timed conditions." },
+            { code: "B.2", name: "Select methods deliberately and sustain a consistent voice and register." },
+            { code: "B.3", name: "Use feedback and self-assessment to address individual gaps." },
+          ],
+        },
+        {
+          categoryName: "Examination readiness",
+          topics: [
+            { code: "C.1", name: "Complete timed practice papers and review performance against the relevant awarding-body specification." },
+            { code: "C.2", name: "Plan responses efficiently, manage time and adapt strategies to question demands." },
+            { code: "C.3", name: "Consolidate independent reading, annotation and retrieval of key knowledge." },
           ],
         },
       ],
@@ -830,40 +1900,30 @@ export const ukEnglishData: SubjectCurriculumSeed = {
       description: "A-Level English Literature / Language Year 1.",
       categories: [
         {
-          categoryName: "A. A-Level English Literature: Tragedy and Crime Fiction",
+          categoryName: "Advanced literary study",
           topics: [
-            { code: "A.1", name: "Tragedy: Othello, King Lear, and The Great Gatsby", description: "Critical theories: Marxist, Feminist, and Psychoanalytic readings." },
-            { code: "A.2", name: "Crime Fiction: Elements of detection, guilt, punishment, and justice", description: "Rime of the Ancient Mariner, When Will There Be Good News?" },
+            { code: "A.1", name: "Study challenging literary texts across periods, genres and contexts in line with the chosen A-level or equivalent specification." },
+            { code: "A.2", name: "Develop informed personal interpretations and evaluate different critical perspectives." },
+            { code: "A.3", name: "Analyse how form, structure, language and context interact to create meaning." },
+            { code: "A.4", name: "Compare texts through conceptual connections, themes, genre and literary methods." },
           ],
         },
         {
-          categoryName: "B. A-Level English Language: Language Variation and Child Language Acquisition",
+          categoryName: "Advanced language study",
           topics: [
-            { code: "B.1", name: "Language and gender, occupation, class, and regional dialects", description: "Sociolinguistic theories (Lakoff, Cameron, Labov, Trudgill)." },
-            { code: "B.2", name: "Child Language Acquisition: Phonology, syntax, and semantics development", description: "Chomsky (Nativism), Skinner (Behaviorism), Piaget, Vygotsky." },
-          ],
-        },
-      ],
-    },
-    {
-      levelNumber: "13",
-      levelLabel: "Year 13",
-      levelSlug: "year-13",
-      shortCode: "13",
-      description: "A-Level English Final Year: NEA Coursework, Language Change & Comparative Literature.",
-      categories: [
-        {
-          categoryName: "A. Comparative Literature & Unseen Texts",
-          topics: [
-            { code: "A.1", name: "Comparative study of prose texts across distinct historical eras", description: "Independent critical investigation and thesis development." },
-            { code: "A.2", name: "Close analysis of unseen modern prose and poetry", description: "Nuanced critical argumentation and contextual synthesis." },
+            { code: "B.1", name: "Explore language frameworks such as lexis, grammar, semantics, discourse, pragmatics and phonology where relevant." },
+            { code: "B.2", name: "Investigate language variation, identity, power, gender, occupation, region and social context." },
+            { code: "B.3", name: "Analyse spoken, written and multimodal data using appropriate terminology and evidence." },
+            { code: "B.4", name: "Develop independent research questions and evaluate sources and methods." },
           ],
         },
         {
-          categoryName: "B. Language Change and Global English",
+          categoryName: "Academic writing and independent study",
           topics: [
-            { code: "B.1", name: "Historical language evolution from Old English to Modern Digital Communication", description: "Borrowing, broadening, narrowing, pejoration, and amelioration." },
-            { code: "B.2", name: "World Englishes: Kachru's Three Circles model and linguistic imperialism", description: "English as a global lingua franca." },
+            { code: "C.1", name: "Construct sustained, coherent arguments with close textual analysis and precise terminology." },
+            { code: "C.2", name: "Use wider reading and contextual research critically; reference sources appropriately." },
+            { code: "C.3", name: "Plan, draft and redraft essays and coursework or equivalent independent projects." },
+            { code: "C.4", name: "Prepare for post-16 assessment through seminar discussion, presentations and reflective learning." },
           ],
         },
       ],
@@ -887,18 +1947,41 @@ export const ukGeneralScienceData: SubjectCurriculumSeed = {
       description: "Plants, animals, everyday materials, and seasonal changes.",
       categories: [
         {
-          categoryName: "A. Plants and Animals",
+          categoryName: "Working scientifically",
           topics: [
-            { code: "A.1", name: "Identify common wild and garden plants and trees", description: "Deciduous and evergreen trees, leaves, stems, roots, flowers." },
-            { code: "A.2", name: "Identify common animals: fish, amphibians, reptiles, birds, mammals", description: "Carnivores, herbivores, and omnivores." },
-            { code: "A.3", name: "Identify and label parts of the human body and associated senses", description: "Sight, hearing, touch, taste, and smell." },
+            { code: "A.1", name: "Ask simple questions about the natural world and suggest ways to find answers." },
+            { code: "A.2", name: "Observe closely using senses and simple equipment; describe and compare observations." },
+            { code: "A.3", name: "Perform simple tests with adult support and communicate findings through talk, drawings and labels." },
           ],
         },
         {
-          categoryName: "B. Everyday Materials and Seasonal Changes",
+          categoryName: "Plants",
           topics: [
-            { code: "B.1", name: "Distinguish between an object and the material from which it is made", description: "Wood, plastic, glass, metal, water, rock." },
-            { code: "B.2", name: "Observe changes across the four seasons and weather patterns", description: "Day length variation, sun safety." },
+            { code: "B.1", name: "Identify common wild and garden plants; name basic parts including roots, stem, leaves and flowers." },
+            { code: "B.2", name: "Observe how plants change over time and identify what plants need to grow." },
+          ],
+        },
+        {
+          categoryName: "Animals, including humans",
+          topics: [
+            { code: "C.1", name: "Identify and group common animals as fish, amphibians, reptiles, birds and mammals." },
+            { code: "C.2", name: "Recognise carnivores, herbivores and omnivores; compare animal features." },
+            { code: "C.3", name: "Name basic human body parts and explore the five senses." },
+          ],
+        },
+        {
+          categoryName: "Everyday materials",
+          topics: [
+            { code: "D.1", name: "Distinguish objects from the materials they are made from." },
+            { code: "D.2", name: "Describe and compare materials by properties such as hard, soft, rough, smooth, shiny, bendy and waterproof." },
+            { code: "D.3", name: "Explore why materials are chosen for particular uses." },
+          ],
+        },
+        {
+          categoryName: "Seasonal change",
+          topics: [
+            { code: "E.1", name: "Observe changes across the four seasons and describe typical weather." },
+            { code: "E.2", name: "Observe and record how day length and the natural environment change through the year." },
           ],
         },
       ],
@@ -911,18 +1994,42 @@ export const ukGeneralScienceData: SubjectCurriculumSeed = {
       description: "Living things and habitats, animal life cycles, and uses of materials.",
       categories: [
         {
-          categoryName: "A. Living Things and Their Habitats",
+          categoryName: "Working scientifically",
           topics: [
-            { code: "A.1", name: "Differences between things that are living, dead, and never lived", description: "Life processes: movement, growth, reproduction, feeding." },
-            { code: "A.2", name: "Habitats and micro-habitats (woodland, ocean, under logs)", description: "How habitats provide for basic needs of animals and plants." },
-            { code: "A.3", name: "Simple food chains: producers, prey, and predators", description: "Source of food energy." },
+            { code: "A.1", name: "Use observations and simple tests to answer questions; make predictions and explain them." },
+            { code: "A.2", name: "Gather and record data in tables, charts and labelled diagrams; discuss what results show." },
+            { code: "A.3", name: "Recognise that questions can be answered in different ways, including observation and research." },
           ],
         },
         {
-          categoryName: "B. Plants and Uses of Everyday Materials",
+          categoryName: "Living things and habitats",
           topics: [
-            { code: "B.1", name: "How seeds and bulbs grow into mature plants", description: "Requirements: water, light, suitable temperature." },
-            { code: "B.2", name: "Compare suitability of materials for particular uses", description: "Squashing, bending, twisting, stretching." },
+            { code: "B.1", name: "Explore habitats and microhabitats; identify plants and animals found there." },
+            { code: "B.2", name: "Explain how living things depend on their habitat for food, water and shelter." },
+            { code: "B.3", name: "Construct simple food chains and identify sources of food." },
+          ],
+        },
+        {
+          categoryName: "Plants",
+          topics: [
+            { code: "C.1", name: "Observe seed and bulb growth and describe the conditions plants need." },
+            { code: "C.2", name: "Describe how seeds and bulbs develop into mature plants; investigate plant growth." },
+          ],
+        },
+        {
+          categoryName: "Animals, including humans",
+          topics: [
+            { code: "D.1", name: "Understand that animals, including humans, have offspring that grow into adults." },
+            { code: "D.2", name: "Describe basic needs for survival: water, food and air; relate exercise, diet and hygiene to health." },
+            { code: "D.3", name: "Explore the importance of a balanced diet and personal hygiene." },
+          ],
+        },
+        {
+          categoryName: "Uses of everyday materials",
+          topics: [
+            { code: "E.1", name: "Identify suitability of materials for particular uses and compare their properties." },
+            { code: "E.2", name: "Explore how the shapes of solid objects made from materials can be changed by squashing, bending, twisting and stretching." },
+            { code: "E.3", name: "Explain choices of materials using evidence from simple tests." },
           ],
         },
       ],
@@ -935,18 +2042,51 @@ export const ukGeneralScienceData: SubjectCurriculumSeed = {
       description: "Plants, skeletons, light, forces and magnets, rocks and fossils.",
       categories: [
         {
-          categoryName: "A. Plants, Animals, and Humans",
+          categoryName: "Working scientifically",
           topics: [
-            { code: "A.1", name: "Functions of parts of flowering plants: roots, stem/trunk, leaves, flowers", description: "Water transport in plants and pollination/seed dispersal." },
-            { code: "A.2", name: "Nutrition, skeletons, and muscles in animals and humans", description: "Support, protection, and movement." },
+            { code: "A.1", name: "Set up simple comparative tests; identify what to observe or measure and keep tests fair." },
+            { code: "A.2", name: "Make systematic observations, take measurements using standard units and use equipment safely." },
+            { code: "A.3", name: "Record findings in tables, diagrams and bar charts; report conclusions and identify improvements." },
           ],
         },
         {
-          categoryName: "B. Rocks, Light, and Forces",
+          categoryName: "Plants",
           topics: [
-            { code: "B.1", name: "Compare and group rocks based on appearance and physical properties", description: "Fossil formation and soil composition." },
-            { code: "B.2", name: "Light, shadows, and reflection", description: "Light need for sight, darkness as absence of light, dangers of direct sunlight." },
-            { code: "B.3", name: "Forces, friction, and magnetic attraction/repulsion", description: "Magnetic poles, magnetic materials (iron, steel)." },
+            { code: "B.1", name: "Identify functions of roots, stem/trunk, leaves and flowers." },
+            { code: "B.2", name: "Explore requirements for plant growth and how water is transported within plants." },
+            { code: "B.3", name: "Understand the role of flowers in the life cycle, including pollination, seed formation and dispersal." },
+          ],
+        },
+        {
+          categoryName: "Animals, including humans",
+          topics: [
+            { code: "C.1", name: "Identify nutrition requirements and understand that animals cannot make their own food." },
+            { code: "C.2", name: "Understand that humans and some animals have skeletons and muscles for support, protection and movement." },
+            { code: "C.3", name: "Compare diets and explain the roles of bones, joints and muscles." },
+          ],
+        },
+        {
+          categoryName: "Rocks and soils",
+          topics: [
+            { code: "D.1", name: "Compare and group rocks by appearance and properties; relate fossils to rocks and past living things." },
+            { code: "D.2", name: "Describe how fossils form and how soils are made from rocks and organic matter." },
+            { code: "D.3", name: "Investigate permeability and other observable rock properties." },
+          ],
+        },
+        {
+          categoryName: "Light",
+          topics: [
+            { code: "E.1", name: "Recognise that we need light to see and that darkness is the absence of light." },
+            { code: "E.2", name: "Understand that light is reflected from surfaces and that some surfaces reflect better than others." },
+            { code: "E.3", name: "Explain how shadows form when light is blocked; explore how shadow size changes." },
+          ],
+        },
+        {
+          categoryName: "Forces and magnets",
+          topics: [
+            { code: "F.1", name: "Compare how objects move on different surfaces; identify friction as a force that can slow motion." },
+            { code: "F.2", name: "Explore magnetic attraction and repulsion; identify magnetic materials." },
+            { code: "F.3", name: "Describe how magnets have poles and compare strength through simple investigations." },
           ],
         },
       ],
@@ -959,18 +2099,51 @@ export const ukGeneralScienceData: SubjectCurriculumSeed = {
       description: "Living things, digestive system, states of matter, sound, electricity.",
       categories: [
         {
-          categoryName: "A. Biology: Classification and Digestion",
+          categoryName: "Working scientifically",
           topics: [
-            { code: "A.1", name: "Classify living things using classification keys", description: "Vertebrates, invertebrates, flowering and non-flowering plants." },
-            { code: "A.2", name: "Human digestive system and functions of teeth", description: "Mouth, oesophagus, stomach, small/large intestines, carnivore vs herbivore teeth." },
+            { code: "A.1", name: "Ask relevant questions, plan enquiries, control variables where possible and make predictions." },
+            { code: "A.2", name: "Use thermometers and other equipment accurately; repeat observations and identify patterns." },
+            { code: "A.3", name: "Present data in tables, bar charts and simple line graphs; draw evidence-based conclusions." },
           ],
         },
         {
-          categoryName: "B. Chemistry and Physics: States of Matter, Sound, Electricity",
+          categoryName: "Living things and habitats",
           topics: [
-            { code: "B.1", name: "States of matter: solids, liquids, gases", description: "Evaporation, condensation, melting, freezing, and the water cycle." },
-            { code: "B.2", name: "Sound: vibrations, pitch, volume, and medium travel", description: "Distance and sound intensity." },
-            { code: "B.3", name: "Simple series electrical circuits and switches", description: "Cells, wires, bulbs, buzzers, conductors and insulators." },
+            { code: "B.1", name: "Group living things using observable characteristics and simple classification keys." },
+            { code: "B.2", name: "Recognise that environments can change and that changes may pose dangers to living things." },
+            { code: "B.3", name: "Explore human impacts on habitats and ways to protect local biodiversity." },
+          ],
+        },
+        {
+          categoryName: "Animals, including humans: digestion and teeth",
+          topics: [
+            { code: "C.1", name: "Describe the main parts of the human digestive system and their functions." },
+            { code: "C.2", name: "Identify types of teeth and explain their roles in eating; investigate tooth decay prevention." },
+            { code: "C.3", name: "Construct and interpret food chains, identifying producers, predators and prey." },
+          ],
+        },
+        {
+          categoryName: "States of matter",
+          topics: [
+            { code: "D.1", name: "Compare solids, liquids and gases using observable properties and particle ideas at an introductory level." },
+            { code: "D.2", name: "Investigate heating and cooling, including melting, freezing, evaporation and condensation." },
+            { code: "D.3", name: "Use the water cycle to explain evaporation and condensation in the environment." },
+          ],
+        },
+        {
+          categoryName: "Sound",
+          topics: [
+            { code: "E.1", name: "Identify how sounds are made by vibrations and how they travel through a medium." },
+            { code: "E.2", name: "Explore pitch and volume and how they change; investigate sound insulation." },
+            { code: "E.3", name: "Recognise that vibrations from sounds can be detected by the ear." },
+          ],
+        },
+        {
+          categoryName: "Electricity",
+          topics: [
+            { code: "F.1", name: "Construct simple series circuits using cells, wires, bulbs, buzzers and switches." },
+            { code: "F.2", name: "Identify common conductors and insulators; test materials safely." },
+            { code: "F.3", name: "Recognise common electrical appliances and discuss safe use of electricity." },
           ],
         },
       ],
@@ -983,18 +2156,52 @@ export const ukGeneralScienceData: SubjectCurriculumSeed = {
       description: "Life cycles, properties and changes of materials, Earth and space, forces.",
       categories: [
         {
-          categoryName: "A. Life Cycles and Human Development",
+          categoryName: "Working scientifically",
           topics: [
-            { code: "A.1", name: "Life cycles of mammals, amphibians, insects, and birds", description: "Sexual and asexual reproduction in plants and animals." },
-            { code: "A.2", name: "Changes as humans develop to old age (puberty and gestation)", description: "Growth milestones and physiological changes." },
+            { code: "A.1", name: "Plan different types of scientific enquiries, identify variables and choose suitable measuring equipment." },
+            { code: "A.2", name: "Take repeat readings, record data systematically and use results to support explanations." },
+            { code: "A.3", name: "Report findings using scientific vocabulary, diagrams, tables and graphs; evaluate methods." },
           ],
         },
         {
-          categoryName: "B. Earth, Space, Forces and Material Changes",
+          categoryName: "Living things and their habitats",
           topics: [
-            { code: "B.1", name: "Movement of the Earth, Moon, and other planets relative to the Sun", description: "Day and night, seasons, solar system." },
-            { code: "B.2", name: "Forces: Gravity, air resistance, water resistance, and friction", description: "Levers, pulleys, and gears." },
-            { code: "B.3", name: "Reversible and irreversible chemical changes", description: "Dissolving, filtering, sieving, evaporating, rusting, burning." },
+            { code: "B.1", name: "Describe life cycles of mammals, birds, insects and amphibians; compare similarities and differences." },
+            { code: "B.2", name: "Explore reproduction in plants and animals at an age-appropriate level." },
+            { code: "B.3", name: "Study local life cycles and how environmental conditions affect living things." },
+          ],
+        },
+        {
+          categoryName: "Animals, including humans",
+          topics: [
+            { code: "C.1", name: "Describe changes in humans from birth to old age, including puberty in age-appropriate terms." },
+            { code: "C.2", name: "Understand the growth and development stages of humans and compare with other animals." },
+            { code: "C.3", name: "Use data and scientific explanations to discuss health and development." },
+          ],
+        },
+        {
+          categoryName: "Properties and changes of materials",
+          topics: [
+            { code: "D.1", name: "Compare materials by hardness, solubility, transparency, conductivity and response to magnets." },
+            { code: "D.2", name: "Understand reversible changes such as dissolving, melting and changes of state." },
+            { code: "D.3", name: "Identify irreversible changes, including burning and reactions such as vinegar and bicarbonate, with safe demonstrations." },
+            { code: "D.4", name: "Separate mixtures using filtering, sieving and evaporation; select methods for a purpose." },
+          ],
+        },
+        {
+          categoryName: "Earth and space",
+          topics: [
+            { code: "E.1", name: "Describe the Sun, Earth and Moon as approximately spherical bodies." },
+            { code: "E.2", name: "Use Earth’s rotation to explain day and night and apparent movement of the Sun across the sky." },
+            { code: "E.3", name: "Understand the Moon’s orbit and explore the relative positions of Earth, Sun and Moon." },
+          ],
+        },
+        {
+          categoryName: "Forces",
+          topics: [
+            { code: "F.1", name: "Explain gravity as a force acting between masses; identify air resistance, water resistance and friction." },
+            { code: "F.2", name: "Investigate how unsupported objects fall and how forces affect motion." },
+            { code: "F.3", name: "Explore levers, pulleys and gears as mechanisms that can change the effect of a force." },
           ],
         },
       ],
@@ -1007,17 +2214,51 @@ export const ukGeneralScienceData: SubjectCurriculumSeed = {
       description: "Circulatory system, evolution and inheritance, light, and electricity circuits.",
       categories: [
         {
-          categoryName: "A. Biology: Circulatory System and Evolution",
+          categoryName: "Working scientifically",
           topics: [
-            { code: "A.1", name: "Human circulatory system: heart, blood vessels, and blood", description: "Impact of diet, exercise, and lifestyle on body function." },
-            { code: "A.2", name: "Evolution and inheritance: fossils, adaptation, and variation", description: "Darwinian natural selection basics." },
+            { code: "A.1", name: "Plan and carry out controlled investigations; recognise independent, dependent and control variables." },
+            { code: "A.2", name: "Use a range of equipment, take accurate measurements and repeat readings where appropriate." },
+            { code: "A.3", name: "Interpret data, identify patterns and anomalies, draw conclusions and evaluate reliability." },
           ],
         },
         {
-          categoryName: "B. Physics: Light and Electricity",
+          categoryName: "Living things and classification",
           topics: [
-            { code: "B.1", name: "Light travels in straight lines: reflection, refraction, shadows", description: "How the eye detects light." },
-            { code: "B.2", name: "Electric circuits: brightness of bulbs and loudness of buzzers", description: "Voltage, cell count, and standard circuit diagram symbols." },
+            { code: "B.1", name: "Classify living things into broad groups using observable characteristics and classification keys." },
+            { code: "B.2", name: "Recognise the work of scientists who developed classification systems and explore microorganisms." },
+            { code: "B.3", name: "Explain how environmental change can affect living things and biodiversity." },
+          ],
+        },
+        {
+          categoryName: "Animals, including humans",
+          topics: [
+            { code: "C.1", name: "Identify the main parts of the circulatory system and describe the functions of the heart, blood vessels and blood." },
+            { code: "C.2", name: "Explain how diet, exercise, drugs and lifestyle choices can affect the body." },
+            { code: "C.3", name: "Describe how nutrients and water are transported in humans and relate organ systems to survival." },
+          ],
+        },
+        {
+          categoryName: "Evolution and inheritance",
+          topics: [
+            { code: "D.1", name: "Recognise that living things produce offspring of the same kind but offspring vary." },
+            { code: "D.2", name: "Explore how fossils provide evidence of life and environments from the past." },
+            { code: "D.3", name: "Understand that adaptations can help organisms survive and that living things change over long periods." },
+          ],
+        },
+        {
+          categoryName: "Light",
+          topics: [
+            { code: "E.1", name: "Explain that light travels in straight lines and how this explains seeing objects." },
+            { code: "E.2", name: "Use ray diagrams to explain reflection and how light enters the eye." },
+            { code: "E.3", name: "Explain how shadows form and how the relative positions of light source, object and screen affect them." },
+          ],
+        },
+        {
+          categoryName: "Electricity",
+          topics: [
+            { code: "F.1", name: "Use recognised circuit symbols to draw and interpret circuit diagrams." },
+            { code: "F.2", name: "Investigate how voltage, number of cells and components affect brightness or loudness in simple circuits." },
+            { code: "F.3", name: "Compare series and parallel circuits at an introductory level; apply electrical safety." },
           ],
         },
       ],
@@ -1030,25 +2271,68 @@ export const ukGeneralScienceData: SubjectCurriculumSeed = {
       description: "KS3 General Science: Cells, Particles, Forces, and Energy.",
       categories: [
         {
-          categoryName: "A. Cells and Human Reproduction",
+          categoryName: "Scientific skills and laboratory practice",
           topics: [
-            { code: "A.1", name: "Animal and plant cell structures and specialized cells", description: "Microscopy, nucleus, cytoplasm, cell membrane, chloroplasts, vacuole." },
-            { code: "A.2", name: "Human reproduction, fertilization, and embryonic development", description: "Hormones, menstrual cycle, and gestation." },
+            { code: "A.1", name: "Develop testable questions, hypotheses and predictions using scientific ideas." },
+            { code: "A.2", name: "Identify independent, dependent and control variables; plan fair tests and consider risk." },
+            { code: "A.3", name: "Use SI units, appropriate measuring instruments, tables, graphs and scientific diagrams." },
+            { code: "A.4", name: "Distinguish observations, measurements, inferences and explanations; evaluate evidence and uncertainty." },
           ],
         },
         {
-          categoryName: "B. Particles, Elements and Chemical Reactions",
+          categoryName: "Cells and organisation",
           topics: [
-            { code: "B.1", name: "Particle model of solids, liquids, and gases", description: "Brownian motion, diffusion, gas pressure, expansion." },
-            { code: "B.2", name: "Elements, compounds, and chemical formulae", description: "Periodic table symbols, naming compounds, word equations." },
-            { code: "B.3", name: "Acids and Alkalis: pH scale and neutralization reactions", description: "Indicators, litmus, universal indicator, salt formation." },
+            { code: "B.1", name: "Use microscopes and prepare simple slides; identify plant and animal cells and their structures." },
+            { code: "B.2", name: "Compare specialised cells and explain how structure relates to function." },
+            { code: "B.3", name: "Explore levels of organisation: cells, tissues, organs and organ systems." },
           ],
         },
         {
-          categoryName: "C. Forces and Energy Transfers",
+          categoryName: "Human biology and health",
           topics: [
-            { code: "C.1", name: "Contact and non-contact forces: balanced and unbalanced forces", description: "Resultant forces, Hooke's law, weight = mass × gravity." },
-            { code: "C.2", name: "Energy stores and transfers", description: "Kinetic, gravitational potential, chemical, thermal, conservation of energy." },
+            { code: "C.1", name: "Study digestion, nutrients, balanced diets and the role of enzymes at an introductory level." },
+            { code: "C.2", name: "Explore breathing, gas exchange, circulation and the effects of exercise." },
+            { code: "C.3", name: "Understand pathogens, hygiene, disease prevention and the body's basic defence mechanisms." },
+          ],
+        },
+        {
+          categoryName: "Particles and matter",
+          topics: [
+            { code: "D.1", name: "Use the particle model to explain solids, liquids and gases and changes of state." },
+            { code: "D.2", name: "Investigate diffusion and density through practical demonstrations." },
+            { code: "D.3", name: "Distinguish pure substances and mixtures; introduce solutions and separation techniques." },
+          ],
+        },
+        {
+          categoryName: "Atoms, elements and compounds",
+          topics: [
+            { code: "E.1", name: "Understand that matter is made of atoms; introduce elements, compounds and chemical symbols." },
+            { code: "E.2", name: "Read the periodic table as an organised display of elements; identify metals and non-metals." },
+            { code: "E.3", name: "Distinguish physical changes from chemical reactions using evidence." },
+          ],
+        },
+        {
+          categoryName: "Forces and motion",
+          topics: [
+            { code: "F.1", name: "Represent forces using arrows; explore balanced and unbalanced forces." },
+            { code: "F.2", name: "Measure speed and investigate distance-time relationships in simple contexts." },
+            { code: "F.3", name: "Study gravity, friction, air resistance and pressure through practical examples." },
+          ],
+        },
+        {
+          categoryName: "Energy",
+          topics: [
+            { code: "G.1", name: "Identify energy stores and transfer pathways in everyday systems." },
+            { code: "G.2", name: "Explore heating, insulation and temperature; distinguish heat transfer from temperature." },
+            { code: "G.3", name: "Investigate energy resources and discuss efficiency and conservation." },
+          ],
+        },
+        {
+          categoryName: "Earth and environment",
+          topics: [
+            { code: "H.1", name: "Study Earth's structure, rocks, weathering and the rock cycle." },
+            { code: "H.2", name: "Explore ecosystems, food webs, adaptations and human impacts on habitats." },
+            { code: "H.3", name: "Introduce the atmosphere, climate and responsible use of natural resources." },
           ],
         },
       ],
@@ -1061,25 +2345,68 @@ export const ukGeneralScienceData: SubjectCurriculumSeed = {
       description: "KS3 General Science: Nutrition, Respiration, Reactivity, Waves, and Electromagnetism.",
       categories: [
         {
-          categoryName: "A. Nutrition, Digestion and Respiration",
+          categoryName: "Scientific skills and enquiry",
           topics: [
-            { code: "A.1", name: "Balanced diet, nutrient testing, and digestive enzymes", description: "Amylase, protease, lipase, nutrient deficiencies." },
-            { code: "A.2", name: "Aerobic and anaerobic cellular respiration", description: "Gas exchange system in lungs, alveoli, breathing mechanics." },
+            { code: "A.1", name: "Plan investigations with control variables, repeat measurements and suitable ranges." },
+            { code: "A.2", name: "Use averages, graphs and patterns to support conclusions; identify anomalous data." },
+            { code: "A.3", name: "Evaluate method limitations, measurement uncertainty and how evidence supports a claim." },
           ],
         },
         {
-          categoryName: "B. The Reactivity Series and Earth Structure",
+          categoryName: "Cells, reproduction and inheritance",
           topics: [
-            { code: "B.1", name: "Reactivity series of metals and displacement reactions", description: "Reactions with water, acids, and oxygen." },
-            { code: "B.2", name: "Carbon cycle, climate change, and recycling of materials", description: "Greenhouse effect, global warming, sustainable resources." },
+            { code: "B.1", name: "Explore cell division and growth conceptually; compare sexual and asexual reproduction." },
+            { code: "B.2", name: "Study human reproductive systems, fertilisation and development in age-appropriate detail." },
+            { code: "B.3", name: "Introduce DNA, genes, chromosomes and inherited variation; distinguish inherited and environmental factors." },
           ],
         },
         {
-          categoryName: "C. Waves, Light, Sound and Magnetism",
+          categoryName: "Health, disease and ecosystems",
           topics: [
-            { code: "C.1", name: "Light: Law of reflection, refraction, and the visible spectrum", description: "Lenses, prisms, dispersion, colour filters." },
-            { code: "C.2", name: "Sound waves, frequency, amplitude, and the human ear", description: "Auditory range, oscilloscope traces, ultrasound." },
-            { code: "C.3", name: "Magnetic fields and building electromagnets", description: "Field lines around bar magnets, solenoids, factors affecting electromagnet strength." },
+            { code: "C.1", name: "Investigate communicable and non-communicable diseases, transmission and prevention." },
+            { code: "C.2", name: "Explore the role of microorganisms, vaccination and antibiotics, including responsible use." },
+            { code: "C.3", name: "Study ecosystems, interdependence, cycles of materials and biodiversity conservation." },
+          ],
+        },
+        {
+          categoryName: "Chemical reactions and materials",
+          topics: [
+            { code: "D.1", name: "Use word equations to represent chemical reactions; identify reactants and products." },
+            { code: "D.2", name: "Explore acids, alkalis, indicators and neutralisation through safe practical work." },
+            { code: "D.3", name: "Study combustion, oxidation and reactions of metals; relate observations to chemical change." },
+            { code: "D.4", name: "Investigate separation of mixtures, including filtration, crystallisation and chromatography." },
+          ],
+        },
+        {
+          categoryName: "Periodic table and atomic model",
+          topics: [
+            { code: "E.1", name: "Develop the model of atoms, including protons, neutrons and electrons at an introductory level." },
+            { code: "E.2", name: "Explore groups and periods and link patterns to properties of elements." },
+            { code: "E.3", name: "Compare metals and non-metals; investigate uses of materials based on properties." },
+          ],
+        },
+        {
+          categoryName: "Electricity and magnetism",
+          topics: [
+            { code: "F.1", name: "Compare series and parallel circuits; measure current and potential difference where equipment permits." },
+            { code: "F.2", name: "Explore resistance and factors affecting current; use circuit symbols accurately." },
+            { code: "F.3", name: "Investigate magnetic fields, electromagnets and applications of magnetism." },
+          ],
+        },
+        {
+          categoryName: "Energy, waves and light",
+          topics: [
+            { code: "G.1", name: "Study energy transfers, conservation, efficiency and renewable/non-renewable resources." },
+            { code: "G.2", name: "Explore wave properties: amplitude, frequency, wavelength and speed using models." },
+            { code: "G.3", name: "Investigate reflection, refraction, sound and the electromagnetic spectrum at an introductory level." },
+          ],
+        },
+        {
+          categoryName: "Earth and space",
+          topics: [
+            { code: "H.1", name: "Study the solar system, gravity, orbits and the scale of space." },
+            { code: "H.2", name: "Explore seasons, lunar phases and eclipses using models." },
+            { code: "H.3", name: "Investigate the carbon cycle, climate change evidence and human influences on Earth's systems." },
           ],
         },
       ],
@@ -1092,24 +2419,55 @@ export const ukGeneralScienceData: SubjectCurriculumSeed = {
       description: "KS3 to GCSE Science transition: Genetics, Quantitative Chemistry, and Motion.",
       categories: [
         {
-          categoryName: "A. Genetics, Natural Selection and Ecosystems",
+          categoryName: "Scientific enquiry and preparation for upper secondary",
           topics: [
-            { code: "A.1", name: "DNA, chromosomes, genes, and genetic inheritance", description: "Punnett squares, dominant and recessive alleles." },
-            { code: "A.2", name: "Ecology, bioaccumulation, and biodiversity conservation", description: "Sampling with quadrats and transects." },
+            { code: "A.1", name: "Design investigations with clear hypotheses, variables, risk assessments and justified methods." },
+            { code: "A.2", name: "Use quantitative data, graph skills, proportional reasoning and appropriate significant figures." },
+            { code: "A.3", name: "Evaluate accuracy, precision, repeatability, reproducibility and sources of uncertainty." },
+            { code: "A.4", name: "Communicate scientific arguments using evidence, scientific vocabulary and structured reports." },
           ],
         },
         {
-          categoryName: "B. Chemical Bonding and Rates of Reaction",
+          categoryName: "Biology foundations",
           topics: [
-            { code: "B.1", name: "Ionic, covalent, and metallic bonding basics", description: "Electron sharing and transfer, giant lattices." },
-            { code: "B.2", name: "Measuring rates of reaction and collision theory", description: "Effect of temperature, concentration, surface area, and catalysts." },
+            { code: "B.1", name: "Consolidate cell structure, transport, organisation and microscopy." },
+            { code: "B.2", name: "Study photosynthesis, respiration, diffusion and the links between organisms and their environments." },
+            { code: "B.3", name: "Explore homeostasis, nervous and hormonal coordination at an introductory level." },
+            { code: "B.4", name: "Develop understanding of genetics, variation, natural selection and evolution." },
           ],
         },
         {
-          categoryName: "C. Electricity, Work Done, and Radioactive Decay",
+          categoryName: "Chemistry foundations",
           topics: [
-            { code: "C.1", name: "Current, potential difference, and resistance (Ohm's Law: V = IR)", description: "Series and parallel circuits." },
-            { code: "C.2", name: "Work done, power, and calculating efficiency", description: "Work = Force × distance; Efficiency = Useful / Total energy." },
+            { code: "C.1", name: "Consolidate atomic structure, elements, compounds, mixtures and the periodic table." },
+            { code: "C.2", name: "Use formulae and balanced symbol equations at an introductory level; understand conservation of mass." },
+            { code: "C.3", name: "Study acids, alkalis, salts, reactivity, metals and extraction concepts." },
+            { code: "C.4", name: "Explore rates of reaction, energy changes and particle explanations through practical work." },
+          ],
+        },
+        {
+          categoryName: "Physics foundations",
+          topics: [
+            { code: "D.1", name: "Use equations and graphs for speed, distance, time and acceleration in suitable contexts." },
+            { code: "D.2", name: "Study forces, motion, work, power, energy stores, transfers and efficiency." },
+            { code: "D.3", name: "Explore electricity: current, potential difference, resistance, series/parallel circuits and safety." },
+            { code: "D.4", name: "Study waves, sound, light, radiation, magnetism and electromagnets." },
+          ],
+        },
+        {
+          categoryName: "Earth, atmosphere and sustainability",
+          topics: [
+            { code: "E.1", name: "Explain the rock cycle, Earth's structure, resources and human extraction impacts." },
+            { code: "E.2", name: "Study the atmosphere, greenhouse effect, climate evidence and mitigation/adaptation." },
+            { code: "E.3", name: "Explore ecosystems, biodiversity, pollution and sustainable resource management." },
+          ],
+        },
+        {
+          categoryName: "Transition to GCSE and equivalent courses",
+          topics: [
+            { code: "F.1", name: "Practise required practical skills, data analysis, graphing, calculations and scientific explanations." },
+            { code: "F.2", name: "Connect biology, chemistry and physics concepts and distinguish models from observations." },
+            { code: "F.3", name: "Use diagnostic review to identify readiness and support transition to GCSE, National Qualifications or other national pathways." },
           ],
         },
       ],
@@ -1126,71 +2484,83 @@ export const ukBiologyData: SubjectCurriculumSeed = {
   description: "UK Biology Curriculum from Key Stage 3 through GCSE and A-Level Biology.",
   levels: [
     {
-      levelNumber: "7",
-      levelLabel: "Year 7",
-      levelSlug: "year-7",
-      shortCode: "7",
-      description: "Cells, organ systems, and microscopic organisms.",
-      categories: [
-        {
-          categoryName: "A. Cell Biology and Microscopy",
-          topics: [
-            { code: "A.1", name: "Eukaryotic cells (Plant & Animal) vs Prokaryotic cells", description: "Organelle functions: nucleus, mitochondria, ribosomes, chloroplasts." },
-            { code: "A.2", name: "Specialized cells: Sperm, nerve, muscle, root hair, xylem", description: "Structure-function adaptations." },
-            { code: "A.3", name: "Using light microscopes: slide preparation and calculating magnification", description: "Magnification = Image size / Real size." },
-          ],
-        },
-        {
-          categoryName: "B. Movement and Organ Systems",
-          topics: [
-            { code: "B.1", name: "Human skeletal and muscular systems: antagonistic muscle pairs", description: "Bones, joints, cartilage, tendons, and biomechanics." },
-          ],
-        },
-      ],
-    },
-    {
-      levelNumber: "8",
-      levelLabel: "Year 8",
-      levelSlug: "year-8",
-      shortCode: "8",
-      description: "Human physiology, respiration, photosynthesis, and ecosystems.",
-      categories: [
-        {
-          categoryName: "A. Gas Exchange and Respiration",
-          topics: [
-            { code: "A.1", name: "Human respiratory system and gas exchange in alveoli", description: "Inhalation, exhalation, diaphragm action, and lung adaptations." },
-            { code: "A.2", name: "Aerobic vs Anaerobic respiration in humans and yeast", description: "Lactic acid formation, fermentation, and oxygen debt." },
-          ],
-        },
-        {
-          categoryName: "B. Plant Biology and Photosynthesis",
-          topics: [
-            { code: "B.1", name: "Photosynthesis equation: Carbon dioxide + Water -> Glucose + Oxygen", description: "Leaf structure, stomata, guard cells, and light absorption." },
-            { code: "B.2", name: "Ecology: Food webs, pyramid of numbers, and biomass", description: "Interdependence, predation, and trophic levels." },
-          ],
-        },
-      ],
-    },
-    {
       levelNumber: "9",
       levelLabel: "Year 9",
       levelSlug: "year-9",
       shortCode: "9",
-      description: "Cell transport, genetics, and infectious diseases.",
+      description: "Build a bridge from lower-secondary science to more systematic study of biological systems, evidence and practical methods.",
       categories: [
         {
-          categoryName: "A. Cell Transport Mechanisms",
+          categoryName: "A. Cells, microscopy and organisation",
           topics: [
-            { code: "A.1", name: "Diffusion: Concentration gradients, temperature, and surface area", description: "Gas exchange in gills, alveoli, and small intestine." },
-            { code: "A.2", name: "Osmosis: Movement of water across selectively permeable membranes", description: "Turgor pressure, plasmolysis, and percentage mass change required practical." },
-            { code: "A.3", name: "Active Transport: Movement against concentration gradients", description: "Mineral uptake in root hair cells and glucose absorption in gut." },
+            { code: "A.1", name: "Compare plant, animal and bacterial cells; identify major structures and explain their functions." },
+            { code: "A.2", name: "Relate nucleus, cytoplasm, cell membrane, mitochondria, ribosomes, chloroplasts, cell wall and vacuole to cell activities." },
+            { code: "A.3", name: "Use light microscopes safely; prepare temporary slides and draw biological specimens using scientific conventions." },
+            { code: "A.4", name: "Calculate magnification and actual size; use scale bars and appropriate units." },
+            { code: "A.5", name: "Explain how cells form tissues, organs and organ systems." },
+            { code: "A.6", name: "Introduce specialised cells and relate adaptations to function." },
           ],
         },
         {
-          categoryName: "B. Pathogens and Human Immunity",
+          categoryName: "B. Movement of substances",
           topics: [
-            { code: "B.1", name: "Infectious diseases: Viruses, bacteria, fungi, and protists", description: "Measles, HIV, Salmonella, Gonorrhoea, Malaria." },
-            { code: "B.2", name: "Human defence systems: Skin, mucus, stomach acid, and white blood cells", description: "Phagocytosis, antibodies, and antitoxins." },
+            { code: "B.1", name: "Describe diffusion and explain how concentration gradients affect net movement." },
+            { code: "B.2", name: "Introduce osmosis as movement of water across a partially permeable membrane." },
+            { code: "B.3", name: "Explore active transport as movement requiring energy, using suitable examples." },
+            { code: "B.4", name: "Investigate the effects of solutions of different concentrations on plant tissue." },
+            { code: "B.5", name: "Relate surface area, distance and concentration difference to exchange efficiency." },
+          ],
+        },
+        {
+          categoryName: "C. Human body systems",
+          topics: [
+            { code: "C.1", name: "Describe the functions and interactions of the digestive, respiratory, circulatory and excretory systems." },
+            { code: "C.2", name: "Identify major organs and trace the movement of food, air, blood and waste products." },
+            { code: "C.3", name: "Explain digestion as mechanical and chemical breakdown; introduce enzymes and nutrient absorption." },
+            { code: "C.4", name: "Describe gas exchange in the lungs and adaptations of alveoli." },
+            { code: "C.5", name: "Compare arteries, veins and capillaries and relate their structures to function." },
+            { code: "C.6", name: "Explain how lifestyle factors can affect body systems and health." },
+          ],
+        },
+        {
+          categoryName: "D. Reproduction and development",
+          topics: [
+            { code: "D.1", name: "Compare sexual and asexual reproduction and consider advantages and limitations in different contexts." },
+            { code: "D.2", name: "Describe human reproductive organs and the roles of gametes." },
+            { code: "D.3", name: "Explain fertilisation, implantation and stages of human development at an age-appropriate level." },
+            { code: "D.4", name: "Describe reproductive strategies in flowering plants, including pollination, fertilisation, seed and fruit formation." },
+            { code: "D.5", name: "Investigate seed dispersal and germination requirements." },
+          ],
+        },
+        {
+          categoryName: "E. Genes, variation and evolution",
+          topics: [
+            { code: "E.1", name: "Introduce DNA, genes, chromosomes and inherited characteristics." },
+            { code: "E.2", name: "Distinguish inherited variation from variation influenced by environment." },
+            { code: "E.3", name: "Use simple models to explore inheritance and family resemblance." },
+            { code: "E.4", name: "Explain natural selection as differential survival and reproduction linked to inherited variation." },
+            { code: "E.5", name: "Use fossils, comparative anatomy and molecular evidence as evidence for evolution." },
+          ],
+        },
+        {
+          categoryName: "F. Ecology and environmental change",
+          topics: [
+            { code: "F.1", name: "Define organism, population, community, habitat and ecosystem." },
+            { code: "F.2", name: "Construct and interpret food chains, food webs and energy pyramids." },
+            { code: "F.3", name: "Explain interdependence, competition and predator–prey relationships." },
+            { code: "F.4", name: "Investigate biodiversity in a local habitat using sampling methods." },
+            { code: "F.5", name: "Explore human impacts such as habitat loss, pollution, climate change and resource use." },
+            { code: "F.6", name: "Describe conservation approaches and evaluate their intended outcomes." },
+          ],
+        },
+        {
+          categoryName: "G. Working scientifically in biology",
+          topics: [
+            { code: "G.1", name: "Formulate testable questions and hypotheses; identify variables and suitable controls." },
+            { code: "G.2", name: "Use biological apparatus safely and accurately, including microscopes, balances, thermometers and data loggers." },
+            { code: "G.3", name: "Record qualitative and quantitative observations in clear tables." },
+            { code: "G.4", name: "Calculate means, construct graphs and identify patterns, anomalies and limitations." },
+            { code: "G.5", name: "Write conclusions supported by evidence and suggest realistic methodological improvements." },
           ],
         },
       ],
@@ -1200,28 +2570,76 @@ export const ukBiologyData: SubjectCurriculumSeed = {
       levelLabel: "Year 10",
       levelSlug: "year-10",
       shortCode: "10",
-      description: "GCSE Biology Year 1: Cell division, Organization, Infection, Bioenergetics.",
+      description: "Develop core models and practical skills across cells, organisms, health, energy and ecosystems.",
       categories: [
         {
-          categoryName: "A. Cell Division and Stem Cells",
+          categoryName: "A. Cell biology and transport",
           topics: [
-            { code: "A.1", name: "The Cell Cycle and Mitosis", description: "Chromosome replication, stages of mitosis, growth, and repair." },
-            { code: "A.2", name: "Stem cells: Embryonic, adult, and plant meristem stem cells", description: "Therapeutic cloning, ethics, and medical applications." },
+            { code: "A.1", name: "Compare eukaryotic and prokaryotic cells and identify key structures." },
+            { code: "A.2", name: "Explain the functions of subcellular structures and relate cell specialisation to function." },
+            { code: "A.3", name: "Use microscopy calculations, magnification and scale bars accurately." },
+            { code: "A.4", name: "Describe the cell cycle, mitosis and the role of cell division in growth and repair." },
+            { code: "A.5", name: "Explain diffusion, osmosis and active transport, including factors affecting their rates." },
+            { code: "A.6", name: "Investigate osmosis in plant tissue and evaluate method limitations." },
           ],
         },
         {
-          categoryName: "B. Animal and Plant Organization",
+          categoryName: "B. Organisation and biological molecules",
           topics: [
-            { code: "B.1", name: "Human digestive enzymes: Amylase, Protease, Lipase and Bile action", description: "Lock and key model, enzyme denaturation, pH and temperature." },
-            { code: "B.2", name: "The heart, blood vessels (arteries, veins, capillaries), and cardiovascular disease", description: "Coronary heart disease, stents, statins, artificial valves." },
-            { code: "B.3", name: "Plant tissues and transport: Transpiration and Translocation", description: "Xylem, phloem, factors affecting transpiration rate (potometer)." },
+            { code: "B.1", name: "Describe the organisation of cells, tissues, organs and organ systems." },
+            { code: "B.2", name: "Explain the structure and function of the digestive system and the role of enzymes." },
+            { code: "B.3", name: "Describe the action of amylase, protease and lipase; investigate effects of temperature and pH." },
+            { code: "B.4", name: "Explain absorption in the small intestine and adaptations of villi." },
+            { code: "B.5", name: "Describe blood components and the structure and function of the heart and blood vessels." },
+            { code: "B.6", name: "Explain gas exchange, ventilation and adaptations of alveoli." },
+            { code: "B.7", name: "Relate carbohydrates, proteins, lipids, nucleic acids, water and minerals to biological function." },
+            { code: "B.8", name: "Investigate food tests for starch, reducing sugars, protein and lipids." },
           ],
         },
         {
-          categoryName: "C. Infection, Response, and Bioenergetics",
+          categoryName: "C. Infection and response",
           topics: [
-            { code: "C.1", name: "Monoclonal antibodies: production and diagnostic/therapeutic uses", description: "Hybridoma cells, pregnancy tests, and cancer targeting." },
-            { code: "C.2", name: "Photosynthesis: Limiting factors (Light, CO2, Temperature)", description: "Inverse square law and required practical with pondweed." },
+            { code: "C.1", name: "Distinguish pathogens including bacteria, viruses, fungi and protists." },
+            { code: "C.2", name: "Explain how communicable diseases spread and how transmission can be reduced." },
+            { code: "C.3", name: "Describe physical and chemical barriers and the roles of white blood cells." },
+            { code: "C.4", name: "Explain vaccination, immune memory and the development of herd protection." },
+            { code: "C.5", name: "Compare antibiotics and painkillers; explain why antibiotics do not treat viral infections." },
+            { code: "C.6", name: "Describe drug development, clinical trials, placebos, controls and ethical considerations." },
+            { code: "C.7", name: "Explore examples of plant disease and plant defence mechanisms where included." },
+          ],
+        },
+        {
+          categoryName: "D. Bioenergetics",
+          topics: [
+            { code: "D.1", name: "Explain photosynthesis using word and symbol equations; identify limiting factors." },
+            { code: "D.2", name: "Investigate the effect of light intensity, carbon dioxide concentration or temperature on photosynthesis." },
+            { code: "D.3", name: "Relate leaf structure, chloroplasts and stomata to photosynthetic function." },
+            { code: "D.4", name: "Explain aerobic respiration and compare it with anaerobic respiration." },
+            { code: "D.5", name: "Describe fermentation in microorganisms and applications in food production." },
+            { code: "D.6", name: "Relate respiration to energy demand in exercise, recovery and organism function." },
+          ],
+        },
+        {
+          categoryName: "E. Ecology and ecosystems",
+          topics: [
+            { code: "E.1", name: "Describe ecosystems, communities, populations and habitats; explain interdependence." },
+            { code: "E.2", name: "Interpret food chains, food webs, trophic levels and energy transfer." },
+            { code: "E.3", name: "Explain biomass transfer, inefficiencies and nutrient cycling." },
+            { code: "E.4", name: "Describe adaptations and competition within ecosystems." },
+            { code: "E.5", name: "Investigate distribution and abundance using quadrats, transects and sampling strategies." },
+            { code: "E.6", name: "Explain decomposition and factors affecting decay." },
+            { code: "E.7", name: "Evaluate biodiversity threats and conservation strategies." },
+          ],
+        },
+        {
+          categoryName: "F. Practical biology and data skills",
+          topics: [
+            { code: "F.1", name: "Practise microscopy, food tests, enzyme investigations, photosynthesis experiments and ecological sampling." },
+            { code: "F.2", name: "Identify independent, dependent and control variables and justify apparatus choices." },
+            { code: "F.3", name: "Use repeat measurements, calculate means and recognise anomalous results." },
+            { code: "F.4", name: "Plot and interpret graphs, including rates and trends over time." },
+            { code: "F.5", name: "Explain accuracy, precision, reliability and validity in practical contexts." },
+            { code: "F.6", name: "Write clear methods, risk assessments, conclusions and evaluations." },
           ],
         },
       ],
@@ -1231,32 +2649,74 @@ export const ukBiologyData: SubjectCurriculumSeed = {
       levelLabel: "Year 11",
       levelSlug: "year-11",
       shortCode: "11",
-      description: "GCSE Biology Year 2: Homeostasis, Inheritance, Evolution, Ecology.",
+      description: "Deepen understanding of inheritance, control systems, evolution and sustainability while integrating prior learning.",
       categories: [
         {
-          categoryName: "A. Homeostasis and Response",
+          categoryName: "A. Inheritance, variation and evolution",
           topics: [
-            { code: "A.1", name: "Human nervous system and reflex arcs", description: "Sensory, relay, and motor neurones, synapses, neurotransmitters." },
-            { code: "A.2", name: "The brain and the eye (structure, function, and vision defects)", description: "Myopia, hyperopia, accommodation, cerebral cortex, cerebellum." },
-            { code: "A.3", name: "Endocrine system: Blood glucose control, insulin, glucagon, diabetes", description: "Negative feedback mechanisms." },
-            { code: "A.4", name: "Human water balance: Kidneys, nephrons, ADH hormone, and dialysis", description: "Ultrafiltration and selective reabsorption." },
+            { code: "A.1", name: "Describe DNA structure and explain the relationship between DNA, genes, chromosomes and proteins." },
+            { code: "A.2", name: "Explain sexual reproduction, meiosis and the production of genetically varied gametes." },
+            { code: "A.3", name: "Use genetic diagrams and probability to predict outcomes of monohybrid crosses where required." },
+            { code: "A.4", name: "Distinguish dominant, recessive, homozygous, heterozygous, genotype and phenotype." },
+            { code: "A.5", name: "Explain inherited and environmental variation and interpret continuous and discontinuous data." },
+            { code: "A.6", name: "Describe mutation and its possible effects on proteins and phenotypes." },
+            { code: "A.7", name: "Explain natural selection, evolution and selective breeding; evaluate benefits and risks." },
+            { code: "A.8", name: "Describe genetic engineering and biotechnology applications, including ethical and environmental considerations." },
           ],
         },
         {
-          categoryName: "B. Inheritance, Variation and Evolution",
+          categoryName: "B. Homeostasis and response",
           topics: [
-            { code: "B.1", name: "DNA structure, genetic code, and protein synthesis", description: "Nucleotide bases (A, T, C, G), transcription, and translation." },
-            { code: "B.2", name: "Meiosis and sexual vs asexual reproduction", description: "Formation of haploid gametes and genetic variation." },
-            { code: "B.3", name: "Genetic disorders (Cystic fibrosis, Polydactyly) and genetic screening", description: "Family pedigree charts and probability calculation." },
-            { code: "B.4", name: "Selective breeding, genetic engineering, and cloning", description: "GM crops, insulin production via bacterial plasmids." },
+            { code: "B.1", name: "Define homeostasis and explain the role of receptors, coordination centres and effectors." },
+            { code: "B.2", name: "Describe the nervous system, reflex arcs and synaptic transmission at the required level." },
+            { code: "B.3", name: "Compare nervous and hormonal communication." },
+            { code: "B.4", name: "Explain control of blood glucose, including insulin and glucagon and the distinction between Type 1 and Type 2 diabetes." },
+            { code: "B.5", name: "Describe thermoregulation and responses to changes in body temperature." },
+            { code: "B.6", name: "Explain water balance and kidney function where specified." },
+            { code: "B.7", name: "Describe plant responses to light, gravity and water; introduce plant hormones and their applications." },
           ],
         },
         {
-          categoryName: "C. Ecology and Biodiversity",
+          categoryName: "C. The human reproductive system",
           topics: [
-            { code: "C.1", name: "Biotic and abiotic factors in ecosystems", description: "Competition, predator-prey cycles, and adaptations (extremophiles)." },
-            { code: "C.2", name: "Carbon cycle and Water cycle in detail", description: "Decomposition and biogas generation." },
-            { code: "C.3", name: "Global biodiversity, deforestation, peat bogs, and climate change", description: "Maintaining biodiversity and conservation programs." },
+            { code: "C.1", name: "Describe hormonal control of puberty and the menstrual cycle." },
+            { code: "C.2", name: "Explain the roles of oestrogen, progesterone, FSH and LH at the course-appropriate depth." },
+            { code: "C.3", name: "Compare hormonal and non-hormonal contraception and evaluate effectiveness and limitations." },
+            { code: "C.4", name: "Describe fertility treatments and discuss associated ethical questions." },
+            { code: "C.5", name: "Explain the role of hormones in pregnancy and development where included." },
+          ],
+        },
+        {
+          categoryName: "D. Evolution, classification and biotechnology",
+          topics: [
+            { code: "D.1", name: "Explain classification using shared characteristics and evolutionary relationships." },
+            { code: "D.2", name: "Describe the three-domain system or other classification framework required by the course." },
+            { code: "D.3", name: "Use evidence from fossils, anatomy and DNA to support explanations of evolutionary relationships." },
+            { code: "D.4", name: "Explain selective breeding, genetic modification and cloning in plants and animals." },
+            { code: "D.5", name: "Evaluate applications of biotechnology in medicine, agriculture, conservation and industry." },
+            { code: "D.6", name: "Discuss biosafety, ethics, access and environmental considerations using evidence." },
+          ],
+        },
+        {
+          categoryName: "E. Human impacts and sustainability",
+          topics: [
+            { code: "E.1", name: "Explain how human population growth and resource use affect ecosystems." },
+            { code: "E.2", name: "Describe pollution, deforestation, habitat fragmentation and climate change impacts." },
+            { code: "E.3", name: "Explain carbon and water cycles and the role of organisms in nutrient cycling." },
+            { code: "E.4", name: "Evaluate conservation, rewilding, sustainable agriculture and habitat restoration." },
+            { code: "E.5", name: "Discuss food security, sustainable fisheries and resource management." },
+            { code: "E.6", name: "Interpret environmental datasets and distinguish correlation from causation." },
+          ],
+        },
+        {
+          categoryName: "F. Consolidation and examination preparation",
+          topics: [
+            { code: "F.1", name: "Connect cell biology, transport, organisation, infection, bioenergetics, genetics and ecology." },
+            { code: "F.2", name: "Practise extended explanations using accurate terminology and linked reasoning." },
+            { code: "F.3", name: "Interpret unfamiliar experimental data, graphs, tables and diagrams." },
+            { code: "F.4", name: "Apply mathematical skills including ratios, percentages, rates, means, magnification and sampling estimates." },
+            { code: "F.5", name: "Review required practical methods, variables, hazards, uncertainties and improvements." },
+            { code: "F.6", name: "Use retrieval practice and targeted feedback to address misconceptions and gaps." },
           ],
         },
       ],
@@ -1266,30 +2726,94 @@ export const ukBiologyData: SubjectCurriculumSeed = {
       levelLabel: "Year 12",
       levelSlug: "year-12",
       shortCode: "12",
-      description: "A-Level Biology Year 1: Biological Molecules, Cells, Exchange, and Genetics.",
+      description: "A flexible advanced framework. Select content and depth to match the learner’s actual post-16 qualification and specification.",
       categories: [
         {
-          categoryName: "A. Biological Molecules and Enzymes",
+          categoryName: "A. Biological molecules and molecular biology",
           topics: [
-            { code: "A.1", name: "Carbohydrates, Lipids, and Proteins: structure and biochemical tests", description: "Condensation and hydrolysis reactions, glycosidic/peptide/ester bonds." },
-            { code: "A.2", name: "Enzyme kinetics: Induced fit model, competitive & non-competitive inhibitors", description: "Vmax, Km, and allosteric regulation." },
-            { code: "A.3", name: "DNA replication: Semi-conservative replication (Meselson-Stahl experiment)", description: "DNA polymerase and helicase." },
+            { code: "A.1", name: "Develop the structures and properties of carbohydrates, lipids, proteins, nucleic acids, water and inorganic ions." },
+            { code: "A.2", name: "Explain condensation and hydrolysis reactions and relate molecular structure to biological function." },
+            { code: "A.3", name: "Explore protein structure, enzymes, active sites, specificity and factors affecting enzyme activity." },
+            { code: "A.4", name: "Interpret enzyme kinetics data and evaluate experimental methods." },
+            { code: "A.5", name: "Describe DNA and RNA structure, replication, transcription and translation at the course-appropriate depth." },
+            { code: "A.6", name: "Explain ATP as an energy currency and its role in cellular processes." },
           ],
         },
         {
-          categoryName: "B. Cell Structure, Transport and Immunity",
+          categoryName: "B. Cells, membranes and transport",
           topics: [
-            { code: "B.1", name: "Ultrastructure of eukaryotic and prokaryotic cells and cell fractionation", description: "Differential centrifugation and organelle isolation." },
-            { code: "B.2", name: "Cell membrane structure: Fluid mosaic model and transport mechanisms", description: "Co-transport of glucose and sodium in ileum epithelial cells." },
-            { code: "B.3", name: "Cell-mediated and humoral immunity: B and T lymphocytes, ELISA test", description: "Clonal selection, memory cells, and antigen variability." },
+            { code: "B.1", name: "Compare prokaryotic and eukaryotic cells and examine organelle structure and function." },
+            { code: "B.2", name: "Use microscopy, cell fractionation and staining methods to investigate cell organisation." },
+            { code: "B.3", name: "Explain membrane structure using the fluid mosaic model where required." },
+            { code: "B.4", name: "Develop diffusion, facilitated diffusion, osmosis and active transport." },
+            { code: "B.5", name: "Describe cell signalling, receptors and intracellular responses where included." },
+            { code: "B.6", name: "Explain mitosis, meiosis, cell-cycle control and the biological significance of genetic variation." },
           ],
         },
         {
-          categoryName: "C. Exchange Surfaces and Genetic Diversity",
+          categoryName: "C. Exchange surface and transport in organisms",
           topics: [
-            { code: "C.1", name: "Gas exchange in fish (counter-current system) and insects (tracheal system)", description: "Fick's Law of diffusion." },
-            { code: "C.2", name: "Mass transport in animals: Haemoglobin dissociation curves and Bohr effect", description: "Cardiac cycle and pressure changes." },
-            { code: "C.3", name: "Meiosis, crossing over, independent segregation, and genetic diversity", description: "Index of diversity calculation: d = N(N - 1) / Σn(n - 1)." },
+            { code: "C.1", name: "Relate exchange surface structure to surface area, diffusion distance and concentration gradients." },
+            { code: "C.2", name: "Explore gas exchange in mammals, fish, insects and plants as appropriate." },
+            { code: "C.3", name: "Explain ventilation, lung volumes and gas transport in blood." },
+            { code: "C.4", name: "Develop mass transport in mammals, including heart function, cardiac cycle and vascular organisation." },
+            { code: "C.5", name: "Describe transport in plants through xylem and phloem; explain transpiration and translocation." },
+            { code: "C.6", name: "Plan investigations into exchange, transport or environmental effects and analyse resulting data." },
+          ],
+        },
+        {
+          categoryName: "D. Energy transfers and metabolism",
+          topics: [
+            { code: "D.1", name: "Develop photosynthesis, including light-dependent and light-independent stages where required." },
+            { code: "D.2", name: "Interpret absorption spectra, action spectra and limiting-factor data." },
+            { code: "D.3", name: "Explain aerobic respiration, glycolysis, link reaction, Krebs cycle and oxidative phosphorylation at the required depth." },
+            { code: "D.4", name: "Compare anaerobic pathways and explain the role of fermentation." },
+            { code: "D.5", name: "Relate ATP production to muscle contraction, active transport, biosynthesis and other cellular work." },
+            { code: "D.6", name: "Evaluate experimental evidence about metabolic rates and energy transfers." },
+          ],
+        },
+        {
+          categoryName: "E. Genetics, gene expression and evolution",
+          topics: [
+            { code: "E.1", name: "Develop Mendelian inheritance, linkage, sex linkage, epistasis and chi-squared analysis where specified." },
+            { code: "E.2", name: "Explain mutation, gene expression, regulation and epigenetic effects at course-appropriate depth." },
+            { code: "E.3", name: "Explore genetic diversity, population genetics and mechanisms of evolution." },
+            { code: "E.4", name: "Describe natural selection, genetic drift, gene flow and speciation." },
+            { code: "E.5", name: "Interpret phylogenetic trees and use molecular evidence to infer relationships." },
+            { code: "E.6", name: "Evaluate genetic technologies, including sequencing, PCR, electrophoresis and gene editing where included." },
+          ],
+        },
+        {
+          categoryName: "F. Homeostasis, coordination and response",
+          topics: [
+            { code: "F.1", name: "Explain negative feedback and control systems using physiological examples." },
+            { code: "F.2", name: "Develop nervous coordination, action potentials, synapses and sensory transduction where required." },
+            { code: "F.3", name: "Explore endocrine signalling and hormonal regulation of blood glucose, water balance and reproduction." },
+            { code: "F.4", name: "Describe kidney structure and function, filtration, selective reabsorption and hormonal control where included." },
+            { code: "F.5", name: "Explain immune responses, antibodies, cell-mediated immunity and immunological memory." },
+            { code: "F.6", name: "Analyse physiological data and evaluate interventions or treatments using evidence." },
+          ],
+        },
+        {
+          categoryName: "G. Ecology, populations and ecosystems",
+          topics: [
+            { code: "G.1", name: "Develop population growth models, carrying capacity and limiting factors." },
+            { code: "G.2", name: "Use sampling methods and statistical tests appropriate to the course." },
+            { code: "G.3", name: "Explain succession, nutrient cycling, energy flow and ecosystem stability." },
+            { code: "G.4", name: "Evaluate biodiversity measures and conservation approaches." },
+            { code: "G.5", name: "Analyse human impacts, climate change, habitat change and ecosystem services." },
+            { code: "G.6", name: "Design fieldwork or data-based investigations and assess sampling limitations." },
+          ],
+        },
+        {
+          categoryName: "H. Practical skills and independent investigation",
+          topics: [
+            { code: "H.1", name: "Demonstrate competence in practical techniques required by the actual qualification." },
+            { code: "H.2", name: "Plan investigations with clear hypotheses, variables, controls, repeats and justified measurement ranges." },
+            { code: "H.3", name: "Use microscopes, colorimeters, respirometers, sensors and other relevant equipment safely." },
+            { code: "H.4", name: "Process data using graphs, statistical summaries and uncertainty estimates." },
+            { code: "H.5", name: "Evaluate reliability, validity, precision, accuracy and sources of systematic or random error." },
+            { code: "H.6", name: "Communicate scientific findings in structured reports and presentations, using evidence and appropriate referencing." },
           ],
         },
       ],
@@ -1336,192 +2860,398 @@ export const ukChemistryData: SubjectCurriculumSeed = {
   subjectSlug: "chemistry",
   subjectName: "Chemistry",
   systemLabel: "Year",
-  description: "UK Chemistry Curriculum covering Physical, Inorganic, and Organic Chemistry from KS3 to A-Levels.",
+  description: "UK National Curriculum for Chemistry covering Key Stage 3, GCSE, and A-Level Chemistry (Years 9 to 12).",
   levels: [
-    {
-      levelNumber: "7",
-      levelLabel: "Year 7",
-      levelSlug: "year-7",
-      shortCode: "7",
-      description: "Particles, mixtures, separation techniques, acids and alkalis.",
-      categories: [
-        {
-          categoryName: "A. Particles and States of Matter",
-          topics: [
-            { code: "A.1", name: "Particle arrangement and kinetic theory in solids, liquids, and gases", description: "Changes of state, energy absorption/release." },
-            { code: "A.2", name: "Pure substances and mixtures: Melting and boiling point identification", description: "Sharp melting points of pure elements/compounds." },
-          ],
-        },
-        {
-          categoryName: "B. Separation Techniques and Acids",
-          topics: [
-            { code: "B.1", name: "Filtration, crystallisation, simple distillation, and chromatography", description: "Rf values and lab separation practicals." },
-            { code: "B.2", name: "Acids, alkalis, pH scale, and neutralisation", description: "Acid + Alkali -> Salt + Water." },
-          ],
-        },
-      ],
-    },
-    {
-      levelNumber: "8",
-      levelLabel: "Year 8",
-      levelSlug: "year-8",
-      shortCode: "8",
-      description: "Periodic table trends, chemical reactions, and Earth's resources.",
-      categories: [
-        {
-          categoryName: "A. Elements, Compounds and the Periodic Table",
-          topics: [
-            { code: "A.1", name: "Metals and non-metals: Physical and chemical properties", description: "Electrical/thermal conductivity, malleability, acid-base oxides." },
-            { code: "A.2", name: "Group 1 (Alkali metals) and Group 7 (Halogens) trends", description: "Reactivity trends down Group 1 and up Group 7." },
-          ],
-        },
-        {
-          categoryName: "B. Types of Chemical Reactions",
-          topics: [
-            { code: "B.1", name: "Combustion, thermal decomposition, and conservation of mass", description: "Word and balanced symbol equations." },
-            { code: "B.2", name: "Exothermic and endothermic chemical reactions", description: "Energy changes in hand warmers and cold packs." },
-          ],
-        },
-      ],
-    },
-    {
+{
       levelNumber: "9",
       levelLabel: "Year 9",
       levelSlug: "year-9",
       shortCode: "9",
-      description: "Atomic structure, electronic configuration, bonding, and quantitative chemistry.",
+      description: "Build the foundations for GCSE-level study through core concepts, scientific vocabulary, practical skills and links to everyday contexts.",
       categories: [
-        {
-          categoryName: "A. Atomic Structure and Periodic Table",
-          topics: [
-            { code: "A.1", name: "Protons, neutrons, electrons, atomic number, and mass number", description: "Calculate subatomic particles in atoms and ions." },
-            { code: "A.2", name: "Isotopes and calculating relative atomic mass (Ar)", description: "Ar = Σ(abundance × mass) / 100." },
-            { code: "A.3", name: "History of the atom: Dalton, Thomson plum pudding, Rutherford, Bohr, Chadwick", description: "Alpha particle scattering experiment." },
-          ],
+{
+          categoryName: "A. Matter, mixtures and separation",
+              topics: [
+                { code: "A.1", name: "Distinguish elements, compounds and mixtures using particle diagrams and examples." },
+                { code: "A.2", name: "Describe solids, liquids and gases and explain changes of state using the particle model." },
+                { code: "A.3", name: "Identify pure substances and mixtures; relate purity to melting and boiling points." },
+                { code: "A.4", name: "Select and explain filtration, evaporation, crystallisation, distillation and chromatography for separating mixtures." },
+                { code: "A.5", name: "Interpret simple chromatograms and calculate retention factors if appropriate." },
+              ],
         },
-        {
-          categoryName: "B. Chemical Bonding Foundations",
-          topics: [
-            { code: "B.1", name: "Ionic bonding: Dot-and-cross diagrams of metal and non-metal compounds", description: "Giant ionic lattices and high melting points." },
-            { code: "B.2", name: "Covalent bonding: Simple molecular substances vs giant covalent structures", description: "Diamond, graphite, graphene, fullerenes." },
-          ],
+{
+          categoryName: "B. Atoms, elements and the periodic table",
+              topics: [
+                { code: "B.1", name: "Describe atoms as containing protons, neutrons and electrons and identify their relative charges and locations." },
+                { code: "B.2", name: "Use atomic number and mass number to determine numbers of subatomic particles in simple atoms and ions." },
+                { code: "B.3", name: "Recognise chemical symbols and use the periodic table to find element names and properties." },
+                { code: "B.4", name: "Explain the organisation of groups and periods at an introductory level." },
+                { code: "B.5", name: "Compare metals and non-metals and relate broad properties to their uses." },
+              ],
+        },
+{
+          categoryName: "C. Chemical reactions and equations",
+              topics: [
+                { code: "C.1", name: "Recognise evidence of chemical reactions, including gas production, colour change, precipitate formation and temperature change." },
+                { code: "C.2", name: "Distinguish reactants and products and represent reactions with word equations." },
+                { code: "C.3", name: "Introduce conservation of mass and explain why atoms are rearranged rather than created or destroyed." },
+                { code: "C.4", name: "Balance simple symbol equations using atom counting." },
+                { code: "C.5", name: "Compare exothermic and endothermic changes through observed temperature changes." },
+              ],
+        },
+{
+          categoryName: "D. Acids, alkalis and salts",
+              topics: [
+                { code: "D.1", name: "Identify acids and alkalis using indicators and the pH scale." },
+                { code: "D.2", name: "Describe neutralisation and write word equations for acid–alkali reactions." },
+                { code: "D.3", name: "Investigate reactions of acids with selected metals and carbonates." },
+                { code: "D.4", name: "Describe safe handling of corrosive substances and appropriate disposal." },
+                { code: "D.5", name: "Relate neutralisation to everyday contexts such as soil treatment and indigestion remedies." },
+              ],
+        },
+{
+          categoryName: "E. Materials and the environment",
+              topics: [
+                { code: "E.1", name: "Compare properties and uses of common metals, polymers, ceramics and composites." },
+                { code: "E.2", name: "Introduce corrosion and methods of preventing rusting." },
+                { code: "E.3", name: "Discuss recycling, finite resources, waste reduction and sustainable material choices." },
+                { code: "E.4", name: "Describe the composition of air and the role of oxygen, nitrogen and carbon dioxide." },
+                { code: "E.5", name: "Explore combustion, air pollution and the environmental effects of burning fuels." },
+              ],
+        },
+{
+          categoryName: "F. Chemical skills and practical work",
+              topics: [
+                { code: "F.1", name: "Use balances, measuring cylinders, thermometers and other basic apparatus accurately." },
+                { code: "F.2", name: "Write clear methods and identify variables and safety precautions." },
+                { code: "F.3", name: "Record results in tables with headings and units; draw simple graphs." },
+                { code: "F.4", name: "Use particle diagrams to explain observations and communicate scientific ideas." },
+                { code: "F.5", name: "Evaluate reliability, identify anomalies and suggest improvements to investigations." },
+              ],
         },
       ],
     },
-    {
+{
       levelNumber: "10",
       levelLabel: "Year 10",
       levelSlug: "year-10",
       shortCode: "10",
-      description: "GCSE Chemistry Year 1: Quantitative Chemistry, Chemical Changes, Energy Changes.",
+      description: "Establish the central models of chemistry and develop safe, accurate laboratory habits.",
       categories: [
-        {
-          categoryName: "A. Quantitative Chemistry (Calculations)",
-          topics: [
-            { code: "A.1", name: "The Mole concept, Avogadro's constant (6.02 × 1023), and Moles = Mass / Mr", description: "Reacting mass calculations and limiting reactants." },
-            { code: "A.2", name: "Concentration in mol/dm3 and g/dm3: Concentration = Moles / Volume", description: "Titration calculations and required practical." },
-            { code: "A.3", name: "Percentage yield and Atom economy calculations", description: "Industrial sustainability and reaction efficiency." },
-          ],
+{
+          categoryName: "A. Principles of chemistry and laboratory practice",
+              topics: [
+                { code: "A.1", name: "Use laboratory apparatus safely; identify hazards, assess risks and follow control measures." },
+                { code: "A.2", name: "Distinguish observations, measurements, inferences and explanations." },
+                { code: "A.3", name: "Record results with units and appropriate precision; use tables, graphs and scientific vocabulary." },
+                { code: "A.4", name: "Understand physical and chemical changes; identify evidence of reaction such as gas formation, colour change, precipitate or temperature change." },
+                { code: "A.5", name: "Use particle diagrams to represent substances, mixtures and changes." },
+              ],
         },
-        {
-          categoryName: "B. Chemical and Energy Changes",
-          topics: [
-            { code: "B.1", name: "Reactions of acids with metals, metal oxides, hydroxides, and carbonates", description: "Preparing pure dry crystals of a soluble salt." },
-            { code: "B.2", name: "Electrolysis of molten ionic compounds and aqueous solutions", description: "Extraction of Aluminium using cryolite; half equations at anode and cathode." },
-            { code: "B.3", name: "Bond energy calculations: ΔH = Bonds broken - Bonds made", description: "Reaction profile diagrams and activation energy." },
-          ],
+{
+          categoryName: "B. Atomic structure and the periodic table",
+              topics: [
+                { code: "B.1", name: "Describe atoms in terms of protons, neutrons and electrons; relate atomic number and mass number to subatomic particles." },
+                { code: "B.2", name: "Interpret isotopes and explain why atoms of an element share proton number but may differ in neutron number." },
+                { code: "B.3", name: "Describe the development of atomic models and the role of experimental evidence." },
+                { code: "B.4", name: "Understand electronic structure at the level required by the course; relate outer electrons to chemical behaviour." },
+                { code: "B.5", name: "Explain the organisation of the periodic table into groups and periods." },
+                { code: "B.6", name: "Relate group position to properties and trends, including Group 1, Group 7 and noble gases." },
+              ],
+        },
+{
+          categoryName: "C. Bonding, structure and properties",
+              topics: [
+                { code: "C.1", name: "Explain ionic bonding through electron transfer and electrostatic attraction between oppositely charged ions." },
+                { code: "C.2", name: "Explain covalent bonding through shared pairs of electrons; represent molecules with dot-and-cross diagrams where appropriate." },
+                { code: "C.3", name: "Describe metallic bonding and the role of delocalised electrons." },
+                { code: "C.4", name: "Compare simple molecular, giant covalent, ionic and metallic structures." },
+                { code: "C.5", name: "Relate bonding and structure to melting point, boiling point, conductivity, hardness, solubility and uses." },
+                { code: "C.6", name: "Explore graphite, diamond, graphene and fullerenes as examples of structure–property relationships." },
+              ],
+        },
+{
+          categoryName: "D. Chemical formulae, equations and calculations",
+              topics: [
+                { code: "D.1", name: "Write chemical symbols, formulae and word equations accurately." },
+                { code: "D.2", name: "Construct and balance symbol equations using conservation of atoms." },
+                { code: "D.3", name: "Use state symbols where required and distinguish reactants from products." },
+                { code: "D.4", name: "Calculate relative formula mass and use conservation of mass in closed systems." },
+                { code: "D.5", name: "Introduce the mole as a counting unit and use simple mass–mole relationships where appropriate." },
+                { code: "D.6", name: "Interpret concentration in g/dm³ and carry out basic solution calculations." },
+              ],
+        },
+{
+          categoryName: "E. Acids, alkalis and salts",
+              topics: [
+                { code: "E.1", name: "Describe acids and alkalis; use the pH scale and indicators to classify solutions." },
+                { code: "E.2", name: "Explain neutralisation and write word and symbol equations for acid reactions." },
+                { code: "E.3", name: "Investigate reactions of acids with metals, bases, metal oxides and carbonates." },
+                { code: "E.4", name: "Prepare soluble salts by suitable methods, including acid–alkali titration where relevant." },
+                { code: "E.5", name: "Describe strong and weak acids qualitatively if included in the specification." },
+                { code: "E.6", name: "Apply safe handling and disposal practices for corrosive substances." },
+              ],
+        },
+{
+          categoryName: "F. Chemical changes and reactivity",
+              topics: [
+                { code: "F.1", name: "Use the reactivity series to predict displacement reactions and compare metals." },
+                { code: "F.2", name: "Explain oxidation and reduction in terms of oxygen transfer and, where appropriate, electron transfer." },
+                { code: "F.3", name: "Describe extraction of metals from ores using carbon or electrolysis as appropriate." },
+                { code: "F.4", name: "Investigate metal reactions with water and dilute acids." },
+                { code: "F.5", name: "Explain corrosion and methods of prevention, including barriers, sacrificial protection and alloying." },
+                { code: "F.6", name: "Relate the properties of metals and alloys to practical applications." },
+              ],
+        },
+{
+          categoryName: "G. Rates of reaction",
+              topics: [
+                { code: "G.1", name: "Define rate of reaction and identify factors affecting it: concentration, pressure for gases, surface area, temperature and catalysts." },
+                { code: "G.2", name: "Use collision theory to explain how changes in conditions affect successful collision frequency." },
+                { code: "G.3", name: "Interpret graphs of reactant use or product formation over time." },
+                { code: "G.4", name: "Investigate reaction rates using gas collection, mass loss, colour change or precipitate formation." },
+                { code: "G.5", name: "Explain activation energy and the role of catalysts in providing an alternative pathway." },
+                { code: "G.6", name: "Evaluate experimental methods, variables, reliability and sources of uncertainty." },
+              ],
+        },
+{
+          categoryName: "H. Energy changes",
+              topics: [
+                { code: "H.1", name: "Distinguish exothermic and endothermic reactions using energy transfer and temperature change." },
+                { code: "H.2", name: "Interpret reaction profile diagrams and identify activation energy." },
+                { code: "H.3", name: "Investigate temperature changes in reactions and dissolving processes." },
+                { code: "H.4", name: "Introduce bond breaking and bond making as energy transfers where required." },
+                { code: "H.5", name: "Evaluate uses of fuels and chemical processes in terms of energy output, efficiency and environmental impact." },
+              ],
+        },
+{
+          categoryName: "I. Required practical and investigation skills",
+              topics: [
+                { code: "I.1", name: "Develop methods for preparing salts, investigating rates and measuring temperature changes as relevant to the qualification." },
+                { code: "I.2", name: "Practise filtration, crystallisation, evaporation, distillation and chromatography." },
+                { code: "I.3", name: "Select suitable apparatus and justify ranges, repeats and control variables." },
+                { code: "I.4", name: "Construct data tables and graphs; identify anomalies and calculate means." },
+                { code: "I.5", name: "Write evidence-based conclusions and evaluate methods with realistic improvements." },
+              ],
         },
       ],
     },
-    {
+{
       levelNumber: "11",
       levelLabel: "Year 11",
       levelSlug: "year-11",
       shortCode: "11",
-      description: "GCSE Chemistry Year 2: Rates, Organic Chemistry, Analysis, Earth's Atmosphere.",
+      description: "Apply chemical ideas to quantitative problems, industrial processes, environmental contexts and qualification assessment.",
       categories: [
-        {
-          categoryName: "A. Rates of Reaction and Reversible Reactions",
-          topics: [
-            { code: "A.1", name: "Collision theory, Maxwell-Boltzmann curves, and catalyst mechanisms", description: "Disappearing cross and gas collection practicals." },
-            { code: "A.2", name: "Reversible reactions and Le Chatelier's Principle", description: "Effect of temperature, pressure, and concentration on dynamic equilibrium." },
-            { code: "A.3", name: "The Haber Process: N2 + 3H2 ⇌ 2NH3 under industrial compromises", description: "450°C, 200 atm, and iron catalyst." },
-          ],
+{
+          categoryName: "A. Quantitative chemistry",
+              topics: [
+                { code: "A.1", name: "Apply the mole concept to mass, number of particles and chemical equations." },
+                { code: "A.2", name: "Calculate reacting masses using balanced equations and relative formula masses." },
+                { code: "A.3", name: "Determine empirical formulae from experimental or supplied data." },
+                { code: "A.4", name: "Calculate percentage composition and percentage yield where required." },
+                { code: "A.5", name: "Calculate atom economy and interpret its significance for sustainable manufacturing." },
+                { code: "A.6", name: "Use concentration and volume relationships in solution calculations and titration problems." },
+                { code: "A.7", name: "Explain conservation of mass and account for apparent mass changes in open systems." },
+              ],
         },
-        {
-          categoryName: "B. Organic Chemistry",
-          topics: [
-            { code: "B.1", name: "Crude oil, fractional distillation, and cracking of alkanes to alkenes", description: "General formula CnH2n+2 and CnH2n." },
-            { code: "B.2", name: "Reactions of alkenes: Addition reactions with halogens, hydrogen, and steam", description: "Bromine water test for unsaturation." },
-            { code: "B.3", name: "Alcohols, carboxylic acids, esters, and addition/condensation polymerisation", description: "Functional groups -OH, -COOH, -COO-." },
-          ],
+{
+          categoryName: "B. Electrolysis and redox",
+              topics: [
+                { code: "B.1", name: "Explain electrolysis as decomposition of an ionic substance using electrical energy." },
+                { code: "B.2", name: "Identify anode, cathode, electrolyte and the direction of ion movement." },
+                { code: "B.3", name: "Predict products of electrolysis for molten salts and aqueous solutions at the level specified." },
+                { code: "B.4", name: "Write half-equations and identify oxidation and reduction at electrodes." },
+                { code: "B.5", name: "Explain industrial applications such as extraction, purification and electroplating." },
+                { code: "B.6", name: "Evaluate energy use, product value, environmental effects and safety in electrolytic processes." },
+              ],
         },
-        {
-          categoryName: "C. Chemical Analysis and Earth Chemistry",
-          topics: [
-            { code: "C.1", name: "Flame tests and test for positive/negative ions (halides, sulfates, carbonates)", description: "Precipitation reactions with sodium hydroxide." },
-            { code: "C.2", name: "Potable water production, desalination, and waste water treatment", description: "Life cycle assessments (LCAs)." },
-          ],
+{
+          categoryName: "C. Organic chemistry and fuels",
+              topics: [
+                { code: "C.1", name: "Describe crude oil as a finite resource and a mixture of hydrocarbons." },
+                { code: "C.2", name: "Explain fractional distillation and relate fractions to chain length, boiling point, viscosity and flammability." },
+                { code: "C.3", name: "Compare complete and incomplete combustion; write balanced equations for hydrocarbon combustion." },
+                { code: "C.4", name: "Describe cracking and explain why it increases the supply of shorter-chain molecules and alkenes." },
+                { code: "C.5", name: "Identify alkanes and alkenes; represent structures and use appropriate naming conventions." },
+                { code: "C.6", name: "Investigate tests for unsaturation and explain addition reactions where included." },
+                { code: "C.7", name: "Discuss biofuels, alternative feedstocks, life-cycle impacts and energy security." },
+              ],
+        },
+{
+          categoryName: "D. Chemical analysis",
+              topics: [
+                { code: "D.1", name: "Use chromatography to separate mixtures and calculate or interpret retention factors where required." },
+                { code: "D.2", name: "Explain how pure substances and mixtures can be distinguished using melting and boiling points." },
+                { code: "D.3", name: "Identify common gases using appropriate tests, including hydrogen, oxygen, carbon dioxide and chlorine where taught." },
+                { code: "D.4", name: "Use flame tests to identify selected metal ions and explain limitations of the method." },
+                { code: "D.5", name: "Interpret instrumental data such as infrared spectra or other analytical evidence if included in the course." },
+                { code: "D.6", name: "Assess the reliability and limitations of qualitative and quantitative analytical techniques." },
+              ],
+        },
+{
+          categoryName: "E. The atmosphere and climate",
+              topics: [
+                { code: "E.1", name: "Describe the composition of the atmosphere and evidence for changes over geological time." },
+                { code: "E.2", name: "Explain the greenhouse effect and distinguish it from ozone depletion." },
+                { code: "E.3", name: "Discuss carbon dioxide, methane and other greenhouse gases, their sources and impacts." },
+                { code: "E.4", name: "Evaluate evidence about climate change and distinguish measured data from projections or interpretations." },
+                { code: "E.5", name: "Compare strategies for reducing emissions, including efficiency, renewable energy, carbon capture and changes in land use." },
+                { code: "E.6", name: "Consider trade-offs, uncertainty, equity and sustainability in environmental decisions." },
+              ],
+        },
+{
+          categoryName: "F. Resources, materials and sustainability",
+              topics: [
+                { code: "F.1", name: "Explain the importance of finite and renewable resources and the concept of sustainable development." },
+                { code: "F.2", name: "Describe potable water production, treatment and desalination where relevant." },
+                { code: "F.3", name: "Compare life-cycle impacts of extracting, processing, using and disposing of materials." },
+                { code: "F.4", name: "Explain recycling of metals, polymers, glass and paper and evaluate practical constraints." },
+                { code: "F.5", name: "Relate polymers and composite materials to structure, properties and applications." },
+                { code: "F.6", name: "Use atom economy, yield, energy use and waste production to compare industrial processes." },
+              ],
+        },
+{
+          categoryName: "G. Equilibrium and industrial chemistry",
+              topics: [
+                { code: "G.1", name: "Describe reversible reactions and dynamic equilibrium in closed systems." },
+                { code: "G.2", name: "Explain how concentration, pressure and temperature changes may affect equilibrium position." },
+                { code: "G.3", name: "Apply Le Chatelier’s principle qualitatively where required." },
+                { code: "G.4", name: "Explore the Haber process or other industrial examples, including conditions, catalysts, yield and rate." },
+                { code: "G.5", name: "Evaluate compromises between economic efficiency, energy demand, safety and environmental impact." },
+              ],
+        },
+{
+          categoryName: "H. Practical consolidation and assessment",
+              topics: [
+                { code: "H.1", name: "Review core practical techniques: titration, chromatography, separation, gas tests, electrolysis and rate experiments." },
+                { code: "H.2", name: "Practise interpreting unfamiliar data, experimental diagrams and practical-method questions." },
+                { code: "H.3", name: "Use equations and units consistently; show working and check significant figures." },
+                { code: "H.4", name: "Write extended explanations linking observations to particle, bonding and energy models." },
+                { code: "H.5", name: "Identify common misconceptions and revise using retrieval practice and targeted feedback." },
+              ],
         },
       ],
     },
-    {
+{
       levelNumber: "12",
       levelLabel: "Year 12",
       levelSlug: "year-12",
       shortCode: "12",
-      description: "A-Level Chemistry Year 1: Physical, Inorganic, and Organic Chemistry.",
+      description: "A flexible advanced framework. Select content and depth to match the learner’s actual post-16 specification.",
       categories: [
-        {
-          categoryName: "A. Physical Chemistry (A-Level)",
-          topics: [
-            { code: "A.1", name: "Atomic orbitals (s, p, d, f), electronic configurations, and ionisation energies", description: "Successive ionisation energy graphs and sub-shell evidence." },
-            { code: "A.2", name: "Shapes of molecules: VSEPR theory (Linear, Trigonal planar, Tetrahedral, Octahedral)", description: "Bond angles and lone pair repulsions." },
-            { code: "A.3", name: "Energetics: Hess's Law cycles and Enthalpies of formation / combustion", description: "Calorimetry calculations: q = mcΔT." },
-            { code: "A.4", name: "Equilibrium constant Kc and gas equilibrium Kp", description: "Calculate equilibrium concentrations and units." },
-          ],
+{
+          categoryName: "A. Quantitative chemistry and analytical methods",
+              topics: [
+                { code: "A.1", name: "Use the mole, Avogadro constant, molar mass and balanced equations in multi-step calculations." },
+                { code: "A.2", name: "Calculate reacting masses, limiting reactants, percentage yield and atom economy." },
+                { code: "A.3", name: "Determine empirical and molecular formulae from composition data." },
+                { code: "A.4", name: "Use concentration, dilution and titration calculations, including uncertainty where required." },
+                { code: "A.5", name: "Interpret gas volumes and apply the ideal gas equation if included." },
+                { code: "A.6", name: "Use significant figures, standard form, unit conversions and dimensional checks." },
+                { code: "A.7", name: "Plan quantitative experiments and evaluate measurement uncertainty and sources of error." },
+              ],
         },
-        {
-          categoryName: "B. Organic Chemistry Mechanisms",
-          topics: [
-            { code: "B.1", name: "Free radical substitution in alkanes (Initiation, Propagation, Termination)", description: "Chlorination of methane mechanism." },
-            { code: "B.2", name: "Electrophilic addition in alkenes with HBr, H2SO4, and Br2", description: "Carbocation stability and Markovnikov's rule." },
-            { code: "B.3", name: "Nucleophilic substitution and elimination in halogenoalkanes", description: "SN1 and SN2 pathways." },
-            { code: "B.4", name: "Infrared (IR) spectroscopy and Mass spectrometry (TOF)", description: "Deduce organic structure from spectral data." },
-          ],
+{
+          categoryName: "B. Atomic structure and periodicity",
+              topics: [
+                { code: "B.1", name: "Develop the nuclear model, isotopes, relative atomic mass and mass spectrometry." },
+                { code: "B.2", name: "Describe electron configurations and orbital models at the depth required by the course." },
+                { code: "B.3", name: "Explain ionisation energy and periodic trends using nuclear charge, shielding and distance." },
+                { code: "B.4", name: "Relate periodic trends to atomic and ionic radii, electronegativity and chemical reactivity." },
+                { code: "B.5", name: "Explain successive ionisation energies and use data to infer electronic structure." },
+                { code: "B.6", name: "Connect experimental evidence to the development and limitations of atomic models." },
+              ],
         },
-      ],
-    },
-    {
-      levelNumber: "13",
-      levelLabel: "Year 13",
-      levelSlug: "year-13",
-      shortCode: "13",
-      description: "A-Level Chemistry Year 2: Thermodynamics, Transition Metals, and Organic Synthesis.",
-      categories: [
-        {
-          categoryName: "A. Thermodynamics, Rates and Acids/Bases",
-          topics: [
-            { code: "A.1", name: "Born-Haber cycles, lattice enthalpy, entropy (ΔS), and Gibbs free energy (ΔG)", description: "Spontaneity and feasible temperatures: ΔG = ΔH - TΔS." },
-            { code: "A.2", name: "Rate equations, orders of reaction (0, 1st, 2nd), and Arrhenius equation", description: "k = Ae^(-Ea/RT) and ln(k) vs 1/T plots." },
-            { code: "A.3", name: "Acids, bases, pH curves, buffer solutions, Ka, pKa, and Kw", description: "Calculate pH of strong/weak acids and buffer solutions." },
-          ],
+{
+          categoryName: "C. Bonding, structure and intermolecular forces",
+              topics: [
+                { code: "C.1", name: "Develop ionic, covalent, dative covalent and metallic bonding models." },
+                { code: "C.2", name: "Use electronegativity and bond polarity to explain molecular polarity." },
+                { code: "C.3", name: "Compare London dispersion forces, permanent dipole–dipole interactions and hydrogen bonding." },
+                { code: "C.4", name: "Relate intermolecular forces to boiling points, viscosity, solubility and physical properties." },
+                { code: "C.5", name: "Explore molecular shapes using electron-pair repulsion models where required." },
+                { code: "C.6", name: "Analyse giant ionic, metallic, covalent and molecular structures and their properties." },
+              ],
         },
-        {
-          categoryName: "B. Transition Metals and Coordination Complexes",
-          topics: [
-            { code: "B.1", name: "Ligands, coordination number, and complex ion shapes (Octahedral, Square planar)", description: "Monodentate, bidentate, and multidentate ligands (EDTA4-)." },
-            { code: "B.2", name: "Origin of colour in transition metal complexes: d-orbital splitting", description: "ΔE = hν = hc/λ." },
-            { code: "B.3", name: "Variable oxidation states and catalytic properties (homo- & heterogeneous)", description: "Contact process and autocatalysis." },
-          ],
+{
+          categoryName: "D. Energetics and thermodynamics",
+              topics: [
+                { code: "D.1", name: "Define enthalpy change and interpret exothermic and endothermic profiles." },
+                { code: "D.2", name: "Use calorimetry data to calculate energy changes and evaluate heat loss." },
+                { code: "D.3", name: "Apply Hess’s law and enthalpy cycles where required." },
+                { code: "D.4", name: "Use mean bond enthalpies to estimate reaction enthalpy and discuss limitations." },
+                { code: "D.5", name: "Develop entropy and Gibbs free energy concepts where included in the chosen course." },
+                { code: "D.6", name: "Relate energetic feasibility to temperature, equilibrium and industrial process design." },
+              ],
         },
-        {
-          categoryName: "C. Advanced Organic Chemistry and NMR",
-          topics: [
-            { code: "C.1", name: "Aromatic chemistry: Electrophilic substitution of benzene (Nitration, Friedel-Crafts)", description: "Delocalised ring stability vs Kekule structure." },
-            { code: "C.2", name: "Aldehydes, Ketones, Carboxylic acid derivatives, and Amines", description: "Nucleophilic addition-elimination mechanisms." },
-            { code: "C.3", name: "1H and 13C NMR spectroscopy, splitting patterns (n+1 rule), and chemical shift", description: "Structural determination of complex organic molecules." },
-          ],
+{
+          categoryName: "E. Kinetics and reaction mechanisms",
+              topics: [
+                { code: "E.1", name: "Use initial-rate data and concentration–time graphs to investigate reaction rates." },
+                { code: "E.2", name: "Explain rate equations, orders of reaction and rate constants where required." },
+                { code: "E.3", name: "Interpret half-life relationships and determine reaction order from data." },
+                { code: "E.4", name: "Use collision theory and activation energy to explain temperature and catalyst effects." },
+                { code: "E.5", name: "Explore Maxwell–Boltzmann distributions and the effect of changing conditions where included." },
+                { code: "E.6", name: "Connect reaction mechanisms and rate-determining steps to observed kinetics." },
+              ],
+        },
+{
+          categoryName: "F. Chemical equilibria and acid–base chemistry",
+              topics: [
+                { code: "F.1", name: "Explain dynamic equilibrium and derive or use equilibrium constants as specified." },
+                { code: "F.2", name: "Calculate equilibrium quantities and interpret the effect of changing conditions." },
+                { code: "F.3", name: "Develop Brønsted–Lowry acid–base theory and conjugate acid–base pairs." },
+                { code: "F.4", name: "Use pH, Ka, pKa and equilibrium expressions where required." },
+                { code: "F.5", name: "Explain buffer action and calculate buffer pH at the depth of the qualification." },
+                { code: "F.6", name: "Study titration curves, indicators and selection of suitable indicators." },
+                { code: "F.7", name: "Explore solubility equilibria and Ksp where included." },
+              ],
+        },
+{
+          categoryName: "G. Redox, electrochemistry and inorganic chemistry",
+              topics: [
+                { code: "G.1", name: "Assign oxidation states and balance redox equations using half-equations." },
+                { code: "G.2", name: "Describe standard electrode potentials and construct electrochemical cells where required." },
+                { code: "G.3", name: "Use cell potentials to predict feasibility and explain limitations of predictions." },
+                { code: "G.4", name: "Study electrolysis quantitatively, including Faraday relationships where specified." },
+                { code: "G.5", name: "Explore transition-metal chemistry, variable oxidation states, complex ions and ligand exchange." },
+                { code: "G.6", name: "Explain colour, catalysis and magnetic properties of transition-metal compounds where required." },
+                { code: "G.7", name: "Relate inorganic reactions to industrial, environmental and analytical applications." },
+              ],
+        },
+{
+          categoryName: "H. Organic chemistry and synthesis",
+              topics: [
+                { code: "H.1", name: "Use systematic nomenclature, structural formulae, displayed formulae and stereochemical representations." },
+                { code: "H.2", name: "Study functional groups and reaction families, including alkanes, alkenes, haloalkanes, alcohols, aldehydes, ketones, carboxylic acids, esters and amines as specified." },
+                { code: "H.3", name: "Explain nucleophilic substitution, electrophilic addition, elimination and oxidation/reduction mechanisms where required." },
+                { code: "H.4", name: "Interpret reaction conditions, reagents, products and mechanisms using curly-arrow conventions where taught." },
+                { code: "H.5", name: "Plan multi-step synthesis routes and evaluate yield, selectivity, safety and waste." },
+                { code: "H.6", name: "Explore isomerism, including structural, geometric and optical isomerism at the course-appropriate depth." },
+              ],
+        },
+{
+          categoryName: "I. Spectroscopy and instrumental analysis",
+              topics: [
+                { code: "I.1", name: "Interpret mass spectra, molecular ion peaks and fragmentation patterns." },
+                { code: "I.2", name: "Use infrared spectra to identify functional groups and compare spectral evidence." },
+                { code: "I.3", name: "Interpret proton and carbon-13 NMR spectra where required, including chemical shifts and splitting patterns." },
+                { code: "I.4", name: "Use chromatography and instrumental methods to assess purity and identify components." },
+                { code: "I.5", name: "Combine evidence from multiple techniques to determine or support a molecular structure." },
+                { code: "I.6", name: "Evaluate sensitivity, selectivity, sample preparation and limitations of analytical methods." },
+              ],
+        },
+{
+          categoryName: "J. Practical endorsement and independent investigation",
+              topics: [
+                { code: "J.1", name: "Demonstrate safe and competent use of standard laboratory apparatus and techniques." },
+                { code: "J.2", name: "Plan investigations with justified variables, controls, repeats and suitable measurement ranges." },
+                { code: "J.3", name: "Prepare solutions accurately; carry out titrations, recrystallisation, distillation and other specified techniques." },
+                { code: "J.4", name: "Collect, process and present data with appropriate units, graphs and uncertainty treatment." },
+                { code: "J.5", name: "Evaluate methods and propose improvements linked to specific limitations." },
+                { code: "J.6", name: "Maintain a clear laboratory record and communicate findings through structured scientific writing." },
+              ],
         },
       ],
     },
@@ -1529,216 +3259,1028 @@ export const ukChemistryData: SubjectCurriculumSeed = {
 };
 
 export const ukPhysicsData: SubjectCurriculumSeed = {
-  countryCode: "gb",
-  countryName: "United Kingdom",
-  subjectSlug: "physics",
-  subjectName: "Physics",
-  systemLabel: "Year",
-  description: "UK Physics Curriculum covering Mechanics, Waves, Electricity, Magnetism, and Astrophysics.",
-  levels: [
+  "countryCode": "gb",
+  "countryName": "United Kingdom",
+  "subjectSlug": "physics",
+  "subjectName": "Physics",
+  "systemLabel": "Year",
+  "description": "UK Physics Curriculum covering Mechanics, Waves, Electricity, Magnetism, and Astrophysics.",
+  "levels": [
     {
-      levelNumber: "7",
-      levelLabel: "Year 7",
-      levelSlug: "year-7",
-      shortCode: "7",
-      description: "Forces, motion, energy stores, sound and light.",
-      categories: [
+      "levelNumber": "9",
+      "levelLabel": "Year 9",
+      "levelSlug": "year-9",
+      "shortCode": "9",
+      "description": "Build the foundations for GCSE-level study through core concepts, scientific vocabulary, practical skills and links to everyday contexts.",
+      "categories": [
         {
-          categoryName: "A. Forces and Motion",
-          topics: [
-            { code: "A.1", name: "Measuring forces using newton meters and understanding friction/drag", description: "Balanced and unbalanced forces on moving objects." },
-            { code: "A.2", name: "Speed calculations: Speed = Distance / Time", description: "Interpreting distance-time graphs." },
-          ],
+          "categoryName": "A. Energy and everyday systems",
+          "topics": [
+            {
+              "code": "A.1",
+              "name": "Identify common energy stores and pathways of transfer in familiar situations."
+            },
+            {
+              "code": "A.2",
+              "name": "Describe conservation of energy and explain why useful energy transfers are not always 100% efficient."
+            },
+            {
+              "code": "A.3",
+              "name": "Compare renewable and non-renewable energy resources and discuss environmental trade-offs."
+            },
+            {
+              "code": "A.4",
+              "name": "Calculate simple energy costs and interpret power ratings on household devices."
+            },
+            {
+              "code": "A.5",
+              "name": "Explain conduction, convection and radiation using particle or wave models."
+            }
+          ]
         },
         {
-          categoryName: "B. Energy and Waves",
-          topics: [
-            { code: "B.1", name: "Energy stores: Thermal, chemical, kinetic, gravitational potential, elastic", description: "Energy conservation in simple mechanical systems." },
-            { code: "B.2", name: "Light reflection in plane mirrors and pinhole camera models", description: "Ray diagrams and angle of incidence = angle of reflection." },
-          ],
+          "categoryName": "B. Forces and motion",
+          "topics": [
+            {
+              "code": "B.1",
+              "name": "Identify contact and non-contact forces, including friction, air resistance, tension, gravity and magnetic forces."
+            },
+            {
+              "code": "B.2",
+              "name": "Draw force diagrams and distinguish balanced from unbalanced forces."
+            },
+            {
+              "code": "B.3",
+              "name": "Describe speed and calculate speed from distance and time."
+            },
+            {
+              "code": "B.4",
+              "name": "Interpret simple distance–time graphs and describe changes in motion."
+            },
+            {
+              "code": "B.5",
+              "name": "Explain mass and weight and use the relationship between them in straightforward calculations."
+            },
+            {
+              "code": "B.6",
+              "name": "Investigate friction, streamlining and how forces affect movement."
+            }
+          ]
         },
-      ],
+        {
+          "categoryName": "C. Electricity and magnetism",
+          "topics": [
+            {
+              "code": "C.1",
+              "name": "Construct and draw simple series circuits using standard symbols."
+            },
+            {
+              "code": "C.2",
+              "name": "Describe current as flow of charge and potential difference as energy transferred per unit charge at an introductory level."
+            },
+            {
+              "code": "C.3",
+              "name": "Use ammeters and voltmeters correctly and safely."
+            },
+            {
+              "code": "C.4",
+              "name": "Compare conductors and insulators and investigate how circuit components affect current."
+            },
+            {
+              "code": "C.5",
+              "name": "Describe permanent magnets, magnetic poles and magnetic field patterns."
+            },
+            {
+              "code": "C.6",
+              "name": "Explore electromagnets and factors that affect their strength."
+            }
+          ]
+        },
+        {
+          "categoryName": "D. Matter and particles",
+          "topics": [
+            {
+              "code": "D.1",
+              "name": "Describe solids, liquids and gases using particle arrangement and motion."
+            },
+            {
+              "code": "D.2",
+              "name": "Explain melting, freezing, evaporation, condensation and sublimation using the particle model."
+            },
+            {
+              "code": "D.3",
+              "name": "Distinguish physical changes from chemical changes."
+            },
+            {
+              "code": "D.4",
+              "name": "Measure mass, volume and temperature accurately; calculate density for simple examples."
+            },
+            {
+              "code": "D.5",
+              "name": "Explain diffusion and gas pressure qualitatively through particle movement and collisions."
+            }
+          ]
+        },
+        {
+          "categoryName": "E. Waves, sound and light",
+          "topics": [
+            {
+              "code": "E.1",
+              "name": "Describe waves as transfers of energy and distinguish transverse and longitudinal waves."
+            },
+            {
+              "code": "E.2",
+              "name": "Identify amplitude, wavelength and frequency in simple diagrams."
+            },
+            {
+              "code": "E.3",
+              "name": "Explain reflection and refraction of light using ray models."
+            },
+            {
+              "code": "E.4",
+              "name": "Describe sound as vibrations travelling through a medium and relate pitch and loudness to wave properties."
+            },
+            {
+              "code": "E.5",
+              "name": "Investigate shadows, mirrors, lenses or sound insulation using controlled methods."
+            }
+          ]
+        },
+        {
+          "categoryName": "F. Earth, space and the environment",
+          "topics": [
+            {
+              "code": "F.1",
+              "name": "Describe the Solar System and compare planets, moons, stars and galaxies."
+            },
+            {
+              "code": "F.2",
+              "name": "Explain day and night and the apparent movement of the Sun through Earth’s rotation."
+            },
+            {
+              "code": "F.3",
+              "name": "Describe seasons in terms of Earth’s axial tilt and orbit."
+            },
+            {
+              "code": "F.4",
+              "name": "Explore gravity in the context of orbits and the motion of celestial bodies."
+            },
+            {
+              "code": "F.5",
+              "name": "Discuss human impacts on the environment and the role of evidence in evaluating energy choices."
+            }
+          ]
+        },
+        {
+          "categoryName": "G. Scientific and mathematical skills",
+          "topics": [
+            {
+              "code": "G.1",
+              "name": "Use SI units and convert between common units; present results with suitable precision."
+            },
+            {
+              "code": "G.2",
+              "name": "Identify independent, dependent and control variables in investigations."
+            },
+            {
+              "code": "G.3",
+              "name": "Construct tables and simple graphs; identify patterns and anomalies."
+            },
+            {
+              "code": "G.4",
+              "name": "Use proportional reasoning and rearrange simple equations."
+            },
+            {
+              "code": "G.5",
+              "name": "Plan safe investigations, record observations and evaluate how methods could be improved."
+            }
+          ]
+        }
+      ]
     },
     {
-      levelNumber: "8",
-      levelLabel: "Year 8",
-      levelSlug: "year-8",
-      shortCode: "8",
-      description: "Electricity, magnetism, pressure, thermal transfer, and space.",
-      categories: [
+      "levelNumber": "10",
+      "levelLabel": "Year 10",
+      "levelSlug": "year-10",
+      "shortCode": "10",
+      "description": "Build secure conceptual foundations while introducing the mathematical and practical habits needed for successful physics study.",
+      "categories": [
         {
-          categoryName: "A. Electricity and Magnetism",
-          topics: [
-            { code: "A.1", name: "Series and parallel circuits: Current and voltage distribution", description: "Ammeters in series, voltmeters in parallel." },
-            { code: "A.2", name: "Magnetic fields and building simple electromagnets", description: "Plotting magnetic field lines with a compass." },
-          ],
+          "categoryName": "A. Working scientifically and mathematical foundations",
+          "topics": [
+            {
+              "code": "A.1",
+              "name": "Use SI base and derived units; convert between prefixes, standard form and common units."
+            },
+            {
+              "code": "A.2",
+              "name": "Distinguish scalar and vector quantities; represent vectors with direction and magnitude."
+            },
+            {
+              "code": "A.3",
+              "name": "Read, draw and interpret tables, line graphs, gradients and areas under graphs where appropriate."
+            },
+            {
+              "code": "A.4",
+              "name": "Use significant figures, decimal places, ratios, proportional reasoning and rearrangement of equations."
+            },
+            {
+              "code": "A.5",
+              "name": "Plan fair tests; identify independent, dependent and control variables; assess hazards and reduce risk."
+            },
+            {
+              "code": "A.6",
+              "name": "Record observations with suitable precision; distinguish accuracy, precision, repeatability and reproducibility."
+            }
+          ]
         },
         {
-          categoryName: "B. Heat Transfer, Pressure, and Space Physics",
-          topics: [
-            { code: "B.1", name: "Conduction, Convection, and Thermal Radiation (Infrared)", description: "Insulation experiments and vacuum flask design." },
-            { code: "B.2", name: "Pressure in fluids: Pressure = Force / Area", description: "Hydraulic systems and atmospheric pressure." },
-            { code: "B.3", name: "The solar system, seasons, lunar phases, and eclipses", description: "Orbital periods of planets and gravity in space." },
-          ],
+          "categoryName": "B. Energy",
+          "topics": [
+            {
+              "code": "B.1",
+              "name": "Energy stores: thermal, kinetic, gravitational potential, elastic, chemical, magnetic, electrostatic and nuclear."
+            },
+            {
+              "code": "B.2",
+              "name": "Energy transfer pathways: mechanically, electrically, by heating and by radiation."
+            },
+            {
+              "code": "B.3",
+              "name": "Conservation of energy; useful and wasted transfers; Sankey diagrams and efficiency."
+            },
+            {
+              "code": "B.4",
+              "name": "Calculate kinetic energy, gravitational potential energy, work done and power using appropriate equations."
+            },
+            {
+              "code": "B.5",
+              "name": "Compare energy resources: fossil fuels, nuclear, wind, solar, hydroelectric, tidal, wave, geothermal and biofuels."
+            },
+            {
+              "code": "B.6",
+              "name": "Evaluate reliability, intermittency, environmental impact, cost, storage and energy security."
+            }
+          ]
         },
-      ],
+        {
+          "categoryName": "C. Electricity and circuits",
+          "topics": [
+            {
+              "code": "C.1",
+              "name": "Electric charge, current, potential difference and resistance; conventional current and electron flow."
+            },
+            {
+              "code": "C.2",
+              "name": "Series and parallel circuits; current and potential difference rules; circuit symbols and diagrams."
+            },
+            {
+              "code": "C.3",
+              "name": "Measure current and potential difference using ammeters and voltmeters correctly."
+            },
+            {
+              "code": "C.4",
+              "name": "Investigate resistance; interpret current–potential difference graphs for ohmic and non-ohmic components."
+            },
+            {
+              "code": "C.5",
+              "name": "Apply the relationships linking charge, current and time; potential difference, current and resistance; and electrical power and energy."
+            },
+            {
+              "code": "C.6",
+              "name": "Explain resistance in terms of charge-carrier collisions; explore factors affecting resistance in wires and components."
+            },
+            {
+              "code": "C.7",
+              "name": "Static electricity: charging by friction, electron transfer, attraction, repulsion, electric fields and everyday applications."
+            }
+          ]
+        },
+        {
+          "categoryName": "D. Particle model of matter",
+          "topics": [
+            {
+              "code": "D.1",
+              "name": "Describe solids, liquids and gases using particle arrangement, motion and energy."
+            },
+            {
+              "code": "D.2",
+              "name": "Explain changes of state, internal energy, latent heat and temperature–time graphs."
+            },
+            {
+              "code": "D.3",
+              "name": "Distinguish temperature from thermal energy; explain heating and cooling at particle level."
+            },
+            {
+              "code": "D.4",
+              "name": "Apply density calculations; investigate density of regular and irregular objects and liquids."
+            },
+            {
+              "code": "D.5",
+              "name": "Explain gas pressure and temperature through particle collisions; use pressure–volume relationships qualitatively or quantitatively where specified."
+            },
+            {
+              "code": "D.6",
+              "name": "Compare conduction, convection and infrared radiation; apply ideas to insulation and thermal design."
+            }
+          ]
+        },
+        {
+          "categoryName": "E. Atomic structure and radiation",
+          "topics": [
+            {
+              "code": "E.1",
+              "name": "Describe the development of the atomic model: early ideas, nuclear model, proton, neutron and electron."
+            },
+            {
+              "code": "E.2",
+              "name": "Compare atomic number, mass number, isotopes and relative atomic mass at an introductory level."
+            },
+            {
+              "code": "E.3",
+              "name": "Explain alpha, beta and gamma radiation; compare ionising ability, penetration and range."
+            },
+            {
+              "code": "E.4",
+              "name": "Interpret and balance simple nuclear equations; understand radioactive decay as random and spontaneous."
+            },
+            {
+              "code": "E.5",
+              "name": "Use half-life to interpret decay curves and solve simple numerical problems."
+            },
+            {
+              "code": "E.6",
+              "name": "Discuss background radiation, sources of exposure, monitoring, safety and medical or industrial applications."
+            },
+            {
+              "code": "E.7",
+              "name": "Compare nuclear fission and fusion conceptually; introduce chain reactions and the role of control systems."
+            }
+          ]
+        },
+        {
+          "categoryName": "F. Forces and motion",
+          "topics": [
+            {
+              "code": "F.1",
+              "name": "Identify contact and non-contact forces; draw and interpret force diagrams."
+            },
+            {
+              "code": "F.2",
+              "name": "Distinguish balanced and unbalanced forces; relate resultant force to changes in motion."
+            },
+            {
+              "code": "F.3",
+              "name": "Describe distance, displacement, speed, velocity and acceleration."
+            },
+            {
+              "code": "F.4",
+              "name": "Interpret distance–time and velocity–time graphs; calculate gradients and areas where appropriate."
+            },
+            {
+              "code": "F.5",
+              "name": "Use equations linking speed, distance and time; acceleration, change in velocity and time; and resultant force, mass and acceleration."
+            },
+            {
+              "code": "F.6",
+              "name": "Investigate motion using timing gates, ticker timers, video analysis or simple measurement methods."
+            },
+            {
+              "code": "F.7",
+              "name": "Explain mass and weight; gravitational field strength; resultant forces and terminal velocity."
+            },
+            {
+              "code": "F.8",
+              "name": "Explore stopping distance, thinking distance, braking distance and factors affecting road safety."
+            }
+          ]
+        },
+        {
+          "categoryName": "G. Waves",
+          "topics": [
+            {
+              "code": "G.1",
+              "name": "Describe transverse and longitudinal waves; identify amplitude, wavelength, frequency and period."
+            },
+            {
+              "code": "G.2",
+              "name": "Use the wave-speed relationship and connect frequency with period."
+            },
+            {
+              "code": "G.3",
+              "name": "Explain reflection, refraction, transmission, absorption and diffraction using wave models."
+            },
+            {
+              "code": "G.4",
+              "name": "Investigate reflection and refraction of light; use ray diagrams and the law of reflection."
+            },
+            {
+              "code": "G.5",
+              "name": "Describe sound as a longitudinal wave; relate pitch to frequency and loudness to amplitude."
+            },
+            {
+              "code": "G.6",
+              "name": "Explain ultrasound and infrasound and identify applications in medicine, industry and communication."
+            }
+          ]
+        },
+        {
+          "categoryName": "H. Magnetism and electromagnetism",
+          "topics": [
+            {
+              "code": "H.1",
+              "name": "Describe magnetic fields and field-line conventions; compare permanent and induced magnets."
+            },
+            {
+              "code": "H.2",
+              "name": "Explain magnetic forces, attraction and repulsion, and the Earth’s magnetic field."
+            },
+            {
+              "code": "H.3",
+              "name": "Investigate magnetic fields around current-carrying wires and solenoids."
+            },
+            {
+              "code": "H.4",
+              "name": "Explain the motor effect qualitatively; identify factors that affect force on a current-carrying conductor."
+            },
+            {
+              "code": "H.5",
+              "name": "Describe how electromagnets are used in relays, bells, motors and lifting devices."
+            },
+            {
+              "code": "H.6",
+              "name": "Introduce electromagnetic induction and the basic principles of generators and transformers where appropriate."
+            }
+          ]
+        },
+        {
+          "categoryName": "I. Required practical and investigation programme",
+          "topics": [
+            {
+              "code": "I.1",
+              "name": "Measure specific heat capacity or investigate heating and cooling, as required by the course specification."
+            },
+            {
+              "code": "I.2",
+              "name": "Investigate resistance of a wire or components and produce a suitable graph."
+            },
+            {
+              "code": "I.3",
+              "name": "Determine density of solids and liquids using appropriate apparatus."
+            },
+            {
+              "code": "I.4",
+              "name": "Investigate force, extension and the behaviour of springs where included."
+            },
+            {
+              "code": "I.5",
+              "name": "Investigate wave properties, such as reflection, refraction or wave speed."
+            },
+            {
+              "code": "I.6",
+              "name": "Practise method writing, apparatus selection, risk assessment, data tables, graphing, evaluation and improvement."
+            }
+          ]
+        }
+      ]
     },
     {
-      levelNumber: "9",
-      levelLabel: "Year 9",
-      levelSlug: "year-9",
-      shortCode: "9",
-      description: "Kinematics, electrical resistance, density, and atomic physics.",
-      categories: [
+      "levelNumber": "11",
+      "levelLabel": "Year 11",
+      "levelSlug": "year-11",
+      "shortCode": "11",
+      "description": "Connect topics, apply models to unfamiliar situations and strengthen independent problem-solving and assessment skills.",
+      "categories": [
         {
-          categoryName: "A. Motion, Newton's Laws and Work",
-          topics: [
-            { code: "A.1", name: "Velocity-time graphs: Acceleration and distance travelled", description: "Acceleration = Δv / t; Area under graph = distance." },
-            { code: "A.2", name: "Newton's First and Second Laws: F = m × a", description: "Inertia, mass, and acceleration relationships." },
-          ],
+          "categoryName": "A. Consolidating mechanics",
+          "topics": [
+            {
+              "code": "A.1",
+              "name": "Revisit scalar and vector quantities, resultant forces, free-body diagrams and Newton’s laws."
+            },
+            {
+              "code": "A.2",
+              "name": "Apply motion equations to multi-stage journeys and interpret unfamiliar motion graphs."
+            },
+            {
+              "code": "A.3",
+              "name": "Explore momentum, impulse and conservation of momentum where required by the chosen specification."
+            },
+            {
+              "code": "A.4",
+              "name": "Analyse collisions, safety features and the relationship between force, change in momentum and contact time."
+            },
+            {
+              "code": "A.5",
+              "name": "Investigate springs, elastic behaviour, force–extension graphs and energy stored elastically where specified."
+            },
+            {
+              "code": "A.6",
+              "name": "Apply moments, levers and equilibrium to practical and everyday contexts where included."
+            }
+          ]
         },
         {
-          categoryName: "B. Electrical Resistance and Density",
-          topics: [
-            { code: "B.1", name: "Ohm's Law: V = I × R and I-V characteristics of components", description: "Filament lamps, diodes, thermistors, LDRs." },
-            { code: "B.2", name: "Density: Density = Mass / Volume required practical", description: "Displacement can (Eureka can) for irregular solids." },
-          ],
+          "categoryName": "B. Energy systems and thermal physics",
+          "topics": [
+            {
+              "code": "B.1",
+              "name": "Compare energy pathways in appliances, transport and power generation."
+            },
+            {
+              "code": "B.2",
+              "name": "Calculate efficiency, power, energy transferred and cost of electrical energy."
+            },
+            {
+              "code": "B.3",
+              "name": "Evaluate insulation strategies and thermal transfer in buildings."
+            },
+            {
+              "code": "B.4",
+              "name": "Apply specific heat capacity and specific latent heat relationships where required."
+            },
+            {
+              "code": "B.5",
+              "name": "Use energy conservation to solve multi-step problems and explain apparent energy losses as transfers to the surroundings."
+            },
+            {
+              "code": "B.6",
+              "name": "Evaluate energy generation choices using evidence, constraints and competing criteria."
+            }
+          ]
         },
-      ],
+        {
+          "categoryName": "C. Electricity in depth",
+          "topics": [
+            {
+              "code": "C.1",
+              "name": "Apply circuit laws to series and parallel networks, including combinations of resistors where specified."
+            },
+            {
+              "code": "C.2",
+              "name": "Use charge, current, potential difference, resistance, power and energy equations in multi-step contexts."
+            },
+            {
+              "code": "C.3",
+              "name": "Explain domestic electricity: mains supply, alternating current, live, neutral and earth wires, fuses and circuit breakers."
+            },
+            {
+              "code": "C.4",
+              "name": "Explain electrical safety, earthing, double insulation and the risks of overloads and damaged cables."
+            },
+            {
+              "code": "C.5",
+              "name": "Interpret the behaviour and uses of diodes, thermistors, light-dependent resistors and other components."
+            },
+            {
+              "code": "C.6",
+              "name": "Investigate how resistance changes with temperature, light or other variables."
+            }
+          ]
+        },
+        {
+          "categoryName": "D. Waves and the electromagnetic spectrum",
+          "topics": [
+            {
+              "code": "D.1",
+              "name": "Compare radio, microwave, infrared, visible, ultraviolet, X-ray and gamma radiation by wavelength, frequency and energy."
+            },
+            {
+              "code": "D.2",
+              "name": "Explain transmission, reflection, absorption and refraction across the spectrum."
+            },
+            {
+              "code": "D.3",
+              "name": "Relate each region of the electromagnetic spectrum to communication, imaging, heating or treatment applications."
+            },
+            {
+              "code": "D.4",
+              "name": "Evaluate risks of ionising and non-ionising radiation and explain suitable protection measures."
+            },
+            {
+              "code": "D.5",
+              "name": "Explain the Doppler effect qualitatively where included; connect wave observations to motion of sources or observers."
+            },
+            {
+              "code": "D.6",
+              "name": "Apply wave equations and interpret experimental data involving frequency, wavelength and speed."
+            }
+          ]
+        },
+        {
+          "categoryName": "E. Atomic and nuclear physics",
+          "topics": [
+            {
+              "code": "E.1",
+              "name": "Use isotopic notation and nuclear equations to describe radioactive transformations."
+            },
+            {
+              "code": "E.2",
+              "name": "Interpret decay curves, calculate half-life and explain the limitations of measurement."
+            },
+            {
+              "code": "E.3",
+              "name": "Compare nuclear radiation detectors and discuss background correction."
+            },
+            {
+              "code": "E.4",
+              "name": "Explain nuclear fission, chain reactions, reactor components and energy transfer in a power station."
+            },
+            {
+              "code": "E.5",
+              "name": "Describe nuclear fusion and the conditions required for sustained fusion; compare its potential and technical challenges with fission."
+            },
+            {
+              "code": "E.6",
+              "name": "Discuss applications and risks of radiation in medicine, industry, archaeology and energy production."
+            }
+          ]
+        },
+        {
+          "categoryName": "F. Space physics (where included)",
+          "topics": [
+            {
+              "code": "F.1",
+              "name": "Describe the Solar System, natural satellites, planets, stars and galaxies."
+            },
+            {
+              "code": "F.2",
+              "name": "Explain the life cycle of stars in relation to mass; identify nebulae, main-sequence stars, red giants or supergiants, white dwarfs, neutron stars and black holes as appropriate."
+            },
+            {
+              "code": "F.3",
+              "name": "Interpret red-shift evidence and explain how observations support an expanding universe."
+            },
+            {
+              "code": "F.4",
+              "name": "Describe the Big Bang model and evidence such as cosmic microwave background radiation."
+            },
+            {
+              "code": "F.5",
+              "name": "Relate orbital motion to gravity and distinguish geocentric and heliocentric models historically."
+            }
+          ]
+        },
+        {
+          "categoryName": "G. Practical, data and mathematical consolidation",
+          "topics": [
+            {
+              "code": "G.1",
+              "name": "Plan investigations independently and justify choices of range, interval, repeats and control variables."
+            },
+            {
+              "code": "G.2",
+              "name": "Identify anomalous results; calculate means; estimate uncertainty and distinguish random from systematic error."
+            },
+            {
+              "code": "G.3",
+              "name": "Use gradients, intercepts and areas to extract physical meaning from graphs."
+            },
+            {
+              "code": "G.4",
+              "name": "Rearrange equations, substitute values with units and check the plausibility of answers."
+            },
+            {
+              "code": "G.5",
+              "name": "Communicate conclusions using evidence, scientific reasoning and appropriate limitations."
+            },
+            {
+              "code": "G.6",
+              "name": "Complete required practicals and prepare for written, practical or coursework assessment according to the qualification."
+            }
+          ]
+        },
+        {
+          "categoryName": "H. Examination and transfer skills",
+          "topics": [
+            {
+              "code": "H.1",
+              "name": "Answer structured questions using clear definitions, labelled diagrams and logical working."
+            },
+            {
+              "code": "H.2",
+              "name": "Translate unfamiliar contexts into known physical models and identify assumptions."
+            },
+            {
+              "code": "H.3",
+              "name": "Compare models and explain where each model is useful or limited."
+            },
+            {
+              "code": "H.4",
+              "name": "Practise extended responses that weigh evidence, uncertainty, advantages and disadvantages."
+            },
+            {
+              "code": "H.5",
+              "name": "Use a personal equation and misconception checklist to target revision."
+            }
+          ]
+        }
+      ]
     },
     {
-      levelNumber: "10",
-      levelLabel: "Year 10",
-      levelSlug: "year-10",
-      shortCode: "10",
-      description: "GCSE Physics Year 1: Energy, Electricity, Particle Model, Atomic Structure.",
-      categories: [
+      "levelNumber": "12",
+      "levelLabel": "Year 12",
+      "levelSlug": "year-12",
+      "shortCode": "12",
+      "description": "Use this broad framework to plan advanced study. Select content and depth according to the learner’s actual post-16 qualification and specification.",
+      "categories": [
         {
-          categoryName: "A. Energy Stores and Conservation",
-          topics: [
-            { code: "A.1", name: "Kinetic energy (1/2 mv2) and Gravitational potential energy (mgh)", description: "Calculate mechanical energy transfers." },
-            { code: "A.2", name: "Power = Energy / Time = Work / Time", description: "Efficiency = Useful power output / Total power input." },
-            { code: "A.3", name: "Specific heat capacity (ΔE = mcΔθ) required practical", description: "Measure energy absorbed by blocks of metal." },
-          ],
+          "categoryName": "A. Mathematical and experimental methods",
+          "topics": [
+            {
+              "code": "A.1",
+              "name": "Use algebra, powers, logarithms where appropriate, trigonometry and proportional reasoning in physical contexts."
+            },
+            {
+              "code": "A.2",
+              "name": "Resolve vectors into components; add vectors and distinguish vector and scalar equations."
+            },
+            {
+              "code": "A.3",
+              "name": "Use standard form, significant figures, units and dimensional checks consistently."
+            },
+            {
+              "code": "A.4",
+              "name": "Interpret gradients, intercepts, areas, logarithmic plots and linearised relationships where required."
+            },
+            {
+              "code": "A.5",
+              "name": "Understand measurement uncertainty, percentage uncertainty, error propagation and the distinction between precision and accuracy."
+            },
+            {
+              "code": "A.6",
+              "name": "Design investigations, select sensors and instruments, evaluate limitations and communicate results in a scientific report."
+            }
+          ]
         },
         {
-          categoryName: "B. Electricity and Particle Model",
-          topics: [
-            { code: "B.1", name: "National Grid, step-up and step-down transformers", description: "Transmission at high voltage to minimize thermal losses: P = I2R." },
-            { code: "B.2", name: "Specific latent heat (E = mL) of fusion and vaporisation", description: "Heating and cooling curves analysis." },
-            { code: "B.3", name: "Internal energy and Boyle's Law: p × V = constant", description: "Gas pressure and temperature (Kelvin scale)." },
-          ],
+          "categoryName": "B. Mechanics and materials",
+          "topics": [
+            {
+              "code": "B.1",
+              "name": "Develop kinematics in one and two dimensions; use displacement, velocity and acceleration vectors."
+            },
+            {
+              "code": "B.2",
+              "name": "Apply Newton’s laws to connected bodies, inclined planes and systems with multiple forces."
+            },
+            {
+              "code": "B.3",
+              "name": "Explore momentum, impulse, conservation laws and elastic or inelastic collisions."
+            },
+            {
+              "code": "B.4",
+              "name": "Study work, energy, power and efficiency in more complex systems."
+            },
+            {
+              "code": "B.5",
+              "name": "Investigate moments, couples, equilibrium and centre of mass."
+            },
+            {
+              "code": "B.6",
+              "name": "Explore stress, strain, Young modulus, elastic and plastic deformation, and force–extension behaviour where required."
+            },
+            {
+              "code": "B.7",
+              "name": "Analyse circular motion, centripetal acceleration and centripetal force in suitable contexts."
+            }
+          ]
         },
         {
-          categoryName: "C. Radioactivity and Nuclear Physics",
-          topics: [
-            { code: "C.1", name: "Alpha (α), Beta (β), and Gamma (γ) radiation properties", description: "Ionising power, penetration, and decay equations." },
-            { code: "C.2", name: "Radioactive half-life calculations from decay curves", description: "Background radiation, contamination vs irradiation." },
-            { code: "C.3", name: "Nuclear fission vs Nuclear fusion", description: "Uranium-235 chain reactions in reactors vs stars." },
-          ],
-        },
-      ],
-    },
-    {
-      levelNumber: "11",
-      levelLabel: "Year 11",
-      levelSlug: "year-11",
-      shortCode: "11",
-      description: "GCSE Physics Year 2: Forces, Waves, Magnetism, Space Physics.",
-      categories: [
-        {
-          categoryName: "A. Forces and Momentum",
-          topics: [
-            { code: "A.1", name: "Vectors vs Scalars, and resolving forces into perpendicular components", description: "Free body diagrams." },
-            { code: "A.2", name: "Hooke's Law: Force = spring constant × extension (F = kx)", description: "Elastic potential energy = 1/2 kx2 and limit of proportionality." },
-            { code: "A.3", name: "Momentum = Mass × Velocity (p = mv) and conservation of momentum", description: "Impact forces and vehicle safety (seatbelts, crumple zones)." },
-          ],
-        },
-        {
-          categoryName: "B. Waves and Electromagnetic Spectrum",
-          topics: [
-            { code: "B.1", name: "Transverse vs Longitudinal waves: Wave equation v = f × λ", description: "Ripple tank and standing wave practicals." },
-            { code: "B.2", name: "Electromagnetic Spectrum: Radio, Microwave, IR, Visible, UV, X-ray, Gamma", description: "Uses and hazards across the EM spectrum." },
-            { code: "B.3", name: "Lenses, magnification, and Ray diagrams for convex/concave lenses", description: "Real vs virtual, magnified vs diminished images." },
-          ],
+          "categoryName": "C. Electricity and circuits",
+          "topics": [
+            {
+              "code": "C.1",
+              "name": "Develop charge, current, potential difference, resistance and resistivity."
+            },
+            {
+              "code": "C.2",
+              "name": "Analyse series and parallel circuits and apply Kirchhoff’s laws where required."
+            },
+            {
+              "code": "C.3",
+              "name": "Study electromotive force, internal resistance and terminal potential difference."
+            },
+            {
+              "code": "C.4",
+              "name": "Investigate current–voltage characteristics of resistors, filament lamps, diodes and other components."
+            },
+            {
+              "code": "C.5",
+              "name": "Apply electrical power and energy relationships to complex circuits."
+            },
+            {
+              "code": "C.6",
+              "name": "Use potential dividers and sensor circuits in measurement and control applications."
+            }
+          ]
         },
         {
-          categoryName: "C. Electromagnetism and Space Physics",
-          topics: [
-            { code: "C.1", name: "Motor effect, Fleming's Left-Hand Rule, and Electric motors", description: "Force = B × I × L." },
-            { code: "C.2", name: "Electromagnetic induction, dynamos, and alternators", description: "Lenz's Law and AC generator design." },
-            { code: "C.3", name: "Life cycle of stars (Protostar, Main sequence, Red giant, Supernova, Black hole)", description: "Red-shift, expanding universe, and Big Bang theory evidence (CMBR)." },
-          ],
-        },
-      ],
-    },
-    {
-      levelNumber: "12",
-      levelLabel: "Year 12",
-      levelSlug: "year-12",
-      shortCode: "12",
-      description: "A-Level Physics Year 1: Particles, Quantum, Waves, Mechanics, Electricity.",
-      categories: [
-        {
-          categoryName: "A. Particles, Radiation and Quantum Phenomena",
-          topics: [
-            { code: "A.1", name: "Constituents of the atom, specific charge, and strong nuclear force", description: "Antiparticles, annihilation, and pair production." },
-            { code: "A.2", name: "Quarks and leptons: Baryons, mesons, and conservation laws", description: "Beta minus and beta plus decay at quark level." },
-            { code: "A.3", name: "Photoelectric effect: Work function, threshold frequency, Einstein equation", description: "hf = Φ + Ek(max) and wave-particle duality (de Broglie wavelength: λ = h/p)." },
-          ],
-        },
-        {
-          categoryName: "B. Waves and Optics",
-          topics: [
-            { code: "B.1", name: "Stationary waves on strings and air columns (nodes and antinodes)", description: "Harmonics and fundamental frequencies." },
-            { code: "B.2", name: "Interference: Young's double-slit experiment (w = λD/s) and diffraction gratings", description: "d sin θ = nλ." },
-            { code: "B.3", name: "Refraction, Snell's Law, and total internal reflection in optical fibres", description: "n1 sin θ1 = n2 sin θ2, modal dispersion." },
-          ],
-        },
-        {
-          categoryName: "C. Mechanics and Materials",
-          topics: [
-            { code: "C.1", name: "Moments, center of mass, and conditions for static equilibrium", description: "Couples and principle of moments." },
-            { code: "C.2", name: "Stress, Strain, and Young Modulus: E = (F/A) / (ΔL/L)", description: "Stress-strain curves, tensile strength, yield point." },
-          ],
-        },
-      ],
-    },
-    {
-      levelNumber: "13",
-      levelLabel: "Year 13",
-      levelSlug: "year-13",
-      shortCode: "13",
-      description: "A-Level Physics Year 2: Circular Motion, Fields, Nuclear, and Astrophysics.",
-      categories: [
-        {
-          categoryName: "A. Circular Motion and Simple Harmonic Motion (SHM)",
-          topics: [
-            { code: "A.1", name: "Centripetal acceleration (a = v2/r) and centripetal force (F = mv2/r)", description: "Angular velocity (ω = 2πf) and banked tracks." },
-            { code: "A.2", name: "Simple harmonic motion: a = -ω2x, displacement, velocity, energy exchanges", description: "Mass-spring systems and simple pendulums." },
-            { code: "A.3", name: "Free and forced vibrations, resonance, and damping", description: "Bridges, buildings, and critical damping applications." },
-          ],
+          "categoryName": "D. Waves and oscillations",
+          "topics": [
+            {
+              "code": "D.1",
+              "name": "Develop phase, path difference, coherence, superposition and interference."
+            },
+            {
+              "code": "D.2",
+              "name": "Study stationary waves, nodes, antinodes, resonance and harmonics."
+            },
+            {
+              "code": "D.3",
+              "name": "Explore diffraction and interference of light; apply appropriate conditions and equations."
+            },
+            {
+              "code": "D.4",
+              "name": "Investigate refraction, refractive index, critical angle and total internal reflection."
+            },
+            {
+              "code": "D.5",
+              "name": "Study polarisation where included and connect it to transverse wave behaviour."
+            },
+            {
+              "code": "D.6",
+              "name": "Analyse simple harmonic motion, displacement, velocity, acceleration, period and energy transfer where required."
+            },
+            {
+              "code": "D.7",
+              "name": "Connect wave behaviour to sound, communication, imaging and measurement technologies."
+            }
+          ]
         },
         {
-          categoryName: "B. Gravitational, Electric and Magnetic Fields",
-          topics: [
-            { code: "B.1", name: "Newton's law of gravitation and gravitational field strength: g = GM/r2", description: "Gravitational potential V = -GM/r, orbital speed, escape velocity." },
-            { code: "B.2", name: "Coulomb's law, electric field strength, and electric potential", description: "F = (1/4πε0) × (q1q2/r2) and comparison with gravity." },
-            { code: "B.3", name: "Capacitance (C = Q/V), energy stored, and RC exponential discharge curves", description: "Q = Q0 e^(-t/RC) and time constant τ = RC." },
-            { code: "B.4", name: "Magnetic flux (Φ = BA), flux linkage (NΦ), Faraday's and Lenz's Laws", description: "Induced EMF = -N(ΔΦ/Δt) and AC generators." },
-          ],
+          "categoryName": "E. Quantum physics and photons",
+          "topics": [
+            {
+              "code": "E.1",
+              "name": "Introduce the limitations of classical models at atomic scales."
+            },
+            {
+              "code": "E.2",
+              "name": "Study photons, energy quantisation and the photoelectric effect where included."
+            },
+            {
+              "code": "E.3",
+              "name": "Interpret threshold frequency, work function and stopping potential."
+            },
+            {
+              "code": "E.4",
+              "name": "Explore wave–particle duality and evidence from electron diffraction or other experiments."
+            },
+            {
+              "code": "E.5",
+              "name": "Describe energy levels in atoms, emission and absorption spectra, and transitions between levels."
+            },
+            {
+              "code": "E.6",
+              "name": "Evaluate the role of models and experimental evidence in the development of quantum theory."
+            }
+          ]
         },
         {
-          categoryName: "C. Nuclear Physics and Astrophysics",
-          topics: [
-            { code: "C.1", name: "Rutherford scattering and nuclear radius (R = R0 A1/3)", description: "Nuclear density calculation." },
-            { code: "C.2", name: "Mass defect and nuclear binding energy: E = mc2", description: "Binding energy per nucleon curve." },
-            { code: "C.3", name: "Astronomical telescopes, stellar classification, and Hubble's Law (v = H0 d)", description: "Black body radiation, Wien's displacement law, Stefan-Boltzmann law." },
-          ],
+          "categoryName": "F. Fields and electromagnetism",
+          "topics": [
+            {
+              "code": "F.1",
+              "name": "Compare gravitational, electric and magnetic fields; represent fields with diagrams and define field strength."
+            },
+            {
+              "code": "F.2",
+              "name": "Apply inverse-square relationships and superposition where required."
+            },
+            {
+              "code": "F.3",
+              "name": "Study electric potential, potential difference and energy changes in fields."
+            },
+            {
+              "code": "F.4",
+              "name": "Analyse the motion of charged particles in electric and magnetic fields."
+            },
+            {
+              "code": "F.5",
+              "name": "Develop electromagnetic induction, magnetic flux and Faraday’s and Lenz’s laws where included."
+            },
+            {
+              "code": "F.6",
+              "name": "Explain generators, transformers, motors and transmission of electrical power using field concepts."
+            },
+            {
+              "code": "F.7",
+              "name": "Investigate applications such as particle accelerators, sensors and medical technologies."
+            }
+          ]
         },
-      ],
-    },
-  ],
+        {
+          "categoryName": "G. Thermal physics and gases",
+          "topics": [
+            {
+              "code": "G.1",
+              "name": "Develop internal energy, temperature, heat transfer and the first law of thermodynamics where required."
+            },
+            {
+              "code": "G.2",
+              "name": "Study specific heat capacity, latent heat and energy balance in physical systems."
+            },
+            {
+              "code": "G.3",
+              "name": "Use the kinetic theory model to explain pressure, temperature and molecular motion."
+            },
+            {
+              "code": "G.4",
+              "name": "Apply gas laws and the ideal gas equation where included."
+            },
+            {
+              "code": "G.5",
+              "name": "Explore energy efficiency, thermal processes and limitations of idealised models."
+            }
+          ]
+        },
+        {
+          "categoryName": "H. Nuclear and particle physics",
+          "topics": [
+            {
+              "code": "H.1",
+              "name": "Study nuclear structure, isotopes, mass defect and binding energy."
+            },
+            {
+              "code": "H.2",
+              "name": "Explain radioactive decay using suitable equations and statistical interpretation."
+            },
+            {
+              "code": "H.3",
+              "name": "Compare fission, fusion and nuclear stability; interpret binding-energy curves where required."
+            },
+            {
+              "code": "H.4",
+              "name": "Introduce fundamental particles, antiparticles, quarks, leptons, bosons and conservation laws according to course depth."
+            },
+            {
+              "code": "H.5",
+              "name": "Interpret particle interaction diagrams or classification schemes where included."
+            },
+            {
+              "code": "H.6",
+              "name": "Evaluate radiation applications, shielding, dose and safety using evidence and context."
+            }
+          ]
+        },
+        {
+          "categoryName": "I. Astrophysics and cosmology (course-dependent options)",
+          "topics": [
+            {
+              "code": "I.1",
+              "name": "Analyse stellar spectra, luminosity, temperature, black-body radiation and classification."
+            },
+            {
+              "code": "I.2",
+              "name": "Use parallax, standard candles and red-shift to estimate astronomical distances or infer motion where required."
+            },
+            {
+              "code": "I.3",
+              "name": "Explore stellar evolution, compact objects and the evidence for black holes."
+            },
+            {
+              "code": "I.4",
+              "name": "Describe evidence for an expanding universe and the Big Bang model, including cosmic microwave background radiation."
+            },
+            {
+              "code": "I.5",
+              "name": "Discuss observational limits, uncertainty and the role of technology in astronomical discovery."
+            }
+          ]
+        },
+        {
+          "categoryName": "J. Practical endorsement, investigation and independent learning",
+          "topics": [
+            {
+              "code": "J.1",
+              "name": "Maintain a laboratory record with aims, hypotheses, methods, raw data, processing, conclusions and evaluation."
+            },
+            {
+              "code": "J.2",
+              "name": "Use appropriate measuring instruments and digital data-logging equipment safely."
+            },
+            {
+              "code": "J.3",
+              "name": "Plan and conduct investigations that demonstrate practical competencies required by the chosen course."
+            },
+            {
+              "code": "J.4",
+              "name": "Assess uncertainty, repeatability, reproducibility, resolution and systematic limitations."
+            },
+            {
+              "code": "J.5",
+              "name": "Use research sources critically, reference information and distinguish evidence from unsupported claims."
+            },
+            {
+              "code": "J.6",
+              "name": "Present findings through scientific writing, oral explanation, diagrams and data visualisation."
+            }
+          ]
+        }
+      ]
+    }
+  ]
 };
 
 export const usaEnglishData: SubjectCurriculumSeed = {
@@ -2318,10 +4860,28 @@ export {
   usaPhysicsData,
 };
 
+import { allCASubjectsCurriculum, caBiologyData, caChemistryData, caEnglishData, caGeneralScienceData, caMathematicsData, caPhysicsData } from "./curriculumSeedDataCA";
+
+export { caBiologyData, caChemistryData, caEnglishData, caGeneralScienceData, caMathematicsData, caPhysicsData };
+
+
+import { allAESubjectsCurriculum, aeBiologyData, aeChemistryData, aeEnglishData, aeGeneralScienceData, aeMathematicsData, aePhysicsData } from "./curriculumSeedDataAE";
+export { aeBiologyData, aeChemistryData, aeEnglishData, aeGeneralScienceData, aeMathematicsData, aePhysicsData };
+
+
+import { allIESubjectsCurriculum, ieBiologyData, ieChemistryData, ieEnglishData, ieGeneralScienceData, ieMathematicsData, iePhysicsData } from "./curriculumSeedDataIE";
+export { ieBiologyData, ieChemistryData, ieEnglishData, ieGeneralScienceData, ieMathematicsData, iePhysicsData };
+
 export const allSeedCurriculum: SubjectCurriculumSeed[] = [
+  ...allSASubjectsCurriculum,
+  ...allIESubjectsCurriculum,
+  ...allAESubjectsCurriculum,
+  ...allCASubjectsCurriculum,
   ...allUKSeedCurriculum,
   usaEnglishData,
   ...allUSASubjectsCurriculum,
 ];
 
+import { allSASubjectsCurriculum, saEnglishData, saGeneralScienceData, saMathematicsData, saPhysicsData } from "./curriculumSeedDataSA";
+export { saEnglishData, saGeneralScienceData, saMathematicsData, saPhysicsData };
 

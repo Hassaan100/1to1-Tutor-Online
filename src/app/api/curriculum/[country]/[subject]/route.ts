@@ -826,26 +826,101 @@ async function handleCurriculumAction(
     });
   }
 
+  // 5. DELETE FULL LEVEL / YEAR (e.g. Year 13)
+  if (action === "delete_level") {
+    const prevLabel = matchedLevel.levelLabel;
+    curriculum.levels.splice(levelIndex, 1);
+    await curriculum.save();
+
+    return NextResponse.json({
+      success: true,
+      message: `Level '${prevLabel}' (Level ${matchedLevel.levelNumber}) deleted successfully from ${cleanCountry} - ${cleanSubject}!`,
+      data: curriculum,
+    });
+  }
+
   return NextResponse.json(
     {
       error:
-        "Invalid request. Provide 'action' ('rename_category', 'rename_topic', 'delete_topic', 'delete_category') along with required parameters.",
+        "Invalid request. Provide 'action' ('rename_category', 'rename_topic', 'delete_topic', 'delete_category', 'delete_level') along with required parameters.",
     },
     { status: 400 }
   );
 }
 
 export async function DELETE(
-  _request: NextRequest,
+  request: NextRequest,
   { params }: { params: Promise<{ country: string; subject: string }> }
 ) {
   try {
     await connectDB();
     const { country, subject } = await params;
+    const cleanCountry = country.trim().toLowerCase();
+    const cleanSubject = subject.trim().toLowerCase();
+
+    const body = await parseRequestBody(request);
+    const searchParams = request.nextUrl.searchParams;
+    const targetLevel = (
+      body.levelNumber ||
+      body.levelSlug ||
+      body.level ||
+      searchParams.get("level") ||
+      searchParams.get("grade") ||
+      searchParams.get("levelNumber") ||
+      searchParams.get("levelSlug") ||
+      ""
+    )
+      .toString()
+      .trim()
+      .toLowerCase();
+
+    // Agar specific level/year delete karna hai (e.g. Year 13)
+    if (targetLevel || body.action === "delete_level") {
+      const curriculum = await Curriculum.findOne({
+        countryCode: cleanCountry,
+        subjectSlug: cleanSubject,
+      });
+
+      if (!curriculum) {
+        return NextResponse.json(
+          { error: `Curriculum not found for ${country} - ${subject}.` },
+          { status: 404 }
+        );
+      }
+
+      const levelIndex = curriculum.levels.findIndex(
+        (lvl) =>
+          lvl.levelNumber.toLowerCase() === targetLevel ||
+          lvl.levelSlug.toLowerCase() === targetLevel ||
+          lvl.levelSlug.toLowerCase() === `grade-${targetLevel}` ||
+          lvl.levelSlug.toLowerCase() === `year-${targetLevel}` ||
+          (lvl.shortCode && lvl.shortCode.toLowerCase() === targetLevel)
+      );
+
+      if (levelIndex === -1) {
+        return NextResponse.json(
+          {
+            error: `Grade/Level '${targetLevel}' not found in ${cleanCountry} - ${cleanSubject}. Available levels: ${curriculum.levels
+              .map((l) => l.levelNumber)
+              .join(", ")}`,
+          },
+          { status: 404 }
+        );
+      }
+
+      const deletedLevel = curriculum.levels.splice(levelIndex, 1)[0];
+      await curriculum.save();
+
+      return NextResponse.json({
+        success: true,
+        message: `Level '${deletedLevel.levelLabel}' (Level ${deletedLevel.levelNumber}) deleted successfully from ${cleanCountry} - ${cleanSubject}!`,
+        data: curriculum,
+      });
+    }
 
     const deleted = await Curriculum.findOneAndDelete({
-      countryCode: country.trim().toLowerCase(),
-      subjectSlug: subject.trim().toLowerCase(),
+      countryCode: cleanCountry,
+      subjectSlug: cleanSubject,
     });
 
     if (!deleted) {
