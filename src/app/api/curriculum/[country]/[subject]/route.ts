@@ -908,12 +908,15 @@ export async function DELETE(
         );
       }
 
-      const deletedLevel = curriculum.levels.splice(levelIndex, 1)[0];
+      const targetLevelObj = curriculum.levels[levelIndex];
+      const deletedLabel = targetLevelObj?.levelLabel || targetLevel;
+      const deletedNumber = targetLevelObj?.levelNumber || targetLevel;
+      curriculum.levels.splice(levelIndex, 1);
       await curriculum.save();
 
       return NextResponse.json({
         success: true,
-        message: `Level '${deletedLevel.levelLabel}' (Level ${deletedLevel.levelNumber}) deleted successfully from ${cleanCountry} - ${cleanSubject}!`,
+        message: `Level '${deletedLabel}' (Level ${deletedNumber}) deleted successfully from ${cleanCountry} - ${cleanSubject}!`,
         data: curriculum,
       });
     }
