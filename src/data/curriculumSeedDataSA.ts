@@ -4085,10 +4085,2179 @@ export const saPhysicsData: SubjectCurriculumSeed = {
   ]
 };
 
+export const saBiologyData: SubjectCurriculumSeed = {
+  "countryCode": "sa",
+  "countryName": "Saudi Arabia",
+  "subjectSlug": "biology",
+  "subjectName": "Biology",
+  "systemLabel": "Grade",
+  "description": "Comprehensive Saudi Arabia Biology curriculum covering Grades 9 through 12, focusing on cells, organisms, body systems, genetics, evolution, ecology, physiology, homeostasis, molecular biology, and biotechnology.",
+  "levels": [
+    {
+      "levelNumber": "9",
+      "levelLabel": "Grade 9",
+      "levelSlug": "grade-9",
+      "shortCode": "9",
+      "description": "Year theme: Understanding the living cell and organization of life. Learners establish foundations of cell biology, organismal organization, and selected body systems, moving from observation to structure–function explanations.",
+      "categories": [
+        {
+          "categoryName": "A. Characteristics of life and biological organization",
+          "topics": [
+            {
+              "code": "A.1",
+              "name": "Characteristics of living organisms and limits of definitions"
+            },
+            {
+              "code": "A.2",
+              "name": "levels from organelle to biosphere"
+            },
+            {
+              "code": "A.3",
+              "name": "unicellular and multicellular organisms"
+            },
+            {
+              "code": "A.4",
+              "name": "specialization"
+            },
+            {
+              "code": "A.5",
+              "name": "classification and keys"
+            },
+            {
+              "code": "A.6",
+              "name": "microscopy and biological drawing"
+            },
+            {
+              "code": "A.7",
+              "name": "Expected learning outcomes: Identify characteristics of life; arrange levels of organization; classify organisms with a key; produce labelled drawings with scale awareness."
+            },
+            {
+              "code": "A.8",
+              "name": "Practical opportunities: Observe prepared slides or approved images; practise microscope focusing; create classification keys."
+            },
+            {
+              "code": "A.9",
+              "name": "Saudi-context applications: Compare organisms from desert, mountain, coastal, and urban habitats while recognizing regional and seasonal variation."
+            },
+            {
+              "code": "A.10",
+              "name": "Evidence of learning: Biological drawing; classification key; explanation of organization."
+            }
+          ]
+        },
+        {
+          "categoryName": "B. Cell structure and function",
+          "topics": [
+            {
+              "code": "B.1",
+              "name": "Cell theory"
+            },
+            {
+              "code": "B.2",
+              "name": "prokaryotic and eukaryotic cells"
+            },
+            {
+              "code": "B.3",
+              "name": "plant and animal organelles"
+            },
+            {
+              "code": "B.4",
+              "name": "specialized cells"
+            },
+            {
+              "code": "B.5",
+              "name": "diffusion, osmosis, active transport"
+            },
+            {
+              "code": "B.6",
+              "name": "mitosis in growth and repair"
+            },
+            {
+              "code": "B.7",
+              "name": "Expected learning outcomes: Identify structures and functions; compare cell types; explain specialization and membrane transport."
+            },
+            {
+              "code": "B.8",
+              "name": "Practical opportunities: Observe prepared cells; investigate osmosis with safe plant tissue or models; use simulations."
+            },
+            {
+              "code": "B.9",
+              "name": "Saudi-context applications: Use crop plants and local microorganisms as conceptual examples; do not culture unknown microbes without approval."
+            },
+            {
+              "code": "B.10",
+              "name": "Evidence of learning: Cell comparison; microscope practical; osmosis explanation."
+            }
+          ]
+        },
+        {
+          "categoryName": "C. Biological molecules and enzymes",
+          "topics": [
+            {
+              "code": "C.1",
+              "name": "Carbohydrates, lipids, proteins, nucleic acids"
+            },
+            {
+              "code": "C.2",
+              "name": "food tests"
+            },
+            {
+              "code": "C.3",
+              "name": "enzymes and active-site model"
+            },
+            {
+              "code": "C.4",
+              "name": "temperature and pH effects"
+            },
+            {
+              "code": "C.5",
+              "name": "denaturation"
+            },
+            {
+              "code": "C.6",
+              "name": "nutrition literacy"
+            },
+            {
+              "code": "C.7",
+              "name": "Expected learning outcomes: Identify biomolecule groups; interpret food tests; explain enzyme-rate changes; distinguish evidence from unsupported product claims."
+            },
+            {
+              "code": "C.8",
+              "name": "Practical opportunities: Approved microscale food tests; safe enzyme investigation with controlled variables."
+            },
+            {
+              "code": "C.9",
+              "name": "Saudi-context applications: Connect biomolecules to food systems and date products without individualized health recommendations."
+            },
+            {
+              "code": "C.10",
+              "name": "Evidence of learning: Food-test record; enzyme graph; evidence evaluation."
+            }
+          ]
+        },
+        {
+          "categoryName": "D. Nutrition and digestion",
+          "topics": [
+            {
+              "code": "D.1",
+              "name": "Nutrient groups"
+            },
+            {
+              "code": "D.2",
+              "name": "digestive organs"
+            },
+            {
+              "code": "D.3",
+              "name": "mechanical and chemical digestion"
+            },
+            {
+              "code": "D.4",
+              "name": "enzymes"
+            },
+            {
+              "code": "D.5",
+              "name": "absorption and villi"
+            },
+            {
+              "code": "D.6",
+              "name": "food labels and energy content"
+            },
+            {
+              "code": "D.7",
+              "name": "Expected learning outcomes: Trace food pathway; explain enzyme action; relate villi to absorption; interpret labels critically."
+            },
+            {
+              "code": "D.8",
+              "name": "Practical opportunities: Use digestion and surface-area models; analyze supplied label data; do not taste laboratory samples."
+            },
+            {
+              "code": "D.9",
+              "name": "Saudi-context applications: Discuss food security, local food traditions, and storage respectfully and without stereotyping."
+            },
+            {
+              "code": "D.10",
+              "name": "Evidence of learning: Digestive diagram; enzyme matching; label analysis."
+            }
+          ]
+        },
+        {
+          "categoryName": "E. Respiration and gas exchange",
+          "topics": [
+            {
+              "code": "E.1",
+              "name": "Aerobic and anaerobic respiration"
+            },
+            {
+              "code": "E.2",
+              "name": "respiratory system"
+            },
+            {
+              "code": "E.3",
+              "name": "alveoli"
+            },
+            {
+              "code": "E.4",
+              "name": "ventilation and diffusion"
+            },
+            {
+              "code": "E.5",
+              "name": "exercise response"
+            },
+            {
+              "code": "E.6",
+              "name": "Expected learning outcomes: Distinguish breathing from cellular respiration; explain gas exchange; compare pathways; interpret simple data cautiously."
+            },
+            {
+              "code": "E.7",
+              "name": "Practical opportunities: Safe exercise-response activity with consent and alternatives; diffusion models or supplied data."
+            },
+            {
+              "code": "E.8",
+              "name": "Saudi-context applications: Consider heat, hydration, and air quality as general contexts; do not infer individual health from class measurements."
+            },
+            {
+              "code": "E.9",
+              "name": "Evidence of learning: Concept map; data graph; structure–function explanation."
+            }
+          ]
+        },
+        {
+          "categoryName": "F. Transport in plants and animals",
+          "topics": [
+            {
+              "code": "F.1",
+              "name": "Blood components"
+            },
+            {
+              "code": "F.2",
+              "name": "heart and circulation"
+            },
+            {
+              "code": "F.3",
+              "name": "xylem and phloem"
+            },
+            {
+              "code": "F.4",
+              "name": "transpiration, translocation, stomata, and water uptake"
+            },
+            {
+              "code": "F.5",
+              "name": "Expected learning outcomes: Describe circulation; relate blood components to function; compare plant transport tissues; explain environmental effects on transpiration."
+            },
+            {
+              "code": "F.6",
+              "name": "Practical opportunities: Observe leaf structures; investigate transpiration safely or use simulation; trace circulation with models."
+            },
+            {
+              "code": "F.7",
+              "name": "Saudi-context applications: Study water conservation in arid plants, irrigation, and native vegetation."
+            },
+            {
+              "code": "F.8",
+              "name": "Evidence of learning: Circulation diagram; transpiration investigation; comparison table."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "levelNumber": "10",
+      "levelLabel": "Grade 10",
+      "levelSlug": "grade-10",
+      "shortCode": "10",
+      "description": "Year theme: Explaining variation, inheritance, and organism–environment relationships. Learners extend cell knowledge into reproduction, inheritance, evolution, and ecosystem dynamics, using models and data to explain population-level patterns.",
+      "categories": [
+        {
+          "categoryName": "A. Reproduction and development",
+          "topics": [
+            {
+              "code": "A.1",
+              "name": "Asexual and sexual reproduction"
+            },
+            {
+              "code": "A.2",
+              "name": "human reproductive systems and puberty taught respectfully per school policy"
+            },
+            {
+              "code": "A.3",
+              "name": "plant pollination and fertilization"
+            },
+            {
+              "code": "A.4",
+              "name": "seeds and fruits"
+            },
+            {
+              "code": "A.5",
+              "name": "life cycles"
+            },
+            {
+              "code": "A.6",
+              "name": "Expected learning outcomes: Compare reproductive strategies; relate flower structures to function; interpret life cycles; use accurate and respectful terminology."
+            },
+            {
+              "code": "A.7",
+              "name": "Practical opportunities: Examine approved flower specimens or images; compare life-cycle datasets."
+            },
+            {
+              "code": "A.8",
+              "name": "Saudi-context applications: Use date palms and crops to explore pollination and propagation; teach sensitive content according to school policy."
+            },
+            {
+              "code": "A.9",
+              "name": "Evidence of learning: Life-cycle diagram; comparison; scientific explanation."
+            }
+          ]
+        },
+        {
+          "categoryName": "B. DNA, genes, and inheritance",
+          "topics": [
+            {
+              "code": "B.1",
+              "name": "DNA, genes, chromosomes, alleles, genotype, phenotype"
+            },
+            {
+              "code": "B.2",
+              "name": "mitosis and meiosis"
+            },
+            {
+              "code": "B.3",
+              "name": "inheritance models"
+            },
+            {
+              "code": "B.4",
+              "name": "Punnett squares"
+            },
+            {
+              "code": "B.5",
+              "name": "probability"
+            },
+            {
+              "code": "B.6",
+              "name": "environmental effects"
+            },
+            {
+              "code": "B.7",
+              "name": "Expected learning outcomes: Explain genetic relationships; predict simple outcomes; compare mitosis and meiosis; recognize limits of single-gene models."
+            },
+            {
+              "code": "B.8",
+              "name": "Practical opportunities: Chromosome models; inheritance problems; compare predicted and observed data."
+            },
+            {
+              "code": "B.9",
+              "name": "Saudi-context applications: Discuss genetic research through consent, privacy, and evidence literacy; avoid genetic determinism."
+            },
+            {
+              "code": "B.10",
+              "name": "Evidence of learning: Genetics problem set; meiosis comparison; model explanation."
+            }
+          ]
+        },
+        {
+          "categoryName": "C. Variation, natural selection, and evolution",
+          "topics": [
+            {
+              "code": "C.1",
+              "name": "Continuous and discontinuous variation"
+            },
+            {
+              "code": "C.2",
+              "name": "mutation"
+            },
+            {
+              "code": "C.3",
+              "name": "natural selection"
+            },
+            {
+              "code": "C.4",
+              "name": "adaptation"
+            },
+            {
+              "code": "C.5",
+              "name": "fossil, anatomical, and molecular evidence"
+            },
+            {
+              "code": "C.6",
+              "name": "resistance examples"
+            },
+            {
+              "code": "C.7",
+              "name": "Expected learning outcomes: Explain selection across generations; interpret variation; support explanations with evidence; distinguish adaptation from intentional change."
+            },
+            {
+              "code": "C.8",
+              "name": "Practical opportunities: Analyze simulated population data; compare anatomical or sequence evidence."
+            },
+            {
+              "code": "C.9",
+              "name": "Saudi-context applications: Explore documented desert, mountain, and marine adaptations."
+            },
+            {
+              "code": "C.10",
+              "name": "Evidence of learning: Selection model; evidence comparison; misconception check."
+            }
+          ]
+        },
+        {
+          "categoryName": "D. Ecosystems and energy flow",
+          "topics": [
+            {
+              "code": "D.1",
+              "name": "Biotic and abiotic factors"
+            },
+            {
+              "code": "D.2",
+              "name": "habitat, niche, populations"
+            },
+            {
+              "code": "D.3",
+              "name": "food webs and trophic levels"
+            },
+            {
+              "code": "D.4",
+              "name": "ecological pyramids"
+            },
+            {
+              "code": "D.5",
+              "name": "carbon and water cycles"
+            },
+            {
+              "code": "D.6",
+              "name": "sampling"
+            },
+            {
+              "code": "D.7",
+              "name": "Expected learning outcomes: Interpret food webs; explain energy losses; compare ecological pyramids; evaluate sampling methods."
+            },
+            {
+              "code": "D.8",
+              "name": "Practical opportunities: Quadrats or transects in approved settings, or image-based data alternatives."
+            },
+            {
+              "code": "D.9",
+              "name": "Saudi-context applications: Use wadis, mountain vegetation, mangroves, coral reefs, or seagrass where appropriate."
+            },
+            {
+              "code": "D.10",
+              "name": "Evidence of learning: Food-web model; sampling practical; data analysis."
+            }
+          ]
+        },
+        {
+          "categoryName": "E. Biodiversity and conservation",
+          "topics": [
+            {
+              "code": "E.1",
+              "name": "Genetic, species, and ecosystem diversity"
+            },
+            {
+              "code": "E.2",
+              "name": "habitat change, pollution, invasive species, overuse"
+            },
+            {
+              "code": "E.3",
+              "name": "protected areas, restoration, monitoring"
+            },
+            {
+              "code": "E.4",
+              "name": "ecosystem services"
+            },
+            {
+              "code": "E.5",
+              "name": "Expected learning outcomes: Explain biodiversity value; compare conservation approaches; interpret data; propose measurable action."
+            },
+            {
+              "code": "E.6",
+              "name": "Practical opportunities: Non-invasive school biodiversity survey; analyze population or habitat datasets."
+            },
+            {
+              "code": "E.7",
+              "name": "Saudi-context applications: Use Saudi protected areas, native species, desert restoration, and coastal habitats; verify current site status from authoritative sources."
+            },
+            {
+              "code": "E.8",
+              "name": "Evidence of learning: Conservation proposal; biodiversity report; source evaluation."
+            }
+          ]
+        },
+        {
+          "categoryName": "F. Microorganisms and disease",
+          "topics": [
+            {
+              "code": "F.1",
+              "name": "Bacteria, viruses, fungi, protists"
+            },
+            {
+              "code": "F.2",
+              "name": "pathogens and transmission"
+            },
+            {
+              "code": "F.3",
+              "name": "immune response"
+            },
+            {
+              "code": "F.4",
+              "name": "vaccination"
+            },
+            {
+              "code": "F.5",
+              "name": "antibiotics and resistance"
+            },
+            {
+              "code": "F.6",
+              "name": "health-information literacy"
+            },
+            {
+              "code": "F.7",
+              "name": "Expected learning outcomes: Compare microorganisms; explain prevention; describe immunity; explain antibiotic limits and resistance."
+            },
+            {
+              "code": "F.8",
+              "name": "Practical opportunities: Prepared images or simulations; transmission model; never culture unknown microbes."
+            },
+            {
+              "code": "F.9",
+              "name": "Saudi-context applications: Teach evidence-based public-health literacy without diagnosing individuals or giving personal medical advice."
+            },
+            {
+              "code": "F.10",
+              "name": "Evidence of learning: Transmission model; misconception quiz; health-communication task."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "levelNumber": "11",
+      "levelLabel": "Grade 11",
+      "levelSlug": "grade-11",
+      "shortCode": "11",
+      "description": "Year theme: Explaining regulation, response, and organism–environment relationships. Learners deepen physiology and connect internal regulation to environmental conditions through feedback, coordination, and systems models.",
+      "categories": [
+        {
+          "categoryName": "A. Homeostasis and feedback",
+          "topics": [
+            {
+              "code": "A.1",
+              "name": "Internal environment"
+            },
+            {
+              "code": "A.2",
+              "name": "negative and positive feedback"
+            },
+            {
+              "code": "A.3",
+              "name": "thermoregulation"
+            },
+            {
+              "code": "A.4",
+              "name": "blood glucose and water balance"
+            },
+            {
+              "code": "A.5",
+              "name": "receptors, centres, and effectors"
+            },
+            {
+              "code": "A.6",
+              "name": "Expected learning outcomes: Explain homeostasis; construct feedback diagrams; interpret change-and-recovery graphs; distinguish feedback types."
+            },
+            {
+              "code": "A.7",
+              "name": "Practical opportunities: Role-play, simulation, or supplied data; analyze trends without clinical interpretation."
+            },
+            {
+              "code": "A.8",
+              "name": "Saudi-context applications: Discuss heat exposure and hydration as general contexts, not personal medical advice."
+            },
+            {
+              "code": "A.9",
+              "name": "Evidence of learning: Feedback diagram; graph interpretation; explanation."
+            }
+          ]
+        },
+        {
+          "categoryName": "B. Nervous and hormonal coordination",
+          "topics": [
+            {
+              "code": "B.1",
+              "name": "Neurons, synapses, impulses"
+            },
+            {
+              "code": "B.2",
+              "name": "central and peripheral systems"
+            },
+            {
+              "code": "B.3",
+              "name": "reflex arcs"
+            },
+            {
+              "code": "B.4",
+              "name": "hormones"
+            },
+            {
+              "code": "B.5",
+              "name": "sensory systems"
+            },
+            {
+              "code": "B.6",
+              "name": "coordination comparisons"
+            },
+            {
+              "code": "B.7",
+              "name": "Expected learning outcomes: Trace reflex pathways; compare nervous and hormonal signalling; explain receptors and effectors."
+            },
+            {
+              "code": "B.8",
+              "name": "Practical opportunities: Safe reaction-time tasks with alternatives; model signalling pathways."
+            },
+            {
+              "code": "B.9",
+              "name": "Saudi-context applications: Use examples from accessible learning environments and technology; protect privacy in data collection."
+            },
+            {
+              "code": "B.10",
+              "name": "Evidence of learning: Coordination comparison; reflex model; data reflection."
+            }
+          ]
+        },
+        {
+          "categoryName": "C. Circulation, immunity, and health systems",
+          "topics": [
+            {
+              "code": "C.1",
+              "name": "Heart and blood flow"
+            },
+            {
+              "code": "C.2",
+              "name": "blood composition and clotting"
+            },
+            {
+              "code": "C.3",
+              "name": "innate/adaptive immunity"
+            },
+            {
+              "code": "C.4",
+              "name": "vaccination"
+            },
+            {
+              "code": "C.5",
+              "name": "health statistics and confounding"
+            },
+            {
+              "code": "C.6",
+              "name": "Expected learning outcomes: Explain transport and immune functions; interpret population data carefully; communicate health information responsibly."
+            },
+            {
+              "code": "C.7",
+              "name": "Practical opportunities: Models, animations, anonymized datasets; critique infographics."
+            },
+            {
+              "code": "C.8",
+              "name": "Saudi-context applications: Use reputable public-health data where available; population statistics do not diagnose individuals."
+            },
+            {
+              "code": "C.9",
+              "name": "Evidence of learning: System explanation; data critique; immune concept map."
+            }
+          ]
+        },
+        {
+          "categoryName": "D. Plant physiology and adaptation",
+          "topics": [
+            {
+              "code": "D.1",
+              "name": "Photosynthesis and limiting factors"
+            },
+            {
+              "code": "D.2",
+              "name": "leaf structure"
+            },
+            {
+              "code": "D.3",
+              "name": "stomata"
+            },
+            {
+              "code": "D.4",
+              "name": "transpiration"
+            },
+            {
+              "code": "D.5",
+              "name": "translocation"
+            },
+            {
+              "code": "D.6",
+              "name": "mineral uptake"
+            },
+            {
+              "code": "D.7",
+              "name": "plant hormones and tropisms"
+            },
+            {
+              "code": "D.8",
+              "name": "Expected learning outcomes: Explain photosynthesis; relate leaf structure to function; interpret growth data; compare adaptations."
+            },
+            {
+              "code": "D.9",
+              "name": "Practical opportunities: Approved photosynthesis investigation or simulation; compare leaf images; analyze controlled growth data."
+            },
+            {
+              "code": "D.10",
+              "name": "Saudi-context applications: Study native desert plants, date palms, greenhouse agriculture, irrigation efficiency, and salinity."
+            },
+            {
+              "code": "D.11",
+              "name": "Evidence of learning: Data analysis; adaptation comparison; investigation report."
+            }
+          ]
+        },
+        {
+          "categoryName": "E. Ecology, population dynamics, and field methods",
+          "topics": [
+            {
+              "code": "E.1",
+              "name": "Population growth and carrying capacity"
+            },
+            {
+              "code": "E.2",
+              "name": "ecological interactions"
+            },
+            {
+              "code": "E.3",
+              "name": "succession"
+            },
+            {
+              "code": "E.4",
+              "name": "sampling design and bias"
+            },
+            {
+              "code": "E.5",
+              "name": "habitat fragmentation and restoration"
+            },
+            {
+              "code": "E.6",
+              "name": "Expected learning outcomes: Interpret population models; explain interactions; design sampling; evaluate management evidence."
+            },
+            {
+              "code": "E.7",
+              "name": "Practical opportunities: Approved habitat survey or remote-sensing analysis; population simulation."
+            },
+            {
+              "code": "E.8",
+              "name": "Saudi-context applications: Apply methods to parks, wadis, coastal habitats, or school grounds while respecting protected areas."
+            },
+            {
+              "code": "E.9",
+              "name": "Evidence of learning: Fieldwork plan; model interpretation; management recommendation."
+            }
+          ]
+        },
+        {
+          "categoryName": "F. Evolutionary relationships and classification",
+          "topics": [
+            {
+              "code": "F.1",
+              "name": "Common ancestry"
+            },
+            {
+              "code": "F.2",
+              "name": "phylogenetic trees"
+            },
+            {
+              "code": "F.3",
+              "name": "classification"
+            },
+            {
+              "code": "F.4",
+              "name": "variation and species concepts"
+            },
+            {
+              "code": "F.5",
+              "name": "speciation"
+            },
+            {
+              "code": "F.6",
+              "name": "morphological and molecular evidence"
+            },
+            {
+              "code": "F.7",
+              "name": "Expected learning outcomes: Read phylogenetic trees; explain classification changes; compare evidence; identify uncertainty."
+            },
+            {
+              "code": "F.8",
+              "name": "Practical opportunities: Construct trees from trait data; compare morphology and sequence evidence."
+            },
+            {
+              "code": "F.9",
+              "name": "Saudi-context applications: Use regional biodiversity examples and verify taxonomy against current references."
+            },
+            {
+              "code": "F.10",
+              "name": "Evidence of learning: Tree task; evidence comparison; written explanation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "levelNumber": "12",
+      "levelLabel": "Grade 12",
+      "levelSlug": "grade-12",
+      "shortCode": "12",
+      "description": "Year theme: Integrating mechanisms, applications, and responsible scientific decisions. Learners consolidate molecular and organismal biology and explore biotechnology, conservation, and contemporary questions. Depth should reflect pathway and readiness.",
+      "categories": [
+        {
+          "categoryName": "A. Molecular genetics and gene expression",
+          "topics": [
+            {
+              "code": "A.1",
+              "name": "DNA replication"
+            },
+            {
+              "code": "A.2",
+              "name": "transcription and translation"
+            },
+            {
+              "code": "A.3",
+              "name": "mRNA, tRNA, ribosomes"
+            },
+            {
+              "code": "A.4",
+              "name": "genetic code"
+            },
+            {
+              "code": "A.5",
+              "name": "mutations"
+            },
+            {
+              "code": "A.6",
+              "name": "gene regulation"
+            },
+            {
+              "code": "A.7",
+              "name": "cell specialization"
+            },
+            {
+              "code": "A.8",
+              "name": "Expected learning outcomes: Describe replication and protein synthesis; trace DNA-to-protein information; explain variable mutation effects; relate gene expression to cell specialization."
+            },
+            {
+              "code": "A.9",
+              "name": "Practical opportunities: Paper models or simulations; analyze supplied mutation examples."
+            },
+            {
+              "code": "A.10",
+              "name": "Saudi-context applications: Connect molecular biology to research and biotechnology literacy while respecting privacy."
+            },
+            {
+              "code": "A.11",
+              "name": "Evidence of learning: Protein-synthesis sequence; mutation analysis; concept explanation."
+            }
+          ]
+        },
+        {
+          "categoryName": "B. Biotechnology and bioethics",
+          "topics": [
+            {
+              "code": "B.1",
+              "name": "Selective breeding"
+            },
+            {
+              "code": "B.2",
+              "name": "genetic engineering"
+            },
+            {
+              "code": "B.3",
+              "name": "recombinant DNA"
+            },
+            {
+              "code": "B.4",
+              "name": "PCR, DNA profiling, sequencing"
+            },
+            {
+              "code": "B.5",
+              "name": "applications"
+            },
+            {
+              "code": "B.6",
+              "name": "consent, privacy, access, ecological risk"
+            },
+            {
+              "code": "B.7",
+              "name": "Expected learning outcomes: Compare breeding and engineering; explain techniques; evaluate applications; identify ethical questions."
+            },
+            {
+              "code": "B.8",
+              "name": "Practical opportunities: Virtual labs, paper simulations, and case studies; no human biological sampling."
+            },
+            {
+              "code": "B.9",
+              "name": "Saudi-context applications: Discuss innovation and applications, verifying local regulatory details before presenting them as facts."
+            },
+            {
+              "code": "B.10",
+              "name": "Evidence of learning: Case brief; technique comparison; structured ethical discussion."
+            }
+          ]
+        },
+        {
+          "categoryName": "C. Evolution and population genetics",
+          "topics": [
+            {
+              "code": "C.1",
+              "name": "Allele frequencies"
+            },
+            {
+              "code": "C.2",
+              "name": "optional Hardy–Weinberg model"
+            },
+            {
+              "code": "C.3",
+              "name": "mutation, gene flow, drift, selection"
+            },
+            {
+              "code": "C.4",
+              "name": "speciation and extinction"
+            },
+            {
+              "code": "C.5",
+              "name": "model assumptions"
+            },
+            {
+              "code": "C.6",
+              "name": "Expected learning outcomes: Explain mechanisms changing allele frequencies; interpret data; identify assumptions; synthesize evidence."
+            },
+            {
+              "code": "C.7",
+              "name": "Practical opportunities: Counters or simulations; analyze population datasets."
+            },
+            {
+              "code": "C.8",
+              "name": "Saudi-context applications: Use sourced environmental and conservation examples; distinguish established findings from active research."
+            },
+            {
+              "code": "C.9",
+              "name": "Evidence of learning: Simulation; data analysis; model-limitations reflection."
+            }
+          ]
+        },
+        {
+          "categoryName": "D. Ecosystem resilience and conservation biology",
+          "topics": [
+            {
+              "code": "D.1",
+              "name": "Stability and resilience"
+            },
+            {
+              "code": "D.2",
+              "name": "indicator species"
+            },
+            {
+              "code": "D.3",
+              "name": "biodiversity monitoring"
+            },
+            {
+              "code": "D.4",
+              "name": "restoration"
+            },
+            {
+              "code": "D.5",
+              "name": "protected areas"
+            },
+            {
+              "code": "D.6",
+              "name": "climate, land-use, and pollution pressures"
+            },
+            {
+              "code": "D.7",
+              "name": "management metrics"
+            },
+            {
+              "code": "D.8",
+              "name": "Expected learning outcomes: Explain resilience; interpret monitoring data; compare strategies; propose measurable indicators."
+            },
+            {
+              "code": "D.9",
+              "name": "Practical opportunities: Analyze long-term datasets; design non-invasive monitoring; use maps or remote sensing."
+            },
+            {
+              "code": "D.10",
+              "name": "Saudi-context applications: Use Saudi terrestrial and marine ecosystems as distinct case studies and verify site-specific claims."
+            },
+            {
+              "code": "D.11",
+              "name": "Evidence of learning: Conservation plan; evidence appraisal; monitoring design."
+            }
+          ]
+        },
+        {
+          "categoryName": "E. Human impacts and systems biology",
+          "topics": [
+            {
+              "code": "E.1",
+              "name": "Population and resource use"
+            },
+            {
+              "code": "E.2",
+              "name": "food and water systems"
+            },
+            {
+              "code": "E.3",
+              "name": "nutrient cycles"
+            },
+            {
+              "code": "E.4",
+              "name": "waste and pollution"
+            },
+            {
+              "code": "E.5",
+              "name": "One Health"
+            },
+            {
+              "code": "E.6",
+              "name": "systems maps and feedback"
+            },
+            {
+              "code": "E.7",
+              "name": "lifecycle evidence"
+            },
+            {
+              "code": "E.8",
+              "name": "Expected learning outcomes: Map system connections; interpret sustainability data; identify trade-offs; communicate balanced recommendations."
+            },
+            {
+              "code": "E.9",
+              "name": "Practical opportunities: Create systems maps for food, water, or waste pathways; analyze environmental datasets."
+            },
+            {
+              "code": "E.10",
+              "name": "Saudi-context applications: Explore water stewardship, food security, waste reduction, biodiversity, and monitoring in Saudi settings without unsupported policy claims."
+            },
+            {
+              "code": "E.11",
+              "name": "Evidence of learning: Systems map; data commentary; recommendation."
+            }
+          ]
+        },
+        {
+          "categoryName": "F. Capstone inquiry",
+          "topics": [
+            {
+              "code": "F.1",
+              "name": "Focused question"
+            },
+            {
+              "code": "F.2",
+              "name": "source review"
+            },
+            {
+              "code": "F.3",
+              "name": "safe and ethical methods"
+            },
+            {
+              "code": "F.4",
+              "name": "variables and sampling"
+            },
+            {
+              "code": "F.5",
+              "name": "data analysis"
+            },
+            {
+              "code": "F.6",
+              "name": "uncertainty"
+            },
+            {
+              "code": "F.7",
+              "name": "communication"
+            },
+            {
+              "code": "F.8",
+              "name": "Expected learning outcomes: Integrate biology across scales; design or critique inquiry; analyze evidence; present conclusions and next steps."
+            },
+            {
+              "code": "F.9",
+              "name": "Practical opportunities: Projects may include biodiversity surveys, controlled plant-growth studies, climate–vegetation data analysis, pollinator habitat proposals, or water-indicator datasets."
+            },
+            {
+              "code": "F.10",
+              "name": "Saudi-context applications: Choose non-invasive questions, obtain permissions, and avoid unknown organisms or personal health data."
+            },
+            {
+              "code": "F.11",
+              "name": "Evidence of learning: Portfolio; presentation; peer feedback; individual reflection."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+export const saChemistryData: SubjectCurriculumSeed = {
+  "countryCode": "sa",
+  "countryName": "Saudi Arabia",
+  "subjectSlug": "chemistry",
+  "subjectName": "Chemistry",
+  "systemLabel": "Grade",
+  "description": "Comprehensive Saudi Arabia Chemistry curriculum covering Grades 9 through 12, focusing on matter, particles, atomic structure, bonding, reactions, quantitative chemistry, rates, equilibrium, electrochemistry, organic chemistry, environmental chemistry, and analytical techniques.",
+  "levels": [
+    {
+      "levelNumber": "9",
+      "levelLabel": "Grade 9",
+      "levelSlug": "grade-9",
+      "shortCode": "9",
+      "description": "Year theme: From observations to particulate explanations. Grade 9 establishes laboratory routines and the particle model. Learners distinguish physical and chemical change, begin using chemical language, and build confidence in measurement, classification, and evidence-based explanation.",
+      "categories": [
+        {
+          "categoryName": "A. Laboratory foundations and chemical measurement",
+          "topics": [
+            {
+              "code": "A.1",
+              "name": "Laboratory rules, hazard symbols, risk assessment, personal protective equipment, and emergency procedures"
+            },
+            {
+              "code": "A.2",
+              "name": "Common apparatus and its uses; mass, volume, temperature, and time"
+            },
+            {
+              "code": "A.3",
+              "name": "SI units, unit conversion, precision, accuracy, repeat readings, and recording observations"
+            },
+            {
+              "code": "A.4",
+              "name": "Physical properties: colour, state, solubility, density, melting and boiling points"
+            },
+            {
+              "code": "A.5",
+              "name": "Separating mixtures: filtration, evaporation, crystallization, decantation, and simple distillation conceptually"
+            },
+            {
+              "code": "A.6",
+              "name": "Expected learning outcomes: Select apparatus for a stated measurement and record results with units; identify hazards and describe practical controls; distinguish a pure substance from a mixture using evidence; choose a separation method based on differences in physical properties."
+            },
+            {
+              "code": "A.7",
+              "name": "Practical and investigative opportunities: Measure mass and volume; determine density of safe solid samples; separate a mixture using filtration and evaporation at microscale; compare solubility of common safe materials under controlled conditions."
+            },
+            {
+              "code": "A.8",
+              "name": "Saudi-context applications: Consider water-quality testing, household material separation, and safe handling of cleaning products; discuss why desalination requires more than ordinary filtration."
+            },
+            {
+              "code": "A.9",
+              "name": "Evidence of learning: Apparatus and safety quiz; separation-method decision task; practical record with observations and units."
+            }
+          ]
+        },
+        {
+          "categoryName": "B. Particle model and states of matter",
+          "topics": [
+            {
+              "code": "B.1",
+              "name": "Particles in solids, liquids, and gases; arrangement, motion, and spacing"
+            },
+            {
+              "code": "B.2",
+              "name": "Changes of state: melting, freezing, boiling, evaporation, condensation, sublimation"
+            },
+            {
+              "code": "B.3",
+              "name": "Diffusion and Brownian motion as evidence for particle movement"
+            },
+            {
+              "code": "B.4",
+              "name": "Heating and cooling curves; pure substances and mixtures"
+            },
+            {
+              "code": "B.5",
+              "name": "Gas pressure as particle collisions; qualitative temperature–motion relationship"
+            },
+            {
+              "code": "B.6",
+              "name": "Expected learning outcomes: Use particle diagrams to explain state and changes of state; distinguish boiling from evaporation; explain diffusion using particle motion; interpret a simple heating or cooling curve."
+            },
+            {
+              "code": "B.7",
+              "name": "Practical and investigative opportunities: Observe diffusion in safe systems; compare evaporation under controlled conditions; record temperature during heating or cooling of an approved substance; use simulation to connect particle motion and pressure."
+            },
+            {
+              "code": "B.8",
+              "name": "Saudi-context applications: Relate evaporation and cooling to arid-climate conditions while distinguishing evaporation from engineered water-treatment processes."
+            },
+            {
+              "code": "B.9",
+              "name": "Evidence of learning: Particle-diagram explanation; heating-curve interpretation; concept check."
+            }
+          ]
+        },
+        {
+          "categoryName": "C. Elements, compounds, and mixtures",
+          "topics": [
+            {
+              "code": "C.1",
+              "name": "Elements and symbols; introduction to the periodic table"
+            },
+            {
+              "code": "C.2",
+              "name": "Compounds and chemical formulae; atoms and molecules"
+            },
+            {
+              "code": "C.3",
+              "name": "Mixtures, solutions, solutes, solvents, and concentration as qualitative ideas"
+            },
+            {
+              "code": "C.4",
+              "name": "Physical versus chemical properties; evidence of chemical change"
+            },
+            {
+              "code": "C.5",
+              "name": "Conservation of mass in closed systems"
+            },
+            {
+              "code": "C.6",
+              "name": "Expected learning outcomes: Classify samples as elements, compounds, or mixtures from descriptions or data; use selected chemical symbols and simple formulae; explain why compounds have properties different from their constituent elements; identify evidence of chemical change and explain mass conservation."
+            },
+            {
+              "code": "C.7",
+              "name": "Practical and investigative opportunities: Compare physical mixtures with products of a safe chemical reaction; demonstrate conservation of mass in a closed, teacher-approved system."
+            },
+            {
+              "code": "C.8",
+              "name": "Saudi-context applications: Use mineral samples, construction materials, salts, and water as examples of mixtures and compounds; emphasize that appearance alone does not establish composition."
+            },
+            {
+              "code": "C.9",
+              "name": "Evidence of learning: Classification grid; symbol practice; explanation of conservation of mass."
+            }
+          ]
+        },
+        {
+          "categoryName": "D. Atoms, molecules, and the periodic table",
+          "topics": [
+            {
+              "code": "D.1",
+              "name": "Atoms as the building blocks of matter; protons, neutrons, and electrons"
+            },
+            {
+              "code": "D.2",
+              "name": "Atomic number and mass number; isotopes introduced qualitatively"
+            },
+            {
+              "code": "D.3",
+              "name": "Elements arranged by atomic number; groups and periods"
+            },
+            {
+              "code": "D.4",
+              "name": "Metals, non-metals, and metalloids; broad property patterns"
+            },
+            {
+              "code": "D.5",
+              "name": "Introduction to electron shells and valence electrons using simple models"
+            },
+            {
+              "code": "D.6",
+              "name": "Expected learning outcomes: Describe the basic structure of an atom; read atomic number and mass number from a periodic-table entry; relate broad periodic-table position to simple physical properties; recognize that atomic models are representations with limits."
+            },
+            {
+              "code": "D.7",
+              "name": "Practical and investigative opportunities: Build or draw atom models; classify element cards using periodic-table patterns."
+            },
+            {
+              "code": "D.8",
+              "name": "Saudi-context applications: Discuss elements found in minerals, seawater, and industrial materials in Saudi contexts without implying that local occurrence determines all chemical behaviour."
+            },
+            {
+              "code": "D.9",
+              "name": "Evidence of learning: Atomic-model labelling; periodic-table scavenger task; short written explanation."
+            }
+          ]
+        },
+        {
+          "categoryName": "E. Chemical reactions and equations",
+          "topics": [
+            {
+              "code": "E.1",
+              "name": "Reactants and products; word equations and simple symbol equations"
+            },
+            {
+              "code": "E.2",
+              "name": "Signs of reaction: gas formation, precipitate, colour change, temperature change"
+            },
+            {
+              "code": "E.3",
+              "name": "Balancing simple equations as conservation of atoms"
+            },
+            {
+              "code": "E.4",
+              "name": "Combustion, oxidation, neutralization, and precipitation as reaction families"
+            },
+            {
+              "code": "E.5",
+              "name": "Exothermic and endothermic changes introduced qualitatively"
+            },
+            {
+              "code": "E.6",
+              "name": "Expected learning outcomes: Identify reactants and products in a described reaction; represent familiar reactions with word equations and selected formulae; balance simple chemical equations using atom counts; explain why observations support, but do not alone prove, a reaction interpretation."
+            },
+            {
+              "code": "E.7",
+              "name": "Practical and investigative opportunities: Observe safe precipitation or acid–base indicator reactions at microscale; compare temperature changes in approved exothermic/endothermic demonstrations."
+            },
+            {
+              "code": "E.8",
+              "name": "Saudi-context applications: Explore corrosion, fuel combustion, cement setting, and treatment processes as chemical-change examples; use careful language about environmental impacts."
+            },
+            {
+              "code": "E.9",
+              "name": "Evidence of learning: Equation balancing; reaction observation table; claim–evidence–reasoning response."
+            }
+          ]
+        },
+        {
+          "categoryName": "F. Acids, alkalis, and salts",
+          "topics": [
+            {
+              "code": "F.1",
+              "name": "Acidic, neutral, and alkaline solutions; indicators and pH scale"
+            },
+            {
+              "code": "F.2",
+              "name": "Dilute acids and alkalis; safe handling and hazard awareness"
+            },
+            {
+              "code": "F.3",
+              "name": "Neutralization; word equations; salts and crystallization"
+            },
+            {
+              "code": "F.4",
+              "name": "Everyday acidic and alkaline substances; limitations of indicator tests"
+            },
+            {
+              "code": "F.5",
+              "name": "Introduction to environmental pH and water quality"
+            },
+            {
+              "code": "F.6",
+              "name": "Expected learning outcomes: Use indicators to classify solutions and estimate pH; explain neutralization as a reaction between acid and alkali; describe how a salt may be formed from an acid and a base; follow safe procedures and explain why unknown substances must not be tasted or directly handled."
+            },
+            {
+              "code": "F.7",
+              "name": "Practical and investigative opportunities: Use universal indicator or pH paper with teacher-approved dilute samples; prepare a salt crystal sample by an approved microscale method."
+            },
+            {
+              "code": "F.8",
+              "name": "Saudi-context applications: Discuss pH monitoring in water systems, soil, and marine environments; avoid equating pH alone with overall water safety."
+            },
+            {
+              "code": "F.9",
+              "name": "Evidence of learning: pH data interpretation; neutralization explanation; safety reflection."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "levelNumber": "10",
+      "levelLabel": "Grade 10",
+      "levelSlug": "grade-10",
+      "shortCode": "10",
+      "description": "Year theme: Explaining properties and measuring chemical change. Grade 10 strengthens the connection between atomic structure, bonding, material properties, and quantitative representation. Learners progress from simple formulae to systematic calculations, while developing more independent laboratory reasoning.",
+      "categories": [
+        {
+          "categoryName": "A. Atomic structure and periodic trends",
+          "topics": [
+            {
+              "code": "A.1",
+              "name": "Subatomic particles, relative charge and mass; isotopes and relative atomic mass"
+            },
+            {
+              "code": "A.2",
+              "name": "Electron arrangement for selected elements; outer-shell electrons"
+            },
+            {
+              "code": "A.3",
+              "name": "Periodic table structure and relationship to electron arrangement"
+            },
+            {
+              "code": "A.4",
+              "name": "Trends in metallic character and reactivity within selected groups"
+            },
+            {
+              "code": "A.5",
+              "name": "Ions, cations, anions, and formation of simple ionic compounds"
+            },
+            {
+              "code": "A.6",
+              "name": "Expected learning outcomes: Use atomic and isotope notation appropriately; write electron arrangements for selected main-group elements; predict simple ion formation from outer-shell patterns; use periodic-table position to explain selected trends."
+            },
+            {
+              "code": "A.7",
+              "name": "Practical and investigative opportunities: Model atoms and ions using diagrams or digital tools; compare supplied reactivity data."
+            },
+            {
+              "code": "A.8",
+              "name": "Saudi-context applications: Relate periodic properties to material selection in batteries, alloys, and industrial processes; frame examples as applications of general chemical principles."
+            },
+            {
+              "code": "A.9",
+              "name": "Evidence of learning: Electron-configuration practice; trend explanation; periodicity data task."
+            },
+            {
+              "code": "A.10",
+              "name": "Optional extension: Introduce relative atomic mass calculations from isotope abundance data."
+            }
+          ]
+        },
+        {
+          "categoryName": "B. Chemical bonding and structure",
+          "topics": [
+            {
+              "code": "B.1",
+              "name": "Ionic bonding and lattice models; formulae of ionic compounds"
+            },
+            {
+              "code": "B.2",
+              "name": "Covalent bonding; shared pairs; simple molecular structures"
+            },
+            {
+              "code": "B.3",
+              "name": "Metallic bonding and delocalized electrons"
+            },
+            {
+              "code": "B.4",
+              "name": "Intermolecular forces introduced through boiling point, melting point, and solubility"
+            },
+            {
+              "code": "B.5",
+              "name": "Structure–property relationships: conductivity, hardness, brittleness, malleability, and solubility"
+            },
+            {
+              "code": "B.6",
+              "name": "Expected learning outcomes: Represent ionic and covalent bonding with suitable diagrams; construct formulae for common ionic compounds from ion charges; explain selected physical properties using bonding and structure; compare giant structures and simple molecules."
+            },
+            {
+              "code": "B.7",
+              "name": "Practical and investigative opportunities: Test conductivity of safe solid and solution samples using low-voltage equipment; compare solubility or melting/softening behaviour using teacher-selected materials."
+            },
+            {
+              "code": "B.8",
+              "name": "Saudi-context applications: Use salts, metals, ceramics, polymers, and construction materials as examples; connect material choice to heat, corrosion, and durability."
+            },
+            {
+              "code": "B.9",
+              "name": "Evidence of learning: Bonding diagram assessment; property prediction table; practical conclusion."
+            },
+            {
+              "code": "B.10",
+              "name": "Optional extension: Compare graphite and diamond or selected ceramics and metals using structure–property reasoning."
+            }
+          ]
+        },
+        {
+          "categoryName": "C. Formulae, equations, and the mole",
+          "topics": [
+            {
+              "code": "C.1",
+              "name": "Relative atomic mass and relative formula mass"
+            },
+            {
+              "code": "C.2",
+              "name": "The mole as amount of substance; Avogadro constant conceptually"
+            },
+            {
+              "code": "C.3",
+              "name": "Molar mass and mass–mole conversions"
+            },
+            {
+              "code": "C.4",
+              "name": "Writing and balancing symbol equations; state symbols"
+            },
+            {
+              "code": "C.5",
+              "name": "Conservation of mass and introductory stoichiometric ratios"
+            },
+            {
+              "code": "C.6",
+              "name": "Expected learning outcomes: Calculate relative formula mass from a chemical formula; convert between mass and amount in moles for straightforward examples; balance equations and interpret coefficients as particle or mole ratios; solve simple mass calculations using balanced equations."
+            },
+            {
+              "code": "C.7",
+              "name": "Practical and investigative opportunities: Use model particles or counters to represent reaction ratios; analyse supplied data from a precipitation or neutralization reaction."
+            },
+            {
+              "code": "C.8",
+              "name": "Saudi-context applications: Apply mole reasoning to industrial material production and water-treatment examples using hypothetical or published, clearly sourced data."
+            },
+            {
+              "code": "C.9",
+              "name": "Evidence of learning: Calculation ladder; balanced-equation explanation; short quantitative assessment."
+            },
+            {
+              "code": "C.10",
+              "name": "Optional extension: Calculate limiting reactant in carefully scaffolded examples."
+            }
+          ]
+        },
+        {
+          "categoryName": "D. Solutions, concentration, and solubility",
+          "topics": [
+            {
+              "code": "D.1",
+              "name": "Solute, solvent, solution, saturated and unsaturated solutions"
+            },
+            {
+              "code": "D.2",
+              "name": "Solubility curves and factors affecting solubility"
+            },
+            {
+              "code": "D.3",
+              "name": "Concentration in g/dm³ and mol/dm³ where appropriate"
+            },
+            {
+              "code": "D.4",
+              "name": "Dilution and preparation of solutions; accurate volumetric technique"
+            },
+            {
+              "code": "D.5",
+              "name": "Crystallization and purity"
+            },
+            {
+              "code": "D.6",
+              "name": "Expected learning outcomes: Interpret solubility curves and explain temperature effects; calculate concentration using mass and volume or amount and volume; describe how dilution changes concentration while conserving solute amount; select appropriate equipment for preparing a solution."
+            },
+            {
+              "code": "D.7",
+              "name": "Practical and investigative opportunities: Prepare a solution from a solid using balance and volumetric apparatus; compare solubility at different temperatures using safe materials."
+            },
+            {
+              "code": "D.8",
+              "name": "Saudi-context applications: Explore brines, mineral-rich water, crystallization, and desalination pre-treatment; distinguish classroom models from complex industrial operations."
+            },
+            {
+              "code": "D.9",
+              "name": "Evidence of learning: Solution-preparation practical; concentration problems; graph interpretation."
+            },
+            {
+              "code": "D.10",
+              "name": "Optional extension: Investigate crystallization yield and discuss purity versus recovery."
+            }
+          ]
+        },
+        {
+          "categoryName": "E. Acids, bases, salts, and quantitative reactions",
+          "topics": [
+            {
+              "code": "E.1",
+              "name": "Acid and alkali definitions at an introductory level; hydrogen ions and hydroxide ions"
+            },
+            {
+              "code": "E.2",
+              "name": "Strong and weak acids as an optional conceptual distinction; concentration versus strength"
+            },
+            {
+              "code": "E.3",
+              "name": "Neutralization and salt preparation"
+            },
+            {
+              "code": "E.4",
+              "name": "Titration principles and indicators; introductory calculations where suitable"
+            },
+            {
+              "code": "E.5",
+              "name": "Acid reactions with metals, bases, and carbonates"
+            },
+            {
+              "code": "E.6",
+              "name": "Expected learning outcomes: Write balanced equations for common acid reactions; choose a suitable method to prepare a soluble or insoluble salt; explain the purpose of an indicator in titration; interpret titration data and calculate concentration when mathematical preparation permits."
+            },
+            {
+              "code": "E.7",
+              "name": "Practical and investigative opportunities: Perform a teacher-approved microscale titration or analyze a supplied titration data set; prepare a salt using a suitable method and assess crystallization."
+            },
+            {
+              "code": "E.8",
+              "name": "Saudi-context applications: Connect acid–base chemistry to water treatment, soil testing, industrial cleaning, and corrosion control; include safe chemical-use practices."
+            },
+            {
+              "code": "E.9",
+              "name": "Evidence of learning: Reaction equation set; practical report; titration calculation or data-analysis task."
+            },
+            {
+              "code": "E.10",
+              "name": "Optional extension: Compare alternative indicators or discuss uncertainty from endpoint judgement."
+            }
+          ]
+        },
+        {
+          "categoryName": "F. Energy changes in chemical reactions",
+          "topics": [
+            {
+              "code": "F.1",
+              "name": "Exothermic and endothermic reactions; energy profiles"
+            },
+            {
+              "code": "F.2",
+              "name": "Bond breaking and bond making; qualitative energy accounting"
+            },
+            {
+              "code": "F.3",
+              "name": "Activation energy and catalysts"
+            },
+            {
+              "code": "F.4",
+              "name": "Fuel energy and calorimetry introduced"
+            },
+            {
+              "code": "F.5",
+              "name": "Energy efficiency and environmental considerations"
+            },
+            {
+              "code": "F.6",
+              "name": "Expected learning outcomes: Interpret reaction-energy diagrams; explain why breaking bonds requires energy and forming bonds releases energy; describe how catalysts affect reaction pathways without being consumed overall; compare fuels using supplied energy and emissions data with transparent criteria."
+            },
+            {
+              "code": "F.7",
+              "name": "Practical and investigative opportunities: Measure temperature changes in safe, teacher-approved reactions; use simple calorimetry data to estimate energy transfer and identify sources of heat loss."
+            },
+            {
+              "code": "F.8",
+              "name": "Saudi-context applications: Use fuel, industrial heat, and energy-efficiency contexts relevant to the Kingdom; distinguish chemical energy content from lifecycle environmental impact."
+            },
+            {
+              "code": "F.9",
+              "name": "Evidence of learning: Energy-profile annotation; calorimetry data task; evidence-based fuel comparison."
+            },
+            {
+              "code": "F.10",
+              "name": "Optional extension: Calculate enthalpy changes from bond energies or calorimetry data where appropriate."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "levelNumber": "11",
+      "levelLabel": "Grade 11",
+      "levelSlug": "grade-11",
+      "shortCode": "11",
+      "description": "Year theme: Understanding why reactions occur and how conditions shape outcomes. Grade 11 moves beyond identifying reactions to explaining their rates, energy changes, and dynamic behaviour. Organic chemistry introduces structure, naming, and reactivity through carefully chosen families and applications.",
+      "categories": [
+        {
+          "categoryName": "A. Reaction rates and collision theory",
+          "topics": [
+            {
+              "code": "A.1",
+              "name": "Rate of reaction; measuring change in mass, gas volume, concentration, or colour"
+            },
+            {
+              "code": "A.2",
+              "name": "Collision theory; activation energy and successful collisions"
+            },
+            {
+              "code": "A.3",
+              "name": "Effects of concentration, pressure for gases, surface area, temperature, and catalysts"
+            },
+            {
+              "code": "A.4",
+              "name": "Rate graphs, gradients, and interpreting experimental data"
+            },
+            {
+              "code": "A.5",
+              "name": "Fair testing, repeatability, and uncertainty"
+            },
+            {
+              "code": "A.6",
+              "name": "Expected learning outcomes: Define and calculate average reaction rate from data; explain rate changes using collision theory; interpret reaction progress graphs and compare initial rates; design a controlled investigation and evaluate method limitations."
+            },
+            {
+              "code": "A.7",
+              "name": "Practical and investigative opportunities: Investigate a safe reaction using gas collection, mass loss, or colour change; choose one variable to change; compare catalyst and non-catalyst data through an approved demonstration or dataset."
+            },
+            {
+              "code": "A.8",
+              "name": "Saudi-context applications: Use industrial process optimization, corrosion prevention, and water-treatment kinetics as case studies without assuming one factor alone determines process performance."
+            },
+            {
+              "code": "A.9",
+              "name": "Evidence of learning: Rate graph analysis; investigation plan; written collision-theory explanation."
+            },
+            {
+              "code": "A.10",
+              "name": "Optional extension: Estimate rate from tangent gradients using suitable graphing tools."
+            }
+          ]
+        },
+        {
+          "categoryName": "B. Reversible reactions and chemical equilibrium",
+          "topics": [
+            {
+              "code": "B.1",
+              "name": "Reversible reactions and dynamic equilibrium in closed systems"
+            },
+            {
+              "code": "B.2",
+              "name": "Forward and reverse reaction rates; equilibrium position"
+            },
+            {
+              "code": "B.3",
+              "name": "Effects of concentration, pressure, and temperature; Le Chatelier’s principle"
+            },
+            {
+              "code": "B.4",
+              "name": "Catalysts and equilibrium: rate versus position"
+            },
+            {
+              "code": "B.5",
+              "name": "Industrial optimization and trade-offs"
+            },
+            {
+              "code": "B.6",
+              "name": "Expected learning outcomes: Explain dynamic equilibrium at particle level; predict qualitative changes in equilibrium position when conditions change; distinguish the effect of a catalyst on rate from its effect on equilibrium position; evaluate why industrial conditions balance yield, rate, cost, and safety."
+            },
+            {
+              "code": "B.7",
+              "name": "Practical and investigative opportunities: Use simulations or color-change demonstrations to model reversible systems; interpret equilibrium data tables and diagrams."
+            },
+            {
+              "code": "B.8",
+              "name": "Saudi-context applications: Study industrial chemical production and water or materials processing as examples of process design; avoid claiming exact plant conditions without a verified source."
+            },
+            {
+              "code": "B.9",
+              "name": "Evidence of learning: Equilibrium prediction questions; model explanation; process-design case study."
+            },
+            {
+              "code": "B.10",
+              "name": "Optional extension: Introduce equilibrium constants and calculations if required by the approved course plan."
+            }
+          ]
+        },
+        {
+          "categoryName": "C. Oxidation, reduction, and electrochemistry",
+          "topics": [
+            {
+              "code": "C.1",
+              "name": "Oxidation and reduction in terms of oxygen, hydrogen, and electron transfer"
+            },
+            {
+              "code": "C.2",
+              "name": "Oxidation states as a bookkeeping model"
+            },
+            {
+              "code": "C.3",
+              "name": "Reactivity series and displacement reactions"
+            },
+            {
+              "code": "C.4",
+              "name": "Electrolysis of molten and aqueous substances; electrode products"
+            },
+            {
+              "code": "C.5",
+              "name": "Cells and batteries; energy conversion and corrosion"
+            },
+            {
+              "code": "C.6",
+              "name": "Expected learning outcomes: Identify oxidation and reduction in familiar reactions; use electron-transfer ideas to explain redox processes; predict simple displacement reactions from a reactivity series; describe electrolysis and identify anode and cathode processes in selected examples; explain how electrochemical cells transfer energy."
+            },
+            {
+              "code": "C.7",
+              "name": "Practical and investigative opportunities: Build a simple cell from approved materials; compare voltage under controlled conditions; observe electrolysis only with teacher-approved low-voltage microscale apparatus; investigate corrosion protection using safe model samples."
+            },
+            {
+              "code": "C.8",
+              "name": "Saudi-context applications: Connect electrochemistry to batteries, metal finishing, corrosion protection, and energy storage; discuss responsible battery use and disposal."
+            },
+            {
+              "code": "C.9",
+              "name": "Evidence of learning: Redox equation practice; cell diagram; electrolysis practical analysis."
+            },
+            {
+              "code": "C.10",
+              "name": "Optional extension: Compare primary and rechargeable cells using performance and lifecycle data."
+            }
+          ]
+        },
+        {
+          "categoryName": "D. Introduction to organic chemistry",
+          "topics": [
+            {
+              "code": "D.1",
+              "name": "Carbon bonding and homologous series"
+            },
+            {
+              "code": "D.2",
+              "name": "Alkanes and alkenes; structural formulae and naming conventions"
+            },
+            {
+              "code": "D.3",
+              "name": "Isomerism at an introductory level; combustion and addition reactions"
+            },
+            {
+              "code": "D.4",
+              "name": "Alcohols, carboxylic acids, and esters: structure and selected properties"
+            },
+            {
+              "code": "D.5",
+              "name": "Polymers, monomers, addition polymerization, and material use"
+            },
+            {
+              "code": "D.6",
+              "name": "Expected learning outcomes: Recognize and draw structures of selected organic families; name simple compounds using a consistent nomenclature system; relate functional groups to selected chemical properties; write equations for combustion and simple addition reactions; explain polymer formation and compare material properties."
+            },
+            {
+              "code": "D.7",
+              "name": "Practical and investigative opportunities: Model molecular structures; test selected physical properties of safe, teacher-approved materials; analyze supplied data on polymer strength, flexibility, or degradation."
+            },
+            {
+              "code": "D.8",
+              "name": "Saudi-context applications: Use petrochemical feedstocks, polymers, packaging, textiles, and industrial materials as contexts; include waste reduction and recycling considerations."
+            },
+            {
+              "code": "D.9",
+              "name": "Evidence of learning: Structure-naming assessment; reaction map; materials comparison brief."
+            },
+            {
+              "code": "D.10",
+              "name": "Optional extension: Explore condensation polymers and the relationship between molecular structure and biodegradability."
+            }
+          ]
+        },
+        {
+          "categoryName": "E. Chemistry of the environment and water",
+          "topics": [
+            {
+              "code": "E.1",
+              "name": "Water quality indicators: pH, turbidity, dissolved substances, and conductivity"
+            },
+            {
+              "code": "E.2",
+              "name": "Mixtures and separation in water treatment; adsorption and filtration concepts"
+            },
+            {
+              "code": "E.3",
+              "name": "Desalination principles: thermal processes and membrane separation at an overview level"
+            },
+            {
+              "code": "E.4",
+              "name": "Air pollutants, combustion products, greenhouse gases, and atmospheric chemistry basics"
+            },
+            {
+              "code": "E.5",
+              "name": "Sampling, data interpretation, and limits of single-indicator testing"
+            },
+            {
+              "code": "E.6",
+              "name": "Expected learning outcomes: Explain why water treatment uses multiple stages; interpret water-quality data without overclaiming what one measurement proves; compare separation methods using energy, material, and performance criteria; describe selected chemical causes and consequences of air pollution."
+            },
+            {
+              "code": "E.7",
+              "name": "Practical and investigative opportunities: Test safe water samples for pH or conductivity using approved methods; model filtration or adsorption with nonhazardous materials; analyze a teacher-provided water-quality dataset."
+            },
+            {
+              "code": "E.8",
+              "name": "Saudi-context applications: Explore desalination, water conservation, coastal ecosystems, and air-quality monitoring as Saudi-relevant case studies; emphasize evidence, local variation, and sustainable resource use."
+            },
+            {
+              "code": "E.9",
+              "name": "Evidence of learning: Water-treatment flow diagram; data interpretation; short evidence-based report."
+            },
+            {
+              "code": "E.10",
+              "name": "Optional extension: Compare membrane separation and thermal separation using a supplied lifecycle dataset."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "levelNumber": "12",
+      "levelLabel": "Grade 12",
+      "levelSlug": "grade-12",
+      "shortCode": "12",
+      "description": "Year theme: Integrating chemical knowledge with measurement, materials, and decision-making. Grade 12 consolidates core chemical reasoning and offers advanced or pathway-dependent study. The emphasis is on interpreting evidence, evaluating chemical processes, and communicating conclusions with appropriate caution.",
+      "categories": [
+        {
+          "categoryName": "A. Quantitative analysis and analytical techniques",
+          "topics": [
+            {
+              "code": "A.1",
+              "name": "Titration and volumetric analysis; standard solutions and uncertainty"
+            },
+            {
+              "code": "A.2",
+              "name": "Chromatography: separation, retention, and interpretation of chromatograms"
+            },
+            {
+              "code": "A.3",
+              "name": "Spectroscopy as interaction of matter with electromagnetic radiation; introductory UV-visible or infrared concepts"
+            },
+            {
+              "code": "A.4",
+              "name": "Instrumental analysis: calibration curves, sensors, and detection limits"
+            },
+            {
+              "code": "A.5",
+              "name": "Purity, accuracy, precision, repeatability, and method validation"
+            },
+            {
+              "code": "A.6",
+              "name": "Expected learning outcomes: Select an analytical method for a stated question; interpret chromatograms and calibration data; perform concentration calculations from titration data when appropriate; explain why calibration, blanks, and repeat measurements matter; evaluate conclusions in light of detection limits and uncertainty."
+            },
+            {
+              "code": "A.7",
+              "name": "Practical and investigative opportunities: Conduct a microscale titration or process a supplied dataset; separate inks or food dyes by paper chromatography; construct and interpret a simple calibration graph."
+            },
+            {
+              "code": "A.8",
+              "name": "Saudi-context applications: Connect analytical chemistry to water monitoring, food quality, materials testing, and industrial quality assurance."
+            },
+            {
+              "code": "A.9",
+              "name": "Evidence of learning: Practical report; chromatogram interpretation; calibration calculation."
+            },
+            {
+              "code": "A.10",
+              "name": "Optional extension: Compare two analytical methods and justify selection based on sensitivity, cost, and sample needs."
+            }
+          ]
+        },
+        {
+          "categoryName": "B. Equilibrium, acids, and quantitative systems",
+          "topics": [
+            {
+              "code": "B.1",
+              "name": "Dynamic equilibrium revisited; equilibrium constants as an optional advanced topic"
+            },
+            {
+              "code": "B.2",
+              "name": "Acid–base theories and conjugate pairs; pH and neutralization"
+            },
+            {
+              "code": "B.3",
+              "name": "Strong and weak acids; dissociation and concentration distinctions"
+            },
+            {
+              "code": "B.4",
+              "name": "Buffers and their role in resisting pH change"
+            },
+            {
+              "code": "B.5",
+              "name": "Solubility equilibria and precipitation as enrichment or pathway-dependent content"
+            },
+            {
+              "code": "B.6",
+              "name": "Expected learning outcomes: Use equilibrium models to explain system response; distinguish acid strength from concentration; interpret pH data and perform relevant calculations; explain the purpose of buffers in selected chemical and biological systems; use evidence to discuss the limits of simplified equilibrium models."
+            },
+            {
+              "code": "B.7",
+              "name": "Practical and investigative opportunities: Analyze titration curves or supplied pH data; simulate buffer behaviour; investigate buffering with safe materials where approved."
+            },
+            {
+              "code": "B.8",
+              "name": "Saudi-context applications: Apply acid–base concepts to water systems, soil, food chemistry, and biological regulation while avoiding unsupported claims about local samples."
+            },
+            {
+              "code": "B.9",
+              "name": "Evidence of learning: Titration-curve analysis; concept map; quantitative problem set."
+            },
+            {
+              "code": "B.10",
+              "name": "Optional extension: Calculate pH or equilibrium quantities if included in the approved course specification."
+            }
+          ]
+        },
+        {
+          "categoryName": "C. Thermodynamics and chemical energetics",
+          "topics": [
+            {
+              "code": "C.1",
+              "name": "Enthalpy changes; calorimetry and Hess’s law"
+            },
+            {
+              "code": "C.2",
+              "name": "Entropy and spontaneity at a conceptual level"
+            },
+            {
+              "code": "C.3",
+              "name": "Gibbs free energy as an optional advanced model"
+            },
+            {
+              "code": "C.4",
+              "name": "Bond enthalpies and limitations of average bond-energy estimates"
+            },
+            {
+              "code": "C.5",
+              "name": "Energy efficiency, process design, and sustainability"
+            },
+            {
+              "code": "C.6",
+              "name": "Expected learning outcomes: Use energy diagrams and data to explain reaction energetics; calculate enthalpy changes from appropriate experimental or supplied data; explain why energy change alone does not determine spontaneity; evaluate the assumptions and uncertainty in calorimetry."
+            },
+            {
+              "code": "C.7",
+              "name": "Practical and investigative opportunities: Perform or analyze a safe calorimetry investigation; compare experimental and reference values; use simulations to explore energy and entropy."
+            },
+            {
+              "code": "C.8",
+              "name": "Saudi-context applications: Connect chemical energetics to fuels, industrial heating, materials processing, and energy storage; assess trade-offs using transparent evidence."
+            },
+            {
+              "code": "C.9",
+              "name": "Evidence of learning: Calorimetry evaluation; energy-profile task; structured explanation."
+            },
+            {
+              "code": "C.10",
+              "name": "Optional extension: Use Gibbs free energy calculations where mathematical readiness and course requirements support them."
+            }
+          ]
+        },
+        {
+          "categoryName": "D. Materials chemistry and industrial applications",
+          "topics": [
+            {
+              "code": "D.1",
+              "name": "Metals, alloys, ceramics, glasses, polymers, and composites"
+            },
+            {
+              "code": "D.2",
+              "name": "Structure, bonding, processing, and properties"
+            },
+            {
+              "code": "D.3",
+              "name": "Corrosion, protective coatings, and materials durability"
+            },
+            {
+              "code": "D.4",
+              "name": "Catalysts and process efficiency; selectivity and waste minimization"
+            },
+            {
+              "code": "D.5",
+              "name": "Lifecycle thinking: extraction, manufacture, use, recovery, and disposal"
+            },
+            {
+              "code": "D.6",
+              "name": "Expected learning outcomes: Choose materials for a specified use and justify selection through chemical properties; explain corrosion and compare prevention strategies; evaluate industrial process choices using yield, energy, waste, and safety data; recognize that materials performance and environmental impact require multiple criteria."
+            },
+            {
+              "code": "D.7",
+              "name": "Practical and investigative opportunities: Compare corrosion protection on safe model samples; test selected material properties using a teacher-designed protocol; analyze a lifecycle dataset or case study."
+            },
+            {
+              "code": "D.8",
+              "name": "Saudi-context applications: Use construction, transport, packaging, petrochemicals, mineral processing, and advanced materials as contexts relevant to Saudi development; distinguish broad context from claims about specific facilities."
+            },
+            {
+              "code": "D.9",
+              "name": "Evidence of learning: Materials selection matrix; case-study report; practical data analysis."
+            },
+            {
+              "code": "D.10",
+              "name": "Optional extension: Investigate recycling pathways and compare the chemical and practical challenges of material recovery."
+            }
+          ]
+        },
+        {
+          "categoryName": "E. Biochemistry and chemistry of life (integrated or elective)",
+          "topics": [
+            {
+              "code": "E.1",
+              "name": "Carbohydrates, lipids, proteins, and nucleic acids: structure and function overview"
+            },
+            {
+              "code": "E.2",
+              "name": "Enzymes as catalysts; factors affecting activity"
+            },
+            {
+              "code": "E.3",
+              "name": "Chemical principles of nutrition, digestion, and metabolism"
+            },
+            {
+              "code": "E.4",
+              "name": "Water, pH, and molecular interactions in biological systems"
+            },
+            {
+              "code": "E.5",
+              "name": "Ethics and evidence in claims about food, health, and chemical products"
+            },
+            {
+              "code": "E.6",
+              "name": "Expected learning outcomes: Identify major biomolecule classes and relate structure to broad function; explain enzyme action using a model and evaluate its limitations; interpret simple enzyme-rate data; distinguish scientific evidence from unsupported product claims."
+            },
+            {
+              "code": "E.7",
+              "name": "Practical and investigative opportunities: Use simulations or safe enzyme investigations with approved materials; analyze supplied data on temperature or pH effects."
+            },
+            {
+              "code": "E.8",
+              "name": "Saudi-context applications: Connect chemistry to food science, agriculture, public health literacy, and environmental conditions; keep the unit within educational scope and defer health advice to qualified sources."
+            },
+            {
+              "code": "E.9",
+              "name": "Evidence of learning: Biomolecule concept map; data interpretation; evidence-check exercise."
+            },
+            {
+              "code": "E.10",
+              "name": "Optional extension: Explore enzyme kinetics or molecular interactions as extension."
+            }
+          ]
+        },
+        {
+          "categoryName": "F. Capstone inquiry: chemistry for a local challenge",
+          "topics": [
+            {
+              "code": "F.1",
+              "name": "Formulate a focused, investigable question and define success criteria"
+            },
+            {
+              "code": "F.2",
+              "name": "Review reliable sources and identify the relevant chemical principles"
+            },
+            {
+              "code": "F.3",
+              "name": "Plan a safe method, variables, data collection, and waste management"
+            },
+            {
+              "code": "F.4",
+              "name": "Analyze data, uncertainty, and limitations; consider alternative explanations"
+            },
+            {
+              "code": "F.5",
+              "name": "Communicate conclusions and recommendations with appropriate qualifications"
+            },
+            {
+              "code": "F.6",
+              "name": "Expected learning outcomes: Integrate chemical knowledge to investigate a real or simulated problem; justify method and safety choices; use data to support a conclusion and acknowledge uncertainty; present findings clearly and respond to questions."
+            },
+            {
+              "code": "F.7",
+              "name": "Practical and investigative opportunities: Possible projects: compare safe water-treatment models; assess corrosion protection; test insulation or material properties; investigate household waste sorting; model a chemical sensor; analyze published energy or water data; require a project proposal, risk assessment, lab or data log, final report or presentation, and individual reflection."
+            },
+            {
+              "code": "F.8",
+              "name": "Saudi-context applications: Choose a relevant and manageable question such as reducing material waste, understanding water quality indicators, or selecting a durable material; use school-approved materials and avoid sampling or handling unknown hazardous substances."
+            },
+            {
+              "code": "F.9",
+              "name": "Evidence of learning: Capstone portfolio; presentation rubric; peer feedback; individual reflection."
+            },
+            {
+              "code": "F.10",
+              "name": "Optional extension: Where possible, compare the project’s findings with published scientific or engineering sources."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
 export const allSASubjectsCurriculum: SubjectCurriculumSeed[] = [
   saMathematicsData,
   saGeneralScienceData,
   saEnglishData,
   saPhysicsData,
+  saBiologyData,
+  saChemistryData,
 ];
+
+
 

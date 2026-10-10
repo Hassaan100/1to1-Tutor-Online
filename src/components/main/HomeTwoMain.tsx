@@ -8,7 +8,7 @@ import HomeTestimonialSection from "@/components/testimony/HomeTestimonialSectio
 import ParentVideoReviews from "@/components/testimony/ParentVideoReviews";
 import HomeLearningPlans from "@/components/education/HomeLearningPlans";
 
-import FreeQuranSection from "@/components/quran/FreeQuranSection";
+// import FreeQuranSection from "@/components/quran/FreeQuranSection";
 import CountriesWeServe from "@/components/curriculum/CountriesWeServe";
 import HowItWork from "../getting-started/HowItWork";
 import HassleFreeRelationship from "../getting-started/HassleFreeRelationship";
@@ -21,7 +21,7 @@ const HomeTwoMain = () => {
         <BannerSection2 />
         <CategorySection2 />
         <CounterSection style="py-[50px]" />
-        <FreeQuranSection />
+        {/* <FreeQuranSection /> */}
         <CountriesWeServe />
 
         {/* <CourseSection2 /> */}
