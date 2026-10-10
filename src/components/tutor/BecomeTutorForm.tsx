@@ -870,7 +870,7 @@ export default function BecomeTutorForm() {
 
                     <div className="mt-2">
                       <p
-                        className={`text-[10px] font-bold uppercase tracking-wider sm:text-xs font-['Oswald',sans-serif]! ${isActive
+                        className={`text-[10px] hidden md:block font-bold uppercase tracking-wider sm:text-xs font-['Oswald',sans-serif]! ${isActive
                           ? "text-[#012454]"
                           : isCompleted
                             ? "text-[#07B79A]"
@@ -964,7 +964,7 @@ export default function BecomeTutorForm() {
                             Profile Photo <span className="text-red-500">*</span>
                           </span>
                         </div>
-                        <p className="text-[11px] text-[#012454]/70 mt-0.5">
+                        <p className="mt-2 text-[11px]! leading-relaxed! text-[#012454]/70 ">
                           Clear front-facing photo (JPG, PNG, WebP — max 5MB).
                         </p>
                       </div>
@@ -1265,7 +1265,7 @@ export default function BecomeTutorForm() {
                             key={g}
                             type="button"
                             onClick={() => handleChange("gender", g)}
-                            className={`rounded-none! border py-2.5 text-xs font-bold transition ${isSelected
+                            className={`rounded-none! border px-1 py-2 md:py-3.5! text-xs! font-bold transition ${isSelected
                               ? "border-[#07B79A] bg-[#07B79A] text-white shadow-sm"
                               : "border-[#012454]/20 bg-white text-[#012454] hover:bg-slate-50"
                               }`}
@@ -1870,7 +1870,7 @@ export default function BecomeTutorForm() {
                       type="button"
                       onClick={handleNext}
                       disabled={emailChecking}
-                      className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-none! bg-[#012454] px-6! py-1.5! md:py-2! text-xs! font-bold uppercase tracking-wider text-white shadow-md cursor-pointer disabled:opacity-50"
+                      className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-none! bg-[#012454] px-6! py-3! md:py-3! text-xs! font-bold uppercase tracking-wider text-white shadow-md cursor-pointer disabled:opacity-50"
                     >
                       {/* BEFORE EFFECT (Secondary Slide from left) */}
                       <motion.span

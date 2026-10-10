@@ -22,25 +22,21 @@ const BannerSection2 = () => {
                 </div>
 
                 {/* Heading */}
-                <h1 className="text-[34px] font-extrabold leading-[1.15] tracking-tight text-[#10386D] sm:text-4xl! md:text-5xl! lg:text-[62px]!">
-                  World-Class Tutoring For{" "}
+                <h1 className="text-[34px]! font-extrabold leading-[1.15] tracking-tight text-[#10386D] sm:text-4xl! md:text-5xl! lg:text-[50px]!">
+                  Personalised{" "}
                   <span className="relative inline-block font-extrabold! text-[var(--clr-theme-secondary)]! ">
-                    1to1 Online
+                    Online Tutoring
                   </span>{" "}
-                  Learning
+                  to Help Every Student Succeed
                 </h1>
 
                 {/* Paragraph */}
                 <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-slate-600 sm:text-[17px]">
-                  Unlock your full academic potential with personalised
-                  one-to-one tutoring from experienced subject specialists. Our
-                  live, interactive lessons help students improve grades, build
-                  confidence, and achieve their learning goals — anytime,
-                  anywhere in the world.
+                  Access personalised online tutoring in the UK with experienced tutors supporting students across different academic levels. From primary education to GCSE preparation, our one-to-one online lessons help students strengthen subject knowledge, build confidence, and work towards their academic goals.
                 </p>
 
                 {/* Checklist */}
-                <ul className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
+                {/* <ul className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
                   {[
                     "World's Top Instructors",
                     "Skill-Based Training",
@@ -68,10 +64,10 @@ const BannerSection2 = () => {
                       </span>
                     </li>
                   ))}
-                </ul>
+                </ul> */}
 
                 {/* CTA buttons */}
-                <div className="mt-7 flex flex-wrap gap-3 sm:mt-9 sm:gap-x-8">
+                <div className=" flex flex-wrap gap-3 sm:mt-9 sm:gap-x-8">
                   <motion.button
                     initial="initial"
                     whileHover="hover"

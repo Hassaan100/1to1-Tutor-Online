@@ -17,9 +17,9 @@ export default function Footer() {
             grid-cols-1
             gap-12!
             sm:grid-cols-2
-            lg:grid-cols-[1.4fr_0.8fr_1fr_1.2fr]
-            lg:gap-10!
-            xl:gap-16!
+            lg:grid-cols-[1.3fr_0.75fr_0.95fr_0.85fr_1.15fr]
+            lg:gap-6!
+            xl:gap-10!
           "
         >
           {/* =========================
@@ -169,6 +169,71 @@ export default function Footer() {
           </div>
 
           {/* =========================
+              POLICIES
+          ========================== */}
+          <div className="min-w-0">
+            <h3 className="relative mb-8! inline-block text-[22px]! font-bold text-white! ff-heading!">
+              Policies
+              <span
+                className="absolute -bottom-3 left-0 h-[3px]! w-12! rounded-full!"
+                style={{ backgroundColor: SECONDARY }}
+              />
+            </h3>
+
+            <ul className="space-y-4! text-[15px]!">
+              <li>
+                <Link
+                  href="/trial-lesson-policy"
+                  className="group relative inline-block text-gray-300! transition-colors duration-200 hover:text-[#07B79A]!"
+                >
+                  <span className="relative z-10">Trial Lesson Policy</span>
+                  <span className="absolute left-0 -bottom-1 h-[2px] bg-[#07B79A] w-0 transition-all duration-300 group-hover:w-full"></span>
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  href="/service-agreement"
+                  className="group relative inline-block text-gray-300! transition-colors duration-200 hover:text-[#07B79A]!"
+                >
+                  <span className="relative z-10">Service Agreement</span>
+                  <span className="absolute left-0 -bottom-1 h-[2px] bg-[#07B79A] w-0 transition-all duration-300 group-hover:w-full"></span>
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  href="/refund-policy"
+                  className="group relative inline-block text-gray-300! transition-colors duration-200 hover:text-[#07B79A]!"
+                >
+                  <span className="relative z-10">Refund Policy</span>
+                  <span className="absolute left-0 -bottom-1 h-[2px] bg-[#07B79A] w-0 transition-all duration-300 group-hover:w-full"></span>
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  href="/makeup-lesson-policy"
+                  className="group relative inline-block text-gray-300! transition-colors duration-200 hover:text-[#07B79A]!"
+                >
+                  <span className="relative z-10">Makeup Lesson Policy</span>
+                  <span className="absolute left-0 -bottom-1 h-[2px] bg-[#07B79A] w-0 transition-all duration-300 group-hover:w-full"></span>
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  href="/privacy-statement"
+                  className="group relative inline-block text-gray-300! transition-colors duration-200 hover:text-[#07B79A]!"
+                >
+                  <span className="relative z-10">Privacy Statement</span>
+                  <span className="absolute left-0 -bottom-1 h-[2px] bg-[#07B79A] w-0 transition-all duration-300 group-hover:w-full"></span>
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* =========================
               COUNTRIES
           ========================== */}
           <div className="min-w-0">
@@ -234,10 +299,10 @@ export default function Footer() {
                     Email us
                   </p>
                   <a
-                    href="mailto:support@1to1tutoronline.com"
+                    href="mailto:info@1to1tutoronline.com"
                     className="block break-all text-[15px]! text-gray-200! transition-colors duration-200 hover:text-[#07B79A]!"
                   >
-                    support@1to1tutoronline.com
+                    info@1to1tutoronline.com
                   </a>
                 </div>
               </div>
@@ -260,24 +325,6 @@ export default function Footer() {
                 </div>
               </div>
               {/* Address */}
-              <div className="flex items-start gap-4!">
-                <div className="mt-1 flex h-10! w-10! items-center justify-center rounded-full! bg-white/10! text-[#07B79A]! flex-shrink-0!">
-                  <i className="fa-thin fa-location-dot text-lg!"></i>
-                </div>
-                <div>
-                  <p className="mb-1! text-[13px]! font-medium uppercase tracking-wider text-gray-400!">
-                    Address
-                  </p>
-                  <a
-                    href="tel:+15551234567"
-                    className="block text-[15px]! text-gray-200! transition-colors duration-200 hover:text-[#07B79A]!"
-                  >
-                    FL , Unites States
-                  </a>
-                </div>
-              </div>
-
-
             </div>
           </div>
         </div>
@@ -298,29 +345,29 @@ export default function Footer() {
       gap-4!
       text-center!
       sm:flex-row
-      sm:justify-between
-      sm:text-left
+      
+      sm:text-center!
     "
         >
           <p className="text-[14px]! font-medium! text-white! m-0!">
             © 2026 1to1 TutorOnline. All rights reserved.
           </p>
 
-          <div className="flex flex-wrap justify-center items-center! gap-6! text-[14px]! font-medium!">
+          {/* <div className="flex flex-wrap justify-center items-center! gap-6! text-[14px]! font-medium!">
             <Link
-              href="/privacy-policy"
+              href="/privacy-statement"
               className="text-white! transition-colors hover:text-white/80!"
             >
-              Privacy Policy
+              Privacy Statement
             </Link>
 
             <Link
-              href="/terms-and-conditions"
+              href="/service-agreement"
               className="text-white! transition-colors hover:text-white/80!"
             >
-              Terms & Conditions
+              Service Agreement
             </Link>
-          </div>
+          </div> */}
         </div>
       </div>
     </footer >

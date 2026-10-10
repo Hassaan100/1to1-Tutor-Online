@@ -15,12 +15,8 @@ const ContactSection2 = () => {
             <div className="w-full md:w-1/3 lg:w-1/3">
               <div className="contact-info ml-50 mb-20">
                 <h3 className="contact-title mb-40">Get In Touch</h3>
-                <div className="contact-info-item">
-                  <span>
-                    <i className="fa-thin fa-location-dot"></i>Address
-                  </span>
-                  <p>Hilton Conference Centre</p>
-                </div>
+
+
                 <div className="contact-info-item">
                   <span>
                     <i className="fa-thin fa-mobile-notch"></i>Phone
@@ -31,7 +27,7 @@ const ContactSection2 = () => {
                   <span>
                     <i className="fa-thin fa-envelope"></i>Email
                   </span>
-                  <a href="mailto:example@gmail.com">Example@gmail.com</a>
+                  <a href="mailto:example@gmail.com">info@1to1tutoronline.com</a>
                 </div>
                 <div className="contact-social">
                   <span>Social Media</span>
