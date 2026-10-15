@@ -128,7 +128,7 @@ export default function CurriculumCountryExplorer({
                 </h4>
 
                 <p className="mt-2 text-sm leading-6 text-slate-500">
-                  Practice key skills with worksheets created for the{" "}
+                  Practice key topics with worksheets created for the{" "}
                   {country.systemLabel} curriculum.
                 </p>
 
@@ -147,10 +147,10 @@ export default function CurriculumCountryExplorer({
                 {/* Subject Button */}
                 <Link
                   href={`/curriculum/${country.code}/${activeSubject.slug}`}
-                  className="theme-btn mt-6 inline-flex rounded-full px-6 py-3 font-bold text-white"
+                  className="btn-secondary mt-6"
                 >
-                  Explore {activeSubject.title}
-                  <span className="ml-2">→</span>
+                  <span>Explore {activeSubject.title}</span>
+                  <i className="fa-solid fa-arrow-right" />
                 </Link>
               </div>
             </div>
@@ -173,16 +173,16 @@ export default function CurriculumCountryExplorer({
 
                 <p className="mt-2 text-sm leading-6 text-slate-500">
                   Follow a simple step-by-step learning plan to help learners
-                  build their skills with confidence.
+                  build their topics with confidence.
                 </p>
 
                 {/* Learning Plan Button */}
                 <Link
                   href={`/pricing?country=${country.code}&subject=${activeSubject.slug}&resource=learning-plan`}
-                  className="theme-btn mt-6 inline-flex rounded-full px-6 py-3 font-bold text-white"
+                  className="btn-primary mt-6"
                 >
-                  View Learning Plan
-                  <span className="ml-2">→</span>
+                  <span>View Learning Plan</span>
+                  <i className="fa-solid fa-arrow-right" />
                 </Link>
               </div>
             </div>

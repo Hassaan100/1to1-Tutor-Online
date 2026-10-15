@@ -18,7 +18,10 @@ import MobileMenuModal from "@/components/modal/MobileMenuModal";
 import AssessmentModal from "@/components/modal/AssessmentModal";
 import TopBar from "@/components/header/TopBar";
 import ScrollToTop from "@/components/utils/ScrollToTop";
+import ScrollToTopButton from "@/components/utils/ScrollToTopButton";
+
 import { Toaster } from "sonner";
+
 
 export default function RootLayout({
   children,
@@ -33,19 +36,21 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Oswald&display=swap" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=DM Sans&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM Sans:wght@300..700&family=Lexend:wght@100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Outfit:wght@100..900&display=swap" rel="stylesheet" />
         <style>{`
           h1, h2, h3, h4, h5, h6, .section-title, .ff-heading {
-            font-family: 'Oswald', sans-serif !important;
+            font-family: 'DM Sans', sans-serif !important;
             font-optical-sizing: auto;
             font-style: normal;
-            color: #1e1e1e !important
+            color: #1e1e1e !important;
+            font-weight: 800 !important;
           }
           p, span {
-            font-family: 'Inter', sans-serif !important;
+            font-family: 'DM Sans', sans-serif !important;
             font-optical-sizing: auto;
-            font-weight: 500;
+            font-weight: 500 !important;
             font-style: normal;
           }
         `}</style>
@@ -54,6 +59,7 @@ export default function RootLayout({
         <CountryProvider>
           <ContextProvider>
             <ScrollToTop />
+            <ScrollToTopButton />
             <TopBar />
             <HeaderSection2 />
             {children}

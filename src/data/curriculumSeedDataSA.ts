@@ -1115,7 +1115,7 @@ export const saEnglishData: SubjectCurriculumSeed = {
             },
             {
               "code": "D.3",
-              "name": "Transfer reading, writing, and speaking skills to new contexts"
+              "name": "Transfer reading, writing, and speaking topics to new contexts"
             }
           ]
         },
@@ -3167,7 +3167,7 @@ export const saMathematicsData: SubjectCurriculumSeed = {
             },
             {
               "code": "D.2",
-              "name": "Review foundational skills and address individual learning gaps"
+              "name": "Review foundational topics and address individual learning gaps"
             },
             {
               "code": "D.3",

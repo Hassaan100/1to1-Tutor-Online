@@ -31,7 +31,7 @@ export default function TrialLessonPolicyPage() {
               </div>
 
               <h1 className="ff-heading text-[34px]! sm:text-[44px]! lg:text-[48px]! font-extrabold text-[#10386D] leading-[1.2] mb-3">
-                Trial Lesson <span className="text-[#07B79A] font-[Oswald]!">Policy</span>
+                Trial Lesson <span className="text-[#07B79A] font-[DM Sans]!">Policy</span>
               </h1>
 
               <p className="text-gray-500 text-sm m-0">

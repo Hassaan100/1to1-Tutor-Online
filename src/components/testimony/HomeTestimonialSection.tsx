@@ -1,8 +1,38 @@
 "use client";
 
+import { useState } from "react";
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperType } from "swiper";
 import { motion } from "framer-motion";
+
+/* ---------- Icons (inline SVG, no Font Awesome dependency) ---------- */
+const QuoteIcon = ({ className = "h-5 w-5" }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M10 6H5.5A2.5 2.5 0 0 0 3 8.5V13a2.5 2.5 0 0 0 2.5 2.5H8c0 2-1 3-3 3.5v2c4-.5 7-3 7-8V8a2 2 0 0 0-2-2zm11 0h-4.5A2.5 2.5 0 0 0 14 8.5V13a2.5 2.5 0 0 0 2.5 2.5H19c0 2-1 3-3 3.5v2c4-.5 7-3 7-8V8a2 2 0 0 0-2-2z" />
+  </svg>
+);
+
+const ArrowIcon = ({ dir }: { dir: "left" | "right" }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="h-5 w-5"
+    aria-hidden="true"
+  >
+    {dir === "left" ? <path d="M19 12H5M11 6l-6 6 6 6" /> : <path d="M5 12h14M13 6l6 6-6 6" />}
+  </svg>
+);
+
+const StarIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
+    <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" />
+  </svg>
+);
 
 const stories = [
   {
@@ -40,15 +70,55 @@ const stories = [
   })),
 ];
 
-export default function HomeTestimonialSection() {
+interface HomeTestimonialSectionProps {
+  countryKey?: string;
+  countryName?: string;
+}
+
+const DOT_COUNT = 3;
+
+export default function HomeTestimonialSection({
+  countryKey: _countryKey,
+  countryName,
+}: HomeTestimonialSectionProps) {
+  const [swiper, setSwiper] = useState<SwiperType | null>(null);
+  const [realIndex, setRealIndex] = useState(0);
+
+  const activeStories = countryName
+    ? [...stories].sort((a, b) => {
+      const aMatch = a.role.toLowerCase().includes(countryName.toLowerCase());
+      const bMatch = b.role.toLowerCase().includes(countryName.toLowerCase());
+      if (aMatch && !bMatch) return -1;
+      if (!aMatch && bMatch) return 1;
+      return 0;
+    })
+    : stories;
+
+  const total = activeStories.length;
+  const activeDot = Math.min(
+    DOT_COUNT - 1,
+    Math.floor((realIndex * DOT_COUNT) / total)
+  );
+
   return (
-    <section className="relative px-3 py-20 lg:py-28 bg-[#f8fafc] overflow-hidden">
-      {/* Decorative background blurs */}
-      <div className="absolute top-0 right-0 -mr-20 -mt-20 w-[400px] h-[400px] rounded-full bg-[#108E85]/5 blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-[400px] h-[400px] rounded-full bg-[#10386D]/5 blur-[100px] pointer-events-none" />
+    <section className="relative px-3 py-20 lg:py-28 bg-gradient-to-b from-[#F8FBFF] to-[#F3F8FC] overflow-hidden">
+      {/* Decorative soft shapes (no image) */}
+      <div className="absolute top-[-10%] right-[-6%] w-[420px] h-[420px] rounded-full bg-[#9DEBD8]/25 blur-[80px] pointer-events-none" />
+      <div className="absolute bottom-[-12%] left-[-6%] w-[380px] h-[380px] rounded-full bg-[#9DEBD8]/20 blur-[80px] pointer-events-none" />
+      <svg
+        aria-hidden="true"
+        className="absolute left-6 top-8 hidden h-28 w-36 text-[#BFE9E0] lg:block pointer-events-none"
+      >
+        <defs>
+          <pattern id="testi-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="3" r="2.2" fill="currentColor" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#testi-dots)" />
+      </svg>
 
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Testimonial Slider */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -57,39 +127,44 @@ export default function HomeTestimonialSection() {
             transition={{ duration: 0.6 }}
             className="lg:col-span-7 relative order-2 lg:order-1 min-w-0"
           >
-            {/* Header for slider with navigation arrows */}
+            {/* Slider header with navigation arrows */}
             <div className="flex items-center justify-between mb-8">
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-full bg-[#108E85]/10 flex items-center justify-center text-[#108E85] text-xl">
-                  <i className="fa-solid fa-quote-left"></i>
+              <div className="flex items-center gap-4">
+                <div className="h-14 w-14 rounded-full bg-[#DDF6F0] flex items-center justify-center text-[#0FB394] shrink-0">
+                  <QuoteIcon className="h-6 w-6" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-[#10386D] ff-heading">
-                  What Students Say
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0B1437] ff-heading">
+                  What Students{" "}
+                  <span className="text-[var(--clr-theme-secondary)] font-[DM Sans]! font-[800]!">Say</span>
                 </h3>
               </div>
               <div className="flex gap-3">
                 <button
-                  className="home-testimonial-prev flex items-center justify-center w-11 h-11  border-2 border-slate-200  bg-[#108E85] text-white! hover:border-[#108E85] transition-all duration-300 shadow-sm"
+                  type="button"
+                  className="home-testimonial-prev flex items-center justify-center w-12 h-12 rounded-full bg-[#0FB394] text-white shadow-[0_8px_20px_-8px_rgba(15,179,148,0.7)] hover:bg-[#0a9c80] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0FB394] focus-visible:ring-offset-2"
                   aria-label="Previous testimonial"
                 >
-                  <i className="fa-regular fa-arrow-left" />
+                  <ArrowIcon dir="left" />
                 </button>
                 <button
-                  className="home-testimonial-next flex items-center justify-center w-11 h-11  border-2 border-slate-200  bg-[#108E85] text-white! hover:border-[#108E85] transition-all duration-300 shadow-sm"
+                  type="button"
+                  className="home-testimonial-next flex items-center justify-center w-12 h-12 rounded-full bg-[#0FB394] text-white shadow-[0_8px_20px_-8px_rgba(15,179,148,0.7)] hover:bg-[#0a9c80] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0FB394] focus-visible:ring-offset-2"
                   aria-label="Next testimonial"
                 >
-                  <i className="fa-regular fa-arrow-right" />
+                  <ArrowIcon dir="right" />
                 </button>
               </div>
             </div>
 
             <Swiper
-              className="!pb-10 !pt-2"
+              className="!pb-6 !pt-2"
               modules={[Navigation]}
               navigation={{
                 prevEl: ".home-testimonial-prev",
                 nextEl: ".home-testimonial-next",
               }}
+              onSwiper={setSwiper}
+              onSlideChange={(s) => setRealIndex(s.realIndex)}
               spaceBetween={24}
               slidesPerView={1}
               loop
@@ -100,7 +175,7 @@ export default function HomeTestimonialSection() {
                 1280: { slidesPerView: 1.5 },
               }}
             >
-              {stories.map((story, index) => (
+              {activeStories.map((story, index) => (
                 <SwiperSlide
                   key={`${story.name || ""}-${index}`}
                   className="h-auto"
@@ -108,26 +183,24 @@ export default function HomeTestimonialSection() {
                   <motion.div
                     whileHover={{ y: -5 }}
                     transition={{ duration: 0.3 }}
-                    className="bg-white  p-8 lg:p-10 shadow-xl shadow-[#10386D]/5 border border-slate-100 h-full flex flex-col relative group"
+                    className="bg-white rounded-2xl p-7 lg:p-8 shadow-[0_14px_36px_-20px_rgba(30,41,90,0.25)] border border-slate-100 h-full flex flex-col relative"
                   >
-                    {/* Decorative quote mark in background */}
-                    <div className="absolute top-6 right-8 text-6xl text-[#108E85]/5 font-serif leading-none group-hover:text-[#108E85]/10 transition-colors">
-                      &rdquo;
-                    </div>
+                    {/* Big quote mark */}
+                    <QuoteIcon className="absolute top-6 right-7 h-9 w-9 text-[#0FB394]/25 rotate-180" />
 
-                    <p className="text-[15px]! leading-relaxed text-slate-600 mb-0! flex-grow relative z-10 font-sans italic">
+                    <p className="text-[15px]! leading-relaxed text-slate-600 mb-8! pr-10 flex-grow relative z-10">
                       &ldquo;{story.quote}&rdquo;
                     </p>
 
                     <div className="flex items-center gap-4 mt-auto border-t border-slate-100 pt-6">
-                      <div className="h-12 w-12 rounded-full bg-[#10386D]/10 flex items-center justify-center text-[#10386D] font-bold text-lg ff-heading shrink-0">
-                        {(story.name || "" || "").charAt(0)}
+                      <div className="h-14 w-14 rounded-full bg-[#DDF6F0] flex items-center justify-center text-[#0A8F77] font-bold text-xl ff-heading shrink-0">
+                        {(story.name || "").charAt(0)}
                       </div>
                       <div>
-                        <h4 className="text-xl! font-bold text-[#10386D] ff-heading leading-tight mb-1">
+                        <h4 className="text-lg! font-extrabold text-[#0B1437] ff-heading leading-tight mb-1">
                           {story.name || ""}
                         </h4>
-                        <span className="text-[13px] font-medium text-[#108E85] block">
+                        <span className="text-[13px] font-medium text-slate-500 block">
                           {story.role}
                         </span>
                       </div>
@@ -136,6 +209,22 @@ export default function HomeTestimonialSection() {
                 </SwiperSlide>
               ))}
             </Swiper>
+
+            {/* Pagination dots (clickable) */}
+            <div className="mt-2 flex justify-center gap-3" role="tablist" aria-label="Testimonial position">
+              {Array.from({ length: DOT_COUNT }, (_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeDot === i}
+                  aria-label={`Go to testimonial group ${i + 1}`}
+                  onClick={() => swiper?.slideToLoop(Math.floor((i * total) / DOT_COUNT))}
+                  className={`h-3 w-3 rounded-full transition-colors duration-300 ${activeDot === i ? "bg-[#0FB394]" : "bg-[#CFEFE8] hover:bg-[#9DE0D2]"
+                    }`}
+                />
+              ))}
+            </div>
           </motion.div>
 
           {/* Right Column: Heading & Content */}
@@ -144,30 +233,34 @@ export default function HomeTestimonialSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-5 order-1 lg:order-2"
+            className="lg:col-span-5 order-1 lg:order-2 relative"
           >
+            {/* Sparkle ticks */}
+
+
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#108E85]/10 px-4 py-2 mb-4"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#DDF6F0] px-5 py-2.5 mb-6"
             >
-              <span className="h-2 w-2 rounded-full bg-[#108E85]" />
-              <span className="text-sm font-bold uppercase tracking-wider text-[#108E85]">
+              <span className="h-2 w-2 rounded-full bg-[#0FB394]" />
+              <span className="text-sm font-bold uppercase tracking-wide text-[#0A8F77]">
                 Student Success Stories
               </span>
             </motion.div>
 
-            <h2 className="text-[36px] sm:text-[46px] lg:text-[50px] font-extrabold leading-[1.15] text-[#10386D] ff-heading mb-6">
+            <h2 className="text-[36px] sm:text-[46px] lg:text-[54px] font-extrabold leading-[1.1] text-[#0B1437] ff-heading mb-6">
               Empowering Students to{" "}
-              <span className="text-[var(--clr-theme-secondary)] font-[Oswald]! relative inline-block">
+              <span className="text-[var(--clr-theme-secondary)] relative inline-block font-[DM Sans]! font-[800]!">
                 Achieve
+
               </span>{" "}
               More
             </h2>
 
-            <p className="text-[15px] leading-relaxed text-slate-500 font-medium mb-8">
+            <p className="text-[16px] leading-relaxed text-slate-500 font-medium mb-8 max-w-[34rem]">
               Discover how our personalised one-to-one tutoring has helped
               students improve their grades, build unshakeable confidence, and
               achieve their highest academic goals.
@@ -176,27 +269,29 @@ export default function HomeTestimonialSection() {
             <div className="flex flex-col sm:flex-row gap-6">
               <div className="flex items-center gap-4">
                 <div className="flex -space-x-3">
-                  {[1, 2, 3, 4].map((i) => (
+                  {["#DDF6F0", "#E3EDFF", "#FFEBD3", "#EDE4FF"].map((bg, i) => (
                     <div
                       key={i}
-                      className="w-10 h-10 rounded-full border-2 border-[#f8fafc] bg-slate-200 flex items-center justify-center overflow-hidden shrink-0"
+                      className="w-11 h-11 rounded-full border-2 border-white flex items-center justify-center overflow-hidden shrink-0"
+                      style={{ background: bg }}
                     >
-                      <i className="fa-solid fa-user text-slate-400"></i>
+                      <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 text-slate-400" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 21a8 8 0 0 1 16 0z" />
+                      </svg>
                     </div>
                   ))}
-                  <div className="w-10 h-10 rounded-full border-2 border-[#f8fafc] bg-[#10386D] flex items-center justify-center text-white text-[11px] font-bold z-10 relative shrink-0">
+                  <div className="w-11 h-11 rounded-full border-2 border-white bg-[#DDF6F0] flex items-center justify-center text-[#0A8F77] text-[12px] font-bold z-10 relative shrink-0">
                     +500
                   </div>
                 </div>
                 <div className="flex flex-col">
-                  <div className="flex text-[#ffb013] text-sm gap-1 mb-1">
-                    <i className="fa-solid fa-star"></i>
-                    <i className="fa-solid fa-star"></i>
-                    <i className="fa-solid fa-star"></i>
-                    <i className="fa-solid fa-star"></i>
-                    <i className="fa-solid fa-star"></i>
+                  <div className="flex text-[#FFB013] gap-0.5 mb-1" aria-label="5 out of 5 stars">
+                    {[1, 2, 3, 4, 5].map((i) => (
+                      <StarIcon key={i} />
+                    ))}
                   </div>
-                  <span className="text-[13px] font-bold text-[#10386D]">
+                  <span className="text-[14px] font-semibold text-[#0B1437]">
                     4.9/5 Average Rating
                   </span>
                 </div>

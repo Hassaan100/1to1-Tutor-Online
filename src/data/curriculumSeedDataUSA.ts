@@ -5,7 +5,7 @@ import { SubjectCurriculumSeed } from "./curriculumSeedData";
 // ============================================================================
 export const usaBiologyData: SubjectCurriculumSeed = {
   countryCode: "us",
-  countryName: "USA",
+  countryName: "United States",
   subjectSlug: "biology",
   subjectName: "Biology",
   systemLabel: "Grade",
@@ -259,7 +259,7 @@ export const usaBiologyData: SubjectCurriculumSeed = {
 // ============================================================================
 export const usaChemistryData: SubjectCurriculumSeed = {
   countryCode: "us",
-  countryName: "USA",
+  countryName: "United States",
   subjectSlug: "chemistry",
   subjectName: "Chemistry",
   systemLabel: "Grade",
@@ -445,7 +445,7 @@ export const usaChemistryData: SubjectCurriculumSeed = {
 // ============================================================================
 export const usaGeneralScienceData: SubjectCurriculumSeed = {
   countryCode: "us",
-  countryName: "USA",
+  countryName: "United States",
   subjectSlug: "general-science",
   subjectName: "General Science",
   systemLabel: "Grade",
@@ -999,7 +999,7 @@ export const usaGeneralScienceData: SubjectCurriculumSeed = {
 // ============================================================================
 export const usaMathematicsData: SubjectCurriculumSeed = {
   countryCode: "us",
-  countryName: "USA",
+  countryName: "United States",
   subjectSlug: "mathematics",
   subjectName: "Mathematics",
   systemLabel: "Grade",
@@ -1740,7 +1740,7 @@ export const usaMathematicsData: SubjectCurriculumSeed = {
 // ============================================================================
 export const usaPhysicsData: SubjectCurriculumSeed = {
   countryCode: "us",
-  countryName: "USA",
+  countryName: "United States",
   subjectSlug: "physics",
   subjectName: "Physics",
   systemLabel: "Grade",
@@ -1754,7 +1754,7 @@ export const usaPhysicsData: SubjectCurriculumSeed = {
       description: "Class 9 — Introductory Physics and Mechanics",
       categories: [
         {
-          categoryName: "A. Measurement and Scientific Skills",
+          categoryName: "A. Measurement and Scientific topics",
           topics: [
             { code: "A.1", name: "SI units and conversions; scientific notation; significant figures; accuracy and precision; measurement uncertainty; laboratory safety; variables and fair tests; tables and graphs." },
           ],

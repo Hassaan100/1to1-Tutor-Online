@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
+import { usePathname } from "next/navigation";
 import { menuData } from "@/data";
 import { useCustomContext } from "@/context/context";
 import { useCountry } from "@/context/CountryContext";
@@ -17,6 +17,28 @@ const MobileMenuModal = () => {
   const countries = useMemo(() => getCurriculumMegaMenuData(), []);
   const activeCountry = countries.find(c => c.code === activeCountryContext?.code) || countries[0];
   const [curriculumOpen, setCurriculumOpen] = useState(false);
+  const pathname = usePathname();
+
+  const normalizePath = (path?: string | null) => {
+    if (!path) return "/";
+    const withoutQuery = path.split("?")[0] ?? "";
+    const withoutHash = withoutQuery.split("#")[0] ?? "";
+    const cleaned = withoutHash.replace(/\/+$/, "");
+    return cleaned === "" ? "/" : cleaned;
+  };
+
+  const currentPath = normalizePath(pathname);
+
+  const isMenuItemActive = (link: string, key?: string) => {
+    const targetPath = normalizePath(link);
+    if (key === "curriculum" || targetPath === "/curriculum") {
+      return currentPath === "/curriculum" || currentPath.startsWith("/curriculum/");
+    }
+    if (key === "home" || targetPath === "/") {
+      return currentPath === "/" || currentPath.startsWith("/online-tutoring-");
+    }
+    return currentPath === targetPath || currentPath.startsWith(`${targetPath}/`);
+  };
 
   return (
     <>
@@ -55,13 +77,16 @@ const MobileMenuModal = () => {
         <ul>
           {menuData.map((menu) => {
             const isCurriculum = menu.key === "curriculum";
+            const isActive = isMenuItemActive(menu.link, menu.key);
 
             return (
-              <li key={menu.key}>
+              <li key={menu.key} className={isActive ? "active" : ""}>
                 {isCurriculum ? (
                   <button
                     type="button"
-                    className="main-nav !flex w-full items-center justify-between border-0 bg-transparent !text-[#012454] !text-left !px-0 !py-2.5"
+                    className={`main-nav !flex w-full items-center justify-between border-0 bg-transparent !text-left !px-0 !py-2.5 transition-colors ${
+                      isActive ? "!text-[var(--clr-theme-secondary)] font-bold active" : "!text-[#012454]"
+                    }`}
                     onClick={() => setCurriculumOpen((open) => !open)}
                     aria-expanded={curriculumOpen}
                   >
@@ -69,7 +94,14 @@ const MobileMenuModal = () => {
                     <span className="text-[18px] text-[#07B79A]">{curriculumOpen ? "−" : "+"}</span>
                   </button>
                 ) : (
-                  <Link href={menu.link} className="main-nav block w-full !text-left !px-0 !py-2.5 !text-[#012454]" role="button" onClick={toggleMobileMenu}>
+                  <Link
+                    href={menu.link}
+                    className={`main-nav block w-full !text-left !px-0 !py-2.5 transition-colors ${
+                      isActive ? "!text-[var(--clr-theme-secondary)] font-bold active" : "!text-[#012454]"
+                    }`}
+                    role="button"
+                    onClick={toggleMobileMenu}
+                  >
                     <span>{menu.label}</span>
                   </Link>
                 )}
@@ -103,67 +135,27 @@ const MobileMenuModal = () => {
           })}
         </ul>
 
-        <div className="mobile-menu-cta mt-0 flex flex-col items-start gap-2 px-0 pb-6 pt-4 border-t border-slate-100/50">
-          <motion.div
-            initial="initial"
-            whileHover="hover"
-            variants={{
-              initial: { scale: 1 },
-              hover: { scale: 1.02 },
+        <div className="mobile-menu-cta mt-4 flex flex-col items-stretch gap-3 px-0 pb-6 pt-4 border-t border-slate-100/50">
+          <button
+            type="button"
+            onClick={() => {
+              toggleMobileMenu();
+              openAssessmentModal();
             }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
+            className="btn-secondary w-full"
           >
-            <button
-              type="button"
-              onClick={() => {
-                toggleMobileMenu();
-                openAssessmentModal();
-              }}
-              className="group relative inline-flex w-fit items-center justify-start gap-2 overflow-hidden bg-[var(--clr-theme-primary)] px-5 py-2.5 text-[13px] font-bold text-white shadow-sm shadow-[#10386D]/10 uppercase tracking-wide rounded-[4px] cursor-pointer"
-            >
-              {/* BEFORE EFFECT (Secondary) */}
-              <motion.span
-                variants={{
-                  initial: { scaleX: 0, transformOrigin: "left" },
-                  hover: { scaleX: 1, transformOrigin: "left" },
-                }}
-                transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
-                className="absolute inset-0 bg-[var(--clr-theme-secondary)]"
-              />
-              <span className="relative z-10 flex items-center gap-2 whitespace-nowrap">
-                Book a Free Trial
-              </span>
-            </button>
-          </motion.div>
+            <span>Book a Free Trial</span>
+            <i className="fa-solid fa-arrow-right" />
+          </button>
 
-          <motion.div
-            initial="initial"
-            whileHover="hover"
-            variants={{
-              initial: { scale: 1 },
-              hover: { scale: 1.02 },
-            }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
+          <Link
+            href="/sign-in"
+            onClick={toggleMobileMenu}
+            className="btn-primary w-full"
           >
-            <Link
-              href="/sign-in"
-              onClick={toggleMobileMenu}
-              className="group relative inline-flex w-fit items-center justify-start gap-2 overflow-hidden bg-[var(--clr-theme-secondary)] px-5 py-2.5 text-[13px] font-bold text-white shadow-sm shadow-[#108E85]/10 uppercase tracking-wide rounded-[4px]"
-            >
-              {/* BEFORE EFFECT (Primary) */}
-              <motion.span
-                variants={{
-                  initial: { scaleX: 0, transformOrigin: "left" },
-                  hover: { scaleX: 1, transformOrigin: "left" },
-                }}
-                transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
-                className="absolute inset-0 bg-[var(--clr-theme-primary)]"
-              />
-              <span className="relative z-10 flex items-center gap-2 whitespace-nowrap">
-                Login / Register
-              </span>
-            </Link>
-          </motion.div>
+            <span>Login / Register</span>
+            <i className="fa-solid fa-arrow-right" />
+          </Link>
         </div>
       </nav>
     </>

@@ -1538,7 +1538,7 @@ export const ukEnglishData: SubjectCurriculumSeed = {
             { code: "C.1", name: "Use conjunctions, adverbs and prepositions to express time, place and cause." },
             { code: "C.2", name: "Use present perfect alongside past tense; maintain consistent tense." },
             { code: "C.3", name: "Use inverted commas to punctuate direct speech; introduce headings and subheadings." },
-            { code: "C.4", name: "Apply prefixes, suffixes, word families, homophones and dictionary skills." },
+            { code: "C.4", name: "Apply prefixes, suffixes, word families, homophones and dictionary topics." },
           ],
         },
         {
@@ -1740,7 +1740,7 @@ export const ukEnglishData: SubjectCurriculumSeed = {
             { code: "A.1", name: "Study increasingly challenging novels, short stories, plays and poetry, including Shakespeare and writers from varied backgrounds." },
             { code: "A.2", name: "Analyse how context, genre and form shape meaning and audience response." },
             { code: "A.3", name: "Compare themes, character arcs, narrative voices and dramatic techniques." },
-            { code: "A.4", name: "Develop close-reading skills, selecting concise evidence and explaining effects." },
+            { code: "A.4", name: "Develop close-reading topics, selecting concise evidence and explaining effects." },
           ],
         },
         {
@@ -1849,7 +1849,7 @@ export const ukEnglishData: SubjectCurriculumSeed = {
           ],
         },
         {
-          categoryName: "Assessment and study skills",
+          categoryName: "Assessment and study topics",
           topics: [
             { code: "C.1", name: "Practise close analysis, extended essays, source comparison and timed responses." },
             { code: "C.2", name: "Use assessment criteria to review work and set precise improvement targets." },
@@ -2271,7 +2271,7 @@ export const ukGeneralScienceData: SubjectCurriculumSeed = {
       description: "KS3 General Science: Cells, Particles, Forces, and Energy.",
       categories: [
         {
-          categoryName: "Scientific skills and laboratory practice",
+          categoryName: "Scientific topics and laboratory practice",
           topics: [
             { code: "A.1", name: "Develop testable questions, hypotheses and predictions using scientific ideas." },
             { code: "A.2", name: "Identify independent, dependent and control variables; plan fair tests and consider risk." },
@@ -2345,7 +2345,7 @@ export const ukGeneralScienceData: SubjectCurriculumSeed = {
       description: "KS3 General Science: Nutrition, Respiration, Reactivity, Waves, and Electromagnetism.",
       categories: [
         {
-          categoryName: "Scientific skills and enquiry",
+          categoryName: "Scientific topics and enquiry",
           topics: [
             { code: "A.1", name: "Plan investigations with control variables, repeat measurements and suitable ranges." },
             { code: "A.2", name: "Use averages, graphs and patterns to support conclusions; identify anomalous data." },
@@ -2422,7 +2422,7 @@ export const ukGeneralScienceData: SubjectCurriculumSeed = {
           categoryName: "Scientific enquiry and preparation for upper secondary",
           topics: [
             { code: "A.1", name: "Design investigations with clear hypotheses, variables, risk assessments and justified methods." },
-            { code: "A.2", name: "Use quantitative data, graph skills, proportional reasoning and appropriate significant figures." },
+            { code: "A.2", name: "Use quantitative data, graph topics, proportional reasoning and appropriate significant figures." },
             { code: "A.3", name: "Evaluate accuracy, precision, repeatability, reproducibility and sources of uncertainty." },
             { code: "A.4", name: "Communicate scientific arguments using evidence, scientific vocabulary and structured reports." },
           ],
@@ -2465,7 +2465,7 @@ export const ukGeneralScienceData: SubjectCurriculumSeed = {
         {
           categoryName: "Transition to GCSE and equivalent courses",
           topics: [
-            { code: "F.1", name: "Practise required practical skills, data analysis, graphing, calculations and scientific explanations." },
+            { code: "F.1", name: "Practise required practical topics, data analysis, graphing, calculations and scientific explanations." },
             { code: "F.2", name: "Connect biology, chemistry and physics concepts and distinguish models from observations." },
             { code: "F.3", name: "Use diagnostic review to identify readiness and support transition to GCSE, National Qualifications or other national pathways." },
           ],
@@ -2570,7 +2570,7 @@ export const ukBiologyData: SubjectCurriculumSeed = {
       levelLabel: "Year 10",
       levelSlug: "year-10",
       shortCode: "10",
-      description: "Develop core models and practical skills across cells, organisms, health, energy and ecosystems.",
+      description: "Develop core models and practical topics across cells, organisms, health, energy and ecosystems.",
       categories: [
         {
           categoryName: "A. Cell biology and transport",
@@ -2632,7 +2632,7 @@ export const ukBiologyData: SubjectCurriculumSeed = {
           ],
         },
         {
-          categoryName: "F. Practical biology and data skills",
+          categoryName: "F. Practical biology and data topics",
           topics: [
             { code: "F.1", name: "Practise microscopy, food tests, enzyme investigations, photosynthesis experiments and ecological sampling." },
             { code: "F.2", name: "Identify independent, dependent and control variables and justify apparatus choices." },
@@ -2714,7 +2714,7 @@ export const ukBiologyData: SubjectCurriculumSeed = {
             { code: "F.1", name: "Connect cell biology, transport, organisation, infection, bioenergetics, genetics and ecology." },
             { code: "F.2", name: "Practise extended explanations using accurate terminology and linked reasoning." },
             { code: "F.3", name: "Interpret unfamiliar experimental data, graphs, tables and diagrams." },
-            { code: "F.4", name: "Apply mathematical skills including ratios, percentages, rates, means, magnification and sampling estimates." },
+            { code: "F.4", name: "Apply mathematical topics including ratios, percentages, rates, means, magnification and sampling estimates." },
             { code: "F.5", name: "Review required practical methods, variables, hazards, uncertainties and improvements." },
             { code: "F.6", name: "Use retrieval practice and targeted feedback to address misconceptions and gaps." },
           ],
@@ -2806,7 +2806,7 @@ export const ukBiologyData: SubjectCurriculumSeed = {
           ],
         },
         {
-          categoryName: "H. Practical skills and independent investigation",
+          categoryName: "H. Practical topics and independent investigation",
           topics: [
             { code: "H.1", name: "Demonstrate competence in practical techniques required by the actual qualification." },
             { code: "H.2", name: "Plan investigations with clear hypotheses, variables, controls, repeats and justified measurement ranges." },
@@ -2862,396 +2862,396 @@ export const ukChemistryData: SubjectCurriculumSeed = {
   systemLabel: "Year",
   description: "UK National Curriculum for Chemistry covering Key Stage 3, GCSE, and A-Level Chemistry (Years 9 to 12).",
   levels: [
-{
+    {
       levelNumber: "9",
       levelLabel: "Year 9",
       levelSlug: "year-9",
       shortCode: "9",
-      description: "Build the foundations for GCSE-level study through core concepts, scientific vocabulary, practical skills and links to everyday contexts.",
+      description: "Build the foundations for GCSE-level study through core concepts, scientific vocabulary, practical topics and links to everyday contexts.",
       categories: [
-{
+        {
           categoryName: "A. Matter, mixtures and separation",
-              topics: [
-                { code: "A.1", name: "Distinguish elements, compounds and mixtures using particle diagrams and examples." },
-                { code: "A.2", name: "Describe solids, liquids and gases and explain changes of state using the particle model." },
-                { code: "A.3", name: "Identify pure substances and mixtures; relate purity to melting and boiling points." },
-                { code: "A.4", name: "Select and explain filtration, evaporation, crystallisation, distillation and chromatography for separating mixtures." },
-                { code: "A.5", name: "Interpret simple chromatograms and calculate retention factors if appropriate." },
-              ],
+          topics: [
+            { code: "A.1", name: "Distinguish elements, compounds and mixtures using particle diagrams and examples." },
+            { code: "A.2", name: "Describe solids, liquids and gases and explain changes of state using the particle model." },
+            { code: "A.3", name: "Identify pure substances and mixtures; relate purity to melting and boiling points." },
+            { code: "A.4", name: "Select and explain filtration, evaporation, crystallisation, distillation and chromatography for separating mixtures." },
+            { code: "A.5", name: "Interpret simple chromatograms and calculate retention factors if appropriate." },
+          ],
         },
-{
+        {
           categoryName: "B. Atoms, elements and the periodic table",
-              topics: [
-                { code: "B.1", name: "Describe atoms as containing protons, neutrons and electrons and identify their relative charges and locations." },
-                { code: "B.2", name: "Use atomic number and mass number to determine numbers of subatomic particles in simple atoms and ions." },
-                { code: "B.3", name: "Recognise chemical symbols and use the periodic table to find element names and properties." },
-                { code: "B.4", name: "Explain the organisation of groups and periods at an introductory level." },
-                { code: "B.5", name: "Compare metals and non-metals and relate broad properties to their uses." },
-              ],
+          topics: [
+            { code: "B.1", name: "Describe atoms as containing protons, neutrons and electrons and identify their relative charges and locations." },
+            { code: "B.2", name: "Use atomic number and mass number to determine numbers of subatomic particles in simple atoms and ions." },
+            { code: "B.3", name: "Recognise chemical symbols and use the periodic table to find element names and properties." },
+            { code: "B.4", name: "Explain the organisation of groups and periods at an introductory level." },
+            { code: "B.5", name: "Compare metals and non-metals and relate broad properties to their uses." },
+          ],
         },
-{
+        {
           categoryName: "C. Chemical reactions and equations",
-              topics: [
-                { code: "C.1", name: "Recognise evidence of chemical reactions, including gas production, colour change, precipitate formation and temperature change." },
-                { code: "C.2", name: "Distinguish reactants and products and represent reactions with word equations." },
-                { code: "C.3", name: "Introduce conservation of mass and explain why atoms are rearranged rather than created or destroyed." },
-                { code: "C.4", name: "Balance simple symbol equations using atom counting." },
-                { code: "C.5", name: "Compare exothermic and endothermic changes through observed temperature changes." },
-              ],
+          topics: [
+            { code: "C.1", name: "Recognise evidence of chemical reactions, including gas production, colour change, precipitate formation and temperature change." },
+            { code: "C.2", name: "Distinguish reactants and products and represent reactions with word equations." },
+            { code: "C.3", name: "Introduce conservation of mass and explain why atoms are rearranged rather than created or destroyed." },
+            { code: "C.4", name: "Balance simple symbol equations using atom counting." },
+            { code: "C.5", name: "Compare exothermic and endothermic changes through observed temperature changes." },
+          ],
         },
-{
+        {
           categoryName: "D. Acids, alkalis and salts",
-              topics: [
-                { code: "D.1", name: "Identify acids and alkalis using indicators and the pH scale." },
-                { code: "D.2", name: "Describe neutralisation and write word equations for acid–alkali reactions." },
-                { code: "D.3", name: "Investigate reactions of acids with selected metals and carbonates." },
-                { code: "D.4", name: "Describe safe handling of corrosive substances and appropriate disposal." },
-                { code: "D.5", name: "Relate neutralisation to everyday contexts such as soil treatment and indigestion remedies." },
-              ],
+          topics: [
+            { code: "D.1", name: "Identify acids and alkalis using indicators and the pH scale." },
+            { code: "D.2", name: "Describe neutralisation and write word equations for acid–alkali reactions." },
+            { code: "D.3", name: "Investigate reactions of acids with selected metals and carbonates." },
+            { code: "D.4", name: "Describe safe handling of corrosive substances and appropriate disposal." },
+            { code: "D.5", name: "Relate neutralisation to everyday contexts such as soil treatment and indigestion remedies." },
+          ],
         },
-{
+        {
           categoryName: "E. Materials and the environment",
-              topics: [
-                { code: "E.1", name: "Compare properties and uses of common metals, polymers, ceramics and composites." },
-                { code: "E.2", name: "Introduce corrosion and methods of preventing rusting." },
-                { code: "E.3", name: "Discuss recycling, finite resources, waste reduction and sustainable material choices." },
-                { code: "E.4", name: "Describe the composition of air and the role of oxygen, nitrogen and carbon dioxide." },
-                { code: "E.5", name: "Explore combustion, air pollution and the environmental effects of burning fuels." },
-              ],
+          topics: [
+            { code: "E.1", name: "Compare properties and uses of common metals, polymers, ceramics and composites." },
+            { code: "E.2", name: "Introduce corrosion and methods of preventing rusting." },
+            { code: "E.3", name: "Discuss recycling, finite resources, waste reduction and sustainable material choices." },
+            { code: "E.4", name: "Describe the composition of air and the role of oxygen, nitrogen and carbon dioxide." },
+            { code: "E.5", name: "Explore combustion, air pollution and the environmental effects of burning fuels." },
+          ],
         },
-{
-          categoryName: "F. Chemical skills and practical work",
-              topics: [
-                { code: "F.1", name: "Use balances, measuring cylinders, thermometers and other basic apparatus accurately." },
-                { code: "F.2", name: "Write clear methods and identify variables and safety precautions." },
-                { code: "F.3", name: "Record results in tables with headings and units; draw simple graphs." },
-                { code: "F.4", name: "Use particle diagrams to explain observations and communicate scientific ideas." },
-                { code: "F.5", name: "Evaluate reliability, identify anomalies and suggest improvements to investigations." },
-              ],
+        {
+          categoryName: "F. Chemical topics and practical work",
+          topics: [
+            { code: "F.1", name: "Use balances, measuring cylinders, thermometers and other basic apparatus accurately." },
+            { code: "F.2", name: "Write clear methods and identify variables and safety precautions." },
+            { code: "F.3", name: "Record results in tables with headings and units; draw simple graphs." },
+            { code: "F.4", name: "Use particle diagrams to explain observations and communicate scientific ideas." },
+            { code: "F.5", name: "Evaluate reliability, identify anomalies and suggest improvements to investigations." },
+          ],
         },
       ],
     },
-{
+    {
       levelNumber: "10",
       levelLabel: "Year 10",
       levelSlug: "year-10",
       shortCode: "10",
       description: "Establish the central models of chemistry and develop safe, accurate laboratory habits.",
       categories: [
-{
+        {
           categoryName: "A. Principles of chemistry and laboratory practice",
-              topics: [
-                { code: "A.1", name: "Use laboratory apparatus safely; identify hazards, assess risks and follow control measures." },
-                { code: "A.2", name: "Distinguish observations, measurements, inferences and explanations." },
-                { code: "A.3", name: "Record results with units and appropriate precision; use tables, graphs and scientific vocabulary." },
-                { code: "A.4", name: "Understand physical and chemical changes; identify evidence of reaction such as gas formation, colour change, precipitate or temperature change." },
-                { code: "A.5", name: "Use particle diagrams to represent substances, mixtures and changes." },
-              ],
+          topics: [
+            { code: "A.1", name: "Use laboratory apparatus safely; identify hazards, assess risks and follow control measures." },
+            { code: "A.2", name: "Distinguish observations, measurements, inferences and explanations." },
+            { code: "A.3", name: "Record results with units and appropriate precision; use tables, graphs and scientific vocabulary." },
+            { code: "A.4", name: "Understand physical and chemical changes; identify evidence of reaction such as gas formation, colour change, precipitate or temperature change." },
+            { code: "A.5", name: "Use particle diagrams to represent substances, mixtures and changes." },
+          ],
         },
-{
+        {
           categoryName: "B. Atomic structure and the periodic table",
-              topics: [
-                { code: "B.1", name: "Describe atoms in terms of protons, neutrons and electrons; relate atomic number and mass number to subatomic particles." },
-                { code: "B.2", name: "Interpret isotopes and explain why atoms of an element share proton number but may differ in neutron number." },
-                { code: "B.3", name: "Describe the development of atomic models and the role of experimental evidence." },
-                { code: "B.4", name: "Understand electronic structure at the level required by the course; relate outer electrons to chemical behaviour." },
-                { code: "B.5", name: "Explain the organisation of the periodic table into groups and periods." },
-                { code: "B.6", name: "Relate group position to properties and trends, including Group 1, Group 7 and noble gases." },
-              ],
+          topics: [
+            { code: "B.1", name: "Describe atoms in terms of protons, neutrons and electrons; relate atomic number and mass number to subatomic particles." },
+            { code: "B.2", name: "Interpret isotopes and explain why atoms of an element share proton number but may differ in neutron number." },
+            { code: "B.3", name: "Describe the development of atomic models and the role of experimental evidence." },
+            { code: "B.4", name: "Understand electronic structure at the level required by the course; relate outer electrons to chemical behaviour." },
+            { code: "B.5", name: "Explain the organisation of the periodic table into groups and periods." },
+            { code: "B.6", name: "Relate group position to properties and trends, including Group 1, Group 7 and noble gases." },
+          ],
         },
-{
+        {
           categoryName: "C. Bonding, structure and properties",
-              topics: [
-                { code: "C.1", name: "Explain ionic bonding through electron transfer and electrostatic attraction between oppositely charged ions." },
-                { code: "C.2", name: "Explain covalent bonding through shared pairs of electrons; represent molecules with dot-and-cross diagrams where appropriate." },
-                { code: "C.3", name: "Describe metallic bonding and the role of delocalised electrons." },
-                { code: "C.4", name: "Compare simple molecular, giant covalent, ionic and metallic structures." },
-                { code: "C.5", name: "Relate bonding and structure to melting point, boiling point, conductivity, hardness, solubility and uses." },
-                { code: "C.6", name: "Explore graphite, diamond, graphene and fullerenes as examples of structure–property relationships." },
-              ],
+          topics: [
+            { code: "C.1", name: "Explain ionic bonding through electron transfer and electrostatic attraction between oppositely charged ions." },
+            { code: "C.2", name: "Explain covalent bonding through shared pairs of electrons; represent molecules with dot-and-cross diagrams where appropriate." },
+            { code: "C.3", name: "Describe metallic bonding and the role of delocalised electrons." },
+            { code: "C.4", name: "Compare simple molecular, giant covalent, ionic and metallic structures." },
+            { code: "C.5", name: "Relate bonding and structure to melting point, boiling point, conductivity, hardness, solubility and uses." },
+            { code: "C.6", name: "Explore graphite, diamond, graphene and fullerenes as examples of structure–property relationships." },
+          ],
         },
-{
+        {
           categoryName: "D. Chemical formulae, equations and calculations",
-              topics: [
-                { code: "D.1", name: "Write chemical symbols, formulae and word equations accurately." },
-                { code: "D.2", name: "Construct and balance symbol equations using conservation of atoms." },
-                { code: "D.3", name: "Use state symbols where required and distinguish reactants from products." },
-                { code: "D.4", name: "Calculate relative formula mass and use conservation of mass in closed systems." },
-                { code: "D.5", name: "Introduce the mole as a counting unit and use simple mass–mole relationships where appropriate." },
-                { code: "D.6", name: "Interpret concentration in g/dm³ and carry out basic solution calculations." },
-              ],
+          topics: [
+            { code: "D.1", name: "Write chemical symbols, formulae and word equations accurately." },
+            { code: "D.2", name: "Construct and balance symbol equations using conservation of atoms." },
+            { code: "D.3", name: "Use state symbols where required and distinguish reactants from products." },
+            { code: "D.4", name: "Calculate relative formula mass and use conservation of mass in closed systems." },
+            { code: "D.5", name: "Introduce the mole as a counting unit and use simple mass–mole relationships where appropriate." },
+            { code: "D.6", name: "Interpret concentration in g/dm³ and carry out basic solution calculations." },
+          ],
         },
-{
+        {
           categoryName: "E. Acids, alkalis and salts",
-              topics: [
-                { code: "E.1", name: "Describe acids and alkalis; use the pH scale and indicators to classify solutions." },
-                { code: "E.2", name: "Explain neutralisation and write word and symbol equations for acid reactions." },
-                { code: "E.3", name: "Investigate reactions of acids with metals, bases, metal oxides and carbonates." },
-                { code: "E.4", name: "Prepare soluble salts by suitable methods, including acid–alkali titration where relevant." },
-                { code: "E.5", name: "Describe strong and weak acids qualitatively if included in the specification." },
-                { code: "E.6", name: "Apply safe handling and disposal practices for corrosive substances." },
-              ],
+          topics: [
+            { code: "E.1", name: "Describe acids and alkalis; use the pH scale and indicators to classify solutions." },
+            { code: "E.2", name: "Explain neutralisation and write word and symbol equations for acid reactions." },
+            { code: "E.3", name: "Investigate reactions of acids with metals, bases, metal oxides and carbonates." },
+            { code: "E.4", name: "Prepare soluble salts by suitable methods, including acid–alkali titration where relevant." },
+            { code: "E.5", name: "Describe strong and weak acids qualitatively if included in the specification." },
+            { code: "E.6", name: "Apply safe handling and disposal practices for corrosive substances." },
+          ],
         },
-{
+        {
           categoryName: "F. Chemical changes and reactivity",
-              topics: [
-                { code: "F.1", name: "Use the reactivity series to predict displacement reactions and compare metals." },
-                { code: "F.2", name: "Explain oxidation and reduction in terms of oxygen transfer and, where appropriate, electron transfer." },
-                { code: "F.3", name: "Describe extraction of metals from ores using carbon or electrolysis as appropriate." },
-                { code: "F.4", name: "Investigate metal reactions with water and dilute acids." },
-                { code: "F.5", name: "Explain corrosion and methods of prevention, including barriers, sacrificial protection and alloying." },
-                { code: "F.6", name: "Relate the properties of metals and alloys to practical applications." },
-              ],
+          topics: [
+            { code: "F.1", name: "Use the reactivity series to predict displacement reactions and compare metals." },
+            { code: "F.2", name: "Explain oxidation and reduction in terms of oxygen transfer and, where appropriate, electron transfer." },
+            { code: "F.3", name: "Describe extraction of metals from ores using carbon or electrolysis as appropriate." },
+            { code: "F.4", name: "Investigate metal reactions with water and dilute acids." },
+            { code: "F.5", name: "Explain corrosion and methods of prevention, including barriers, sacrificial protection and alloying." },
+            { code: "F.6", name: "Relate the properties of metals and alloys to practical applications." },
+          ],
         },
-{
+        {
           categoryName: "G. Rates of reaction",
-              topics: [
-                { code: "G.1", name: "Define rate of reaction and identify factors affecting it: concentration, pressure for gases, surface area, temperature and catalysts." },
-                { code: "G.2", name: "Use collision theory to explain how changes in conditions affect successful collision frequency." },
-                { code: "G.3", name: "Interpret graphs of reactant use or product formation over time." },
-                { code: "G.4", name: "Investigate reaction rates using gas collection, mass loss, colour change or precipitate formation." },
-                { code: "G.5", name: "Explain activation energy and the role of catalysts in providing an alternative pathway." },
-                { code: "G.6", name: "Evaluate experimental methods, variables, reliability and sources of uncertainty." },
-              ],
+          topics: [
+            { code: "G.1", name: "Define rate of reaction and identify factors affecting it: concentration, pressure for gases, surface area, temperature and catalysts." },
+            { code: "G.2", name: "Use collision theory to explain how changes in conditions affect successful collision frequency." },
+            { code: "G.3", name: "Interpret graphs of reactant use or product formation over time." },
+            { code: "G.4", name: "Investigate reaction rates using gas collection, mass loss, colour change or precipitate formation." },
+            { code: "G.5", name: "Explain activation energy and the role of catalysts in providing an alternative pathway." },
+            { code: "G.6", name: "Evaluate experimental methods, variables, reliability and sources of uncertainty." },
+          ],
         },
-{
+        {
           categoryName: "H. Energy changes",
-              topics: [
-                { code: "H.1", name: "Distinguish exothermic and endothermic reactions using energy transfer and temperature change." },
-                { code: "H.2", name: "Interpret reaction profile diagrams and identify activation energy." },
-                { code: "H.3", name: "Investigate temperature changes in reactions and dissolving processes." },
-                { code: "H.4", name: "Introduce bond breaking and bond making as energy transfers where required." },
-                { code: "H.5", name: "Evaluate uses of fuels and chemical processes in terms of energy output, efficiency and environmental impact." },
-              ],
+          topics: [
+            { code: "H.1", name: "Distinguish exothermic and endothermic reactions using energy transfer and temperature change." },
+            { code: "H.2", name: "Interpret reaction profile diagrams and identify activation energy." },
+            { code: "H.3", name: "Investigate temperature changes in reactions and dissolving processes." },
+            { code: "H.4", name: "Introduce bond breaking and bond making as energy transfers where required." },
+            { code: "H.5", name: "Evaluate uses of fuels and chemical processes in terms of energy output, efficiency and environmental impact." },
+          ],
         },
-{
-          categoryName: "I. Required practical and investigation skills",
-              topics: [
-                { code: "I.1", name: "Develop methods for preparing salts, investigating rates and measuring temperature changes as relevant to the qualification." },
-                { code: "I.2", name: "Practise filtration, crystallisation, evaporation, distillation and chromatography." },
-                { code: "I.3", name: "Select suitable apparatus and justify ranges, repeats and control variables." },
-                { code: "I.4", name: "Construct data tables and graphs; identify anomalies and calculate means." },
-                { code: "I.5", name: "Write evidence-based conclusions and evaluate methods with realistic improvements." },
-              ],
+        {
+          categoryName: "I. Required practical and investigation topics",
+          topics: [
+            { code: "I.1", name: "Develop methods for preparing salts, investigating rates and measuring temperature changes as relevant to the qualification." },
+            { code: "I.2", name: "Practise filtration, crystallisation, evaporation, distillation and chromatography." },
+            { code: "I.3", name: "Select suitable apparatus and justify ranges, repeats and control variables." },
+            { code: "I.4", name: "Construct data tables and graphs; identify anomalies and calculate means." },
+            { code: "I.5", name: "Write evidence-based conclusions and evaluate methods with realistic improvements." },
+          ],
         },
       ],
     },
-{
+    {
       levelNumber: "11",
       levelLabel: "Year 11",
       levelSlug: "year-11",
       shortCode: "11",
       description: "Apply chemical ideas to quantitative problems, industrial processes, environmental contexts and qualification assessment.",
       categories: [
-{
+        {
           categoryName: "A. Quantitative chemistry",
-              topics: [
-                { code: "A.1", name: "Apply the mole concept to mass, number of particles and chemical equations." },
-                { code: "A.2", name: "Calculate reacting masses using balanced equations and relative formula masses." },
-                { code: "A.3", name: "Determine empirical formulae from experimental or supplied data." },
-                { code: "A.4", name: "Calculate percentage composition and percentage yield where required." },
-                { code: "A.5", name: "Calculate atom economy and interpret its significance for sustainable manufacturing." },
-                { code: "A.6", name: "Use concentration and volume relationships in solution calculations and titration problems." },
-                { code: "A.7", name: "Explain conservation of mass and account for apparent mass changes in open systems." },
-              ],
+          topics: [
+            { code: "A.1", name: "Apply the mole concept to mass, number of particles and chemical equations." },
+            { code: "A.2", name: "Calculate reacting masses using balanced equations and relative formula masses." },
+            { code: "A.3", name: "Determine empirical formulae from experimental or supplied data." },
+            { code: "A.4", name: "Calculate percentage composition and percentage yield where required." },
+            { code: "A.5", name: "Calculate atom economy and interpret its significance for sustainable manufacturing." },
+            { code: "A.6", name: "Use concentration and volume relationships in solution calculations and titration problems." },
+            { code: "A.7", name: "Explain conservation of mass and account for apparent mass changes in open systems." },
+          ],
         },
-{
+        {
           categoryName: "B. Electrolysis and redox",
-              topics: [
-                { code: "B.1", name: "Explain electrolysis as decomposition of an ionic substance using electrical energy." },
-                { code: "B.2", name: "Identify anode, cathode, electrolyte and the direction of ion movement." },
-                { code: "B.3", name: "Predict products of electrolysis for molten salts and aqueous solutions at the level specified." },
-                { code: "B.4", name: "Write half-equations and identify oxidation and reduction at electrodes." },
-                { code: "B.5", name: "Explain industrial applications such as extraction, purification and electroplating." },
-                { code: "B.6", name: "Evaluate energy use, product value, environmental effects and safety in electrolytic processes." },
-              ],
+          topics: [
+            { code: "B.1", name: "Explain electrolysis as decomposition of an ionic substance using electrical energy." },
+            { code: "B.2", name: "Identify anode, cathode, electrolyte and the direction of ion movement." },
+            { code: "B.3", name: "Predict products of electrolysis for molten salts and aqueous solutions at the level specified." },
+            { code: "B.4", name: "Write half-equations and identify oxidation and reduction at electrodes." },
+            { code: "B.5", name: "Explain industrial applications such as extraction, purification and electroplating." },
+            { code: "B.6", name: "Evaluate energy use, product value, environmental effects and safety in electrolytic processes." },
+          ],
         },
-{
+        {
           categoryName: "C. Organic chemistry and fuels",
-              topics: [
-                { code: "C.1", name: "Describe crude oil as a finite resource and a mixture of hydrocarbons." },
-                { code: "C.2", name: "Explain fractional distillation and relate fractions to chain length, boiling point, viscosity and flammability." },
-                { code: "C.3", name: "Compare complete and incomplete combustion; write balanced equations for hydrocarbon combustion." },
-                { code: "C.4", name: "Describe cracking and explain why it increases the supply of shorter-chain molecules and alkenes." },
-                { code: "C.5", name: "Identify alkanes and alkenes; represent structures and use appropriate naming conventions." },
-                { code: "C.6", name: "Investigate tests for unsaturation and explain addition reactions where included." },
-                { code: "C.7", name: "Discuss biofuels, alternative feedstocks, life-cycle impacts and energy security." },
-              ],
+          topics: [
+            { code: "C.1", name: "Describe crude oil as a finite resource and a mixture of hydrocarbons." },
+            { code: "C.2", name: "Explain fractional distillation and relate fractions to chain length, boiling point, viscosity and flammability." },
+            { code: "C.3", name: "Compare complete and incomplete combustion; write balanced equations for hydrocarbon combustion." },
+            { code: "C.4", name: "Describe cracking and explain why it increases the supply of shorter-chain molecules and alkenes." },
+            { code: "C.5", name: "Identify alkanes and alkenes; represent structures and use appropriate naming conventions." },
+            { code: "C.6", name: "Investigate tests for unsaturation and explain addition reactions where included." },
+            { code: "C.7", name: "Discuss biofuels, alternative feedstocks, life-cycle impacts and energy security." },
+          ],
         },
-{
+        {
           categoryName: "D. Chemical analysis",
-              topics: [
-                { code: "D.1", name: "Use chromatography to separate mixtures and calculate or interpret retention factors where required." },
-                { code: "D.2", name: "Explain how pure substances and mixtures can be distinguished using melting and boiling points." },
-                { code: "D.3", name: "Identify common gases using appropriate tests, including hydrogen, oxygen, carbon dioxide and chlorine where taught." },
-                { code: "D.4", name: "Use flame tests to identify selected metal ions and explain limitations of the method." },
-                { code: "D.5", name: "Interpret instrumental data such as infrared spectra or other analytical evidence if included in the course." },
-                { code: "D.6", name: "Assess the reliability and limitations of qualitative and quantitative analytical techniques." },
-              ],
+          topics: [
+            { code: "D.1", name: "Use chromatography to separate mixtures and calculate or interpret retention factors where required." },
+            { code: "D.2", name: "Explain how pure substances and mixtures can be distinguished using melting and boiling points." },
+            { code: "D.3", name: "Identify common gases using appropriate tests, including hydrogen, oxygen, carbon dioxide and chlorine where taught." },
+            { code: "D.4", name: "Use flame tests to identify selected metal ions and explain limitations of the method." },
+            { code: "D.5", name: "Interpret instrumental data such as infrared spectra or other analytical evidence if included in the course." },
+            { code: "D.6", name: "Assess the reliability and limitations of qualitative and quantitative analytical techniques." },
+          ],
         },
-{
+        {
           categoryName: "E. The atmosphere and climate",
-              topics: [
-                { code: "E.1", name: "Describe the composition of the atmosphere and evidence for changes over geological time." },
-                { code: "E.2", name: "Explain the greenhouse effect and distinguish it from ozone depletion." },
-                { code: "E.3", name: "Discuss carbon dioxide, methane and other greenhouse gases, their sources and impacts." },
-                { code: "E.4", name: "Evaluate evidence about climate change and distinguish measured data from projections or interpretations." },
-                { code: "E.5", name: "Compare strategies for reducing emissions, including efficiency, renewable energy, carbon capture and changes in land use." },
-                { code: "E.6", name: "Consider trade-offs, uncertainty, equity and sustainability in environmental decisions." },
-              ],
+          topics: [
+            { code: "E.1", name: "Describe the composition of the atmosphere and evidence for changes over geological time." },
+            { code: "E.2", name: "Explain the greenhouse effect and distinguish it from ozone depletion." },
+            { code: "E.3", name: "Discuss carbon dioxide, methane and other greenhouse gases, their sources and impacts." },
+            { code: "E.4", name: "Evaluate evidence about climate change and distinguish measured data from projections or interpretations." },
+            { code: "E.5", name: "Compare strategies for reducing emissions, including efficiency, renewable energy, carbon capture and changes in land use." },
+            { code: "E.6", name: "Consider trade-offs, uncertainty, equity and sustainability in environmental decisions." },
+          ],
         },
-{
+        {
           categoryName: "F. Resources, materials and sustainability",
-              topics: [
-                { code: "F.1", name: "Explain the importance of finite and renewable resources and the concept of sustainable development." },
-                { code: "F.2", name: "Describe potable water production, treatment and desalination where relevant." },
-                { code: "F.3", name: "Compare life-cycle impacts of extracting, processing, using and disposing of materials." },
-                { code: "F.4", name: "Explain recycling of metals, polymers, glass and paper and evaluate practical constraints." },
-                { code: "F.5", name: "Relate polymers and composite materials to structure, properties and applications." },
-                { code: "F.6", name: "Use atom economy, yield, energy use and waste production to compare industrial processes." },
-              ],
+          topics: [
+            { code: "F.1", name: "Explain the importance of finite and renewable resources and the concept of sustainable development." },
+            { code: "F.2", name: "Describe potable water production, treatment and desalination where relevant." },
+            { code: "F.3", name: "Compare life-cycle impacts of extracting, processing, using and disposing of materials." },
+            { code: "F.4", name: "Explain recycling of metals, polymers, glass and paper and evaluate practical constraints." },
+            { code: "F.5", name: "Relate polymers and composite materials to structure, properties and applications." },
+            { code: "F.6", name: "Use atom economy, yield, energy use and waste production to compare industrial processes." },
+          ],
         },
-{
+        {
           categoryName: "G. Equilibrium and industrial chemistry",
-              topics: [
-                { code: "G.1", name: "Describe reversible reactions and dynamic equilibrium in closed systems." },
-                { code: "G.2", name: "Explain how concentration, pressure and temperature changes may affect equilibrium position." },
-                { code: "G.3", name: "Apply Le Chatelier’s principle qualitatively where required." },
-                { code: "G.4", name: "Explore the Haber process or other industrial examples, including conditions, catalysts, yield and rate." },
-                { code: "G.5", name: "Evaluate compromises between economic efficiency, energy demand, safety and environmental impact." },
-              ],
+          topics: [
+            { code: "G.1", name: "Describe reversible reactions and dynamic equilibrium in closed systems." },
+            { code: "G.2", name: "Explain how concentration, pressure and temperature changes may affect equilibrium position." },
+            { code: "G.3", name: "Apply Le Chatelier’s principle qualitatively where required." },
+            { code: "G.4", name: "Explore the Haber process or other industrial examples, including conditions, catalysts, yield and rate." },
+            { code: "G.5", name: "Evaluate compromises between economic efficiency, energy demand, safety and environmental impact." },
+          ],
         },
-{
+        {
           categoryName: "H. Practical consolidation and assessment",
-              topics: [
-                { code: "H.1", name: "Review core practical techniques: titration, chromatography, separation, gas tests, electrolysis and rate experiments." },
-                { code: "H.2", name: "Practise interpreting unfamiliar data, experimental diagrams and practical-method questions." },
-                { code: "H.3", name: "Use equations and units consistently; show working and check significant figures." },
-                { code: "H.4", name: "Write extended explanations linking observations to particle, bonding and energy models." },
-                { code: "H.5", name: "Identify common misconceptions and revise using retrieval practice and targeted feedback." },
-              ],
+          topics: [
+            { code: "H.1", name: "Review core practical techniques: titration, chromatography, separation, gas tests, electrolysis and rate experiments." },
+            { code: "H.2", name: "Practise interpreting unfamiliar data, experimental diagrams and practical-method questions." },
+            { code: "H.3", name: "Use equations and units consistently; show working and check significant figures." },
+            { code: "H.4", name: "Write extended explanations linking observations to particle, bonding and energy models." },
+            { code: "H.5", name: "Identify common misconceptions and revise using retrieval practice and targeted feedback." },
+          ],
         },
       ],
     },
-{
+    {
       levelNumber: "12",
       levelLabel: "Year 12",
       levelSlug: "year-12",
       shortCode: "12",
       description: "A flexible advanced framework. Select content and depth to match the learner’s actual post-16 specification.",
       categories: [
-{
+        {
           categoryName: "A. Quantitative chemistry and analytical methods",
-              topics: [
-                { code: "A.1", name: "Use the mole, Avogadro constant, molar mass and balanced equations in multi-step calculations." },
-                { code: "A.2", name: "Calculate reacting masses, limiting reactants, percentage yield and atom economy." },
-                { code: "A.3", name: "Determine empirical and molecular formulae from composition data." },
-                { code: "A.4", name: "Use concentration, dilution and titration calculations, including uncertainty where required." },
-                { code: "A.5", name: "Interpret gas volumes and apply the ideal gas equation if included." },
-                { code: "A.6", name: "Use significant figures, standard form, unit conversions and dimensional checks." },
-                { code: "A.7", name: "Plan quantitative experiments and evaluate measurement uncertainty and sources of error." },
-              ],
+          topics: [
+            { code: "A.1", name: "Use the mole, Avogadro constant, molar mass and balanced equations in multi-step calculations." },
+            { code: "A.2", name: "Calculate reacting masses, limiting reactants, percentage yield and atom economy." },
+            { code: "A.3", name: "Determine empirical and molecular formulae from composition data." },
+            { code: "A.4", name: "Use concentration, dilution and titration calculations, including uncertainty where required." },
+            { code: "A.5", name: "Interpret gas volumes and apply the ideal gas equation if included." },
+            { code: "A.6", name: "Use significant figures, standard form, unit conversions and dimensional checks." },
+            { code: "A.7", name: "Plan quantitative experiments and evaluate measurement uncertainty and sources of error." },
+          ],
         },
-{
+        {
           categoryName: "B. Atomic structure and periodicity",
-              topics: [
-                { code: "B.1", name: "Develop the nuclear model, isotopes, relative atomic mass and mass spectrometry." },
-                { code: "B.2", name: "Describe electron configurations and orbital models at the depth required by the course." },
-                { code: "B.3", name: "Explain ionisation energy and periodic trends using nuclear charge, shielding and distance." },
-                { code: "B.4", name: "Relate periodic trends to atomic and ionic radii, electronegativity and chemical reactivity." },
-                { code: "B.5", name: "Explain successive ionisation energies and use data to infer electronic structure." },
-                { code: "B.6", name: "Connect experimental evidence to the development and limitations of atomic models." },
-              ],
+          topics: [
+            { code: "B.1", name: "Develop the nuclear model, isotopes, relative atomic mass and mass spectrometry." },
+            { code: "B.2", name: "Describe electron configurations and orbital models at the depth required by the course." },
+            { code: "B.3", name: "Explain ionisation energy and periodic trends using nuclear charge, shielding and distance." },
+            { code: "B.4", name: "Relate periodic trends to atomic and ionic radii, electronegativity and chemical reactivity." },
+            { code: "B.5", name: "Explain successive ionisation energies and use data to infer electronic structure." },
+            { code: "B.6", name: "Connect experimental evidence to the development and limitations of atomic models." },
+          ],
         },
-{
+        {
           categoryName: "C. Bonding, structure and intermolecular forces",
-              topics: [
-                { code: "C.1", name: "Develop ionic, covalent, dative covalent and metallic bonding models." },
-                { code: "C.2", name: "Use electronegativity and bond polarity to explain molecular polarity." },
-                { code: "C.3", name: "Compare London dispersion forces, permanent dipole–dipole interactions and hydrogen bonding." },
-                { code: "C.4", name: "Relate intermolecular forces to boiling points, viscosity, solubility and physical properties." },
-                { code: "C.5", name: "Explore molecular shapes using electron-pair repulsion models where required." },
-                { code: "C.6", name: "Analyse giant ionic, metallic, covalent and molecular structures and their properties." },
-              ],
+          topics: [
+            { code: "C.1", name: "Develop ionic, covalent, dative covalent and metallic bonding models." },
+            { code: "C.2", name: "Use electronegativity and bond polarity to explain molecular polarity." },
+            { code: "C.3", name: "Compare London dispersion forces, permanent dipole–dipole interactions and hydrogen bonding." },
+            { code: "C.4", name: "Relate intermolecular forces to boiling points, viscosity, solubility and physical properties." },
+            { code: "C.5", name: "Explore molecular shapes using electron-pair repulsion models where required." },
+            { code: "C.6", name: "Analyse giant ionic, metallic, covalent and molecular structures and their properties." },
+          ],
         },
-{
+        {
           categoryName: "D. Energetics and thermodynamics",
-              topics: [
-                { code: "D.1", name: "Define enthalpy change and interpret exothermic and endothermic profiles." },
-                { code: "D.2", name: "Use calorimetry data to calculate energy changes and evaluate heat loss." },
-                { code: "D.3", name: "Apply Hess’s law and enthalpy cycles where required." },
-                { code: "D.4", name: "Use mean bond enthalpies to estimate reaction enthalpy and discuss limitations." },
-                { code: "D.5", name: "Develop entropy and Gibbs free energy concepts where included in the chosen course." },
-                { code: "D.6", name: "Relate energetic feasibility to temperature, equilibrium and industrial process design." },
-              ],
+          topics: [
+            { code: "D.1", name: "Define enthalpy change and interpret exothermic and endothermic profiles." },
+            { code: "D.2", name: "Use calorimetry data to calculate energy changes and evaluate heat loss." },
+            { code: "D.3", name: "Apply Hess’s law and enthalpy cycles where required." },
+            { code: "D.4", name: "Use mean bond enthalpies to estimate reaction enthalpy and discuss limitations." },
+            { code: "D.5", name: "Develop entropy and Gibbs free energy concepts where included in the chosen course." },
+            { code: "D.6", name: "Relate energetic feasibility to temperature, equilibrium and industrial process design." },
+          ],
         },
-{
+        {
           categoryName: "E. Kinetics and reaction mechanisms",
-              topics: [
-                { code: "E.1", name: "Use initial-rate data and concentration–time graphs to investigate reaction rates." },
-                { code: "E.2", name: "Explain rate equations, orders of reaction and rate constants where required." },
-                { code: "E.3", name: "Interpret half-life relationships and determine reaction order from data." },
-                { code: "E.4", name: "Use collision theory and activation energy to explain temperature and catalyst effects." },
-                { code: "E.5", name: "Explore Maxwell–Boltzmann distributions and the effect of changing conditions where included." },
-                { code: "E.6", name: "Connect reaction mechanisms and rate-determining steps to observed kinetics." },
-              ],
+          topics: [
+            { code: "E.1", name: "Use initial-rate data and concentration–time graphs to investigate reaction rates." },
+            { code: "E.2", name: "Explain rate equations, orders of reaction and rate constants where required." },
+            { code: "E.3", name: "Interpret half-life relationships and determine reaction order from data." },
+            { code: "E.4", name: "Use collision theory and activation energy to explain temperature and catalyst effects." },
+            { code: "E.5", name: "Explore Maxwell–Boltzmann distributions and the effect of changing conditions where included." },
+            { code: "E.6", name: "Connect reaction mechanisms and rate-determining steps to observed kinetics." },
+          ],
         },
-{
+        {
           categoryName: "F. Chemical equilibria and acid–base chemistry",
-              topics: [
-                { code: "F.1", name: "Explain dynamic equilibrium and derive or use equilibrium constants as specified." },
-                { code: "F.2", name: "Calculate equilibrium quantities and interpret the effect of changing conditions." },
-                { code: "F.3", name: "Develop Brønsted–Lowry acid–base theory and conjugate acid–base pairs." },
-                { code: "F.4", name: "Use pH, Ka, pKa and equilibrium expressions where required." },
-                { code: "F.5", name: "Explain buffer action and calculate buffer pH at the depth of the qualification." },
-                { code: "F.6", name: "Study titration curves, indicators and selection of suitable indicators." },
-                { code: "F.7", name: "Explore solubility equilibria and Ksp where included." },
-              ],
+          topics: [
+            { code: "F.1", name: "Explain dynamic equilibrium and derive or use equilibrium constants as specified." },
+            { code: "F.2", name: "Calculate equilibrium quantities and interpret the effect of changing conditions." },
+            { code: "F.3", name: "Develop Brønsted–Lowry acid–base theory and conjugate acid–base pairs." },
+            { code: "F.4", name: "Use pH, Ka, pKa and equilibrium expressions where required." },
+            { code: "F.5", name: "Explain buffer action and calculate buffer pH at the depth of the qualification." },
+            { code: "F.6", name: "Study titration curves, indicators and selection of suitable indicators." },
+            { code: "F.7", name: "Explore solubility equilibria and Ksp where included." },
+          ],
         },
-{
+        {
           categoryName: "G. Redox, electrochemistry and inorganic chemistry",
-              topics: [
-                { code: "G.1", name: "Assign oxidation states and balance redox equations using half-equations." },
-                { code: "G.2", name: "Describe standard electrode potentials and construct electrochemical cells where required." },
-                { code: "G.3", name: "Use cell potentials to predict feasibility and explain limitations of predictions." },
-                { code: "G.4", name: "Study electrolysis quantitatively, including Faraday relationships where specified." },
-                { code: "G.5", name: "Explore transition-metal chemistry, variable oxidation states, complex ions and ligand exchange." },
-                { code: "G.6", name: "Explain colour, catalysis and magnetic properties of transition-metal compounds where required." },
-                { code: "G.7", name: "Relate inorganic reactions to industrial, environmental and analytical applications." },
-              ],
+          topics: [
+            { code: "G.1", name: "Assign oxidation states and balance redox equations using half-equations." },
+            { code: "G.2", name: "Describe standard electrode potentials and construct electrochemical cells where required." },
+            { code: "G.3", name: "Use cell potentials to predict feasibility and explain limitations of predictions." },
+            { code: "G.4", name: "Study electrolysis quantitatively, including Faraday relationships where specified." },
+            { code: "G.5", name: "Explore transition-metal chemistry, variable oxidation states, complex ions and ligand exchange." },
+            { code: "G.6", name: "Explain colour, catalysis and magnetic properties of transition-metal compounds where required." },
+            { code: "G.7", name: "Relate inorganic reactions to industrial, environmental and analytical applications." },
+          ],
         },
-{
+        {
           categoryName: "H. Organic chemistry and synthesis",
-              topics: [
-                { code: "H.1", name: "Use systematic nomenclature, structural formulae, displayed formulae and stereochemical representations." },
-                { code: "H.2", name: "Study functional groups and reaction families, including alkanes, alkenes, haloalkanes, alcohols, aldehydes, ketones, carboxylic acids, esters and amines as specified." },
-                { code: "H.3", name: "Explain nucleophilic substitution, electrophilic addition, elimination and oxidation/reduction mechanisms where required." },
-                { code: "H.4", name: "Interpret reaction conditions, reagents, products and mechanisms using curly-arrow conventions where taught." },
-                { code: "H.5", name: "Plan multi-step synthesis routes and evaluate yield, selectivity, safety and waste." },
-                { code: "H.6", name: "Explore isomerism, including structural, geometric and optical isomerism at the course-appropriate depth." },
-              ],
+          topics: [
+            { code: "H.1", name: "Use systematic nomenclature, structural formulae, displayed formulae and stereochemical representations." },
+            { code: "H.2", name: "Study functional groups and reaction families, including alkanes, alkenes, haloalkanes, alcohols, aldehydes, ketones, carboxylic acids, esters and amines as specified." },
+            { code: "H.3", name: "Explain nucleophilic substitution, electrophilic addition, elimination and oxidation/reduction mechanisms where required." },
+            { code: "H.4", name: "Interpret reaction conditions, reagents, products and mechanisms using curly-arrow conventions where taught." },
+            { code: "H.5", name: "Plan multi-step synthesis routes and evaluate yield, selectivity, safety and waste." },
+            { code: "H.6", name: "Explore isomerism, including structural, geometric and optical isomerism at the course-appropriate depth." },
+          ],
         },
-{
+        {
           categoryName: "I. Spectroscopy and instrumental analysis",
-              topics: [
-                { code: "I.1", name: "Interpret mass spectra, molecular ion peaks and fragmentation patterns." },
-                { code: "I.2", name: "Use infrared spectra to identify functional groups and compare spectral evidence." },
-                { code: "I.3", name: "Interpret proton and carbon-13 NMR spectra where required, including chemical shifts and splitting patterns." },
-                { code: "I.4", name: "Use chromatography and instrumental methods to assess purity and identify components." },
-                { code: "I.5", name: "Combine evidence from multiple techniques to determine or support a molecular structure." },
-                { code: "I.6", name: "Evaluate sensitivity, selectivity, sample preparation and limitations of analytical methods." },
-              ],
+          topics: [
+            { code: "I.1", name: "Interpret mass spectra, molecular ion peaks and fragmentation patterns." },
+            { code: "I.2", name: "Use infrared spectra to identify functional groups and compare spectral evidence." },
+            { code: "I.3", name: "Interpret proton and carbon-13 NMR spectra where required, including chemical shifts and splitting patterns." },
+            { code: "I.4", name: "Use chromatography and instrumental methods to assess purity and identify components." },
+            { code: "I.5", name: "Combine evidence from multiple techniques to determine or support a molecular structure." },
+            { code: "I.6", name: "Evaluate sensitivity, selectivity, sample preparation and limitations of analytical methods." },
+          ],
         },
-{
+        {
           categoryName: "J. Practical endorsement and independent investigation",
-              topics: [
-                { code: "J.1", name: "Demonstrate safe and competent use of standard laboratory apparatus and techniques." },
-                { code: "J.2", name: "Plan investigations with justified variables, controls, repeats and suitable measurement ranges." },
-                { code: "J.3", name: "Prepare solutions accurately; carry out titrations, recrystallisation, distillation and other specified techniques." },
-                { code: "J.4", name: "Collect, process and present data with appropriate units, graphs and uncertainty treatment." },
-                { code: "J.5", name: "Evaluate methods and propose improvements linked to specific limitations." },
-                { code: "J.6", name: "Maintain a clear laboratory record and communicate findings through structured scientific writing." },
-              ],
+          topics: [
+            { code: "J.1", name: "Demonstrate safe and competent use of standard laboratory apparatus and techniques." },
+            { code: "J.2", name: "Plan investigations with justified variables, controls, repeats and suitable measurement ranges." },
+            { code: "J.3", name: "Prepare solutions accurately; carry out titrations, recrystallisation, distillation and other specified techniques." },
+            { code: "J.4", name: "Collect, process and present data with appropriate units, graphs and uncertainty treatment." },
+            { code: "J.5", name: "Evaluate methods and propose improvements linked to specific limitations." },
+            { code: "J.6", name: "Maintain a clear laboratory record and communicate findings through structured scientific writing." },
+          ],
         },
       ],
     },
@@ -3271,7 +3271,7 @@ export const ukPhysicsData: SubjectCurriculumSeed = {
       "levelLabel": "Year 9",
       "levelSlug": "year-9",
       "shortCode": "9",
-      "description": "Build the foundations for GCSE-level study through core concepts, scientific vocabulary, practical skills and links to everyday contexts.",
+      "description": "Build the foundations for GCSE-level study through core concepts, scientific vocabulary, practical topics and links to everyday contexts.",
       "categories": [
         {
           "categoryName": "A. Energy and everyday systems",
@@ -3432,7 +3432,7 @@ export const ukPhysicsData: SubjectCurriculumSeed = {
           ]
         },
         {
-          "categoryName": "G. Scientific and mathematical skills",
+          "categoryName": "G. Scientific and mathematical topics",
           "topics": [
             {
               "code": "G.1",
@@ -3749,7 +3749,7 @@ export const ukPhysicsData: SubjectCurriculumSeed = {
       "levelLabel": "Year 11",
       "levelSlug": "year-11",
       "shortCode": "11",
-      "description": "Connect topics, apply models to unfamiliar situations and strengthen independent problem-solving and assessment skills.",
+      "description": "Connect topics, apply models to unfamiliar situations and strengthen independent problem-solving and assessment topics.",
       "categories": [
         {
           "categoryName": "A. Consolidating mechanics",
@@ -3951,7 +3951,7 @@ export const ukPhysicsData: SubjectCurriculumSeed = {
           ]
         },
         {
-          "categoryName": "H. Examination and transfer skills",
+          "categoryName": "H. Examination and transfer topics",
           "topics": [
             {
               "code": "H.1",
@@ -4285,7 +4285,7 @@ export const ukPhysicsData: SubjectCurriculumSeed = {
 
 export const usaEnglishData: SubjectCurriculumSeed = {
   countryCode: "us",
-  countryName: "USA",
+  countryName: "United States",
   subjectSlug: "english",
   subjectName: "English Language Arts",
   systemLabel: "Grade",
@@ -4296,7 +4296,7 @@ export const usaEnglishData: SubjectCurriculumSeed = {
       levelLabel: "Grade 1",
       levelSlug: "grade-1",
       shortCode: "1",
-      description: "Foundational reading, writing, and early communication skills for Grade 1.",
+      description: "Foundational reading, writing, and early communication topics for Grade 1.",
       categories: [
         {
           categoryName: "A. Reading Foundations",
@@ -4376,7 +4376,7 @@ export const usaEnglishData: SubjectCurriculumSeed = {
             { code: "D.1", name: "Engage in collaborative discussions; ask for clarification and recount key ideas", description: "Active listening and conversational exchange." },
             { code: "D.2", name: "Give short presentations using complete sentences and relevant details", description: "Oral reporting with clarity and appropriate pacing." },
             { code: "D.3", name: "Use collective nouns, irregular plurals, past-tense verbs, adjectives, and compound sentences", description: "Expanded grammar and syntax structures." },
-            { code: "D.4", name: "Apply commas in greetings/closings, apostrophes, capitalization, spelling, and reference tools", description: "Standard punctuation, apostrophes, and dictionary skills." },
+            { code: "D.4", name: "Apply commas in greetings/closings, apostrophes, capitalization, spelling, and reference tools", description: "Standard punctuation, apostrophes, and dictionary topics." },
           ],
         },
       ],

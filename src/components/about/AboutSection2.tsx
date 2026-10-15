@@ -29,7 +29,7 @@ const AboutSection2 = () => {
 
           <h2 className="ff-heading text-[36px] sm:text-[44px] lg:text-[50px] font-extrabold text-[#10386D] leading-[1.15]">
             Helping every learner move{" "}
-            <span className="relative inline-block text-[var(--clr-theme-secondary)]! font-[Oswald]!">
+            <span className="relative inline-block text-[var(--clr-theme-secondary)]! font-[DM Sans]!">
               forward
             </span>{" "}
             with confidence

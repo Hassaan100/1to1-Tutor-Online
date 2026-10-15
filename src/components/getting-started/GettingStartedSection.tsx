@@ -72,9 +72,10 @@ const GettingStartedSection = () => {
         <div className="getting-started-action">
           <a
             href="/contact"
-            className="getting-started-button theme-btn theme-btn-big"
+            className="btn-secondary"
           >
-            Book Your Free Trial
+            <span>Book Your Free Trial</span>
+            <i className="fa-solid fa-arrow-right" />
           </a>
         </div>
       </div>

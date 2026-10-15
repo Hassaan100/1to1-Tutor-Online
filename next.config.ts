@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
   // Enable React Strict Mode for better development experience
   reactStrictMode: true,
 
+  // Preserve canonical trailing slashes for country URLs
+  trailingSlash: true,
+
   images: {
 
     // Supported formats - Next.js will serve WebP/AVIF when possible

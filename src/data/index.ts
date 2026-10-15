@@ -394,29 +394,31 @@ const homeTwoCategories = [
   {
     id: 1,
     title: "Mathematics",
-    image: "/assets/img/category/2/covers/math.jpg",
-    items: "Build problem-solving skills with personalised online maths tutoring.",
+    slug: "mathematics",
+    image: "/assets/img/category/mathematics.png",
+    items: "Build problem-solving topics with personalised online maths tutoring.",
   },
   {
     id: 2,
     title: "Science",
-    image: "/assets/img/category/2/covers/science.jpg",
+    slug: "general-science",
+    image: "/assets/img/category/ganeralsience.png",
     items: "Explore Biology, Chemistry, and Physics through engaging live online lessons.",
   },
   {
     id: 3,
     title: "English",
-    image: "/assets/img/category/2/covers/english.jpg",
+    slug: "english",
+    image: "/assets/img/category/english.png",
     items: "Improve grammar, writing, reading, and speaking with experienced English tutors.",
   },
-
   {
-    id: 5,
-    title: "Computing",
-    image: "/assets/img/category/2/covers/computing.jpg",
-    items: "Develop coding, programming, and digital skills with expert computing tutors.",
+    id: 4,
+    title: "Biology",
+    slug: "biology",
+    image: "/assets/img/category/biology.png",
+    items: "Master genetics, human physiology, cell biology, and living systems with expert guidance.",
   },
-
 ];
 
 const homeThreeCategories = [
@@ -685,8 +687,8 @@ const courses = [
     iconWidth: 20,
     iconHeight: 22,
     university: "Stanford University",
-    title: "Master Product Management: Skills & Strategy",
-    slug: "master-product-management-skills-and-strategy",
+    title: "Master Product Management: topics & Strategy",
+    slug: "master-product-management-topics-and-strategy",
     lessons: 23,
     students: 34,
     category: "ux-ui-design",
@@ -1020,8 +1022,8 @@ const events = [
     time: "8.00 am - 6.00 pm",
     day: "03",
     date: "March, 2023",
-    title: "Hands-On Training for Practical Skill Development",
-    slug: "hands-on-training-for-practical-skill-development",
+    title: "Hands-On Training for Practical topic Development",
+    slug: "hands-on-training-for-practical-topic-development",
   },
   {
     id: 2,
@@ -1154,7 +1156,7 @@ const menuData = [
     //   { href: "/team/parsley-montana", label: "Teacher Details" },
     //   { href: "/event", label: "Events" },
     //   {
-    //     href: "/event/hands-on-training-for-practical-skill-development",
+    //     href: "/event/hands-on-training-for-practical-topic-development",
     //     label: "Event Details",
     //   },
     //   { href: "/price", label: "Price" },
@@ -2076,7 +2078,7 @@ const homeTenCategoriesData = [
   },
   {
     id: 2,
-    title: "Advanced Skills",
+    title: "Advanced topics",
     description: "Lorem Ipsum is dummy....",
     link: "/course",
     icon: Icon2,

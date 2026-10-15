@@ -1,235 +1,236 @@
 "use client";
 import { homeTwoCategories } from "@/data";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { FaArrowRightLong } from "react-icons/fa6";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
+import {
+  FaArrowRightLong,
+  FaBookOpen,
+  FaCalculator,
+  FaFlaskVial,
+  FaGraduationCap,
+  FaLaptopCode,
+} from "react-icons/fa6";
+import type { IconType } from "react-icons";
+import Link from "next/link";
+import { useCountry } from "@/context/CountryContext";
+
+/* Pick an icon from the category title so it works with your existing data */
+const getIcon = (title: string): IconType => {
+  const t = title.toLowerCase();
+  if (/math/.test(t)) return FaCalculator;
+  if (/sci|bio|chem|phys/.test(t)) return FaFlaskVial;
+  if (/eng|lang|lit|read|writ/.test(t)) return FaBookOpen;
+  if (/comput|cod|tech|ict|program/.test(t)) return FaLaptopCode;
+  return FaGraduationCap;
+};
+
+const getSubjectSlug = (title: string, slug?: string): string => {
+  if (slug) return slug;
+  const t = title.toLowerCase().trim();
+  if (t === "science" || t.includes("science")) return "general-science";
+  if (t === "mathematics" || t === "maths" || t === "math") return "mathematics";
+  if (t === "english") return "english";
+  if (t === "biology") return "biology";
+  if (t === "chemistry") return "chemistry";
+  if (t === "physics") return "physics";
+  return t.replace(/\s+/g, "-");
+};
 
 const CategorySection2 = () => {
-  const containerVariants = {
+  const { activeCountry } = useCountry();
+  const countryCode = activeCountry?.code?.toLowerCase() || "gb";
+  const reduce = useReducedMotion();
+
+  const container: Variants = {
     hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.1,
-      },
-    },
+    show: { opacity: 1, transition: { staggerChildren: 0.12, delayChildren: 0.15 } },
   };
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 40, scale: 0.95 },
+  const card: Variants = {
+    hidden: { opacity: 0, y: reduce ? 0 : 40, scale: reduce ? 1 : 0.96 },
     show: {
       opacity: 1,
       y: 0,
       scale: 1,
-      transition: {
-        type: "spring" as const,
-        stiffness: 100,
-        damping: 15,
-      },
+      transition: { type: "spring", stiffness: 100, damping: 16 },
     },
   };
 
-  return (
-    <section className="relative overflow-hidden bg-slate-50/50 py-16 sm:py-20 md:py-24 lg:py-28">
-      {/* Dynamic Background Accents */}
-      <div className="pointer-events-none absolute -left-32 top-10 h-[500px] w-[500px] rounded-full bg-[#108E85]/5 blur-[100px]" />
-      <div className="pointer-events-none absolute -right-32 bottom-10 h-[500px] w-[500px] rounded-full bg-[#10386D]/5 blur-[100px]" />
+  const fadeDown: Variants = {
+    hidden: { opacity: 0, y: reduce ? 0 : 24 },
+    show: (d: number = 0) => ({
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.65, delay: d, ease: [0.2, 0.7, 0.2, 1] },
+    }),
+  };
 
-      <div className="container relative mx-auto max-w-[1300px] px-4 sm:px-6 lg:px-8">
-        {/* Header Section */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="mx-auto max-w-2xl text-center mb-10!"
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+  return (
+    <section className="relative overflow-hidden bg-[#f6fafc] px-2 py-14 sm:py-16 lg:py-20">
+      {/* Background decoration */}
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#d9f5f1]/70"
+        animate={reduce ? false : { y: [0, 14, 0] }}
+        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute -right-10 top-24 hidden h-52 w-52 rounded-full border border-[#bfece6] md:block"
+        animate={reduce ? false : { scale: [1, 1.06, 1] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-[#d9f5f1]/70"
+        animate={reduce ? false : { y: [0, -14, 0] }}
+        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-8 top-24 hidden h-28 w-32 opacity-70 lg:block"
+        style={{
+          backgroundImage: "radial-gradient(#5fd3c4 2.5px, transparent 2.5px)",
+          backgroundSize: "20px 20px",
+        }}
+      />
+
+      <div className="container relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="mx-auto mb-10 max-w-2xl text-center lg:mb-12">
+          <motion.span
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#108E85]/10 px-4 py-2 mb-4 w-fit!"
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="mx-auto mb-6 block h-[3px] w-16 origin-center rounded-full bg-[#14b8a6]"
+          />
+
+          <motion.h2
+            variants={fadeDown}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            custom={0.05}
+            className="ff-heading m-0! text-[30px]! font-extrabold! leading-[1.15]! tracking-tight text-[#0a1f4d]! sm:text-[38px]! lg:text-[46px]!"
           >
-            <span className="h-2 w-2 rounded-full bg-[#108E85]" />
-            <span className="text-sm font-bold uppercase tracking-wider text-[#108E85]">
-              Explore Our Subjects
-            </span>
-          </motion.div>
-          <h2 className="text-[36px] font-extrabold  tracking-tight text-[#10386D] sm:text-4xl lg:text-[52px] ff-heading">
-            Master Every Subject with{" "}
-            <span className="relative inline-block text-[var(--clr-theme-secondary)]! font-[Oswald]! ">
-              Expert Tutors
-            </span>
-          </h2>
-          <p className=" text-[16px] leading-relaxed text-slate-500 sm:text-[18px] max-w-xl mx-auto font-medium">
+            Master Every Subject with
+            <br />
+            <span className="text-[#14b8a6]!">Expert Tutors</span>
+          </motion.h2>
+
+          <motion.p
+            variants={fadeDown}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            custom={0.2}
+            className="mx-auto mt-4! max-w-xl text-balance text-[15px]! font-medium leading-relaxed! text-slate-600! sm:text-base!"
+          >
             Unlock your full academic potential with personalised one-to-one
             tutoring dedicated to your absolute success.
-          </p>
-        </motion.div>
+          </motion.p>
+        </div>
 
-        {/* Categories Grid */}
+        {/* Cards */}
         <motion.div
-          className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4  gap-3 lg:gap-4 xl:gap-5!"
-          variants={containerVariants}
+          className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5"
+          variants={container}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.1 }}
         >
-          {homeTwoCategories.map((category) => (
-            <motion.div
-              key={category.id}
-              variants={itemVariants}
-              className="h-full"
-            >
-              <motion.div
-                initial="initial"
-                whileHover="hover"
-                className="group relative z-10 flex h-full flex-col gap-0 overflow-hidden border border-slate-100 bg-white shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-[#10386D]/10"
-              >
-                {/* Animated Top Border */}
-                {/* <motion.div
-                  variants={{
-                    initial: {
-                      width: "0%",
-                    },
-                    hover: {
-                      width: "100%",
-                      transition: {
-                        duration: 0.7,
-                        ease: [0.23, 1, 0.32, 1],
-                      },
-                    },
-                  }}
-                  className="absolute bottom-0 left-0 z-20 h-1 bg-[var(--clr-theme-secondary)]"
-                /> */}
+          {homeTwoCategories.map((category) => {
+            const Icon = getIcon(category.title);
+            const subjectSlug = getSubjectSlug(category.title, (category as { slug?: string }).slug);
+            const subjectUrl = `/curriculum/${countryCode}/${subjectSlug}`;
 
-                {/* Image */}
-                <div className="relative h-30 lg:h-52 w-full overflow-hidden border-b border-slate-100 bg-slate-50">
-                  <motion.div
-                    variants={{
-                      initial: { scale: 1 },
-                      hover: {
-                        scale: 1.1,
-                        transition: {
-                          duration: 0.7,
-                          ease: [0.25, 1, 0.5, 1],
-                        },
-                      },
-                    }}
-                    className="relative h-full w-full"
-                  >
-                    <Image
-                      src={category.image}
-                      alt={category.title}
-                      fill
-                      className="object-cover"
-                    />
-                  </motion.div>
-
-                  {/* Overlay */}
-                  <motion.div
-                    variants={{
-                      initial: { opacity: 0 },
-                      hover: {
-                        opacity: 1,
-                        transition: { duration: 0.5 },
-                      },
-                    }}
-                    className="absolute inset-0 bg-[#10386D]/20 mix-blend-multiply"
-                  />
-                </div>
-
-                {/* Content */}
-                <div className="relative z-10 flex flex-1 flex-col bg-white px-2 lg:px-6! py-3! lg:py-6! text-start">
-                  <h3 className="mb-3  text-[16px]! lg:text-2xl! font-extrabold text-[#10386D] ff-heading">
-                    {category.title}
-                  </h3>
-
-                  <p className="mb-0! line-clamp-3! text-[10px]! lg:text-[13px]! font-medium l text-slate-500  leading-relaxed!">
-                    {category.items}
-                  </p>
-
-                  {/* Button */}
-                  <div className="mt-auto">
-                    <motion.button
+            return (
+              <motion.div key={category.id} variants={card} className="h-full">
+                <motion.article
+                  initial="initial"
+                  whileHover="hover"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_10px_30px_-12px_rgba(10,35,88,0.18)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_24px_50px_-16px_rgba(10,35,88,0.3)]"
+                >
+                  {/* Image */}
+                  <Link href={subjectUrl} className="relative block h-32 w-full overflow-hidden sm:h-40 lg:h-48">
+                    <motion.div
                       variants={{
-                        initial: {
-                          scale: 1,
-                        },
-                        hover: {
-                          scale: 1.03,
-                          transition: {
-                            duration: 0.3,
-                            ease: "easeOut",
-                          },
-                        },
+                        initial: { scale: 1 },
+                        hover: { scale: 1.08, transition: { duration: 0.7, ease: [0.25, 1, 0.5, 1] } },
                       }}
-                      className="
-            relative mt-3 lg:mt-4 flex shrink-0 items-center justify-center gap-3
-            overflow-hidden rounded-md  py-[10px]
-            bg-[var(--clr-theme-primary)]
-            px-5! lg:py-[12px]!
-            text-[12px]! font-semibold leading-none text-white
-            shadow-lg shadow-[#10386D]/20
-          "
+                      className="relative h-full w-full"
                     >
-                      {/* Button Background */}
-                      <motion.span
-                        variants={{
-                          initial: {
-                            x: "-100%",
-                          },
-                          hover: {
-                            x: "0%",
-                            transition: {
-                              duration: 0.45,
-                              ease: [0.23, 1, 0.32, 1],
-                            },
-                          },
-                        }}
-                        className="absolute inset-0 bg-[var(--clr-theme-secondary)]"
+                      <Image
+                        src={category.image}
+                        alt={category.title}
+                        fill
+                        sizes="(min-width: 1024px) 25vw, 50vw"
+                        className="object-cover"
                       />
+                    </motion.div>
+                    <motion.div
+                      variants={{
+                        initial: { opacity: 0 },
+                        hover: { opacity: 1, transition: { duration: 0.5 } },
+                      }}
+                      className="absolute inset-0 bg-[#0a2358]/15"
+                    />
+                  </Link>
 
-                      {/* Text */}
+                  {/* Content */}
+                  <div className="relative flex flex-1 flex-col bg-white px-3 pb-4 pt-1 text-start sm:px-5 sm:pb-5 lg:px-6 lg:pb-6">
+                    {/* notch that blends the icon tile into the image */}
+                    <span
+                      aria-hidden
+                      className="absolute -top-4 left-0 h-5 w-16 rounded-tr-2xl bg-white sm:w-20"
+                    />
+
+                    <Link href={subjectUrl} className="inline-block w-fit">
                       <motion.span
                         variants={{
-                          initial: { x: 0 },
-                          hover: {
-                            x: 3,
-                            transition: {
-                              duration: 0.3,
-                            },
-                          },
+                          initial: { rotate: 0, scale: 1 },
                         }}
-                        className="relative z-10 leading-none"
+                        className="relative z-10 flex h-10 w-10 items-center justify-center rounded-xl bg-[#d9f5f1] text-[#14b8a6] transition-colors duration-300 group-hover:bg-[#14b8a6] group-hover:text-white sm:h-12 sm:w-12"
                       >
-                        Get Started
+                        <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                       </motion.span>
+                    </Link>
 
-                      {/* Arrow */}
-                      <motion.span
-                        variants={{
-                          initial: { x: 0 },
-                          hover: {
-                            x: 6,
-                            transition: {
-                              duration: 0.3,
-                            },
-                          },
-                        }}
-                        className="relative z-10 flex"
+                    <h3 className="ff-heading m-0! mt-3! text-[16px]! font-extrabold! leading-tight! text-[#0a1f4d]! sm:text-[20px]!">
+                      <Link href={subjectUrl} className="transition-colors hover:text-[#14b8a6]">
+                        {category.title}
+                      </Link>
+                    </h3>
+
+                    <p className="m-0! mt-2! line-clamp-3! text-[11px]! font-medium leading-relaxed! text-slate-600! sm:text-[14px]!">
+                      {category.items}
+                    </p>
+
+                    <div className="mt-auto pt-4 sm:pt-5">
+                      <Link
+                        href={subjectUrl}
+                        className="btn-primary btn-sm w-fit"
                       >
-                        <FaArrowRightLong className="text-sm" />
-                      </motion.span>
-                    </motion.button>
+                        <span>View Topics</span>
+                        <FaArrowRightLong className="text-sm! transition-transform duration-300 group-hover:translate-x-1" />
+                      </Link>
+                    </div>
                   </div>
-                </div>
+                </motion.article>
               </motion.div>
-            </motion.div>
-          ))}
+            );
+          })}
         </motion.div>
+        <div className="mt-10! flex justify-center">
+          <Link
+            href={`/curriculum/${countryCode}`}
+            className="btn-secondary"
+          >
+            <span>View All Subjects</span>
+            <FaArrowRightLong />
+          </Link>
+        </div>
       </div>
     </section>
   );

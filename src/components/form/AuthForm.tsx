@@ -288,20 +288,22 @@ const AuthForm = ({ signIn }: Props) => {
         <div className="account-form-button">
           <button
             type="submit"
-            className={clsx("account-btn", {
+            className={clsx("btn-primary w-full", {
               "is-pending": pending,
             })}
             aria-label={`${signIn ? "Sign in" : "Sign up"} to account`}
             disabled={pending}
           >
-            {pending ? (
-              <>
-                {signIn ? "Signing In" : "Signing Up"}{" "}
-                <i className="fas fa-spinner fa-spin" aria-hidden="true"></i>
-              </>
-            ) : (
-              `Sign ${signIn ? "In" : "Up"}`
-            )}
+            <span>
+              {pending ? (
+                <>
+                  {signIn ? "Signing In" : "Signing Up"}{" "}
+                  <i className="fas fa-spinner fa-spin" aria-hidden="true"></i>
+                </>
+              ) : (
+                `Sign ${signIn ? "In" : "Up"}`
+              )}
+            </span>
           </button>
         </div>
 

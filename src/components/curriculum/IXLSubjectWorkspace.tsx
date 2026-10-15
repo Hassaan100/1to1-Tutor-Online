@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import Image from "next/image";
 import {
   CountryCurriculum,
   CurriculumSubject,
@@ -333,10 +333,47 @@ export default function IXLSubjectWorkspace({
   return (
     <main className="min-h-screen bg-[#fafcff] text-[#222222]">
       {/* =========================================================================
-          TOP 6 SUBJECT SWITCHER PILLS BAR (BREADCRUMB REMOVED)
+          HERO HEADER BANNER (Identical layout to Country Curriculum page)
+      ========================================================================== */}
+      <section className="relative border-b border-slate-200/80 bg-white py-8 sm:py-10">
+        <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Breadcrumb */}
+
+
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <div className="relative flex h-11 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50 shadow-2xs">
+              <Image
+                src={country.flagImage}
+                alt={`${country.name} flag`}
+                width={64}
+                height={44}
+                className="h-full w-full object-cover"
+                unoptimized
+              />
+            </div>
+            <div>
+              <div className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#108E85]/10 px-3 py-0.5 mb-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#108E85]" />
+                <span className="text-[10px]! font-bold uppercase tracking-wider text-[#108E85]">
+                  National & International Curriculum
+                </span>
+              </div>
+              <h1 className="text-2xl! sm:text-3xl! font-bold tracking-tight text-[#10386D]">
+                {subject.title} Curriculum
+              </h1>
+              <p className="mt-1 max-w-2xl text-sm! leading-relaxed text-slate-600">
+                {country.curriculum}. Explore our interactive {subject.title} topics and topics mapped to {country.name} {country.systemLabel.toLowerCase()} levels.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          TOP 6 SUBJECT SWITCHER PILLS BAR
       ========================================================================== */}
       <section className="border-b border-slate-200/80 bg-white px-4 py-3 sm:px-6 lg:px-8 shadow-xs">
-        <div className="container mx-auto max-w-7xl flex items-center justify-center sm:justify-start">
+        <div className="container mx-auto max-w-7xl">
           <div className="flex items-center gap-2 sm:gap-2.5 overflow-x-auto [scrollbar-width:none] py-1 w-full justify-start sm:justify-center lg:justify-start">
             {curriculumSubjects.map((s) => {
               const isActive = s.slug === subject.slug;
@@ -386,10 +423,10 @@ export default function IXLSubjectWorkspace({
               <span>Curriculum Scope in Progress</span>
             </div>
 
-            <h2 className="mt-4 font-['Oswald'] text-3xl! font-bold tracking-tight text-[#012454] sm:text-4xl">
+            <h2 className="mt-4 font-['DM Sans'] text-3xl! font-bold tracking-tight text-[#012454] sm:text-4xl">
               {country.name} {subject.title} Curriculum
             </h2>
-            <p className="mt-2 font-['Oswald'] text-xl! font-medium text-[#07B79A]">
+            <p className="mt-2 font-['DM Sans'] text-xl! font-medium text-[#07B79A]">
               Coming Soon
             </p>
 
@@ -400,39 +437,19 @@ export default function IXLSubjectWorkspace({
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <motion.div
-                initial="initial"
-                whileHover="hover"
-                variants={{
-                  initial: { scale: 1 },
-                  hover: { scale: 1.02 },
-                }}
-                transition={{ duration: 0.25, ease: "easeOut" }}
+              <button
+                type="button"
+                onClick={() =>
+                  openAssessmentModal({
+                    country: country.name,
+                    subject: subject.title,
+                  })
+                }
+                className="btn-primary"
               >
-                <button
-                  type="button"
-                  onClick={() =>
-                    openAssessmentModal({
-                      country: country.name,
-                      subject: subject.title,
-                    })
-                  }
-                  className="group relative inline-flex items-center justify-center gap-2.5 overflow-hidden bg-[var(--clr-theme-primary)] px-5! py-3! text-sm! font-bold text-white shadow-md shadow-[#10386D]/15 cursor-pointer rounded-none!"
-                >
-                  <motion.span
-                    variants={{
-                      initial: { scaleX: 0, transformOrigin: "left" },
-                      hover: { scaleX: 1, transformOrigin: "left" },
-                    }}
-                    transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
-                    className="absolute inset-0 bg-[var(--clr-theme-secondary)]"
-                  />
-                  <span className="relative z-10 flex items-center gap-2.5">
-                    <FaGraduationCap />
-                    <span>Request Custom Lesson Plan</span>
-                  </span>
-                </button>
-              </motion.div>
+                <span>Request Custom Lesson Plan</span>
+                <FaGraduationCap className="text-sm" />
+              </button>
             </div>
           </div>
         ) : (
@@ -487,7 +504,7 @@ export default function IXLSubjectWorkspace({
                         aria-current={isSelected ? "true" : undefined}
                       >
                         {/* Tab badge circle/text with increased font size */}
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center font-['Oswald'] text-lg! sm:text-xl! font-black tracking-tight leading-none">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center font-['DM Sans'] text-lg! sm:text-xl! font-black tracking-tight leading-none">
                           {badgeText}
                         </span>
 
@@ -515,53 +532,32 @@ export default function IXLSubjectWorkspace({
                     <div>
                       <h1
                         style={{ color: activeColor }}
-                        className="font-['Oswald']! text-2xl! font-bold tracking-tight sm:text-3xl` lg:text-[42px]! leading-tight"
+                        className="font-['DM Sans']! text-2xl! font-bold tracking-tight sm:text-3xl` lg:text-[42px]! leading-tight"
                       >
-                        {activeLevel.levelLabel} <span className="text-[var(--clr-theme-secondary)] font-['Oswald']!">{subject.title} </span>
+                        {activeLevel.levelLabel} <span className="text-[var(--clr-theme-secondary)] font-['DM Sans']!">{subject.title} </span>
                       </h1>
                       <p className="mt-1.5 font-['Inter'] text-sm leading-relaxed text-slate-600 max-w-2xl">
                         {activeLevel.description ||
-                          `Explore complete ${activeLevel.levelLabel} ${subject.title} skills and interactive learning objectives. Select any skill to practice with expert 1-to-1 tutors.`}
+                          `Explore complete ${activeLevel.levelLabel} ${subject.title} topics and interactive learning objectives. Select any topic to practice with expert 1-to-1 tutors.`}
                       </p>
                     </div>
 
                     {/* Top Right: Book a Free Assessment CTA button */}
                     <div className="shrink-0">
-                      <motion.div
-                        initial="initial"
-                        whileHover="hover"
-                        variants={{
-                          initial: { scale: 1 },
-
-                        }}
-
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openAssessmentModal({
+                            country: country.name,
+                            subject: subject.title,
+                            grade: activeLevel?.levelLabel,
+                          })
+                        }
+                        className="btn-secondary"
                       >
-                        <button
-                          type="button"
-                          onClick={() =>
-                            openAssessmentModal({
-                              country: country.name,
-                              subject: subject.title,
-                              grade: activeLevel?.levelLabel,
-                            })
-                          }
-                          className="group relative inline-flex items-center justify-center gap-2.5 overflow-hidden bg-[var(--clr-theme-primary)] px-5 sm:px-3! py-2 sm:py-3! text-xs! sm:text-sm! font-bold text-white shadow-md shadow-[#10386D]/15 cursor-pointer rounded-none!"
-                        >
-                          {/* BEFORE EFFECT (Secondary #07B79A) */}
-                          <motion.span
-                            variants={{
-                              initial: { scaleX: 0, transformOrigin: "left" },
-                              hover: { scaleX: 1, transformOrigin: "left" },
-                            }}
-                            transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
-                            className="absolute inset-0 bg-[var(--clr-theme-secondary)]"
-                          />
-                          <span className="relative z-10 flex items-center gap-2.5">
-                            <span>Need help with {activeLevel.levelLabel} ?</span>
-                            <FaArrowRight className="text-xs transition-transform duration-200 group-hover:translate-x-1" />
-                          </span>
-                        </button>
-                      </motion.div>
+                        <span>Need help with {activeLevel.levelLabel}?</span>
+                        <FaArrowRight className="text-xs transition-transform duration-300 group-hover:translate-x-1" />
+                      </button>
                     </div>
                   </div>
 
@@ -571,7 +567,7 @@ export default function IXLSubjectWorkspace({
                       <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs" />
                       <input
                         type="text"
-                        placeholder={`Search ${activeLevel.levelLabel} skills...`}
+                        placeholder={`Search ${activeLevel.levelLabel} topics...`}
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         className="w-full  border border-slate-200 bg-[#f8fbff] py-2 pl-9 pr-8 text-xs font-medium text-[#012454] placeholder-slate-400 focus:border-[#07B79A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#07B79A]/20 transition-all shadow-2xs"
@@ -599,7 +595,7 @@ export default function IXLSubjectWorkspace({
                     {filteredCategories.length === 0 ? (
                       <div className="py-12 text-center rounded-2xl bg-[#f8fbff] border border-slate-100">
                         <p className="text-sm font-semibold text-slate-600">
-                          No skills found matching &quot;{searchQuery}&quot;.
+                          No topics found matching &quot;{searchQuery}&quot;.
                         </p>
                         <button
                           type="button"
@@ -618,11 +614,11 @@ export default function IXLSubjectWorkspace({
                             className="break-inside-avoid mb-8 flex flex-col"
                           >
                             {/* Category Title: e.g. A. Reading Foundations */}
-                            <h3 className="font-['Oswald'] text-[18px]! font-bold text-[var(--clr-theme-secondary)]! tracking-wide border-b-2 border-slate-100 pb-2 mb-3 flex items-center justify-between lg:text-[22px]!  ">
+                            <h3 className="font-['DM Sans'] text-[18px]! font-bold text-[var(--clr-theme-secondary)]! tracking-wide border-b-2 border-slate-100 pb-2 mb-3 flex items-center justify-between lg:text-[22px]!  ">
                               <span className="lg:font-bold! ">{category.categoryName}</span>
                             </h3>
 
-                            {/* Skills Plain List */}
+                            {/* topics Plain List */}
                             <ul className="m-0 p-0 list-none space-y-1.5">
                               {category.topics.map((topic, topicIdx) => {
                                 const indexNum = topicIdx + 1;
@@ -667,7 +663,7 @@ export default function IXLSubjectWorkspace({
       </div>
 
       {/* =========================================================================
-          IXL-STYLE SKILL PREVIEW MODAL ON CLICK
+          IXL-STYLE topic PREVIEW MODAL ON CLICK
       ========================================================================== */}
       {selectedTopic && (
         <div
@@ -700,7 +696,7 @@ export default function IXLSubjectWorkspace({
               <span className="text-xs font-bold font-mono text-slate-400">
                 {selectedTopic.category} · #{selectedTopic.indexNumber}
               </span>
-              <h3 className="mt-1 font-['Oswald'] text-sm! md:text-lg! lg:text-2xl! font-bold text-[#012454]">
+              <h3 className="mt-1 font-['DM Sans'] text-sm! md:text-lg! lg:text-2xl! font-bold text-[#012454]">
                 {selectedTopic.topic.name}
               </h3>
 
@@ -726,45 +722,24 @@ export default function IXLSubjectWorkspace({
                 Close
               </button>
 
-              <motion.div
-                initial="initial"
-                whileHover="hover"
-                variants={{
-                  initial: { scale: 1 },
-                  hover: { scale: 1.02 },
+              <button
+                type="button"
+                onClick={() => {
+                  const topicData = selectedTopic;
+                  setSelectedTopic(null);
+                  openAssessmentModal({
+                    country: country.name,
+                    subject: subject.title,
+                    grade: topicData.level,
+                    category: topicData.category,
+                    topic: topicData.topic.name,
+                  });
                 }}
-                transition={{ duration: 0.25, ease: "easeOut" }}
-                className="w-full sm:w-auto"
+                className="btn-secondary w-full sm:w-auto"
               >
-                <button
-                  type="button"
-                  onClick={() => {
-                    const topicData = selectedTopic;
-                    setSelectedTopic(null);
-                    openAssessmentModal({
-                      country: country.name,
-                      subject: subject.title,
-                      grade: topicData.level,
-                      category: topicData.category,
-                      topic: topicData.topic.name,
-                    });
-                  }}
-                  className="group relative inline-flex w-full sm:w-auto items-center justify-center gap-2 overflow-hidden bg-[var(--clr-theme-primary)] px-6 py-2.5 text-xs font-bold text-white shadow-md shadow-[#10386D]/15 cursor-pointer rounded-none!"
-                >
-                  <motion.span
-                    variants={{
-                      initial: { scaleX: 0, transformOrigin: "left" },
-                      hover: { scaleX: 1, transformOrigin: "left" },
-                    }}
-                    transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
-                    className="absolute inset-0 bg-[var(--clr-theme-secondary)]"
-                  />
-                  <span className="relative z-10 flex items-center gap-2">
-                    <FaGraduationCap />
-                    <span>Book 1-to-1 Lesson on this Skill</span>
-                  </span>
-                </button>
-              </motion.div>
+                <span>Book 1-to-1 Lesson on this topic</span>
+                <FaGraduationCap className="text-sm" />
+              </button>
             </div>
           </div>
         </div>

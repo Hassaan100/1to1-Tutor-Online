@@ -13,7 +13,7 @@ const starterVideos = [
     "https://www.youtube.com/watch?v=5bH0n5JmK5M",
   ],
   [
-    "Study Skills for Social Studies",
+    "Study topics for Social Studies",
     "https://www.youtube.com/watch?v=Vx8Z6Q7Qn4A",
   ],
 ] as const;

@@ -40,12 +40,10 @@ export default function CurriculumPage() {
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <Link
                 href="/curriculum/us/english"
-                className="theme-btn inline-flex rounded-full px-7 py-3.5 font-bold shadow-md"
+                className="btn-secondary"
               >
-                Explore Subjects{" "}
-                <span className="ml-2">
-                  <FaLongArrowAltRight />
-                </span>
+                <span>Explore Subjects</span>
+                <FaLongArrowAltRight className="text-sm transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
           </div>
@@ -137,9 +135,10 @@ export default function CurriculumPage() {
           </div>
           <Link
             href="/contact"
-            className="rounded-full bg-white px-6 py-3 font-bold text-black"
+            className="btn-secondary"
           >
-            Contact us →
+            <span>Contact us</span>
+            <FaLongArrowAltRight className="text-sm transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
         </div>
       </section>

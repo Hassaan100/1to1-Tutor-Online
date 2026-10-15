@@ -4,63 +4,66 @@ import Link from "next/link";
 import GoogleTranslate from "./GoogleTranslate";
 import CountrySwitcher from "./CountrySwitcher";
 import { useCountry } from "@/context/CountryContext";
-
-
-
+import { FaPhone, FaEnvelope, FaUser } from "react-icons/fa6";
 
 export default function TopBar() {
   const { activeCountry, isLoading } = useCountry();
 
-  const phone = isLoading ? "+1 (234) 567-890" : activeCountry?.phone || "+1 (234) 567-890";
+  const phone = isLoading ? "+44 7538 023657" : activeCountry?.phone || "+44 7538 023657";
   const email = isLoading ? "info@1to1TutorOnline.com" : activeCountry?.email || "info@1to1TutorOnline.com";
 
   // clean phone number for tel link (remove non-digits except +)
   const telLink = `tel:${phone.replace(/[^\d+]/g, "")}`;
 
   return (
-    <div className="site-topbar relative z-[9999]">
-      <div className="container">
-        <div className="flex flex-row items-center justify-between min-h-[40px] py-1.5 lg:py-0 gap-4">
+    <div className="site-topbar relative z-[9999] bg-[#012454] border-b border-white/10 text-white">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1400px]">
+        <div className="flex items-center justify-between min-h-[38px] py-1 lg:py-0">
           {/* Left Contact - Hidden on Mobile and Tablet */}
-          <div className="hidden lg:flex items-center gap-5 whitespace-nowrap flex-shrink-0">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-5 whitespace-nowrap shrink-0">
             <a
               href={telLink}
-              className="inline-flex items-center gap-1.5 md:gap-2 text-[11px]! sm:text-[11px]! lg:text-[12px]! font-medium! text-white tracking-[0.5px]! cursor-pointer  leading-none hover:text-gray-200 transition-colors"
+              className="inline-flex items-center gap-2 text-[12.5px] xl:text-[13px] font-medium text-white hover:text-white/80 transition-colors"
             >
-              <i className="fa-solid fa-phone text-[10px] md:text-[12px]" />
+              <FaPhone className="text-[11px] text-white/90 shrink-0" />
               <span>{phone}</span>
             </a>
+
+            <span className="h-3.5 w-px bg-white/20 shrink-0" aria-hidden="true" />
+
             <a
               href={`mailto:${email}`}
-              className="inline-flex items-center gap-1.5 md:gap-2 text-[11px]! sm:text-[11px]! lg:text-[12px]! font-medium! text-white tracking-[0.5px]! cursor-pointer  leading-none hover:text-gray-200 transition-colors"
+              className="inline-flex items-center gap-2 text-[12.5px] xl:text-[13px] font-medium text-white hover:text-white/80 transition-colors"
             >
-              <i className="fa-solid fa-envelope text-[10px] md:text-[12px]" />
+              <FaEnvelope className="text-[12px] text-white/90 shrink-0" />
               <span>{email}</span>
             </a>
           </div>
 
-          {/* Controls Bar: On Mobile: Left (Language & Country) & Right (Become a Tutor) */}
-          <div className="flex items-center justify-between w-full lg:w-auto lg:justify-end gap-2 sm:gap-4 flex-shrink-0 lg:ml-auto h-full">
-            {/* Left Side: Language & Country Switcher */}
-            <div className="flex items-center gap-1 sm:gap-2 h-full">
-              {/* Language */}
-              <div className="flex items-center h-full">
-                <GoogleTranslate />
-              </div>
-
-              {/* Country */}
-              <div className="flex items-center h-full">
-                <CountrySwitcher />
-              </div>
+          {/* Right Controls Bar - Language | Country | Become a Tutor */}
+          <div className="flex items-center justify-between w-full lg:w-auto lg:justify-end gap-3 sm:gap-4 shrink-0 lg:ml-auto">
+            {/* Language Switcher */}
+            <div className="flex items-center">
+              <GoogleTranslate />
             </div>
 
-            {/* Right Side: Become a Tutor with Underline */}
-            <div className="flex items-center h-full shrink-0 ml-auto lg:ml-2">
+            <span className="h-3.5 w-px bg-white/20 shrink-0" aria-hidden="true" />
+
+            {/* Country Switcher */}
+            <div className="flex items-center">
+              <CountrySwitcher />
+            </div>
+
+            <span className="h-3.5 w-px bg-white/20 shrink-0" aria-hidden="true" />
+
+            {/* Become a Tutor */}
+            <div className="flex items-center">
               <Link
                 href="/become-a-tutor"
-                className="flex items-center justify-center h-full whitespace-nowrap text-[11px]! sm:text-[11px]! lg:text-[12px]! font-medium! text-white underline underline-offset-3 decoration-white/90 hover:decoration-white tracking-[0.5px]! transition-colors hover:text-gray-200"
+                className="inline-flex items-center gap-2 text-[12.5px] xl:text-[13px] font-medium text-white hover:text-white/80 transition-colors whitespace-nowrap"
               >
-                Become a Tutor
+                <FaUser className="text-[11px] text-white/90 shrink-0" />
+                <span>Become a Tutor</span>
               </Link>
             </div>
           </div>

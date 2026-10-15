@@ -328,7 +328,7 @@ export async function POST(request: Request) {
                     margin-bottom:10px;
                   "
                 >
-                  <strong>Topic / Skill</strong>
+                  <strong>Topic / topic</strong>
                   <div style="margin-top:5px;">
                     ${escapeHtml(topic)}
                   </div>

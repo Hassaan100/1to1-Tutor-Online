@@ -512,7 +512,7 @@ export const ieBiologyData: SubjectCurriculumSeed = {
       "levelLabel": "Grade 11",
       "levelSlug": "grade-11",
       "shortCode": "11",
-      "description": "Leaving Certificate Biology: Core Development (Irish context: Leaving Certificate Biology, Fifth Year (approximate)). Students develop a systematic understanding of living systems, strengthen practical skills and learn to interpret biological evidence. Topic order should be aligned with the current official syllabus and school plan.",
+      "description": "Leaving Certificate Biology: Core Development (Irish context: Leaving Certificate Biology, Fifth Year (approximate)). Students develop a systematic understanding of living systems, strengthen practical topics and learn to interpret biological evidence. Topic order should be aligned with the current official syllabus and school plan.",
       "categories": [
         {
           "categoryName": "1. Scientific method and biological investigation",
@@ -934,7 +934,7 @@ export const ieBiologyData: SubjectCurriculumSeed = {
             },
             {
               "code": "7.3",
-              "name": "Use past papers diagnostically and track misconceptions by topic and skill."
+              "name": "Use past papers diagnostically and track misconceptions by topic and topic."
             },
             {
               "code": "7.4",
@@ -1205,7 +1205,7 @@ export const ieChemistryData: SubjectCurriculumSeed = {
       "description": "Applied Chemistry and Transition (Irish context: Junior Cycle consolidation / Transition Year (where offered)). This flexible bridge year can be adapted to school priorities, student interests and available facilities. It is not a nationally fixed standalone chemistry syllabus. Prioritise applied inquiry, interdisciplinary work and preparation for senior-cycle demands.",
       "categories": [
         {
-          "categoryName": "1. Quantitative and representational skills",
+          "categoryName": "1. Quantitative and representational topics",
           "topics": [
             {
               "code": "1.1",
@@ -1419,7 +1419,7 @@ export const ieChemistryData: SubjectCurriculumSeed = {
       "levelLabel": "Grade 11",
       "levelSlug": "grade-11",
       "shortCode": "11",
-      "description": "Leaving Certificate Chemistry: Core Development (Irish context: Leaving Certificate Chemistry, Fifth Year (approximate)). Students develop systematic chemical knowledge, quantitative skills and practical competence. The order and depth of topics should be mapped to the current official syllabus and school sequence.",
+      "description": "Leaving Certificate Chemistry: Core Development (Irish context: Leaving Certificate Chemistry, Fifth Year (approximate)). Students develop systematic chemical knowledge, quantitative topics and practical competence. The order and depth of topics should be mapped to the current official syllabus and school sequence.",
       "categories": [
         {
           "categoryName": "1. Atomic structure and periodicity",
@@ -1660,7 +1660,7 @@ export const ieChemistryData: SubjectCurriculumSeed = {
       "levelLabel": "Grade 12",
       "levelSlug": "grade-12",
       "shortCode": "12",
-      "description": "Leaving Certificate Chemistry: Synthesis and Applications (Irish context: Leaving Certificate Chemistry, Sixth Year (approximate)). Students integrate the course, refine practical and analytical skills and prepare for assessment. Confirm topic coverage, required experiments and examination expectations against the current SEC documentation.",
+      "description": "Leaving Certificate Chemistry: Synthesis and Applications (Irish context: Leaving Certificate Chemistry, Sixth Year (approximate)). Students integrate the course, refine practical and analytical topics and prepare for assessment. Confirm topic coverage, required experiments and examination expectations against the current SEC documentation.",
       "categories": [
         {
           "categoryName": "1. Advanced stoichiometry and quantitative problem-solving",
@@ -2731,7 +2731,7 @@ export const ieEnglishData: SubjectCurriculumSeed = {
             },
             {
               "code": "4.4",
-              "name": "Reflect on interests and skills in preparation for Senior Cycle"
+              "name": "Reflect on interests and topics in preparation for Senior Cycle"
             }
           ]
         }
@@ -5031,7 +5031,7 @@ export const iePhysicsData: SubjectCurriculumSeed = {
       "description": "Applied Physics and Transition (Irish context: Junior Cycle consolidation / Transition Year (where offered)). This year is designed as a flexible bridge rather than a nationally fixed physics syllabus. Schools may adapt projects to local interests, available equipment and TY priorities. Emphasise independent inquiry, interdisciplinary design and readiness for senior-cycle mathematical and practical demands.",
       "categories": [
         {
-          "categoryName": "1. Quantitative skills and data handling",
+          "categoryName": "1. Quantitative topics and data handling",
           "topics": [
             {
               "code": "1.1",
@@ -5470,7 +5470,7 @@ export const iePhysicsData: SubjectCurriculumSeed = {
       "levelLabel": "Grade 12",
       "levelSlug": "grade-12",
       "shortCode": "12",
-      "description": "Leaving Certificate Physics: Synthesis and Applications (Irish context: Leaving Certificate Physics, Sixth Year (approximate)). Students consolidate the full course, deepen conceptual connections and develop independent problem-solving and examination skills. Topic coverage and assessment must be aligned with the current SEC syllabus and examination format.",
+      "description": "Leaving Certificate Physics: Synthesis and Applications (Irish context: Leaving Certificate Physics, Sixth Year (approximate)). Students consolidate the full course, deepen conceptual connections and develop independent problem-solving and examination topics. Topic coverage and assessment must be aligned with the current SEC syllabus and examination format.",
       "categories": [
         {
           "categoryName": "1. Consolidation of mechanics",
@@ -5635,7 +5635,7 @@ export const iePhysicsData: SubjectCurriculumSeed = {
             },
             {
               "code": "7.3",
-              "name": "Use past examination questions diagnostically and maintain an error log by concept or skill."
+              "name": "Use past examination questions diagnostically and maintain an error log by concept or topic."
             },
             {
               "code": "7.4",

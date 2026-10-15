@@ -2,9 +2,8 @@ import SignInMain from "@/components/main/SignInMain";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title:
-    "Sign In | Eduan - School, University & Online Education Next.js Template",
-  description: "Eduan is a modern Next.js template for schools, universities, online courses, and eLearning platforms.",
+  title: "Sign In | 1to1 Tutor Online",
+  description: "Access the 1to1 Tutor Online Student & Parent learning portal.",
 };
 export default function Home() {
   return <SignInMain />;

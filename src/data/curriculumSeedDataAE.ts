@@ -2,7 +2,7 @@ import { SubjectCurriculumSeed } from "./curriculumSeedData";
 
 export const aeBiologyData: SubjectCurriculumSeed = {
   "countryCode": "ae",
-  "countryName": "UAE",
+  "countryName": "United Arab Emirates",
   "subjectSlug": "biology",
   "subjectName": "Biology",
   "systemLabel": "Grade",
@@ -409,7 +409,7 @@ export const aeBiologyData: SubjectCurriculumSeed = {
             },
             {
               "code": "F.4",
-              "name": "Practical skills: assess planning, safe technique, data quality, analysis, evaluation and communication—not just the final result."
+              "name": "Practical topics: assess planning, safe technique, data quality, analysis, evaluation and communication—not just the final result."
             },
             {
               "code": "F.5",
@@ -458,7 +458,7 @@ export const aeBiologyData: SubjectCurriculumSeed = {
 
 export const aeChemistryData: SubjectCurriculumSeed = {
   "countryCode": "ae",
-  "countryName": "UAE",
+  "countryName": "United Arab Emirates",
   "subjectSlug": "chemistry",
   "subjectName": "Chemistry",
   "systemLabel": "Grade",
@@ -731,7 +731,7 @@ export const aeChemistryData: SubjectCurriculumSeed = {
 
 export const aeEnglishData: SubjectCurriculumSeed = {
   "countryCode": "ae",
-  "countryName": "UAE",
+  "countryName": "United Arab Emirates",
   "subjectSlug": "english",
   "subjectName": "English",
   "systemLabel": "Grade",
@@ -1102,7 +1102,7 @@ export const aeEnglishData: SubjectCurriculumSeed = {
       "levelLabel": "Grade 9",
       "levelSlug": "grade-9",
       "shortCode": "9",
-      "description": "Consolidate academic presentation skills, complex text analysis, formal argumentative writing and regional research.",
+      "description": "Consolidate academic presentation topics, complex text analysis, formal argumentative writing and regional research.",
       "categories": [
         {
           "categoryName": "A. Listening and speaking",
@@ -1283,7 +1283,7 @@ export const aeEnglishData: SubjectCurriculumSeed = {
 
 export const aeGeneralScienceData: SubjectCurriculumSeed = {
   "countryCode": "ae",
-  "countryName": "UAE",
+  "countryName": "United Arab Emirates",
   "subjectSlug": "general-science",
   "subjectName": "General Science",
   "systemLabel": "Grade",
@@ -1790,7 +1790,7 @@ export const aeGeneralScienceData: SubjectCurriculumSeed = {
 
 export const aeMathematicsData: SubjectCurriculumSeed = {
   "countryCode": "ae",
-  "countryName": "UAE",
+  "countryName": "United Arab Emirates",
   "subjectSlug": "mathematics",
   "subjectName": "Mathematics",
   "systemLabel": "Grade",
@@ -2450,7 +2450,7 @@ export const aeMathematicsData: SubjectCurriculumSeed = {
 
 export const aePhysicsData: SubjectCurriculumSeed = {
   "countryCode": "ae",
-  "countryName": "UAE",
+  "countryName": "United Arab Emirates",
   "subjectSlug": "physics",
   "subjectName": "Physics",
   "systemLabel": "Grade",

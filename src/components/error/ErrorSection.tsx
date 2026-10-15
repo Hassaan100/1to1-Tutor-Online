@@ -9,8 +9,9 @@ const ErrorSection = () => {
           <div className="col-12">
             <div className="error-content text-center mb-85">
               <h2>Sorry, Page Not Found!</h2>
-              <Link href="/" className="theme-btn theme-btn-big">
-                Go To Homepage
+              <Link href="/" className="btn-primary">
+                <span>Go To Homepage</span>
+                <i className="fa-solid fa-arrow-right" />
               </Link>
             </div>
             <div className="error-content-img w_img">

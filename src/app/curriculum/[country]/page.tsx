@@ -109,10 +109,10 @@ export default async function CountryCurriculumPage({
             <div className="shrink-0 flex justify-start lg:justify-end">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 bg-[#10386D] px-5! py-3! text-xs sm:text-sm font-semibold text-white shadow-xs transition-all hover:bg-[#108E85] hover:shadow-md"
+                className="btn-primary"
               >
                 <span>Book a Free Consultation</span>
-                <FaArrowRight className="text-xs" />
+                <FaArrowRight className="text-xs transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
           </div>
@@ -131,7 +131,7 @@ export default async function CountryCurriculumPage({
                 </span>
               </div>
               <h2 className="text-xl! sm:text-2xl! font-bold text-[#10386D]">
-                Choose a Subject to View Skills & Topics
+                Choose a Subject to View topics & Topics
               </h2>
             </div>
             <p className="text-xs text-slate-500 max-w-md">

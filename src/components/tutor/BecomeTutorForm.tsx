@@ -672,16 +672,16 @@ export default function BecomeTutorForm() {
   ========================================================= */
   if (submitted) {
     return (
-      <div className="mx-auto max-w-4xl! rounded-none! border border-[#012454]/15 bg-white p-8 text-center shadow-[0_25px_70px_rgba(1,36,84,0.08)] sm:p-14">
-        <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-none! bg-[#07B79A] text-white shadow-lg">
+      <div className="mx-auto max-w-4xl! rounded-xl! border border-[#012454]/15 bg-white p-8 text-center shadow-[0_25px_70px_rgba(1,36,84,0.08)] sm:p-14">
+        <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full! bg-[#07B79A] text-white shadow-lg">
           <i className="fa-solid fa-check text-3xl" />
         </div>
 
-        <span className="mt-5 inline-block rounded-none! bg-[#07B79A]/20 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#012454]">
+        <span className="mt-5 inline-block rounded-xl! bg-[#07B79A]/20 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#012454]">
           Application Received
         </span>
 
-        <h2 className="mt-3 text-3xl font-extrabold text-[#012454] sm:text-4xl font-['Oswald',sans-serif]">
+        <h2 className="mt-3 text-3xl font-extrabold text-[#012454] sm:text-4xl font-['DM Sans',sans-serif]">
           Welcome to the 1to1 Tutor Team!
         </h2>
 
@@ -691,96 +691,56 @@ export default function BecomeTutorForm() {
           <strong className="text-[#012454]">{values.email}</strong>. Our academic team will review your profile and contact you shortly.
         </p>
 
-        <div className="mt-8 rounded-none! border border-[#012454]/15 bg-[#F4F7FC] p-6 text-left">
-          <h4 className="text-xs! font-bold! uppercase tracking-wider text-[#012454] font-['Oswald',sans-serif]!">
+        <div className="mt-8 rounded-xl! border border-[#012454]/15 bg-[#F4F7FC] p-6 text-left">
+          <h4 className="text-xs! font-bold! uppercase tracking-wider text-[#012454] font-['DM Sans',sans-serif]!">
             Next Steps in Your Onboarding:
           </h4>
           <div className="mt-4 grid gap-4 sm:grid-cols-3">
-            <div className="rounded-none! bg-white p-4 border border-[#012454]/15 shadow-sm">
-              <span className="flex h-7 w-7 items-center justify-center rounded-none! bg-[#012454] text-xs font-bold text-white">1</span>
+            <div className="rounded-xl! bg-white p-4 border border-[#012454]/15 shadow-sm">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full! bg-[#012454] text-xs font-bold text-white">1</span>
               <p className="mt-2 text-sm font-bold text-[#012454]">Review (24-48h)</p>
               <p className="mt-1 text-xs text-[#012454]/80">We review your CV, subjects, and video introduction.</p>
             </div>
-            <div className="rounded-none! bg-white p-4 border border-[#012454]/15 shadow-sm">
-              <span className="flex h-7 w-7 items-center justify-center rounded-none! bg-[#07B79A] text-xs font-bold text-white">2</span>
+            <div className="rounded-xl! bg-white p-4 border border-[#012454]/15 shadow-sm">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full! bg-[#07B79A] text-xs font-bold text-white">2</span>
               <p className="mt-2 text-sm font-bold text-[#012454]">Quick 15-Min Chat</p>
               <p className="mt-1 text-xs text-[#012454]/80">A brief introductory video call to discuss your schedule.</p>
             </div>
-            <div className="rounded-none! bg-white p-4 border border-[#012454]/15 shadow-sm">
-              <span className="flex h-7 w-7 items-center justify-center rounded-none! bg-[#012454] text-xs font-bold text-white">3</span>
+            <div className="rounded-xl! bg-white p-4 border border-[#012454]/15 shadow-sm">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full! bg-[#012454] text-xs font-bold text-white">3</span>
               <p className="mt-2 text-sm font-bold text-[#012454]">Start Teaching</p>
               <p className="mt-1 text-xs text-[#012454]/80">Get verified tutor portal access and meet students.</p>
             </div>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
-          <motion.div
-            whileHover="hover"
-            initial="initial"
-            variants={{
-              initial: { scale: 1 },
-              hover: { scale: 1.02 },
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={() => {
+              setValues(initialValues);
+              setStep(1);
+              setSubmitted(false);
+              setProfileImage(null);
+              setProfileImagePreview(null);
+              setCvFile(null);
+              setVideoFile(null);
+              setVideoUrl("");
+              setVideoStatus("idle");
             }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="btn-primary w-full sm:w-auto"
           >
-            <button
-              type="button"
-              onClick={() => {
-                setValues(initialValues);
-                setStep(1);
-                setSubmitted(false);
-                setProfileImage(null);
-                setProfileImagePreview(null);
-                setCvFile(null);
-                setVideoFile(null);
-                setVideoUrl("");
-                setVideoStatus("idle");
-              }}
-              className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-none! border-2 border-[#012454] bg-white px-5! py-1.5! text-xs! font-bold uppercase tracking-wider text-[#012454] transition-colors cursor-pointer"
-            >
-              <motion.span
-                variants={{
-                  initial: { scaleX: 0, transformOrigin: "left" },
-                  hover: { scaleX: 1, transformOrigin: "left" },
-                }}
-                transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
-                className="absolute inset-0 bg-[#012454]"
-              />
-              <span className="relative z-10 flex items-center gap-2 whitespace-nowrap transition-colors group-hover:text-white">
-                <i className="fa-solid fa-rotate-right text-[10px]" />
-                <span>Submit Another Application</span>
-              </span>
-            </button>
-          </motion.div>
+            <i className="fa-solid fa-rotate-right text-xs" />
+            <span>Submit Another Application</span>
+          </button>
 
-          <motion.div
-            whileHover="hover"
-            initial="initial"
-            variants={{
-              initial: { scale: 1 },
-              hover: { scale: 1.02 },
-            }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
+          <Link
+            href="/"
+            className="btn-secondary w-full sm:w-auto"
           >
-            <Link
-              href="/"
-              className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-none! bg-[#012454] px-6! py-1.5! md:py-2! text-xs! font-bold uppercase tracking-wider text-white shadow-md cursor-pointer"
-            >
-              <motion.span
-                variants={{
-                  initial: { scaleX: 0, transformOrigin: "left" },
-                  hover: { scaleX: 1, transformOrigin: "left" },
-                }}
-                transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
-                className="absolute inset-0 bg-[#07B79A]"
-              />
-              <span className="relative z-10 flex items-center gap-2 whitespace-nowrap">
-                <span>Return to Home</span>
-                <i className="fa-solid fa-chevron-right text-[10px]" />
-              </span>
-            </Link>
-          </motion.div>
+            <span>Return to Home</span>
+            <i className="fa-solid fa-arrow-right text-xs" />
+          </Link>
         </div>
       </div>
     );
@@ -811,7 +771,7 @@ export default function BecomeTutorForm() {
               </span>
             </motion.div>
 
-            <h2 className="mt-2 text-4xl! sm:text-[46px]! font-bold text-[#012454] font-['Oswald',sans-serif]!">
+            <h2 className="mt-2 text-4xl! sm:text-[46px]! font-bold text-[#012454] font-['DM Sans',sans-serif]!">
               Become a Tutor
             </h2>
 
@@ -870,7 +830,7 @@ export default function BecomeTutorForm() {
 
                     <div className="mt-2">
                       <p
-                        className={`text-[10px] hidden md:block font-bold uppercase tracking-wider sm:text-xs font-['Oswald',sans-serif]! ${isActive
+                        className={`text-[10px] hidden md:block font-bold uppercase tracking-wider sm:text-xs font-['DM Sans',sans-serif]! ${isActive
                           ? "text-[#012454]"
                           : isCompleted
                             ? "text-[#07B79A]"
@@ -916,7 +876,7 @@ export default function BecomeTutorForm() {
               Step {step} of {TOTAL_STEPS} — {stepLabels[step - 1]?.title ?? "Step"}
             </div>
 
-            <h3 className="mt-2 text-xl!  lg:text-3xl! font-bold! text-[#012454] font-['Oswald',sans-serif]!">
+            <h3 className="mt-2 text-xl!  lg:text-3xl! font-bold! text-[#012454] font-['DM Sans',sans-serif]!">
               {step === 1 && "Tell Us About Yourself"}
               {step === 2 && "Your Teaching Profile & Subjects"}
               {step === 3 && "Teaching Experience & Methodology"}
@@ -941,11 +901,11 @@ export default function BecomeTutorForm() {
             {step === 1 && (
               <div className="space-y-5">
 
-                {/* Profile Photo Uploader (Compact Height, Clean Layout, Sharp Corners) */}
-                <div className="rounded-none! border border-[#012454]/20 bg-[#F4F7FC] p-4">
-                  <div className="flex flex-wrap items-center justify-between gap-4">
+                {/* Profile Photo Uploader */}
+                <div className="rounded-xl border border-[#012454]/15 bg-[#F4F7FC] p-4 sm:p-5">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="flex items-center gap-3.5">
-                      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-none! border-2 border-[#07B79A] bg-white shadow-sm flex items-center justify-center">
+                      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border-2 border-[#07B79A] bg-white shadow-sm flex items-center justify-center">
                         {profileImagePreview ? (
                           <img
                             src={profileImagePreview}
@@ -960,41 +920,24 @@ export default function BecomeTutorForm() {
                       <div className="flex flex-col gap-0 text-left">
                         <div className="flex items-center gap-2">
                           <i className="fa-solid fa-image text-[12px] text-[#07B79A]" />
-                          <span className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                          <span className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                             Profile Photo <span className="text-red-500">*</span>
                           </span>
                         </div>
-                        <p className="mt-2 text-[11px]! leading-relaxed! text-[#012454]/70 ">
+                        <p className="mt-1 text-[11px]! leading-relaxed text-[#012454]/70">
                           Clear front-facing photo (JPG, PNG, WebP — max 5MB).
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex flex-col items-start gap-2">
-                      <motion.div
-                        whileHover="hover"
-                        initial="initial"
-                        variants={{ initial: { scale: 1 }, hover: { scale: 1.02 } }}
-                        transition={{ duration: 0.25 }}
+                    <div className="flex flex-col items-start sm:items-end gap-2">
+                      <label
+                        htmlFor="profile-upload"
+                        className="btn-secondary btn-sm cursor-pointer"
                       >
-                        <label
-                          htmlFor="profile-upload"
-                          className="group relative inline-flex items-center justify-center gap-1.5 overflow-hidden rounded-none! bg-[#012454] px-4! py-1.5! text-xs! font-bold text-white shadow-sm cursor-pointer"
-                        >
-                          <motion.span
-                            variants={{
-                              initial: { scaleX: 0, transformOrigin: "left" },
-                              hover: { scaleX: 1, transformOrigin: "left" },
-                            }}
-                            transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
-                            className="absolute inset-0 bg-[#07B79A]"
-                          />
-                          <span className="relative z-10 flex items-center gap-1.5">
-                            <i className="fa-solid fa-cloud-arrow-up text-xs" />
-                            <span>{profileImage ? "Change Photo" : "Upload Photo"}</span>
-                          </span>
-                        </label>
-                      </motion.div>
+                        <i className="fa-solid fa-cloud-arrow-up text-xs" />
+                        <span>{profileImage ? "Change Photo" : "Upload Photo"}</span>
+                      </label>
                       {profileImage && (
                         <span className="inline-flex items-center gap-1 text-xs font-bold text-[#07B79A]">
                           <i className="fa-solid fa-circle-check" />
@@ -1018,7 +961,7 @@ export default function BecomeTutorForm() {
                   <div>
                     <div className="mb-2 flex items-center gap-2">
                       <i className="fa-solid fa-user text-[12px] text-[#07B79A]" />
-                      <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                      <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                         First Name <span className="text-red-500">*</span>
                       </label>
                     </div>
@@ -1033,7 +976,7 @@ export default function BecomeTutorForm() {
                   <div>
                     <div className="mb-2 flex items-center gap-2">
                       <i className="fa-solid fa-user text-xs text-[#07B79A]" />
-                      <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                      <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                         Last Name <span className="text-red-500">*</span>
                       </label>
                     </div>
@@ -1052,7 +995,7 @@ export default function BecomeTutorForm() {
                   <div>
                     <div className="mb-2 flex items-center gap-2">
                       <i className="fa-solid fa-envelope text-xs text-[#07B79A]" />
-                      <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                      <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                         Email Address <span className="text-red-500">*</span>
                       </label>
                     </div>
@@ -1068,7 +1011,7 @@ export default function BecomeTutorForm() {
                   <div>
                     <div className="mb-2 flex items-center gap-2">
                       <i className="fa-solid fa-phone text-xs text-[#07B79A]" />
-                      <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                      <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                         Phone / WhatsApp <span className="text-red-500">*</span>
                       </label>
                     </div>
@@ -1135,7 +1078,7 @@ export default function BecomeTutorForm() {
                   <div>
                     <div className="mb-2 flex items-center gap-2">
                       <i className="fa-solid fa-globe text-xs text-[#07B79A]" />
-                      <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                      <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                         Country of Residence <span className="text-red-500">*</span>
                       </label>
                     </div>
@@ -1189,7 +1132,7 @@ export default function BecomeTutorForm() {
                   <div>
                     <div className="mb-2 flex items-center gap-2">
                       <i className="fa-solid fa-location-dot text-xs text-[#07B79A]" />
-                      <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                      <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                         City <span className="text-red-500">*</span>
                       </label>
                     </div>
@@ -1210,7 +1153,7 @@ export default function BecomeTutorForm() {
                   <div>
                     <div className="mb-2 flex items-center gap-2">
                       <i className="fa-solid fa-flag text-xs text-[#07B79A]" />
-                      <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                      <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                         Nationality <span className="text-red-500">*</span>
                       </label>
                     </div>
@@ -1253,7 +1196,7 @@ export default function BecomeTutorForm() {
                   <div>
                     <div className="mb-2 flex items-center gap-2">
                       <i className="fa-solid fa-venus-mars text-xs text-[#07B79A]" />
-                      <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                      <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                         Gender <span className="text-red-500">*</span>
                       </label>
                     </div>
@@ -1294,7 +1237,7 @@ export default function BecomeTutorForm() {
                   <div>
                     <div className="mb-2 flex items-center gap-2">
                       <i className="fa-solid fa-graduation-cap text-[12px] text-[#07B79A]" />
-                      <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                      <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                         Highest Qualification <span className="text-red-500">*</span>
                       </label>
                     </div>
@@ -1338,7 +1281,7 @@ export default function BecomeTutorForm() {
                   <div>
                     <div className="mb-2 flex items-center gap-2">
                       <i className="fa-solid fa-briefcase text-[12px] text-[#07B79A]" />
-                      <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                      <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                         Years of Teaching Experience <span className="text-red-500">*</span>
                       </label>
                     </div>
@@ -1385,7 +1328,7 @@ export default function BecomeTutorForm() {
                     <div className="flex items-center gap-2 text-left">
                       <i className="fa-solid fa-book-open text-[12px] text-[#07B79A]" />
                       <div>
-                        <span className="block text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                        <span className="block text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                           Subjects You Teach <span className="text-red-500">*</span>
                         </span>
                         <p className="text-[11px] text-[#012454]/70">
@@ -1465,7 +1408,7 @@ export default function BecomeTutorForm() {
                 <div>
                   <div className="mb-1.5 flex items-center gap-2">
                     <i className="fa-solid fa-chalkboard-user text-[12px] text-[#07B79A]" />
-                    <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                    <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                       Detailed Teaching Experience <span className="text-red-500">*</span>
                     </label>
                   </div>
@@ -1484,7 +1427,7 @@ export default function BecomeTutorForm() {
                 <div>
                   <div className="mb-1.5 flex items-center gap-2">
                     <i className="fa-solid fa-id-card text-[12px] text-[#07B79A]" />
-                    <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                    <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                       Student Profile Introduction / Bio <span className="text-red-500">*</span>
                     </label>
                   </div>
@@ -1503,7 +1446,7 @@ export default function BecomeTutorForm() {
                 <div>
                   <div className="mb-1.5 flex items-center gap-2">
                     <i className="fa-solid fa-file-lines text-[12px] text-[#07B79A]" />
-                    <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                    <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                       Cover Letter / Teaching Methodology <span className="text-red-500">*</span>
                     </label>
                   </div>
@@ -1531,7 +1474,7 @@ export default function BecomeTutorForm() {
                 <div>
                   <div className="mb-2 flex items-center gap-2">
                     <i className="fa-solid fa-calendar-days text-[12px] text-[#07B79A]" />
-                    <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                    <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                       Weekly Availability <span className="text-red-500">*</span>
                     </label>
                   </div>
@@ -1570,7 +1513,7 @@ export default function BecomeTutorForm() {
                 <div>
                   <div className="mb-2 flex items-center gap-2">
                     <i className="fa-solid fa-clock text-[12px] text-[#07B79A]" />
-                    <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                    <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                       Preferred Time of Day <span className="text-red-500">*</span>
                     </label>
                   </div>
@@ -1600,7 +1543,7 @@ export default function BecomeTutorForm() {
                 <div>
                   <div className="mb-2 flex items-center gap-2">
                     <i className="fa-solid fa-earth-americas text-[12px] text-[#07B79A]" />
-                    <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                    <label className="text-xs! lg:text-sm! font-semibold! uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                       Your Teaching Time Zone <span className="text-red-500">*</span>
                     </label>
                   </div>
@@ -1649,11 +1592,11 @@ export default function BecomeTutorForm() {
             {step === 5 && (
               <div className="space-y-5">
 
-                {/* CV Upload Card - Perfectly Left-Aligned, NO RADIUS */}
-                <div className="rounded-none! border border-dashed border-[#012454]/30 bg-[#F4F7FC] p-5">
+                {/* CV Upload Card */}
+                <div className="rounded-xl border border-dashed border-[#012454]/25 bg-[#F4F7FC] p-5">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="flex items-center gap-4 text-left">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-none! bg-[#012454] text-white">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#012454] text-white">
                         <i className="fa-solid fa-file-pdf text-xl text-[#07B79A]" />
                       </div>
                       <div className="text-left">
@@ -1668,31 +1611,14 @@ export default function BecomeTutorForm() {
                       </div>
                     </div>
 
-                    <div className="flex flex-col items-start gap-2 self-start sm:self-center">
-                      <motion.div
-                        whileHover="hover"
-                        initial="initial"
-                        variants={{ initial: { scale: 1 }, hover: { scale: 1.02 } }}
-                        transition={{ duration: 0.25 }}
+                    <div className="flex flex-col items-start sm:items-end gap-2 self-start sm:self-center">
+                      <label
+                        htmlFor="cv-upload"
+                        className="btn-primary cursor-pointer"
                       >
-                        <label
-                          htmlFor="cv-upload"
-                          className="group relative inline-flex items-center justify-center gap-1.5 overflow-hidden rounded-none! bg-[#012454] px-4! py-1.5! text-xs! font-bold text-white shadow-sm cursor-pointer"
-                        >
-                          <motion.span
-                            variants={{
-                              initial: { scaleX: 0, transformOrigin: "left" },
-                              hover: { scaleX: 1, transformOrigin: "left" },
-                            }}
-                            transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
-                            className="absolute inset-0 bg-[#07B79A]"
-                          />
-                          <span className="relative z-10 flex items-center gap-1.5">
-                            <i className="fa-solid fa-upload text-xs" />
-                            <span>{cvFile ? "Replace CV" : "Choose File"}</span>
-                          </span>
-                        </label>
-                      </motion.div>
+                        <i className="fa-solid fa-upload text-xs" />
+                        <span>{cvFile ? "Replace CV" : "Choose File"}</span>
+                      </label>
                       {cvFile && (
                         <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#07B79A]">
                           <i className="fa-solid fa-circle-check" />
@@ -1711,11 +1637,11 @@ export default function BecomeTutorForm() {
                   </div>
                 </div>
 
-                {/* Video Upload Card - Perfectly Left-Aligned, NO RADIUS */}
-                <div className="rounded-none! border border-dashed border-[#07B79A]/50 bg-[#F0FAF8] p-5">
+                {/* Video Upload Card */}
+                <div className="rounded-xl border border-dashed border-[#07B79A]/40 bg-[#F0FAF8] p-5">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="flex items-center gap-4 text-left">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-none! bg-[#07B79A] text-white">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#07B79A] text-white">
                         <i className="fa-solid fa-video text-xl" />
                       </div>
                       <div className="text-left">
@@ -1730,31 +1656,14 @@ export default function BecomeTutorForm() {
                       </div>
                     </div>
 
-                    <div className="flex flex-col items-start gap-2 self-start sm:self-center">
-                      <motion.div
-                        whileHover="hover"
-                        initial="initial"
-                        variants={{ initial: { scale: 1 }, hover: { scale: 1.02 } }}
-                        transition={{ duration: 0.25 }}
+                    <div className="flex flex-col items-start sm:items-end gap-2 self-start sm:self-center">
+                      <label
+                        htmlFor="video-upload"
+                        className="btn-secondary cursor-pointer"
                       >
-                        <label
-                          htmlFor="video-upload"
-                          className="group relative inline-flex items-center justify-center gap-1.5 overflow-hidden rounded-none! bg-[#07B79A] px-4! py-1.5! text-xs! font-bold text-white shadow-sm cursor-pointer"
-                        >
-                          <motion.span
-                            variants={{
-                              initial: { scaleX: 0, transformOrigin: "left" },
-                              hover: { scaleX: 1, transformOrigin: "left" },
-                            }}
-                            transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
-                            className="absolute inset-0 bg-[#012454]"
-                          />
-                          <span className="relative z-10 flex items-center gap-1.5">
-                            <i className="fa-solid fa-file-video text-xs" />
-                            <span>{videoStatus === "done" ? "Replace Video" : "Upload Video Intro"}</span>
-                          </span>
-                        </label>
-                      </motion.div>
+                        <i className="fa-solid fa-file-video text-xs" />
+                        <span>{videoStatus === "done" ? "Replace Video" : "Upload Video Intro"}</span>
+                      </label>
                       {videoFile && (
                         <span className="inline-flex items-center gap-1 text-xs text-[#012454] font-medium">
                           <i className="fa-solid fa-circle-check text-[#07B79A]" />
@@ -1814,42 +1723,21 @@ export default function BecomeTutorForm() {
             )}
 
             {/* ===================================================
-                NAVIGATION FOOTER BUTTONS (WITH BEFORE HOVER EFFECT & REDUCED PY PADDING)
+                NAVIGATION FOOTER BUTTONS
             ==================================================== */}
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#012454]/10 pt-5">
+            <div className="mt-8 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-4 border-t border-[#012454]/10 pt-5">
               <div>
                 {step > 1 ? (
-                  <motion.div
-                    whileHover="hover"
-                    initial="initial"
-                    variants={{
-                      initial: { scale: 1 },
-                      hover: { scale: 1.02 },
-                    }}
-                    transition={{ duration: 0.25, ease: "easeOut" }}
+                  <button
+                    type="button"
+                    onClick={handlePrev}
+                    className="btn-primary w-full sm:w-auto"
                   >
-                    <button
-                      type="button"
-                      onClick={handlePrev}
-                      className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-none! border-2 border-[#012454] bg-white px-5! py-1.5! text-xs! font-bold uppercase tracking-wider text-[#012454] transition-colors cursor-pointer"
-                    >
-                      {/* BEFORE EFFECT (Primary Slide from left) */}
-                      <motion.span
-                        variants={{
-                          initial: { scaleX: 0, transformOrigin: "left" },
-                          hover: { scaleX: 1, transformOrigin: "left" },
-                        }}
-                        transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
-                        className="absolute inset-0 bg-[#012454]"
-                      />
-                      <span className="relative z-10 flex items-center gap-2 whitespace-nowrap transition-colors group-hover:text-white">
-                        <i className="fa-solid fa-chevron-left text-[10px]" />
-                        <span>Previous Step</span>
-                      </span>
-                    </button>
-                  </motion.div>
+                    <i className="fa-solid fa-chevron-left text-xs" />
+                    <span>Previous Step</span>
+                  </button>
                 ) : (
-                  <div className="text-xs font-bold text-[#012454]/60">
+                  <div className="text-xs font-bold text-[#012454]/60 py-2">
                     Step 1 of {TOTAL_STEPS}
                   </div>
                 )}
@@ -1857,85 +1745,43 @@ export default function BecomeTutorForm() {
 
               <div>
                 {step < TOTAL_STEPS ? (
-                  <motion.div
-                    whileHover="hover"
-                    initial="initial"
-                    variants={{
-                      initial: { scale: 1 },
-                      hover: { scale: 1.02 },
-                    }}
-                    transition={{ duration: 0.25, ease: "easeOut" }}
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    disabled={emailChecking}
+                    className="btn-secondary w-full sm:w-auto disabled:opacity-50"
                   >
-                    <button
-                      type="button"
-                      onClick={handleNext}
-                      disabled={emailChecking}
-                      className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-none! bg-[#012454] px-6! py-3! md:py-3! text-xs! font-bold uppercase tracking-wider text-white shadow-md cursor-pointer disabled:opacity-50"
-                    >
-                      {/* BEFORE EFFECT (Secondary Slide from left) */}
-                      <motion.span
-                        variants={{
-                          initial: { scaleX: 0, transformOrigin: "left" },
-                          hover: { scaleX: 1, transformOrigin: "left" },
-                        }}
-                        transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
-                        className="absolute inset-0 bg-[#07B79A]"
-                      />
-                      <span className="relative z-10 flex items-center gap-2 whitespace-nowrap">
-                        {emailChecking && step === 1 ? (
-                          <>
-                            <i className="fa-solid fa-circle-notch fa-spin text-sm" />
-                            <span>Checking...</span>
-                          </>
-                        ) : (
-                          <>
-                            <span>Continue</span>
-                            <i className="fa-solid fa-chevron-right text-[10px]" />
-                          </>
-                        )}
-                      </span>
-                    </button>
-                  </motion.div>
+                    {emailChecking && step === 1 ? (
+                      <>
+                        <i className="fa-solid fa-circle-notch fa-spin text-sm" />
+                        <span>Checking...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Continue</span>
+                        <i className="fa-solid fa-arrow-right text-xs" />
+                      </>
+                    )}
+                  </button>
                 ) : (
-                  <motion.div
-                    whileHover="hover"
-                    initial="initial"
-                    variants={{
-                      initial: { scale: 1 },
-                      hover: { scale: 1.02 },
-                    }}
-                    transition={{ duration: 0.25, ease: "easeOut" }}
+                  <button
+                    type="button"
+                    onClick={handleSubmit}
+                    disabled={loading || videoStatus === "uploading"}
+                    className="btn-secondary w-full sm:w-auto disabled:opacity-50"
                   >
-                    <button
-                      type="button"
-                      onClick={handleSubmit}
-                      disabled={loading || videoStatus === "uploading"}
-                      className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-none! bg-[#012454] px-7! py-1.5! md:py-2! text-xs! font-bold uppercase tracking-wider text-white shadow-lg disabled:opacity-50 cursor-pointer"
-                    >
-                      {/* BEFORE EFFECT (Secondary Slide from left) */}
-                      <motion.span
-                        variants={{
-                          initial: { scaleX: 0, transformOrigin: "left" },
-                          hover: { scaleX: 1, transformOrigin: "left" },
-                        }}
-                        transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
-                        className="absolute inset-0 bg-[#07B79A]"
-                      />
-                      <span className="relative z-10 flex items-center gap-2 whitespace-nowrap">
-                        {loading ? (
-                          <>
-                            <i className="fa-solid fa-circle-notch fa-spin text-sm" />
-                            <span>Submitting...</span>
-                          </>
-                        ) : (
-                          <>
-                            <i className="fa-solid fa-paper-plane" />
-                            <span>Submit Application</span>
-                          </>
-                        )}
-                      </span>
-                    </button>
-                  </motion.div>
+                    {loading ? (
+                      <>
+                        <i className="fa-solid fa-circle-notch fa-spin text-sm" />
+                        <span>Submitting...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Submit Application</span>
+                        <i className="fa-solid fa-paper-plane text-xs" />
+                      </>
+                    )}
+                  </button>
                 )}
               </div>
             </div>

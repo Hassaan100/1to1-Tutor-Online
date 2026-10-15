@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import { FaGlobe, FaChevronDown } from "react-icons/fa6";
 
 declare global {
   interface Window {
@@ -96,15 +97,21 @@ export default function GoogleTranslate() {
       <div className="relative inline-block text-left z-[9999]" ref={dropdownRef}>
         <button
           type="button"
-          className="inline-flex items-center justify-center gap-1 rounded-md bg-transparent px-1.5 py-1 sm:px-2.5 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-white hover:bg-white/10 whitespace-nowrap cursor-pointer"
+          className="inline-flex items-center justify-center gap-1.5 bg-transparent py-1 text-[12.5px] xl:text-[13px] font-medium text-white hover:text-white/80 whitespace-nowrap cursor-pointer transition-colors"
           id="language-menu-button"
           aria-expanded={isOpen}
           aria-haspopup="true"
           onClick={() => setIsOpen(!isOpen)}
         >
-          <span className="text-[13px] leading-none mr-0.5">{(activeLang?.flag || "")}</span>
-          <span className="whitespace-nowrap inline-block text-[11px] sm:text-xs font-medium">{(activeLang?.name || "")}</span>
-          <i className={`fa-solid fa-chevron-down text-[8px] sm:text-[10px] ml-0.5 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+          <FaGlobe className="text-[13px] text-white/90 shrink-0" />
+          <span className="whitespace-nowrap inline-block font-medium">
+            {activeLang?.name || "English"}
+          </span>
+          <FaChevronDown
+            className={`text-[9px] text-white/80 shrink-0 transition-transform duration-200 ${
+              isOpen ? "rotate-180" : ""
+            }`}
+          />
         </button>
 
         {isOpen && (

@@ -89,7 +89,7 @@ export default function CurriculumMegaMenu({
                 >
                   {itemMeta.icon}
                 </div>
-                <span className="font-['Oswald'] text-[15px] font-bold tracking-wide text-[#012454] transition-colors group-hover:text-[var(--clr-theme-secondary)]">
+                <span className="font-['DM Sans'] text-[15px] font-bold tracking-wide text-[#012454] transition-colors group-hover:text-[var(--clr-theme-secondary)]">
                   {subject.title}
                 </span>
               </div>

@@ -61,7 +61,13 @@ export function getCountryCurriculum(code?: string): CountryCurriculum | undefin
 export function getCurriculumSubject(subjectSlug?: string): CurriculumSubject | undefined {
   if (!subjectSlug) return undefined;
   const cleanSlug = subjectSlug.toLowerCase().trim();
-  return curriculumSubjects.find((s) => s.slug === cleanSlug);
+  const aliasMap: Record<string, string> = {
+    science: "general-science",
+    math: "mathematics",
+    maths: "mathematics",
+  };
+  const resolvedSlug = aliasMap[cleanSlug] || cleanSlug;
+  return curriculumSubjects.find((s) => s.slug === resolvedSlug);
 }
 
 export function slugifyCurriculumLevel(level: string): string {

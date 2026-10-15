@@ -36,6 +36,33 @@ const HeaderMenu = ({ menuStyle }: Props) => {
     }, 200);
   };
 
+  const normalizePath = (path?: string | null) => {
+    if (!path) return "/";
+    const withoutQuery = path.split("?")[0] ?? "";
+    const withoutHash = withoutQuery.split("#")[0] ?? "";
+    const cleaned = withoutHash.replace(/\/+$/, "");
+    return cleaned === "" ? "/" : cleaned;
+  };
+
+  const currentPath = normalizePath(pathname);
+
+  const isMenuItemActive = (link: string, key?: string) => {
+    const targetPath = normalizePath(link);
+
+    // Curriculum section
+    if (key === "curriculum" || targetPath === "/curriculum") {
+      return currentPath === "/curriculum" || currentPath.startsWith("/curriculum/");
+    }
+
+    // Home section: matches "/" and country-specific landing pages
+    if (key === "home" || targetPath === "/") {
+      return currentPath === "/" || currentPath.startsWith("/online-tutoring-");
+    }
+
+    // Other pages (e.g., /about, /pricing, /contact):
+    return currentPath === targetPath || currentPath.startsWith(`${targetPath}/`);
+  };
+
   return (
     <nav
       className={`${menuStyle} mobile-menu flex items-center justify-center relative`}
@@ -67,12 +94,13 @@ const HeaderMenu = ({ menuStyle }: Props) => {
       </div>
       <ul className="flex items-center gap-5 sm:gap-6 lg:gap-8 m-0 p-0">
         {menuData.map((menu) => {
+          const isActive = isMenuItemActive(menu.link, menu.key);
+
           if (menu.key === "curriculum") {
-            const isActive = pathname?.startsWith("/curriculum");
             return (
               <li
                 key={menu.key}
-                className="relative group list-none cursor-pointer py-2"
+                className={`relative group list-none cursor-pointer py-2 ${isActive ? "active" : ""}`}
                 onMouseEnter={openCurriculumMenu}
                 onMouseLeave={closeCurriculumMenu}
                 onFocus={openCurriculumMenu}
@@ -82,19 +110,19 @@ const HeaderMenu = ({ menuStyle }: Props) => {
                   onClick={() => setIsCurriculumOpen((prev) => !prev)}
                   className={`flex items-center gap-1.5 font-bold text-[13px] sm:text-[14px] lg:text-[15px] tracking-wide relative group transition-colors duration-300 bg-transparent border-none p-0 cursor-pointer ${
                     isActive || isCurriculumOpen
-                      ? "text-[var(--clr-theme-primary)]"
+                      ? "active text-[var(--clr-theme-primary)]"
                       : "text-black hover:text-[var(--clr-theme-secondary)]"
                   }`}
                   aria-expanded={isCurriculumOpen}
                   aria-haspopup="true"
                 >
                   <span
-                    className={`relative inline-block py-1 font-[Oswald]! text-[16px]
+                    className={`relative inline-block py-1 font-[DM Sans]! text-[16px]
             after:content-[''] after:absolute after:left-0 after:bottom-0 tracking-[0.5px]
             after:h-[2px] after:bg-[var(--clr-theme-secondary)] after:transition-all after:duration-300
             ${
               isActive || isCurriculumOpen
-                ? "after:w-full text-[var(--clr-theme-primary)]"
+                ? "active after:w-full text-[var(--clr-theme-primary)]"
                 : "after:w-0 group-hover:after:w-full group-hover:text-[var(--clr-theme-secondary)]"
             }`}
                   >
@@ -118,22 +146,22 @@ const HeaderMenu = ({ menuStyle }: Props) => {
           }
 
           return (
-            <li key={menu.key} className="list-none py-2">
+            <li key={menu.key} className={`list-none py-2 ${isActive ? "active" : ""}`}>
               <Link
                 href={menu.link}
                 className={`block font-bold text-[13px] sm:text-[14px] lg:text-[15px] tracking-wide relative group transition-colors duration-300 ${
-                  pathname === menu.link
-                    ? "text-[var(--clr-theme-primary)]"
+                  isActive
+                    ? "active text-[var(--clr-theme-primary)]"
                     : "text-black hover:text-[var(--clr-theme-secondary)]"
                 }`}
               >
                 <span
-                  className={`relative inline-block py-1 font-[Oswald]! text-[16px]
+                  className={`relative inline-block py-1 font-[DM Sans]! text-[16px]
           after:content-[''] after:absolute after:left-0 after:bottom-0 tracking-[0.5px]
           after:h-[2px] after:bg-[var(--clr-theme-secondary)] after:transition-all after:duration-300
           ${
-            pathname === menu.link
-              ? "after:w-full text-[var(--clr-theme-primary)]"
+            isActive
+              ? "active after:w-full text-[var(--clr-theme-primary)]"
               : "after:w-0 group-hover:after:w-full group-hover:text-[var(--clr-theme-secondary)]"
           }`}
                 >

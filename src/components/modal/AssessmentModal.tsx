@@ -250,7 +250,7 @@ const AssessmentModal = () => {
         topic: topic.trim() || "Full Subject Assessment & Trial",
         breakdown:
           topic.trim() || category.trim()
-            ? `Skill: ${topic.trim()} [${category.trim()}]`
+            ? `topic: ${topic.trim()} [${category.trim()}]`
             : "Complimentary 1-to-1 Trial & Assessment",
         notes: notes.trim(),
       };
@@ -317,7 +317,7 @@ const AssessmentModal = () => {
                   Booking Confirmed
                 </span>
 
-                <h3 className="mt-2 text-2xl sm:text-3xl font-bold text-[#012454] font-['Oswald',sans-serif]!">
+                <h3 className="mt-2 text-2xl sm:text-3xl font-bold text-[#012454] font-['DM Sans',sans-serif]!">
                   Thank You, {firstName}!
                 </h3>
 
@@ -347,7 +347,7 @@ const AssessmentModal = () => {
                   )}
                   {topic && (
                     <div className="flex justify-between text-[#012454]/70">
-                      <span>Topic / Skill:</span>
+                      <span>Topic / topic:</span>
                       <strong className="text-[#07B79A] truncate max-w-[200px]">{topic}</strong>
                     </div>
                   )}
@@ -382,7 +382,7 @@ const AssessmentModal = () => {
                 {/* Header Card */}
                 <div className="border-b border-[#012454]/10 bg-gradient-to-r from-[#F4F7FC] via-white to-[#F0FAF8] px-6 py-4 sm:px-8 text-center">
                   <DialogHeader className="flex flex-col justify-center items-center">
-                    <DialogTitle className="text-2xl sm:text-3xl font-bold text-[#012454] font-['Oswald',sans-serif]! tracking-tight">
+                    <DialogTitle className="text-2xl sm:text-3xl font-bold text-[#012454] font-['DM Sans',sans-serif]! tracking-tight">
                       Book a Free Assessment & Trial
                     </DialogTitle>
                     <DialogDescription className="mt-1 text-xs sm:text-sm text-[#012454]/75">
@@ -398,7 +398,7 @@ const AssessmentModal = () => {
                     <div>
                       <div className="mb-2 flex items-center gap-2">
                         <i className="fa-solid fa-user text-[11px] text-[#07B79A]" />
-                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                           First Name <span className="text-red-500">*</span>
                         </label>
                       </div>
@@ -415,7 +415,7 @@ const AssessmentModal = () => {
                     <div>
                       <div className="mb-2 flex items-center gap-2">
                         <i className="fa-solid fa-user text-[11px] text-[#07B79A]" />
-                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                           Last Name <span className="text-red-500">*</span>
                         </label>
                       </div>
@@ -435,7 +435,7 @@ const AssessmentModal = () => {
                     <div>
                       <div className="mb-2 flex items-center gap-2">
                         <i className="fa-solid fa-envelope text-[11px] text-[#07B79A]" />
-                        <label className="text-xs! font-semibold uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                        <label className="text-xs! font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                           Email Address <span className="text-red-500">*</span>
                         </label>
                       </div>
@@ -452,7 +452,7 @@ const AssessmentModal = () => {
                     <div>
                       <div className="mb-2 flex items-center gap-2">
                         <i className="fa-solid fa-phone text-[11px] text-[#07B79A]" />
-                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                           Phone / WhatsApp <span className="text-red-500">*</span>
                         </label>
                       </div>
@@ -535,7 +535,7 @@ const AssessmentModal = () => {
                     <div>
                       <div className="mb-2 flex items-center gap-2">
                         <i className="fa-solid fa-globe text-[11px] text-[#07B79A]" />
-                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                           Curriculum Country <span className="text-red-500">*</span>
                         </label>
                       </div>
@@ -579,7 +579,7 @@ const AssessmentModal = () => {
                     <div>
                       <div className="mb-2 flex items-center gap-2">
                         <i className="fa-solid fa-book-open text-[11px] text-[#07B79A]" />
-                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                           Subject <span className="text-red-500">*</span>
                         </label>
                       </div>
@@ -624,7 +624,7 @@ const AssessmentModal = () => {
                   <div>
                     <div className="mb-2 flex items-center gap-2">
                       <i className="fa-solid fa-graduation-cap text-[11px] text-[#07B79A]" />
-                      <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                      <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                         Grade / Class Level <span className="text-red-500">*</span>
                       </label>
                     </div>
@@ -670,7 +670,7 @@ const AssessmentModal = () => {
                       <div className="mb-2 flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <i className="fa-solid fa-folder-tree text-[11px] text-[#07B79A]" />
-                          <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                          <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                             Category / Section
                           </label>
                         </div>
@@ -691,8 +691,8 @@ const AssessmentModal = () => {
                       <div className="mb-2 flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <i className="fa-solid fa-lightbulb text-[11px] text-[#07B79A]" />
-                          <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[Oswald]!">
-                            Specific Topic / Skill
+                          <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
+                            Specific Topic / topic
                           </label>
                         </div>
                         <span className="text-[10px] text-slate-400 font-medium">
@@ -714,7 +714,7 @@ const AssessmentModal = () => {
                     <div className="mb-2 flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <i className="fa-solid fa-comment-dots text-[11px] text-[#07B79A]" />
-                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[Oswald]!">
+                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                           Learning Goals / Preferred Timings
                         </label>
                       </div>
@@ -741,27 +741,12 @@ const AssessmentModal = () => {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="group relative inline-flex w-full sm:w-auto items-center justify-center gap-2 overflow-hidden rounded-none! bg-[#012454] px-9 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white shadow-md cursor-pointer disabled:opacity-60"
+                      className="btn-secondary w-full sm:w-auto"
                     >
-                      <motion.span
-                        variants={{
-                          initial: { scaleX: 0, transformOrigin: "left" },
-                          hover: { scaleX: 1, transformOrigin: "left" },
-                        }}
-                        transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
-                        className="absolute inset-0 bg-[#07B79A]"
-                      />
-                      <span className="relative z-10 flex items-center gap-2 text-sm!" >
-                        {loading ? (
-                          <>
-                            <span className="text-xs! lg:text-[14px]!">Booking Assessment...</span>
-                          </>
-                        ) : (
-                          <>
-                            <span className="text-xs! lg:text-[14px]!">Book Free Assessment & Trial</span>
-                          </>
-                        )}
+                      <span>
+                        {loading ? "Booking Assessment..." : "Book Free Assessment & Trial"}
                       </span>
+                      <i className="fa-solid fa-arrow-right" />
                     </button>
                   </div>
                 </form>

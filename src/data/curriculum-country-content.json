@@ -41,7 +41,7 @@
       "title": "Mathematics",
       "icon": "fa-calculator",
       "shortCode": "MATH",
-      "description": "Strengthen number fluency, algebra, geometry, calculus, and mathematical problem-solving skills."
+      "description": "Strengthen number fluency, algebra, geometry, calculus, and mathematical problem-solving topics."
     },
     {
       "slug": "physics",
@@ -79,7 +79,7 @@
     },
     {
       "code": "ae",
-      "name": "UAE",
+      "name": "United Arab Emirates",
       "flagImage": "https://flagcdn.com/w160/ae.png",
       "description": "Flexible tutoring for international schools and UAE curriculum.",
       "curriculum": "International school and UAE-based curriculum support",
@@ -106,7 +106,7 @@
     },
     {
       "code": "sa",
-      "name": "KSA",
+      "name": "Saudi Arabia",
       "flagImage": "https://flagcdn.com/w160/sa.png",
       "description": "Expert tutoring tailored for Saudi Arabia curriculum and international schools.",
       "curriculum": "Saudi Arabia Ministry of Education and International school support",
@@ -130,7 +130,7 @@
     },
     {
       "code": "us",
-      "name": "USA",
+      "name": "United States",
       "flagImage": "https://flagcdn.com/w160/us.png",
       "description": "Personalised support for American Common Core, AP, and college readiness.",
       "curriculum": "American curriculum, Common Core, AP and college readiness support",

@@ -30,7 +30,7 @@ export default function ServiceAgreementPage() {
               </div>
 
               <h1 className="ff-heading text-[34px]! sm:text-[44px]! lg:text-[48px]! font-extrabold text-[#10386D] leading-[1.2] mb-3">
-                Service Agreement Between <span className="text-[#07B79A] font-[Oswald]!">Tutor and Company</span>
+                Service Agreement Between <span className="text-[#07B79A] font-[DM Sans]!">Tutor and Company</span>
               </h1>
 
 

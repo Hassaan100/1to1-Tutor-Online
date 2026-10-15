@@ -1,11 +1,10 @@
-import AuthSection from "@/components/auth/AuthSection";
+import ComingSoonAuth from "@/components/auth/ComingSoonAuth";
 import MainLayout from "@/components/layout/MainLayout";
 
 const SignUpMain = () => {
   return (
     <MainLayout>
-      {/* <BreadcrumbSection title="Sign Up" /> */}
-      <AuthSection />
+      <ComingSoonAuth mode="sign-up" />
     </MainLayout>
   );
 };

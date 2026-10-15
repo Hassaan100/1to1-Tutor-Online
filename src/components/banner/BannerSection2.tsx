@@ -1,45 +1,64 @@
 "use client";
 import Image from "next/image";
 import { FaArrowRightLong } from "react-icons/fa6";
-import { motion } from "framer-motion";
+import Link from "next/link";
+import type { HeroData } from "@/lib/country-routing";
 
-const BannerSection2 = () => {
+interface BannerSection2Props {
+  heroData?: HeroData;
+  countryName?: string;
+}
+
+const BannerSection2 = ({ heroData, countryName: _countryName }: BannerSection2Props) => {
+  const eyebrowBadge = heroData?.eyebrowBadge || "New";
+  const eyebrowText = heroData?.eyebrowText || "Empower Your Learning Journey";
+  const headingPart1 = heroData?.headingPart1 || "Personalised";
+  const headingHighlight = heroData?.headingHighlight || "Online Tutoring";
+  const headingPart2 = heroData?.headingPart2 || "to Help Every Student Succeed";
+  const description =
+    heroData?.description ||
+    "Access personalised online tutoring in the UK with experienced tutors supporting students across different academic levels. From primary education to GCSE preparation, our one-to-one online lessons help students strengthen subject knowledge, build confidence, and work towards their academic goals.";
+  const primaryBtnText = heroData?.primaryBtnText || "Book Free Trial Lesson";
+  const primaryBtnUrl = heroData?.primaryBtnUrl || "/sign-up";
+  const secondaryBtnText = heroData?.secondaryBtnText || "Talk to an Advisor";
+  const secondaryBtnUrl = heroData?.secondaryBtnUrl || "/contact";
+
   return (
     <section className="h2_banner-area ">
       <div className="h2_single-banner px-2">
         <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div className="w-full! md:w-full! ">
               <div className="order-2 lg:order-1">
                 {/* Eyebrow badge */}
                 <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#108E85]/20 bg-[#108E85]/5 py-1.5 pl-1.5 pr-4">
                   <span className="rounded-full bg-[#108E85] px-3 py-1 text-xs font-semibold text-white">
-                    New
+                    {eyebrowBadge}
                   </span>
                   <span className="text-sm font-medium text-[#10386D]">
-                    Empower Your Learning Journey
+                    {eyebrowText}
                   </span>
                 </div>
 
                 {/* Heading */}
                 <h1 className="text-[34px]! font-extrabold leading-[1.15] tracking-tight text-[#10386D] sm:text-4xl! md:text-5xl! lg:text-[50px]!">
-                  Personalised{" "}
-                  <span className="relative inline-block font-extrabold! text-[var(--clr-theme-secondary)]! ">
-                    Online Tutoring
+                  {headingPart1}{" "}
+                  <span className=" font-[raleway]!  relative inline-block font-extrabold! text-[var(--clr-theme-secondary)]! ">
+                    {headingHighlight}
                   </span>{" "}
-                  to Help Every Student Succeed
+                  {headingPart2}
                 </h1>
 
                 {/* Paragraph */}
                 <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-slate-600 sm:text-[17px]">
-                  Access personalised online tutoring in the UK with experienced tutors supporting students across different academic levels. From primary education to GCSE preparation, our one-to-one online lessons help students strengthen subject knowledge, build confidence, and work towards their academic goals.
+                  {description}
                 </p>
 
                 {/* Checklist */}
                 {/* <ul className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
                   {[
                     "World's Top Instructors",
-                    "Skill-Based Training",
+                    "topic-Based Training",
                     "Future-Proof Your Career",
                   ].map((item) => (
                     <li key={item} className="flex items-center gap-2">
@@ -67,96 +86,16 @@ const BannerSection2 = () => {
                 </ul> */}
 
                 {/* CTA buttons */}
-                <div className=" flex flex-wrap gap-3 sm:mt-9 sm:gap-x-8">
-                  <motion.button
-                    initial="initial"
-                    whileHover="hover"
-                    variants={{
-                      initial: { scale: 1 },
-                      hover: { scale: 1.03 },
-                    }}
-                    transition={{ duration: 0.3, ease: "easeOut" }}
-                    className="group relative inline-flex w-fit items-center gap-2 overflow-hidden bg-[var(--clr-theme-primary)] px-6 py-2 text-sm font-semibold text-white shadow-lg shadow-[#10386D]/20"
-                  >
-                    {/* BEFORE */}
-                    <motion.span
-                      variants={{
-                        initial: {
-                          scaleX: 0,
-                          transformOrigin: "left",
-                        },
-                        hover: {
-                          scaleX: 1,
-                          transformOrigin: "left",
-                        },
-                      }}
-                      transition={{
-                        duration: 0.5,
-                        ease: [0.23, 1, 0.32, 1],
-                      }}
-                      className="absolute inset-0 bg-[var(--clr-theme-secondary)]"
-                    />
+                <div className="flex flex-col sm:flex-row items-center gap-4 sm:mt-9">
+                  <Link href={primaryBtnUrl} className="btn-primary">
+                    <span>{primaryBtnText}</span>
+                    <FaArrowRightLong />
+                  </Link>
 
-                    {/* CONTENT */}
-                    <span className="relative z-10 flex items-center gap-2">
-                      Book Free Trial Lesson
-                      <motion.span
-                        variants={{
-                          initial: { x: 0 },
-                          hover: { x: 5 },
-                        }}
-                        transition={{ duration: 0.3 }}
-                        className="flex"
-                      >
-                        <FaArrowRightLong />
-                      </motion.span>
-                    </span>
-                  </motion.button>
-
-                  <motion.button
-                    initial="initial"
-                    whileHover="hover"
-                    variants={{
-                      initial: { scale: 1 },
-                      hover: { scale: 1.03 },
-                    }}
-                    transition={{ duration: 0.3, ease: "easeOut" }}
-                    className="group relative inline-flex w-fit   items-center gap-2 overflow-hidden bg-[var(--clr-theme-secondary)] px-6 py-2 text-sm font-semibold text-white shadow-lg shadow-[#10386D]/20"
-                  >
-                    {/* BEFORE */}
-                    <motion.span
-                      variants={{
-                        initial: {
-                          scaleX: 0,
-                          transformOrigin: "left",
-                        },
-                        hover: {
-                          scaleX: 1,
-                          transformOrigin: "left",
-                        },
-                      }}
-                      transition={{
-                        duration: 0.5,
-                        ease: [0.23, 1, 0.32, 1],
-                      }}
-                      className="absolute inset-0 bg-[var(--clr-theme-primary)]"
-                    />
-
-                    {/* CONTENT */}
-                    <span className="relative z-10 flex items-center gap-2">
-                      Talk to an Advisor
-                      <motion.span
-                        variants={{
-                          initial: { x: 0 },
-                          hover: { x: 5 },
-                        }}
-                        transition={{ duration: 0.3 }}
-                        className="flex"
-                      >
-                        <FaArrowRightLong />
-                      </motion.span>
-                    </span>
-                  </motion.button>
+                  <Link href={secondaryBtnUrl} className="btn-secondary">
+                    <span>{secondaryBtnText}</span>
+                    <FaArrowRightLong />
+                  </Link>
                 </div>
 
                 {/* Review badges */}

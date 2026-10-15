@@ -43,22 +43,24 @@ export default function BecomeTutorMain() {
                 Teach online and help students grow with confidence
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
-                We are looking for caring, skilled tutors who can deliver
+                We are looking for caring, topiced tutors who can deliver
                 engaging one-to-one online lessons and support students across
                 different curriculums and learning levels.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link
                   href="/contact?type=tutor-application"
-                  className="theme-btn rounded-full px-7 py-3.5 font-bold"
+                  className="btn-secondary"
                 >
-                  Apply as a Tutor
+                  <span>Apply as a Tutor</span>
+                  <i className="fa-solid fa-arrow-right" />
                 </Link>
                 <Link
                   href="/curriculum"
-                  className="rounded-full border border-slate-200 px-7 py-3.5 font-bold text-slate-700 transition hover:border-[var(--clr-theme-primary)] hover:text-[var(--clr-theme-primary)]"
+                  className="btn-primary"
                 >
-                  View Curriculum Areas
+                  <span>View Curriculum Areas</span>
+                  <i className="fa-solid fa-arrow-right" />
                 </Link>
               </div>
             </div>

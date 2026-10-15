@@ -764,7 +764,7 @@ export const caChemistryData: SubjectCurriculumSeed = {
       "description": "Develop foundational atomic, bonding, nomenclature, reaction and mole concepts, with quantitative problem solving as appropriate to local course placement.",
       "categories": [
         {
-          "categoryName": "A. Laboratory skills and quantitative chemistry",
+          "categoryName": "A. Laboratory topics and quantitative chemistry",
           "topics": [
             {
               "code": "A.1",
@@ -2730,7 +2730,7 @@ export const caGeneralScienceData: SubjectCurriculumSeed = {
       "levelLabel": "Grade 6",
       "levelSlug": "grade-6",
       "shortCode": "6",
-      "description": "Use models to explain cells, matter, energy, forces and Earth processes; strengthen controlled investigation skills.",
+      "description": "Use models to explain cells, matter, energy, forces and Earth processes; strengthen controlled investigation topics.",
       "categories": [
         {
           "categoryName": "A. Life systems and living things",

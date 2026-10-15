@@ -50,7 +50,7 @@ const ParentVideoReviews = () => {
               className="text-[36px]  sm:text-[44px] lg:text-[50px] font-extrabold text-[var(--clr-theme-primary)] ff-heading leading-[1.15]"
             >
               Hear directly from{" "}
-              <span className="text-[var(--clr-theme-secondary)] font-[Oswald]!">
+              <span className="text-[var(--clr-theme-secondary)] font-[DM Sans]!">
                 Parents
               </span>
             </motion.h2>

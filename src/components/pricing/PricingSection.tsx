@@ -165,7 +165,7 @@ const PricingSection = ({ variant, hideTabs }: Props) => {
               </span>
             </motion.div>
             <h2 className="ff-heading text-3xl font-extrabold sm:text-4xl">
-              Choose Your <span className="text-[var(--clr-theme-secondary)] font-[oswald]!">Learning Plan</span>
+              Choose Your <span className="text-[var(--clr-theme-secondary)] font-[DM Sans]!">Learning Plan</span>
             </h2>
             <p className="mt-3 text-[15px] text-slate-500">
               Pick your country to see pricing tailored to you — no hidden fees, cancel anytime.
@@ -296,50 +296,16 @@ const PricingSection = ({ variant, hideTabs }: Props) => {
                   </ul>
 
                   <Link href="/contact?trial=true" className="w-full">
-                    <motion.button
-                      initial="initial"
-                      whileHover="hover"
-                      variants={{
-                        initial: { scale: 1 },
-                        hover: { scale: 1.03 },
-                      }}
-                      transition={{ duration: 0.3, ease: "easeOut" }}
+                    <button
+                      type="button"
                       className={clsx(
-                        "mt-4 group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden px-6 py-2 text-[13px] font-bold uppercase tracking-wider text-white! shadow-lg",
-                        plan.isPopular ? "bg-[var(--clr-theme-secondary)]! shadow-[#108E85]/20" : "bg-[var(--clr-theme-primary)]! shadow-[#10386D]/20"
+                        "mt-4 w-full cursor-pointer",
+                        plan.isPopular ? "btn-secondary" : "btn-primary"
                       )}
                     >
-                      {/* BEFORE */}
-                      <motion.span
-                        variants={{
-                          initial: { scaleX: 0, transformOrigin: "left" },
-                          hover: { scaleX: 1, transformOrigin: "left" },
-                        }}
-                        transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
-                        className={clsx(
-                          "absolute inset-0",
-                          plan.isPopular ? "bg-white" : "bg-[var(--clr-theme-secondary)]!"
-                        )}
-                      />
-
-                      {/* CONTENT */}
-                      <span className={clsx(
-                        "relative z-10 flex items-center gap-2 ff-heading text-[14px] transition-colors duration-300 text-white!",
-                        plan.isPopular ? "group-hover:text-black!" : ""
-                      )}>
-                        {plan.isPopular ? "Get Started" : "Choose Plan"}
-                        <motion.span
-                          variants={{
-                            initial: { x: 0 },
-                            hover: { x: 5 },
-                          }}
-                          transition={{ duration: 0.3 }}
-                          className="flex"
-                        >
-                          <FaArrowRightLong />
-                        </motion.span>
-                      </span>
-                    </motion.button>
+                      <span>{plan.isPopular ? "Get Started" : "Choose Plan"}</span>
+                      <FaArrowRightLong />
+                    </button>
                   </Link>
                 </div>
               ))}

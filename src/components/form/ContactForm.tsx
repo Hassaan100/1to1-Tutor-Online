@@ -312,7 +312,7 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
                 <button
                   type="submit"
                   className={clsx(
-                    `theme-btn ${
+                    `btn-secondary ${
                       variant ? "blog_details-btn" : "contact-btn"
                     } ${btnStyle ? btnStyle : ""}`,
                     {

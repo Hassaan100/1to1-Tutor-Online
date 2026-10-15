@@ -54,9 +54,10 @@ const AboutSection = () => {
               <div className="about-content-button">
                 <Link
                   href="/about"
-                  className="theme-btn about-btn theme-btn-medium"
+                  className="btn-primary"
                 >
-                  Join Us Now
+                  <span>Join Us Now</span>
+                  <i className="fa-solid fa-arrow-right" />
                 </Link>
               </div>
             </div>

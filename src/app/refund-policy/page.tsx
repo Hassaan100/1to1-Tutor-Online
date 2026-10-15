@@ -17,10 +17,10 @@ export default function RefundPolicyPage() {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#07B79A_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.03]" />
 
         <div className="container mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8 relative z-10">
-          
+
           {/* Main Document Container */}
           <div className="bg-white rounded-3xl p-6 sm:p-12 lg:p-16 shadow-sm border border-gray-100">
-            
+
             {/* Header Area */}
             <div className="border-b border-gray-100 pb-8 mb-10 text-center sm:text-left">
               <div className="inline-flex items-center gap-2 rounded-full bg-[#108E85]/10 px-4 py-2 mb-4">
@@ -31,9 +31,9 @@ export default function RefundPolicyPage() {
               </div>
 
               <h1 className="ff-heading text-[34px]! sm:text-[44px]! lg:text-[48px]! font-extrabold text-[#10386D] leading-[1.2] mb-3">
-                Refund <span className="text-[#07B79A] font-[Oswald]!">Policy</span>
+                Refund <span className="text-[#07B79A] font-[DM Sans]!">Policy</span>
               </h1>
-              
+
               <p className="text-gray-500 text-sm m-0">
                 1to1 Tutor Online &bull; Effective and current version
               </p>
@@ -41,7 +41,7 @@ export default function RefundPolicyPage() {
 
             {/* Policy Sections */}
             <div className="space-y-10 text-gray-700 mt-6">
-              
+
               {/* 1. Purpose and Scope */}
               <section className="space-y-3">
                 <h2 className="ff-heading text-[22px]! sm:text-[24px]! font-bold text-[#10386D] flex items-center gap-3">
@@ -167,7 +167,7 @@ export default function RefundPolicyPage() {
                     ))}
                   </div>
                   <p className="m-0 pt-2 text-xs sm:text-sm text-gray-500 italic">
-                    These examples do not remove statutory rights, including rights that may arise if a service was not provided with reasonable care and skill, was not as described, or was otherwise non-compliant.
+                    These examples do not remove statutory rights, including rights that may arise if a service was not provided with reasonable care and topic, was not as described, or was otherwise non-compliant.
                   </p>
                 </div>
               </section>
@@ -363,8 +363,8 @@ export default function RefundPolicyPage() {
                     </p>
                     <p className="m-0 text-sm">
                       <strong>Website:</strong>{" "}
-                      <Link 
-                        href="/" 
+                      <Link
+                        href="/"
                         className="text-[#07B79A] hover:underline font-medium"
                       >
                         https://www.1to1tutoronline.com/
