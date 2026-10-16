@@ -134,7 +134,7 @@ const CategorySection2 = () => {
 
         {/* Cards */}
         <motion.div
-          className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5"
+          className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5"
           variants={container}
           initial="hidden"
           whileInView="show"
@@ -153,7 +153,7 @@ const CategorySection2 = () => {
                   className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_10px_30px_-12px_rgba(10,35,88,0.18)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_24px_50px_-16px_rgba(10,35,88,0.3)]"
                 >
                   {/* Image */}
-                  <Link href={subjectUrl} className="relative block h-32 w-full overflow-hidden sm:h-40 lg:h-48">
+                  <Link href={subjectUrl} className="relative block  w-full overflow-hidden h-48">
                     <motion.div
                       variants={{
                         initial: { scale: 1 },

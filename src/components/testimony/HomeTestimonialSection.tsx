@@ -70,6 +70,17 @@ const stories = [
   })),
 ];
 
+const avatarColors = [
+  { bg: "bg-[#DDF6F0]", text: "text-[#0A8F77]" },
+  { bg: "bg-[#E3EDFF]", text: "text-[#2563EB]" },
+  { bg: "bg-[#FFEBD3]", text: "text-[#EA580C]" },
+  { bg: "bg-[#EDE4FF]", text: "text-[#7C3AED]" },
+  { bg: "bg-[#FFE4E8]", text: "text-[#E11D48]" },
+  { bg: "bg-[#E0F2FE]", text: "text-[#0284C7]" },
+  { bg: "bg-[#DCFCE7]", text: "text-[#16A34A]" },
+  { bg: "bg-[#FCE7F3]", text: "text-[#DB2777]" },
+];
+
 interface HomeTestimonialSectionProps {
   countryKey?: string;
   countryName?: string;
@@ -175,39 +186,46 @@ export default function HomeTestimonialSection({
                 1280: { slidesPerView: 1.5 },
               }}
             >
-              {activeStories.map((story, index) => (
-                <SwiperSlide
-                  key={`${story.name || ""}-${index}`}
-                  className="h-auto"
-                >
-                  <motion.div
-                    whileHover={{ y: -5 }}
-                    transition={{ duration: 0.3 }}
-                    className="bg-white rounded-2xl p-7 lg:p-8 shadow-[0_14px_36px_-20px_rgba(30,41,90,0.25)] border border-slate-100 h-full flex flex-col relative"
+              {activeStories.map((story, index) => {
+                const avatarColor =
+                  avatarColors[index % avatarColors.length] ?? avatarColors[0]!;
+
+                return (
+                  <SwiperSlide
+                    key={`${story.name || ""}-${index}`}
+                    className="h-auto"
                   >
-                    {/* Big quote mark */}
-                    <QuoteIcon className="absolute top-6 right-7 h-9 w-9 text-[#0FB394]/25 rotate-180" />
+                    <motion.div
+                      whileHover={{ y: -5 }}
+                      transition={{ duration: 0.3 }}
+                      className="bg-white rounded-2xl p-7 lg:p-8 shadow-[0_14px_36px_-20px_rgba(30,41,90,0.25)] border border-slate-100 h-full flex flex-col relative"
+                    >
+                      {/* Big quote mark */}
+                      <QuoteIcon className="absolute top-6 right-7 h-9 w-9 text-[#0FB394]/25 rotate-180" />
 
-                    <p className="text-[15px]! leading-relaxed text-slate-600 mb-8! pr-10 flex-grow relative z-10">
-                      &ldquo;{story.quote}&rdquo;
-                    </p>
+                      <p className="text-[15px]! leading-relaxed text-slate-600 mb-8! pr-10 flex-grow relative z-10">
+                        &ldquo;{story.quote}&rdquo;
+                      </p>
 
-                    <div className="flex items-center gap-4 mt-auto border-t border-slate-100 pt-6">
-                      <div className="h-14 w-14 rounded-full bg-[#DDF6F0] flex items-center justify-center text-[#0A8F77] font-bold text-xl ff-heading shrink-0">
-                        {(story.name || "").charAt(0)}
+                      <div className="flex items-center gap-4 mt-auto border-t border-slate-100 pt-6">
+                        <div
+                          className={`h-14 w-14 rounded-full flex items-center justify-center font-bold text-xl ff-heading shrink-0 shadow-xs ${avatarColor.bg} ${avatarColor.text}`}
+                        >
+                          {(story.name || "").charAt(0)}
+                        </div>
+                        <div>
+                          <h4 className="text-lg! font-extrabold text-[#0B1437] ff-heading leading-tight mb-1">
+                            {story.name || ""}
+                          </h4>
+                          <span className="text-[13px] font-medium text-slate-500 block">
+                            {story.role}
+                          </span>
+                        </div>
                       </div>
-                      <div>
-                        <h4 className="text-lg! font-extrabold text-[#0B1437] ff-heading leading-tight mb-1">
-                          {story.name || ""}
-                        </h4>
-                        <span className="text-[13px] font-medium text-slate-500 block">
-                          {story.role}
-                        </span>
-                      </div>
-                    </div>
-                  </motion.div>
-                </SwiperSlide>
-              ))}
+                    </motion.div>
+                  </SwiperSlide>
+                );
+              })}
             </Swiper>
 
             {/* Pagination dots (clickable) */}

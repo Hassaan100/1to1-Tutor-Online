@@ -19,7 +19,7 @@ interface StepItem {
   illustration: React.ReactNode;
 }
 
-export default function StudentEnrolmentProcess({ countryName }: StudentEnrolmentProcessProps) {
+export default function StudentEnrolmentProcess({ countryName: _countryName }: StudentEnrolmentProcessProps) {
   const steps: StepItem[] = [
     {
       number: 1,
@@ -31,7 +31,7 @@ export default function StudentEnrolmentProcess({ countryName }: StudentEnrolmen
       glowColor: "group-hover:shadow-[#10386D]/10",
       title: "ENQUIRY RECEIVED",
       description:
-        "Parent or student submits an enquiry through our website, email, or approved contact channel detailing their tutoring needs.",
+        "Parent/student submits an enquiry through the website, email or approved contact channel.",
       illustration: (
         <svg viewBox="0 0 120 100" className="w-20 h-16 sm:w-24 sm:h-20 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="15" y="12" width="75" height="58" rx="8" fill="#ffffff" stroke="#93c5fd" strokeWidth="2" />
@@ -62,7 +62,7 @@ export default function StudentEnrolmentProcess({ countryName }: StudentEnrolmen
       glowColor: "group-hover:shadow-[#108E85]/10",
       title: "REQUIREMENTS GATHERED",
       description:
-        "Collect learner's grade/year, subject(s), curriculum goals, preferred schedule, time zone, and parent contact details.",
+        "Collect learner’s grade/year, subject(s), curriculum, goals, preferred schedule, time zone and appropriate parent/guardian contact details.",
       illustration: (
         <svg viewBox="0 0 120 100" className="w-20 h-16 sm:w-24 sm:h-20 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="25" y="16" width="60" height="74" rx="8" fill="#ffffff" stroke="#108E85" strokeWidth="2" />
@@ -96,7 +96,7 @@ export default function StudentEnrolmentProcess({ countryName }: StudentEnrolmen
       glowColor: "group-hover:shadow-[#D97706]/10",
       title: "REQUIREMENTS REVIEWED",
       description:
-        "Administration checks subject availability, examines specific learning needs, and maps the best tutor matches.",
+        "Administration checks subject availability, learner needs, schedule and possible tutor options.",
       illustration: (
         <svg viewBox="0 0 120 100" className="w-20 h-16 sm:w-24 sm:h-20 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="62" y="14" width="46" height="56" rx="6" fill="#ffffff" stroke="#fcd34d" strokeWidth="2" />
@@ -128,7 +128,7 @@ export default function StudentEnrolmentProcess({ countryName }: StudentEnrolmen
       glowColor: "group-hover:shadow-[#E11D48]/10",
       title: "TUTOR MATCHING",
       description:
-        "Identify and pair a verified tutor based on subject expertise, syllabus experience, timetable match, and learner style.",
+        "Identify a suitable tutor based on subject expertise, level, availability and learner requirements.",
       illustration: (
         <svg viewBox="0 0 120 100" className="w-20 h-16 sm:w-24 sm:h-20 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="34" cy="28" r="14" fill="#fee2e2" stroke="#fca5a5" strokeWidth="1.5" />
@@ -161,7 +161,7 @@ export default function StudentEnrolmentProcess({ countryName }: StudentEnrolmen
       glowColor: "group-hover:shadow-[#7C3AED]/10",
       title: "OPTIONS SHARED WITH FAMILY",
       description:
-        "Present proposed tutor profiles, lesson format, schedule choices, transparent fees, and trial lesson options.",
+        "Explain the proposed tutor, lesson format, schedule, fees, payment terms and applicable policies.",
       illustration: (
         <svg viewBox="0 0 120 100" className="w-20 h-16 sm:w-24 sm:h-20 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="25" y="16" width="66" height="74" rx="8" fill="#ffffff" stroke="#7C3AED" strokeWidth="2" />
@@ -191,7 +191,7 @@ export default function StudentEnrolmentProcess({ countryName }: StudentEnrolmen
       glowColor: "group-hover:shadow-[#0284C7]/10",
       title: "TRIAL / INTRODUCTORY SESSION",
       description:
-        "Arrange a 1-to-1 introductory trial session to test compatibility, evaluate academic baseline, and gather feedback.",
+        "Arrange the trial under approved conditions and gather feedback afterwards.",
       illustration: (
         <svg viewBox="0 0 120 100" className="w-20 h-16 sm:w-24 sm:h-20 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="18" y="20" width="84" height="54" rx="6" fill="#1e293b" />
@@ -219,7 +219,7 @@ export default function StudentEnrolmentProcess({ countryName }: StudentEnrolmen
       glowColor: "group-hover:shadow-[#059669]/10",
       title: "FAMILY CONFIRMS ENROLMENT",
       description:
-        "The parent or student accepts the arrangement and provides necessary enrolment information and consent.",
+        "Parent/adult student accepts the arrangement and provides required enrolment information and consent.",
       illustration: (
         <svg viewBox="0 0 120 100" className="w-20 h-16 sm:w-24 sm:h-20 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g filter="drop-shadow(0 4px 6px rgba(5, 150, 105, 0.15))">
@@ -247,7 +247,7 @@ export default function StudentEnrolmentProcess({ countryName }: StudentEnrolmen
       glowColor: "group-hover:shadow-[#EA580C]/10",
       title: "PAYMENT & ACCOUNT SET-UP",
       description:
-        "Issue invoice under approved fee policy; verify payment, set up learning portal access, and activate student records.",
+        "Issue invoice/payment request under the approved fee policy; verify payment and create or update the student record.",
       illustration: (
         <svg viewBox="0 0 120 100" className="w-20 h-16 sm:w-24 sm:h-20 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g filter="drop-shadow(0 4px 6px rgba(234, 88, 12, 0.2))">
@@ -277,7 +277,7 @@ export default function StudentEnrolmentProcess({ countryName }: StudentEnrolmen
       glowColor: "group-hover:shadow-[#1D4ED8]/10",
       title: "LESSONS SCHEDULED",
       description:
-        "Confirm lesson days/times, online interactive classroom links, study resources, and direct communication channels.",
+        "Confirm lesson days/times, online meeting details, materials and communication channel.",
       illustration: (
         <svg viewBox="0 0 120 100" className="w-20 h-16 sm:w-24 sm:h-20 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="20" y="20" width="72" height="64" rx="8" fill="#ffffff" stroke="#1D4ED8" strokeWidth="2" />
@@ -310,7 +310,7 @@ export default function StudentEnrolmentProcess({ countryName }: StudentEnrolmen
       glowColor: "group-hover:shadow-[#CA8A04]/10",
       title: "TUTORING BEGINS",
       description:
-        "Tutor delivers engaging one-to-one lessons, tracks curriculum milestones, and records progress notes in line with agency standards.",
+        "Tutor delivers lessons and records relevant progress notes in line with agency procedures.",
       illustration: (
         <svg viewBox="0 0 120 100" className="w-20 h-16 sm:w-24 sm:h-20 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g opacity="0.85">
@@ -339,9 +339,9 @@ export default function StudentEnrolmentProcess({ countryName }: StudentEnrolmen
       borderColor: "border-[#e9d5ff]",
       hoverBorder: "hover:border-[#d8b4fe]",
       glowColor: "group-hover:shadow-[#8B5CF6]/10",
-      title: "PROGRESS REVIEW & SUPPORT",
+      title: "PROGRESS REVIEW AND CONTINUED SUPPORT",
       description:
-        "Regular feedback check-ins with parents, monthly progress reports, and continuous adjustments to learning targets ensuring long-term success.",
+        "Check in with the family, review learning goals and adjust the plan, tutor or schedule when appropriate.",
       illustration: (
         <svg viewBox="0 0 120 100" className="w-20 h-16 sm:w-24 sm:h-20 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="22" y="60" width="14" height="26" rx="3" fill="#cbd5e1" />
@@ -356,37 +356,65 @@ export default function StudentEnrolmentProcess({ countryName }: StudentEnrolmen
         </svg>
       ),
     },
+    {
+      number: "12",
+      badgeColor: "bg-[#108E85]",
+      badgeBg: "bg-[#108E85]/15 text-[#108E85]",
+      cardBg: "bg-gradient-to-br from-[#e6fbf6] via-[#f0fdfa] to-[#ffffff]",
+      borderColor: "border-[#99f6e4]",
+      hoverBorder: "hover:border-[#2dd4bf]",
+      glowColor: "group-hover:shadow-[#108E85]/15",
+      title: "ACADEMIC SUCCESS & CONFIDENCE",
+      description:
+        "The ultimate destination: higher grades, boosted exam confidence, and lifelong independent study habits backed by our guarantee.",
+      illustration: (
+        <svg viewBox="0 0 120 100" className="w-20 h-16 sm:w-24 sm:h-20 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g filter="drop-shadow(0 4px 8px rgba(16, 142, 133, 0.25))">
+            <path d="M42 22h36v24c0 10-8 18-18 18s-18-8-18-18V22z" fill="#f59e0b" stroke="#d97706" strokeWidth="2" />
+            <path d="M34 26c-6 0-10 4-10 10s4 10 10 10h8v-6h-8c-2 0-4-2-4-4s2-4 4-4h8v-6h-8z" fill="#f59e0b" stroke="#d97706" strokeWidth="1.5" />
+            <path d="M86 26c6 0 10 4 10 10s-4 10-10 10h-8v-6h8c2 0 4-2 4-4s-2-4-4-4h-8v-6h8z" fill="#f59e0b" stroke="#d97706" strokeWidth="1.5" />
+            <path d="M60 64v14m-12 0h24" stroke="#d97706" strokeWidth="3" strokeLinecap="round" />
+            <rect x="44" y="78" width="32" height="8" rx="2" fill="#10386D" stroke="#0f172a" strokeWidth="1.5" />
+            <path d="M60 32l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="#ffffff" />
+          </g>
+          <path d="M92 18l18 7-18 7-18-7z" fill="#108E85" />
+          <path d="M82 28v8c0 4 4.5 7 10 7s10-3 10-7v-8" fill="#108E85" opacity="0.8" />
+          <path d="M106 25v12" stroke="#f59e0b" strokeWidth="1.5" strokeLinecap="round" />
+          <circle cx="106" cy="38" r="1.5" fill="#f59e0b" />
+        </svg>
+      ),
+    }
   ];
 
   // Companion Capstone Step: Completes the 2-card pair for Row 6 with 0 blank space!
-  const outcomeStep: StepItem = {
-    number: "★",
-    badgeColor: "bg-[#108E85]",
-    badgeBg: "bg-[#108E85]/15 text-[#108E85]",
-    cardBg: "bg-gradient-to-br from-[#e6fbf6] via-[#f0fdfa] to-[#ffffff]",
-    borderColor: "border-[#99f6e4]",
-    hoverBorder: "hover:border-[#2dd4bf]",
-    glowColor: "group-hover:shadow-[#108E85]/15",
-    title: "ACADEMIC SUCCESS & CONFIDENCE",
-    description:
-      "The ultimate destination: higher grades, boosted exam confidence, and lifelong independent study habits backed by our guarantee.",
-    illustration: (
-      <svg viewBox="0 0 120 100" className="w-20 h-16 sm:w-24 sm:h-20 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <g filter="drop-shadow(0 4px 8px rgba(16, 142, 133, 0.25))">
-          <path d="M42 22h36v24c0 10-8 18-18 18s-18-8-18-18V22z" fill="#f59e0b" stroke="#d97706" strokeWidth="2" />
-          <path d="M34 26c-6 0-10 4-10 10s4 10 10 10h8v-6h-8c-2 0-4-2-4-4s2-4 4-4h8v-6h-8z" fill="#f59e0b" stroke="#d97706" strokeWidth="1.5" />
-          <path d="M86 26c6 0 10 4 10 10s-4 10-10 10h-8v-6h8c2 0 4-2 4-4s-2-4-4-4h-8v-6h8z" fill="#f59e0b" stroke="#d97706" strokeWidth="1.5" />
-          <path d="M60 64v14m-12 0h24" stroke="#d97706" strokeWidth="3" strokeLinecap="round" />
-          <rect x="44" y="78" width="32" height="8" rx="2" fill="#10386D" stroke="#0f172a" strokeWidth="1.5" />
-          <path d="M60 32l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="#ffffff" />
-        </g>
-        <path d="M92 18l18 7-18 7-18-7z" fill="#108E85" />
-        <path d="M82 28v8c0 4 4.5 7 10 7s10-3 10-7v-8" fill="#108E85" opacity="0.8" />
-        <path d="M106 25v12" stroke="#f59e0b" strokeWidth="1.5" strokeLinecap="round" />
-        <circle cx="106" cy="38" r="1.5" fill="#f59e0b" />
-      </svg>
-    ),
-  };
+  // const outcomeStep: StepItem = {
+  //   number: "★",
+  //   badgeColor: "bg-[#108E85]",
+  //   badgeBg: "bg-[#108E85]/15 text-[#108E85]",
+  //   cardBg: "bg-gradient-to-br from-[#e6fbf6] via-[#f0fdfa] to-[#ffffff]",
+  //   borderColor: "border-[#99f6e4]",
+  //   hoverBorder: "hover:border-[#2dd4bf]",
+  //   glowColor: "group-hover:shadow-[#108E85]/15",
+  //   title: "ACADEMIC SUCCESS & CONFIDENCE",
+  //   description:
+  //     "The ultimate destination: higher grades, boosted exam confidence, and lifelong independent study habits backed by our guarantee.",
+  //   illustration: (
+  //     <svg viewBox="0 0 120 100" className="w-20 h-16 sm:w-24 sm:h-20 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
+  //       <g filter="drop-shadow(0 4px 8px rgba(16, 142, 133, 0.25))">
+  //         <path d="M42 22h36v24c0 10-8 18-18 18s-18-8-18-18V22z" fill="#f59e0b" stroke="#d97706" strokeWidth="2" />
+  //         <path d="M34 26c-6 0-10 4-10 10s4 10 10 10h8v-6h-8c-2 0-4-2-4-4s2-4 4-4h8v-6h-8z" fill="#f59e0b" stroke="#d97706" strokeWidth="1.5" />
+  //         <path d="M86 26c6 0 10 4 10 10s-4 10-10 10h-8v-6h8c2 0 4-2 4-4s-2-4-4-4h-8v-6h8z" fill="#f59e0b" stroke="#d97706" strokeWidth="1.5" />
+  //         <path d="M60 64v14m-12 0h24" stroke="#d97706" strokeWidth="3" strokeLinecap="round" />
+  //         <rect x="44" y="78" width="32" height="8" rx="2" fill="#10386D" stroke="#0f172a" strokeWidth="1.5" />
+  //         <path d="M60 32l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="#ffffff" />
+  //       </g>
+  //       <path d="M92 18l18 7-18 7-18-7z" fill="#108E85" />
+  //       <path d="M82 28v8c0 4 4.5 7 10 7s10-3 10-7v-8" fill="#108E85" opacity="0.8" />
+  //       <path d="M106 25v12" stroke="#f59e0b" strokeWidth="1.5" strokeLinecap="round" />
+  //       <circle cx="106" cy="38" r="1.5" fill="#f59e0b" />
+  //     </svg>
+  //   ),
+  // };
 
   // Group into pairs: 2 cards per row on desktop (no blank spaces)
   const stepRows: { left: StepItem; right: StepItem }[] = [
@@ -395,7 +423,7 @@ export default function StudentEnrolmentProcess({ countryName }: StudentEnrolmen
     { left: steps[4]!, right: steps[5]! },
     { left: steps[6]!, right: steps[7]! },
     { left: steps[8]!, right: steps[9]! },
-    { left: steps[10]!, right: outcomeStep },
+    { left: steps[10]!, right: steps[11]! },
   ];
 
   return (
@@ -439,9 +467,7 @@ export default function StudentEnrolmentProcess({ countryName }: StudentEnrolmen
             transition={{ duration: 0.5, delay: 0.2 }}
             className="mt-4 text-[16px] sm:text-[18px] leading-relaxed text-slate-600 max-w-2xl mx-auto"
           >
-            A transparent, step-by-step roadmap
-            {countryName ? ` for families in ${countryName}` : ""} from your initial
-            enquiry all the way to academic excellence and sustained progress.
+            Proposed workflow for management review. Adjust steps to match actual enrolment, trial, payment and tutor-allocation procedures.
           </motion.p>
         </div>
 

@@ -13,14 +13,59 @@ type FormValues = {
   grade: string;
 };
 
-const countryFlags: Record<string, string> = {
-  "+44": "https://flagcdn.com/w80/gb.png",
-  "+1": "https://flagcdn.com/w80/us.png",
-  "+971": "https://flagcdn.com/w80/ae.png",
-  "+64": "https://flagcdn.com/w80/nz.png",
-  "+61": "https://flagcdn.com/w80/au.png",
-  "+974": "https://flagcdn.com/w80/qa.png",
-};
+interface FreeQuranCountryOption {
+  name: string;
+  code: string;
+  flag: string;
+}
+
+const freeQuranCountryOptions: FreeQuranCountryOption[] = [
+  {
+    name: "United Kingdom",
+    code: "+44",
+    flag: "https://flagcdn.com/w80/gb.png",
+  },
+  {
+    name: "United States",
+    code: "+1",
+    flag: "https://flagcdn.com/w80/us.png",
+  },
+  {
+    name: "Canada",
+    code: "+1",
+    flag: "https://flagcdn.com/w80/ca.png",
+  },
+  {
+    name: "Ireland",
+    code: "+353",
+    flag: "https://flagcdn.com/w80/ie.png",
+  },
+  {
+    name: "United Arab Emirates",
+    code: "+971",
+    flag: "https://flagcdn.com/w80/ae.png",
+  },
+  {
+    name: "Saudi Arabia",
+    code: "+966",
+    flag: "https://flagcdn.com/w80/sa.png",
+  },
+  {
+    name: "Australia",
+    code: "+61",
+    flag: "https://flagcdn.com/w80/au.png",
+  },
+  {
+    name: "Qatar",
+    code: "+974",
+    flag: "https://flagcdn.com/w80/qa.png",
+  },
+  {
+    name: "New Zealand",
+    code: "+64",
+    flag: "https://flagcdn.com/w80/nz.png",
+  },
+];
 
 const timings = ["Morning", "Evening", "Night"];
 
@@ -36,30 +81,14 @@ const phonePatterns: Record<
   string,
   { maxLength: number; placeholder: string }
 > = {
-  "+44": {
-    maxLength: 10,
-    placeholder: "7911 123456",
-  },
-  "+1": {
-    maxLength: 10,
-    placeholder: "201 555 0123",
-  },
-  "+971": {
-    maxLength: 9,
-    placeholder: "50 123 4567",
-  },
-  "+64": {
-    maxLength: 9,
-    placeholder: "21 123 4567",
-  },
-  "+61": {
-    maxLength: 9,
-    placeholder: "412 345 678",
-  },
-  "+974": {
-    maxLength: 8,
-    placeholder: "3312 3456",
-  },
+  "+44": { maxLength: 10, placeholder: "7911 123456" },
+  "+1": { maxLength: 10, placeholder: "201 555 0123" },
+  "+353": { maxLength: 10, placeholder: "85 123 4567" },
+  "+971": { maxLength: 9, placeholder: "50 123 4567" },
+  "+966": { maxLength: 9, placeholder: "50 123 4567" },
+  "+64": { maxLength: 9, placeholder: "21 123 4567" },
+  "+61": { maxLength: 9, placeholder: "412 345 678" },
+  "+974": { maxLength: 8, placeholder: "3312 3456" },
 };
 
 const TOTAL_STEPS = 3;
@@ -231,6 +260,8 @@ export default function FreeQuranPopup() {
   const [step, setStep] = useState(1);
   const [error, setError] = useState("");
 
+  const [selectedPhoneCountry, setSelectedPhoneCountry] =
+    useState<FreeQuranCountryOption>(freeQuranCountryOptions[0]!);
   const [countryCode, setCountryCode] = useState("+44");
   const [countryOpen, setCountryOpen] = useState(false);
 
@@ -764,7 +795,7 @@ export default function FreeQuranPopup() {
                             className="flex w-full items-center justify-center px-1 py-2.5 sm:px-1.5"
                           >
                             <img
-                              src={countryFlags[countryCode]}
+                              src={selectedPhoneCountry.flag}
                               alt="Selected country flag"
                               className="h-auto w-5 rounded-sm"
                             />
@@ -781,43 +812,37 @@ export default function FreeQuranPopup() {
                           {/* COUNTRY CODE DROPDOWN */}
 
                           {countryOpen && (
-                            <div className="absolute bottom-full left-0 z-50 mb-1 flex w-[118px] flex-col rounded-xl border border-slate-200 bg-white p-1 shadow-xl">
-                              {Object.entries(countryFlags).map(
-                                ([code, flag]) => (
-                                  <button
-                                    key={code}
-                                    type="button"
-                                    aria-label={`Select country code ${code}`}
-                                    onClick={() => {
-                                      setCountryCode(code);
-
-                                      setCountryOpen(false);
-
-                                      updateValue("number", "");
-                                    }}
-                                    className="
-                                      flex
-                                      items-center
-                                      gap-2
-                                      rounded-lg
-                                      px-2
-                                      py-2
-                                      text-left
-                                      text-xs
-                                      text-slate-700
-                                      hover:bg-blue-50
-                                    "
-                                  >
+                            <div className="absolute bottom-full left-0 z-50 mb-1 flex w-[170px] max-h-60 overflow-y-auto flex-col rounded-xl border border-slate-200 bg-white p-1 shadow-xl [scrollbar-width:thin]">
+                              {freeQuranCountryOptions.map((c) => (
+                                <button
+                                  key={c.name}
+                                  type="button"
+                                  aria-label={`Select country code ${c.name} (${c.code})`}
+                                  onClick={() => {
+                                    setSelectedPhoneCountry(c);
+                                    setCountryCode(c.code);
+                                    setCountryOpen(false);
+                                    updateValue("number", "");
+                                  }}
+                                  className={`flex items-center justify-between gap-2 rounded-lg px-2 py-2 text-left text-xs ${
+                                    selectedPhoneCountry.name === c.name
+                                      ? "bg-teal-50 font-semibold text-teal-700"
+                                      : "text-slate-700 hover:bg-slate-50"
+                                  }`}
+                                >
+                                  <div className="flex items-center gap-2 min-w-0">
                                     <img
-                                      src={flag}
-                                      alt="Country flag"
-                                      className="h-auto w-5 rounded-sm"
+                                      src={c.flag}
+                                      alt={c.name}
+                                      className="h-auto w-5 rounded-sm shrink-0"
                                     />
-
-                                    <span>{code}</span>
-                                  </button>
-                                ),
-                              )}
+                                    <span className="truncate">{c.name}</span>
+                                  </div>
+                                  <span className="font-semibold text-slate-500 shrink-0 ml-1">
+                                    {c.code}
+                                  </span>
+                                </button>
+                              ))}
                             </div>
                           )}
                         </div>

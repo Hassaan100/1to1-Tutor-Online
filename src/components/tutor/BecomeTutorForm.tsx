@@ -42,7 +42,15 @@ type TutorFormValues = {
   teachingTimeZone: string;
 };
 
-type PhoneCountryCode = "+44" | "+1" | "+971" | "+64" | "+61" | "+974";
+type PhoneCountryCode =
+  | "+44"
+  | "+1"
+  | "+353"
+  | "+971"
+  | "+966"
+  | "+64"
+  | "+61"
+  | "+974";
 
 type CountryOption = {
   name: string;
@@ -143,14 +151,19 @@ const countryOptions: CountryOption[] = [
     flag: "https://flagcdn.com/w80/ca.png",
   },
   {
+    name: "Ireland",
+    code: "+353",
+    flag: "https://flagcdn.com/w80/ie.png",
+  },
+  {
     name: "United Arab Emirates",
     code: "+971",
     flag: "https://flagcdn.com/w80/ae.png",
   },
   {
-    name: "New Zealand",
-    code: "+64",
-    flag: "https://flagcdn.com/w80/nz.png",
+    name: "Saudi Arabia",
+    code: "+966",
+    flag: "https://flagcdn.com/w80/sa.png",
   },
   {
     name: "Australia",
@@ -161,6 +174,11 @@ const countryOptions: CountryOption[] = [
     name: "Qatar",
     code: "+974",
     flag: "https://flagcdn.com/w80/qa.png",
+  },
+  {
+    name: "New Zealand",
+    code: "+64",
+    flag: "https://flagcdn.com/w80/nz.png",
   },
 ];
 
@@ -247,7 +265,9 @@ const phonePatterns: Record<
 > = {
   "+44": { maxLength: 10, placeholder: "7123 456789" },
   "+1": { maxLength: 10, placeholder: "202 555 0123" },
+  "+353": { maxLength: 10, placeholder: "85 123 4567" },
   "+971": { maxLength: 9, placeholder: "50 123 4567" },
+  "+966": { maxLength: 9, placeholder: "50 123 4567" },
   "+64": { maxLength: 9, placeholder: "21 123 4567" },
   "+61": { maxLength: 9, placeholder: "412 345 678" },
   "+974": { maxLength: 8, placeholder: "3312 3456" },
@@ -1036,7 +1056,7 @@ export default function BecomeTutorForm() {
                         </button>
 
                         {phoneCountryOpen && (
-                          <div className="absolute right-0 top-full z-[100] mt-1 w-56 rounded-none! border border-[#012454]/20 bg-white py-1 shadow-2xl">
+                          <div className="absolute right-0 top-full z-[100] mt-1 w-64 max-h-64 overflow-y-auto rounded-none! border border-[#012454]/20 bg-white py-1 shadow-2xl [scrollbar-width:thin]">
                             {countryOptions.map((c) => (
                               <button
                                 key={c.name}

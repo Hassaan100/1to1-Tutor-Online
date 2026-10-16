@@ -348,7 +348,7 @@ export default function HomeLearningPlans({
                     <Link
                       href={plan.href}
                       className={clsx(
-                        "w-full sm:w-auto",
+                        "w-full sm:w-auto text-sm! py-3!",
                         dark ? "btn-secondary" : "btn-primary"
                       )}
                     >

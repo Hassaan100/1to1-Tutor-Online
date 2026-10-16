@@ -8,6 +8,7 @@ import {
 import { motion } from "framer-motion";
 import { FaArrowRightLong } from "react-icons/fa6";
 import type { FaqItem } from "@/lib/country-routing";
+import Link from "next/link";
 
 const faqs = [
   [
@@ -34,6 +35,54 @@ const faqs = [
     "How are tutors selected?",
     "Our tutors are carefully chosen based on their qualifications, teaching experience, subject expertise, and communication topics.",
   ],
+];
+
+const faqNumberColors = [
+  {
+    bg: "bg-[#E6F8F5]",
+    text: "text-[#07B79A]",
+    border: "border-[#07B79A]/25",
+  },
+  {
+    bg: "bg-[#EEF2FF]",
+    text: "text-[#4F46E5]",
+    border: "border-[#4F46E5]/25",
+  },
+  {
+    bg: "bg-[#FFF7ED]",
+    text: "text-[#EA580C]",
+    border: "border-[#EA580C]/25",
+  },
+  {
+    bg: "bg-[#F5F3FF]",
+    text: "text-[#7C3AED]",
+    border: "border-[#7C3AED]/25",
+  },
+  {
+    bg: "bg-[#FFF1F2]",
+    text: "text-[#E11D48]",
+    border: "border-[#E11D48]/25",
+  },
+  {
+    bg: "bg-[#F0F9FF]",
+    text: "text-[#0284C7]",
+    border: "border-[#0284C7]/25",
+  },
+  {
+    bg: "bg-[#ECFDF5]",
+    text: "text-[#059669]",
+    border: "border-[#059669]/25",
+  },
+  {
+    bg: "bg-[#FEFCE8]",
+    text: "text-[#CA8A04]",
+    border: "border-[#CA8A04]/25",
+  },
+  {
+    bg: "bg-[#FDF2F8]",
+    text: "text-[#DB2777]",
+    border: "border-[#DB2777]/25",
+  },
 ];
 
 const containerVariants: any = {
@@ -125,41 +174,14 @@ export default function HomeFaqSection({
                   friendly team.
                 </p>
 
-                <motion.button
-                  initial="initial"
-                  whileHover="hover"
-                  variants={{
-                    initial: { scale: 1 },
-                    hover: { scale: 1.03 },
-                  }}
-                  transition={{ duration: 0.3, ease: "easeOut" }}
-                  className="group/btn relative inline-flex w-fit items-center gap-2 overflow-hidden rounded-lg bg-[var(--clr-theme-secondary)] px-7! py-3! text-[15px]! font-semibold text-white shadow-lg shadow-[var(--clr-theme-secondary)]/25 hover:text-[#0B1B3F]!"
+                <Link
+                  href="/contact"
+                  className="w-full sm:w-auto text-sm! py-3! btn-secondary "
                 >
-                  {/* Hover fill */}
-                  <motion.span
-                    variants={{
-                      initial: { scaleX: 0, transformOrigin: "left" },
-                      hover: { scaleX: 1, transformOrigin: "left" },
-                    }}
-                    transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
-                    className="absolute inset-0 bg-white!"
-                  />
 
-                  {/* Content */}
-                  <span className="relative z-10 flex items-center gap-3">
-                    Contact Us
-                    <motion.span
-                      variants={{
-                        initial: { x: 0 },
-                        hover: { x: 5 },
-                      }}
-                      transition={{ duration: 0.3 }}
-                      className="flex"
-                    >
-                      <FaArrowRightLong />
-                    </motion.span>
-                  </span>
-                </motion.button>
+                  <span>Contact Us  </span>
+                  <FaArrowRightLong />
+                </Link>
               </div>
             </div>
           </motion.div>
@@ -178,36 +200,50 @@ export default function HomeFaqSection({
               defaultValue="faq-1"
               className="flex w-full flex-col gap-4"
             >
-              {activeFaqs.map(([question, answer], index) => (
-                <motion.div key={question} variants={itemVariants}>
-                  <AccordionItem
-                    value={`faq-${index + 1}`}
-                    className="overflow-hidden rounded-2xl border border-slate-100! border-b! bg-white px-4 shadow-[0_4px_20px_rgb(15,27,61,0.05)] transition-all duration-300 hover:shadow-[0_8px_30px_rgb(15,27,61,0.09)] data-[state=open]:shadow-[0_10px_36px_rgb(15,27,61,0.09)] sm:px-3"
-                  >
-                    <AccordionTrigger
-                      className="
-                        min-h-[84px] w-full items-center justify-between
-                        px-3 py-0!
-                        text-left text-[17px] font-bold text-[#0B1B3F]
-                        hover:no-underline
-                        sm:text-[18px]
-                        [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-[#0B1B3F]/70
-                        [&[data-state=open]>svg]:text-[#0B1B3F]
-                      "
-                    >
-                      <h3 className="m-0 flex-1 text-[17px]! font-bold! leading-snug text-[#0B1B3F] sm:text-[18px]!">
-                        {question}
-                      </h3>
-                    </AccordionTrigger>
+              {activeFaqs.map(([question, answer], index) => {
+                const colorStyle =
+                  faqNumberColors[index % faqNumberColors.length] ??
+                  faqNumberColors[0]!;
+                const numberFormatted = String(index + 1).padStart(2, "0");
 
-                    <AccordionContent className="px-0 pb-3! pt-0">
-                      <div className="rounded-xl bg-[#F1F8F8] px-5! py-5! text-[16px] font-medium leading-relaxed text-slate-600">
-                        {answer}
-                      </div>
-                    </AccordionContent>
-                  </AccordionItem>
-                </motion.div>
-              ))}
+                return (
+                  <motion.div key={question} variants={itemVariants}>
+                    <AccordionItem
+                      value={`faq-${index + 1}`}
+                      className="overflow-hidden rounded-2xl border border-slate-100! border-b! bg-white px-4 shadow-[0_4px_20px_rgb(15,27,61,0.05)] transition-all duration-300 hover:shadow-[0_8px_30px_rgb(15,27,61,0.09)] data-[state=open]:shadow-[0_10px_36px_rgb(15,27,61,0.09)] sm:px-4"
+                    >
+                      <AccordionTrigger
+                        className="
+                          group min-h-[84px] w-full items-center justify-between
+                          px-2 py-0!
+                          text-left text-[17px] font-bold text-[#0B1B3F]
+                          hover:no-underline
+                          sm:text-[18px]
+                          [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-[#0B1B3F]/70
+                          [&[data-state=open]>svg]:text-[#0B1B3F]
+                        "
+                      >
+                        <div className="flex flex-1 items-center gap-3.5 sm:gap-4 pr-3 text-left">
+                          <span
+                            className={`flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl text-[14px] sm:text-[15px] font-extrabold border shadow-xs transition-transform duration-300 group-hover:scale-105 ${colorStyle.bg} ${colorStyle.text} ${colorStyle.border}`}
+                          >
+                            {numberFormatted}
+                          </span>
+                          <h3 className="m-0 flex-1 text-[17px]! font-bold! leading-snug text-[#0B1B3F] sm:text-[18px]!">
+                            {question}
+                          </h3>
+                        </div>
+                      </AccordionTrigger>
+
+                      <AccordionContent className="px-0 pb-3! pt-0">
+                        <div className="rounded-xl bg-[#F1F8F8] px-5! py-5! text-[16px] font-medium leading-relaxed text-slate-600">
+                          {answer}
+                        </div>
+                      </AccordionContent>
+                    </AccordionItem>
+                  </motion.div>
+                );
+              })}
             </Accordion>
           </motion.div>
         </div>

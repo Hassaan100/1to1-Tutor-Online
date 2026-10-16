@@ -150,7 +150,7 @@ const CounterSection = ({ style }: Props) => {
                 </div>
 
                 {/* Label */}
-                <p className="m-0! mt-3! p-0! text-[15px]! sm:text-lg! font-medium lg:font-bold! leading-tight text-[#6B7A99]">
+                <p className="m-0!  p-0! text-[15px]! sm:text-lg! font-medium lg:font-bold! leading-tight text-[#6B7A99]">
                   {item.label}
                 </p>
               </div>

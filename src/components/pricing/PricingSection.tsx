@@ -299,7 +299,7 @@ const PricingSection = ({ variant, hideTabs }: Props) => {
                     <button
                       type="button"
                       className={clsx(
-                        "mt-4 w-full cursor-pointer",
+                        "mt-4 w-full cursor-pointer py-3! text-sm!",
                         plan.isPopular ? "btn-secondary" : "btn-primary"
                       )}
                     >

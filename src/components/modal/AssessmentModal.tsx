@@ -16,7 +16,15 @@ import {
    TYPES & COUNTRY DEFINITIONS
 ========================================================= */
 
-type PhoneCountryCode = "+44" | "+1" | "+971" | "+64" | "+61" | "+974";
+type PhoneCountryCode =
+  | "+44"
+  | "+1"
+  | "+353"
+  | "+971"
+  | "+966"
+  | "+64"
+  | "+61"
+  | "+974";
 
 type CountryOption = {
   name: string;
@@ -26,14 +34,14 @@ type CountryOption = {
 
 const countryOptions: CountryOption[] = [
   {
-    name: "United States",
-    code: "+1",
-    flag: "https://flagcdn.com/w80/us.png",
-  },
-  {
     name: "United Kingdom",
     code: "+44",
     flag: "https://flagcdn.com/w80/gb.png",
+  },
+  {
+    name: "United States",
+    code: "+1",
+    flag: "https://flagcdn.com/w80/us.png",
   },
   {
     name: "Canada",
@@ -41,9 +49,19 @@ const countryOptions: CountryOption[] = [
     flag: "https://flagcdn.com/w80/ca.png",
   },
   {
+    name: "Ireland",
+    code: "+353",
+    flag: "https://flagcdn.com/w80/ie.png",
+  },
+  {
     name: "United Arab Emirates",
     code: "+971",
     flag: "https://flagcdn.com/w80/ae.png",
+  },
+  {
+    name: "Saudi Arabia",
+    code: "+966",
+    flag: "https://flagcdn.com/w80/sa.png",
   },
   {
     name: "Australia",
@@ -51,14 +69,14 @@ const countryOptions: CountryOption[] = [
     flag: "https://flagcdn.com/w80/au.png",
   },
   {
-    name: "New Zealand",
-    code: "+64",
-    flag: "https://flagcdn.com/w80/nz.png",
-  },
-  {
     name: "Qatar",
     code: "+974",
     flag: "https://flagcdn.com/w80/qa.png",
+  },
+  {
+    name: "New Zealand",
+    code: "+64",
+    flag: "https://flagcdn.com/w80/nz.png",
   },
 ];
 
@@ -110,11 +128,13 @@ const phonePatterns: Record<
     placeholder: string;
   }
 > = {
-  "+1": { maxLength: 10, placeholder: "202 555 0123" },
   "+44": { maxLength: 10, placeholder: "7123 456789" },
+  "+1": { maxLength: 10, placeholder: "202 555 0123" },
+  "+353": { maxLength: 10, placeholder: "85 123 4567" },
   "+971": { maxLength: 9, placeholder: "50 123 4567" },
-  "+61": { maxLength: 9, placeholder: "412 345 678" },
+  "+966": { maxLength: 9, placeholder: "50 123 4567" },
   "+64": { maxLength: 9, placeholder: "21 123 4567" },
+  "+61": { maxLength: 9, placeholder: "412 345 678" },
   "+974": { maxLength: 8, placeholder: "3312 3456" },
 };
 
