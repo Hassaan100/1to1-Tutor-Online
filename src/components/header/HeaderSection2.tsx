@@ -43,13 +43,13 @@ const HeaderSection2 = () => {
               <i className="fa-solid fa-arrow-right" />
             </button>
 
-            {/* <Link
+            <Link
               href="/sign-up"
               className="btn-primary btn-sm"
             >
               <span>Login / Register</span>
               <i className="fa-solid fa-arrow-right" />
-            </Link> */}
+            </Link>
           </div>
 
           {/* Mobile Menu Toggle - Visible below xl */}
