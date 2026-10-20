@@ -127,7 +127,7 @@ export default function HomeHero({
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.2 }}
-              className="mt-6 text-xs! sm:text-lg lg:text-[16px]! text-white leading-relaxed font-normal max-w-xl"
+              className="mt-6 text-sm! sm:text-lg! lg:text-[16px]! text-white leading-relaxed font-normal max-w-xl"
             >
               {description}
             </motion.p>
