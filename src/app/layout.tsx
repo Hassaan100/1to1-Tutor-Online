@@ -23,6 +23,8 @@ import ScrollToTopButton from "@/components/utils/ScrollToTopButton";
 import { Toaster } from "sonner";
 
 
+import ReduxProvider from "@/components/providers/ReduxProvider";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -56,20 +58,22 @@ export default function RootLayout({
         `}</style>
       </head>
       <body className={`${roboto.variable} ${sansita_swashed.variable}`}>
-        <CountryProvider>
-          <ContextProvider>
-            <ScrollToTop />
-            <ScrollToTopButton />
-            <TopBar />
-            <HeaderSection2 />
-            {children}
-            <Toaster position="top-right" richColors />
+        <ReduxProvider>
+          <CountryProvider>
+            <ContextProvider>
+              <ScrollToTop />
+              <ScrollToTopButton />
+              <TopBar />
+              <HeaderSection2 />
+              {children}
+              <Toaster position="top-right" richColors />
 
-            <FooterSection />
-            <MobileMenuModal />
-            <AssessmentModal />
-          </ContextProvider>
-        </CountryProvider>
+              <FooterSection />
+              <MobileMenuModal />
+              <AssessmentModal />
+            </ContextProvider>
+          </CountryProvider>
+        </ReduxProvider>
         <ToastContainer />
       </body>
     </html>

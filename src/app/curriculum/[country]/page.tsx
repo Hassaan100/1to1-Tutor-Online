@@ -149,6 +149,7 @@ export default async function CountryCurriculumPage({
                 <Link
                   key={subj.slug}
                   href={`/curriculum/${country.code}/${subj.slug}`}
+                  prefetch={true}
                   className="group flex flex-col justify-between border border-slate-200/90 bg-white p-3.5! sm:p-5! lg:p-6! shadow-2xs transition-all duration-300 hover:-translate-y-1 hover:border-[#108E85]/50 hover:shadow-lg rounded-none!"
                 >
                   <div>

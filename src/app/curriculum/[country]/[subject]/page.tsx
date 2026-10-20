@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { connectDB } from "@/lib/mongodb";
-import Curriculum from "@/models/Curriculum";
 import {
   getCountry,
   getCurriculumSubject,
 } from "@/components/curriculum/countries";
-import IXLSubjectWorkspace, {
-  ICurriculumData,
-} from "@/components/curriculum/IXLSubjectWorkspace";
-import { allSeedCurriculum } from "@/data/curriculumSeedData";
+import IXLSubjectWorkspace from "@/components/curriculum/IXLSubjectWorkspace";
 
 export async function generateMetadata({
   params,
@@ -32,6 +27,13 @@ export async function generateMetadata({
   };
 }
 
+/**
+ * SubjectCurriculumPage
+ *
+ * Fast navigation: instantly renders without blocking on server-side database locks.
+ * RTK Query client-side cache and hooks fetch data with 1-2s consistent skeleton,
+ * prefetching, and fast "Coming Soon" handling.
+ */
 export default async function SubjectCurriculumPage({
   params,
 }: {
@@ -46,65 +48,5 @@ export default async function SubjectCurriculumPage({
     notFound();
   }
 
-  let curriculumData: ICurriculumData | null = null;
-  let isAvailable = false;
-
-  const cleanCountry = country.code.toLowerCase();
-  const cleanSubject = subject.slug.toLowerCase();
-
-  try {
-    await connectDB();
-
-    let doc = await Curriculum.findOne({
-      countryCode: cleanCountry,
-      subjectSlug: cleanSubject,
-    }).lean();
-
-    // Auto-seed from comprehensive seed data if this subject does not exist in DB yet
-    if (!doc || !doc.levels || doc.levels.length === 0) {
-      const seedItem = allSeedCurriculum.find(
-        (item) =>
-          item.countryCode.toLowerCase() === cleanCountry &&
-          item.subjectSlug.toLowerCase() === cleanSubject
-      );
-
-      if (seedItem) {
-        doc = await Curriculum.findOneAndUpdate(
-          { countryCode: cleanCountry, subjectSlug: cleanSubject },
-          { $set: seedItem },
-          { upsert: true, new: true, setDefaultsOnInsert: true }
-        ).lean();
-      }
-    }
-
-    if (doc && doc.levels && doc.levels.length > 0) {
-      curriculumData = JSON.parse(JSON.stringify(doc));
-      isAvailable = true;
-    }
-  } catch (error) {
-    console.error("Server-side curriculum fetch failed:", error);
-    // Graceful fallback to static seed data if DB connection has temporary network issue
-    const seedFallback = allSeedCurriculum.find(
-      (item) =>
-        item.countryCode.toLowerCase() === cleanCountry &&
-        item.subjectSlug.toLowerCase() === cleanSubject
-    );
-
-    if (seedFallback && seedFallback.levels?.length > 0) {
-      curriculumData = JSON.parse(JSON.stringify(seedFallback));
-      isAvailable = true;
-    }
-  }
-
-  return (
-    <IXLSubjectWorkspace
-      country={country}
-      subject={subject}
-      initialData={
-        isAvailable && curriculumData
-          ? { available: true, data: curriculumData }
-          : { available: false }
-      }
-    />
-  );
+  return <IXLSubjectWorkspace country={country} subject={subject} />;
 }

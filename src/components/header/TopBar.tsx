@@ -16,7 +16,7 @@ export default function TopBar() {
   const telLink = `tel:${phone.replace(/[^\d+]/g, "")}`;
 
   return (
-    <div className="site-topbar relative z-[9999] bg-[#012454] border-b border-white/10 text-white">
+    <div className="site-topbar relative z-[9999] bg-[var(--clr-theme-primary)]! border-b border-white/10 text-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1400px]">
         <div className="flex items-center justify-between min-h-[38px] py-1 lg:py-0">
           {/* Left Contact - Hidden on Mobile and Tablet */}

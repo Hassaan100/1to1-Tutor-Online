@@ -1,7 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import ContactForm from "../form/ContactForm";
+import SubmitQueryModal from "../modal/SubmitQueryModal";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -32,6 +34,7 @@ const socials = [
 ];
 
 const ContactSection2 = () => {
+  const [isQueryModalOpen, setIsQueryModalOpen] = useState(false);
   const reduce = useReducedMotion();
   const dist = reduce ? 0 : 28;
 
@@ -194,13 +197,28 @@ const ContactSection2 = () => {
                     </motion.li>
                   ))}
                 </motion.ul>
+
+                {/* Submit Your Query Button directly after social links */}
+                <div className="mt-8 pt-7 border-t border-[#eef1f7]">
+                  <button
+                    type="button"
+                    onClick={() => setIsQueryModalOpen(true)}
+                    className="btn-secondary w-full"
+                  >
+                    <span>Submit Your Query</span>
+                    <i className="fa-solid fa-arrow-right" />
+                  </button>
+                </div>
               </motion.div>
             </motion.aside>
           </div>
         </motion.div>
       </div>
 
-
+      <SubmitQueryModal
+        isOpen={isQueryModalOpen}
+        onClose={() => setIsQueryModalOpen(false)}
+      />
     </section>
   );
 };

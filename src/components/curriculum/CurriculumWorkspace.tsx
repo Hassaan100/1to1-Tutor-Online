@@ -11,6 +11,10 @@ import {
 } from "react-icons/fi";
 import { useEffect, useMemo, useState } from "react";
 import {
+  useGetCurriculumResourcesQuery,
+  useSubmitEnrollmentMutation,
+} from "@/store/api/apiSlice";
+import {
   curriculumBreakdownOptions,
   type CountryCurriculum,
   type CurriculumSubject,
@@ -51,6 +55,16 @@ export default function CurriculumWorkspace({
   const [tab, setTab] = useState<Tab>("full");
   const [topic, setTopic] = useState("");
   const [breakdown, setBreakdown] = useState("");
+  const {
+    data: fetchedResources = [],
+    isLoading: loading,
+    isError: hasResourceError,
+  } = useGetCurriculumResourcesQuery({
+    country: country.code,
+    subject: subject.slug,
+    level,
+  });
+
   const [resources, setResources] = useState<Resource[]>([]);
   const [selected, setSelected] = useState<Resource | null>(null);
   const [review, setReview] = useState({
@@ -59,8 +73,8 @@ export default function CurriculumWorkspace({
     comment: "",
   });
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [submittingEnrollment, setSubmittingEnrollment] = useState(false);
+  const [submitEnrollmentMutation, { isLoading: submittingEnrollment }] =
+    useSubmitEnrollmentMutation();
 
   const groups: { title: string; items: string[] }[] = [
     {
@@ -70,24 +84,16 @@ export default function CurriculumWorkspace({
   ];
 
   useEffect(() => {
-    void (async () => {
-      try {
-        const res = await fetch(
-          `/api/curriculum-resources?country=${country.code}&subject=${subject.slug}&level=${encodeURIComponent(
-            level,
-          )}`,
-        );
+    if (fetchedResources && Array.isArray(fetchedResources)) {
+      setResources(fetchedResources);
+    }
+  }, [fetchedResources]);
 
-        if (!res.ok) throw new Error();
-
-        setResources((await res.json()) as Resource[]);
-      } catch {
-        setError("Resources could not be loaded right now.");
-      } finally {
-        setLoading(false);
-      }
-    })();
-  }, [country.code, level, subject.slug]);
+  useEffect(() => {
+    if (hasResourceError) {
+      setError("Resources could not be loaded right now.");
+    }
+  }, [hasResourceError]);
 
   const books = useMemo(
     () => resources.filter((item) => item.kind === "book"),
@@ -215,29 +221,15 @@ export default function CurriculumWorkspace({
     }
 
     try {
-      setSubmittingEnrollment(true);
-
-      const response = await fetch("/api/curriculum-enrollment", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          country: country.name,
-          subject: subject.title,
-          level,
-          topic,
-          breakdown,
-          studentName,
-          email,
-        }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data?.message || "Unable to submit enrollment.");
-      }
+      await submitEnrollmentMutation({
+        country: country.name,
+        subject: subject.title,
+        level,
+        topic,
+        breakdown,
+        studentName,
+        email,
+      }).unwrap();
 
       toast.success("Enrollment submitted successfully!");
 
@@ -250,8 +242,6 @@ export default function CurriculumWorkspace({
           ? error.message
           : "Something went wrong. Please try again.",
       );
-    } finally {
-      setSubmittingEnrollment(false);
     }
   };
 

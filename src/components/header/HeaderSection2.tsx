@@ -51,7 +51,6 @@ const HeaderSection2 = () => {
               <i className="fa-solid fa-arrow-right" />
             </Link>
           </div>
-
           {/* Mobile Menu Toggle - Visible below xl */}
           <div
             className="flex xl:hidden shrink-0 items-center justify-center w-10 h-10 rounded-md bg-[var(--clr-theme-primary)]/5 text-[var(--clr-theme-primary)] hover:bg-[var(--clr-theme-primary)] hover:text-white transition-colors cursor-pointer"

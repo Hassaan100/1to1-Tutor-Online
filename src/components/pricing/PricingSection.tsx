@@ -250,7 +250,7 @@ const PricingSection = ({ variant, hideTabs }: Props) => {
                       {plan.pricePerWeek}
                     </span>
                     <span className={clsx("text-[13px] font-medium", plan.isPopular ? "text-slate-300" : "text-slate-400")}>
-                      /week
+                      /Month
                     </span>
                   </div>
 

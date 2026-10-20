@@ -22,6 +22,11 @@ import {
 } from "react-icons/fa";
 import { useCustomContext } from "@/context/context";
 
+import {
+  useGetCurriculumSubjectQuery,
+  usePrefetch,
+} from "@/store/api/apiSlice";
+
 export interface ITopic {
   code?: string;
   name: string;
@@ -55,7 +60,7 @@ export interface ICurriculumData {
 interface Props {
   country: CountryCurriculum;
   subject: CurriculumSubject;
-  initialData: {
+  initialData?: {
     available: boolean;
     data?: ICurriculumData;
     message?: string;
@@ -141,16 +146,28 @@ function getFullGradeName(numStr: string, systemLabel: string = "Grade"): string
 export default function IXLSubjectWorkspace({
   country,
   subject,
-  initialData,
 }: Props) {
   const { openAssessmentModal } = useCustomContext();
-  const [curriculumData, setCurriculumData] = useState<ICurriculumData | null>(
-    initialData?.available && initialData.data ? initialData.data : null
+  const prefetchSubject = usePrefetch("getCurriculumSubject");
+
+  // RTK Query: Cached, fast, and auto-managed loading states
+  const {
+    data: rtkResponse,
+    isLoading,
+    isFetching,
+    isError,
+    refetch,
+  } = useGetCurriculumSubjectQuery(
+    { country: country.code, subject: subject.slug },
+    {
+      refetchOnMountOrArgChange: false,
+    }
   );
-  const [isAvailable, setIsAvailable] = useState<boolean>(
-    Boolean(initialData?.available)
-  );
-  const [loading, setLoading] = useState(false);
+
+  const curriculumData = rtkResponse?.available ? rtkResponse.data : null;
+  const isAvailable = Boolean(rtkResponse?.available && curriculumData?.levels && curriculumData.levels.length > 0);
+  const isBusy = isLoading || isFetching;
+
   const [activeLevelSlug, setActiveLevelSlug] = useState<string>("");
   const [hoveredLevelSlug, setHoveredLevelSlug] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -177,69 +194,7 @@ export default function IXLSubjectWorkspace({
     );
   }, []);
 
-  // Fetch client-side if initialData is not provided or when country/subject changes
-  useEffect(() => {
-    let isMounted = true;
-    async function loadCurriculum() {
-      setLoading(true);
-      try {
-        const res = await fetch(
-          `/api/curriculum?country=${country.code}&subject=${subject.slug}`
-        );
-        if (!res.ok) throw new Error("API error");
-        const json = await res.json();
-        if (isMounted) {
-          if (json.available && json.data) {
-            setCurriculumData(json.data);
-            setIsAvailable(true);
-            const urlGrade =
-              typeof window !== "undefined"
-                ? new URLSearchParams(window.location.search).get("grade")
-                : null;
-            const matched = findLevelByParam(json.data.levels, urlGrade);
-            if (matched) {
-              setActiveLevelSlug(matched.levelSlug);
-            } else if (json.data.levels?.length > 0) {
-              setActiveLevelSlug(json.data.levels[0].levelSlug);
-            }
-          } else {
-            setCurriculumData(null);
-            setIsAvailable(false);
-          }
-        }
-      } catch (err) {
-        console.error("Failed to load curriculum:", err);
-        if (isMounted) {
-          setIsAvailable(false);
-        }
-      } finally {
-        if (isMounted) setLoading(false);
-      }
-    }
-
-    if (initialData?.available && initialData.data) {
-      setCurriculumData(initialData.data);
-      setIsAvailable(true);
-      const urlGrade =
-        typeof window !== "undefined"
-          ? new URLSearchParams(window.location.search).get("grade")
-          : null;
-      const matched = findLevelByParam(initialData.data.levels, urlGrade);
-      if (matched) {
-        setActiveLevelSlug(matched.levelSlug);
-      } else if (initialData.data.levels?.[0]) {
-        setActiveLevelSlug(initialData.data.levels[0].levelSlug);
-      }
-    } else {
-      loadCurriculum();
-    }
-
-    return () => {
-      isMounted = false;
-    };
-  }, [country.code, subject.slug, initialData, findLevelByParam]);
-
-  // Set default / persisted level when levels load
+  // Sync activeLevelSlug when curriculumData loads or URL grade param changes
   useEffect(() => {
     if (curriculumData?.levels && curriculumData.levels.length > 0) {
       const urlGrade =
@@ -247,17 +202,14 @@ export default function IXLSubjectWorkspace({
           ? new URLSearchParams(window.location.search).get("grade")
           : null;
       const matched = findLevelByParam(curriculumData.levels, urlGrade);
-
       if (matched) {
         setActiveLevelSlug(matched.levelSlug);
       } else if (
         !activeLevelSlug ||
         !curriculumData.levels.some((l) => l.levelSlug === activeLevelSlug)
       ) {
-        const firstLevel = curriculumData.levels[0];
-        if (firstLevel) {
-          setActiveLevelSlug(firstLevel.levelSlug);
-        }
+        const first = curriculumData.levels[0];
+        if (first) setActiveLevelSlug(first.levelSlug);
       }
     }
   }, [curriculumData, activeLevelSlug, findLevelByParam]);
@@ -382,6 +334,10 @@ export default function IXLSubjectWorkspace({
                 <Link
                   key={s.slug}
                   href={`/curriculum/${country.code}/${s.slug}${gradeQuery}`}
+                  prefetch={true}
+                  onMouseEnter={() => {
+                    prefetchSubject({ country: country.code, subject: s.slug });
+                  }}
                   className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 ${isActive
                     ? "bg-[#012454] text-white shadow-md ring-2 ring-[#07B79A]/40"
                     : "bg-white text-[#012454] border border-slate-200 hover:border-[#07B79A] hover:text-[#07B79A] hover:bg-[#f2faf8] shadow-2xs"
@@ -402,12 +358,57 @@ export default function IXLSubjectWorkspace({
           MAIN WORKSPACE (100% TRUE IXL LAYOUT)
       ========================================================================== */}
       <div className="container mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        {loading ? (
-          <div className="flex min-h-[400px] flex-col items-center justify-center p-12 text-center">
-            <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#07B79A] border-t-transparent" />
-            <p className="mt-4 text-sm font-semibold text-[#012454]">
-              Loading {country.name} {subject.title} topics...
+        {isBusy ? (
+          /* =========================================================================
+             FAST 1-2S SKELETON LOADER
+          ========================================================================== */
+          <div className="space-y-6 animate-pulse">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+              <div className="space-y-2">
+                <div className="h-7 w-64 rounded bg-slate-200" />
+                <div className="h-4 w-40 rounded bg-slate-100" />
+              </div>
+              <div className="h-10 w-48 rounded-full bg-slate-200" />
+            </div>
+
+            <div className="flex gap-4">
+              {/* Vertical tabs skeleton */}
+              <div className="w-12 sm:w-14 shrink-0 space-y-2">
+                {[...Array(9)].map((_, i) => (
+                  <div key={i} className="h-11 w-full rounded-l-lg bg-slate-200" />
+                ))}
+              </div>
+
+              {/* Topics masonry skeleton */}
+              <div className="flex-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {[...Array(6)].map((_, i) => (
+                  <div key={i} className="p-4 rounded-xl border border-slate-200 bg-white space-y-3">
+                    <div className="h-5 w-3/4 rounded bg-slate-200" />
+                    <div className="space-y-2 pt-2">
+                      <div className="h-3.5 w-full rounded bg-slate-100" />
+                      <div className="h-3.5 w-5/6 rounded bg-slate-100" />
+                      <div className="h-3.5 w-4/6 rounded bg-slate-100" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : isError ? (
+          /* =========================================================================
+             ERROR STATE WITH RETRY BUTTON
+          ========================================================================== */
+          <div className="relative overflow-hidden border border-red-200 bg-red-50/50 p-8 text-center sm:p-12 rounded-2xl">
+            <h3 className="text-xl font-bold text-red-900">Failed to load curriculum data</h3>
+            <p className="mt-2 text-sm text-red-700 max-w-md mx-auto">
+              We couldn&apos;t retrieve the curriculum details at this moment. Please check your connection and try again.
             </p>
+            <button
+              onClick={() => refetch()}
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#012454] px-6 py-2.5 text-sm font-semibold text-white shadow hover:bg-[#07B79A] transition-colors"
+            >
+              Retry Loading
+            </button>
           </div>
         ) : !isAvailable || !curriculumData || !curriculumData.levels || curriculumData.levels.length === 0 ? (
           /* =========================================================================

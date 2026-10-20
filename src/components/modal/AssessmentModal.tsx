@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { useCustomContext } from "@/context/context";
+import { useSubmitEnrollmentMutation } from "@/store/api/apiSlice";
 import {
   Dialog,
   DialogContent,
@@ -150,6 +151,7 @@ const AssessmentModal = () => {
   const { isAssessmentModalOpen, closeAssessmentModal, assessmentData } =
     useCustomContext();
 
+  const [submitEnrollment] = useSubmitEnrollmentMutation();
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -275,26 +277,20 @@ const AssessmentModal = () => {
         notes: notes.trim(),
       };
 
-      const response = await fetch("/api/curriculum-enrollment", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+      const result = await submitEnrollment(payload).unwrap();
 
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
+      if (!result.success) {
         toast.error(
-          data.message || "Could not submit your request. Please try again."
+          result.message || "Could not submit your request. Please try again."
         );
         return;
       }
 
       setSubmitted(true);
       toast.success("Free Assessment booked successfully!");
-    } catch (error) {
+    } catch (error: any) {
       console.error("Assessment submission error:", error);
-      toast.error("Failed to connect to server. Please try again.");
+      toast.error(error?.data?.message || error?.message || "Failed to connect to server. Please try again.");
     } finally {
       setLoading(false);
     }

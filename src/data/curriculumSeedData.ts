@@ -4875,6 +4875,11 @@ export { ieBiologyData, ieChemistryData, ieEnglishData, ieGeneralScienceData, ie
 import { allSASubjectsCurriculum, saBiologyData, saChemistryData, saEnglishData, saGeneralScienceData, saMathematicsData, saPhysicsData } from "./curriculumSeedDataSA";
 export { saBiologyData, saChemistryData, saEnglishData, saGeneralScienceData, saMathematicsData, saPhysicsData };
 
+import { allQASubjectsCurriculum, qaEnglishData, qaGeneralScienceData } from "./curriculumSeedDataQA";
+export { qaEnglishData, qaGeneralScienceData };
+
+import { allAUSubjectsCurriculum, auGeneralScienceData, auMathematicsData, auEnglishData } from "./curriculumSeedDataAU";
+export { auGeneralScienceData, auMathematicsData, auEnglishData };
 
 export const allSeedCurriculum: SubjectCurriculumSeed[] = [
   ...allSASubjectsCurriculum,
@@ -4884,6 +4889,8 @@ export const allSeedCurriculum: SubjectCurriculumSeed[] = [
   ...allUKSeedCurriculum,
   usaEnglishData,
   ...allUSASubjectsCurriculum,
+  ...allQASubjectsCurriculum,
+  ...allAUSubjectsCurriculum,
 ];
 
 
