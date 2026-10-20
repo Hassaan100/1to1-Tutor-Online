@@ -5,7 +5,10 @@ import BreadcrumbSection from "../breadcrumb/BreadcrumbSection";
 const AboutMain = () => {
   return (
     <MainLayout>
-      <BreadcrumbSection title="About Us" />
+      <BreadcrumbSection badge="About Us"
+        title="Learning Made "
+        highlight="Simple"
+        description="We provide personalized tutoring that helps students understand more, stress less, and achieve their goals." />
       <AboutSection2 />
 
     </MainLayout>
