@@ -19,7 +19,7 @@ const HeaderSection2 = () => {
               <Image
                 width={180}
                 height={55}
-                src="/assets/img/logo.webp"
+                src="/assets/img/1to1onlinetutor.png"
                 alt="1to1 TutorOnline"
                 className="w-36 sm:w-44 object-contain"
                 priority
@@ -51,20 +51,15 @@ const HeaderSection2 = () => {
               <i className="fa-solid fa-arrow-right" />
             </Link>
           </div>
-          {/* Mobile Menu Toggle - Visible below xl */}
-          <div
-            className="flex xl:hidden shrink-0 items-center justify-center w-10 h-10 rounded-md bg-[var(--clr-theme-primary)]/5 text-[var(--clr-theme-primary)] hover:bg-[var(--clr-theme-primary)] hover:text-white transition-colors cursor-pointer"
-            role="button"
-            tabIndex={0}
+          {/* Mobile Menu Toggle - Visible below xl (1280px) */}
+          <button
+            type="button"
+            className="flex xl:hidden shrink-0 items-center justify-center w-10 h-10 rounded-md bg-[var(--clr-theme-primary)]/5 text-[var(--clr-theme-primary)] hover:bg-[var(--clr-theme-primary)] hover:text-white transition-colors cursor-pointer border-0 outline-none"
+            aria-label="Open Navigation Menu"
             onClick={toggleMobileMenu}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                toggleMobileMenu();
-              }
-            }}
           >
-            <i className="fa-solid fa-bars text-xl"></i>
-          </div>
+            <i className="fa-solid fa-bars text-xl" />
+          </button>
 
         </div>
       </div>

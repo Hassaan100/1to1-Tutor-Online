@@ -85,7 +85,7 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
   return (
     <section
       className={`${standalone ? "min-h-screen" : ""
-        } relative overflow-hidden bg-gradient-to-b from-[#F3F7FD] to-[#FAFBFE] px-4 pb-16 pt-12 sm:px-6 lg:px-8 lg:pb-20 lg:pt-16`}
+        } relative overflow-hidden bg-gradient-to-b from-[#F3F7FD] to-[#FAFBFE] px-4 py-10! sm:px-6 lg:px-8 lg:pb-20 lg:pt-16`}
       aria-labelledby="countries-we-serve-title"
     >
       {/* ============ Decorative background ============ */}

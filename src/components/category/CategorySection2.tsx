@@ -66,7 +66,7 @@ const CategorySection2 = () => {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#f6fafc] px-2 py-14 sm:py-16 lg:py-20">
+    <section className="relative overflow-hidden bg-[#f6fafc] px-2 py-10! md:py-10!  lg:py-10">
       {/* Background decoration */}
       <motion.div
         aria-hidden
@@ -134,7 +134,7 @@ const CategorySection2 = () => {
 
         {/* Cards */}
         <motion.div
-          className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5"
+          className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-4  lg:grid-cols-4 lg:gap-5 pt-3"
           variants={container}
           initial="hidden"
           whileInView="show"

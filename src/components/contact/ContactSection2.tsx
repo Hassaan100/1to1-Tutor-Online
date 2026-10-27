@@ -73,7 +73,7 @@ const ContactSection2 = () => {
 
   return (
     <section
-      className="contact-area pt-[60px] pb-[60px] md:pt-[90px] md:pb-[90px] lg:pt-[110px] lg:pb-[110px]"
+      className="contact-area pt-[20px] pb-[60px] md:pt-[40px] md:pb-[90px] lg:pt-[40px] lg:pb-[110px]"
       aria-labelledby="contact-heading"
     >
       <div className="container mx-auto px-4">

@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/pricing",
     "/become-a-tutor",
     "/curriculum",
+    "/faq",
     "/refund-policy",
     "/privacy-policy",
     "/service-agreement",

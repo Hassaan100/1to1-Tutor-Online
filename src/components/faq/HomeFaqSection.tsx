@@ -12,29 +12,26 @@ import Link from "next/link";
 
 const faqs = [
   [
-    "What is 1-to-1 Tutor Onlineing?",
-    "Our one-to-one Tutor Onlineing provides live, personalised lessons with expert tutors. Every session is tailored to the student's learning goals and academic level.",
+    "What is 1to1 Tutor Online?",
+    "1to1 Tutor Online provides personalised one-to-one online tutoring. Lessons are designed around a student’s learning needs, current level and academic goals.",
   ],
   [
-    "Which subjects do you offer?",
-    "We offer Maths, English, Science, Computing, Social Studies, Economics, Finance, Business Studies, and more for different age groups.",
+    "How does online tutoring work?",
+    "Students connect with a tutor online at an agreed lesson time. The tutor explains concepts, guides practice and adapts the session to the student’s progress. Please see our How Do We Work? page for the full process.",
   ],
   [
-    "Who can join your Tutor Onlineing classes?",
-    "Our tutoring is available for primary, secondary, and high school students, as well as learners preparing for exams worldwide.",
+    "Who can benefit from one-to-one tutoring?",
+    "One-to-one tutoring can support students who want help understanding school topics, building confidence, preparing for assessments or extending their learning. The most suitable support depends on each learner’s needs.",
   ],
   [
-    "How do online classes work?",
-    "Lessons are conducted live through secure video conferencing with interactive teaching, screen sharing, and digital learning resources.",
+    "Which countries do you serve?",
+    "Please contact us to confirm whether tutoring is currently available in your country and which curricula or time zones can be supported.",
   ],
   [
-    "Can I book a free trial lesson?",
-    "Yes. We offer a free trial lesson so you can meet your tutor, experience our teaching style, and discuss your learning goals.",
+    "How do I get started?",
+    "Contact our team and share the student’s year or grade, subjects, learning goals and preferred schedule. We can then discuss available tutoring options and the next steps.",
   ],
-  [
-    "How are tutors selected?",
-    "Our tutors are carefully chosen based on their qualifications, teaching experience, subject expertise, and communication topics.",
-  ],
+
 ];
 
 const faqNumberColors = [
@@ -113,7 +110,7 @@ export default function HomeFaqSection({
       : faqs;
 
   return (
-    <section className="relative overflow-hidden bg-[#F8FBFD] px-2 py-20 lg:py-28">
+    <section className="relative overflow-hidden bg-[#F8FBFD] px-2 py-10 lg:py-10">
       {/* Decorative shapes */}
       <div className="pointer-events-none absolute -left-32 -top-40 h-[420px] w-[420px] rounded-full bg-[var(--clr-theme-secondary)]/[0.06]" />
       <div className="pointer-events-none absolute -left-24 top-24 h-[200px] w-[200px] rounded-full border border-[var(--clr-theme-secondary)]/15" />
@@ -122,7 +119,7 @@ export default function HomeFaqSection({
       <div className="pointer-events-none absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-[#10386D]/[0.03] blur-[120px]" />
 
       <div className="container relative z-10 mx-auto max-w-[1300px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-20">
+        <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-20">
           {/* LEFT COLUMN */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}

@@ -368,12 +368,17 @@ export async function POST(request: Request) {
 </html>
 `;
 
-      await resend.emails.send({
+      const { error: userError } = await resend.emails.send({
         from: FROM_EMAIL,
         to: [email],
-        subject: `Thank you for contacting 1to1 TutorOnline — ${safeSubject}`,
+        replyTo: ADMIN_EMAIL,
+        subject: `Thank you for contacting 1to1 TutorOnline — ${readableSubject}`,
         html: userConfirmationHtml,
       });
+
+      if (userError) {
+        console.error("Resend User Confirmation Email Error:", userError);
+      }
     } catch (userEmailErr) {
       console.warn("User auto-reply email skipped or failed:", userEmailErr);
     }

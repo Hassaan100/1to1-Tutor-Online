@@ -112,7 +112,7 @@ export default function HomeTestimonialSection({
   );
 
   return (
-    <section className="relative px-3 py-20 lg:py-28 bg-gradient-to-b from-[#F8FBFF] to-[#F3F8FC] overflow-hidden">
+    <section className="relative px-3 md:px-0 py-20 lg:py-10! bg-gradient-to-b from-[#F8FBFF] to-[#F3F8FC] overflow-hidden">
       {/* Decorative soft shapes (no image) */}
       <div className="absolute top-[-10%] right-[-6%] w-[420px] h-[420px] rounded-full bg-[#9DEBD8]/25 blur-[80px] pointer-events-none" />
       <div className="absolute bottom-[-12%] left-[-6%] w-[380px] h-[380px] rounded-full bg-[#9DEBD8]/20 blur-[80px] pointer-events-none" />

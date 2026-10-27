@@ -142,7 +142,7 @@ const itemVariants = {
 
 const HassleFreeRelationship = () => {
   return (
-    <section className="bg-gradient-to-b from-[#F8FBFF] to-[#F3F7FD] py-16 lg:py-28 relative overflow-hidden">
+    <section className="bg-gradient-to-b from-[#F8FBFF] to-[#F3F7FD] py-16 md:py-10! lg:py-10 relative overflow-hidden">
       {/* Decorative soft circles */}
       <div className="absolute top-[-8%] right-[-6%] w-[420px] h-[420px] bg-[#BFD7FF]/30 rounded-full blur-[80px] pointer-events-none" />
       <div className="absolute top-[8%] left-[-6%] w-[320px] h-[320px] bg-[#9DEBD8]/30 rounded-full blur-[80px] pointer-events-none" />

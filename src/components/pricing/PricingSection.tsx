@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCountry } from "@/context/CountryContext";
+import { useCustomContext } from "@/context/context";
 import { FaCheck, FaArrowRightLong } from "react-icons/fa6";
 import clsx from "clsx";
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
 
 interface PricingPlan {
   id: string;
@@ -123,34 +123,58 @@ const pricingData: CountryPricing[] = [
       { id: "intensive", name: "Intensive", classesPerWeek: 5, pricePerWeek: 165, effectivePerClass: 33, supportText: "Intensive support", savePercentage: 20 },
     ],
   },
+  {
+    code: "ie",
+    name: "Ireland",
+    flagImage: "https://flagcdn.com/w80/ie.png",
+    currency: "EUR",
+    currencyPrefix: "€",
+    plans: [
+      { id: "starter", name: "Starter", classesPerWeek: 1, pricePerWeek: 30, effectivePerClass: 30, supportText: "Basic support" },
+      { id: "progress", name: "Progress", classesPerWeek: 2, pricePerWeek: 58, effectivePerClass: 29, supportText: "Regular learning" },
+      { id: "accelerate", name: "Accelerate", classesPerWeek: 3, pricePerWeek: 82, effectivePerClass: 27.3, supportText: "Best progress", savePercentage: 14, isPopular: true },
+      { id: "intensive", name: "Intensive", classesPerWeek: 5, pricePerWeek: 125, effectivePerClass: 25, supportText: "Intensive support", savePercentage: 20 },
+    ],
+  },
+  {
+    code: "sa",
+    name: "Saudi Arabia",
+    flagImage: "https://flagcdn.com/w80/sa.png",
+    currency: "SAR",
+    currencyPrefix: "SAR ",
+    plans: [
+      { id: "starter", name: "Starter", classesPerWeek: 1, pricePerWeek: 80, effectivePerClass: 80, supportText: "Basic support" },
+      { id: "progress", name: "Progress", classesPerWeek: 2, pricePerWeek: 150, effectivePerClass: 75, supportText: "Regular learning" },
+      { id: "accelerate", name: "Accelerate", classesPerWeek: 3, pricePerWeek: 210, effectivePerClass: 70, supportText: "Best progress", savePercentage: 14, isPopular: true },
+      { id: "intensive", name: "Intensive", classesPerWeek: 5, pricePerWeek: 330, effectivePerClass: 66, supportText: "Intensive support", savePercentage: 20 },
+    ],
+  },
 ];
 
 interface Props {
   variant?: boolean;
-  hideTabs?: boolean;
 }
 
-const PricingSection = ({ variant, hideTabs }: Props) => {
-  const { activeCountry: contextActiveCountry, isLoading } = useCountry();
-  const [selectedPricing, setSelectedPricing] = useState<CountryPricing>(pricingData[6]!);
+const PricingSection = ({ variant }: Props) => {
+  const { activeCountry } = useCountry();
+  const { openAssessmentModal } = useCustomContext();
 
-  useEffect(() => {
-    if (!isLoading && contextActiveCountry) {
-      const match = pricingData.find((c) => c.code === contextActiveCountry.code);
-      if (match) setSelectedPricing(match);
-    }
-  }, [contextActiveCountry, isLoading]);
+  // Selected country pricing strictly matches activeCountry from top header / detected IP (default UK)
+  const selectedPricing: CountryPricing = useMemo(() => {
+    const code = activeCountry?.code?.toLowerCase() || "gb";
+    const match = pricingData.find((c) => c.code.toLowerCase() === code);
+    return match || pricingData[0]!; // Default to UK (pricingData[0])
+  }, [activeCountry?.code]);
 
   return (
     <div className="bg-[#f7f9fb]">
-
-      <section className={clsx("relative overflow-hidden py-16 sm:py-24", { "pt-30": variant })}>
+      <section className={clsx("relative overflow-hidden pt-12 sm:pt-12! pb-30", { "pt-16": variant })}>
         {/* Subtle background accent */}
         <div className="pointer-events-none absolute inset-0 bg-[url('/assets/img/banner/2/banner-bg2.webp')] bg-cover bg-center opacity-[0.04]" />
 
-        <div className="container relative z-10 mx-auto max-w-7xl">
+        <div className="container relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Section heading */}
-          <div className="mx-auto mb-12 max-w-2xl text-center">
+          <div className="mx-auto mb-10 max-w-2xl text-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -161,46 +185,29 @@ const PricingSection = ({ variant, hideTabs }: Props) => {
               <span className="h-2 w-2 rounded-full bg-[var(--clr-theme-secondary)]" />
               <span className="text-sm font-bold uppercase tracking-wider text-[var(--clr-theme-secondary)]!">
                 Simple, Transparent Pricing
-
               </span>
             </motion.div>
-            <h2 className="ff-heading text-3xl font-extrabold sm:text-4xl">
+            <h2 className="ff-heading text-3xl font-extrabold sm:text-4xl text-[#0B1B3F]">
               Choose Your <span className="text-[var(--clr-theme-secondary)] font-[DM Sans]!">Learning Plan</span>
             </h2>
-            <p className="mt-3 text-[15px] text-slate-500">
-              Pick your country to see pricing tailored to you — no hidden fees, cancel anytime.
+            <p className="mt-3 text-[15px] sm:text-[16px] text-slate-500 max-w-xl mx-auto">
+              Transparent one-to-one tutoring plans with no hidden fees and flexible scheduling.
             </p>
-          </div>
 
-          {/* Country Tabs */}
-          {!hideTabs && (
-            <div className="mx-auto mb-14 flex max-w-5xl flex-wrap items-center justify-center gap-x-4 gap-y-4 sm:gap-x-6 sm:gap-y-4">
-              {pricingData.map((country) => {
-                const isActive = selectedPricing.code === country.code;
-                return (
-                  <button
-                    key={country.code}
-                    onClick={() => setSelectedPricing(country)}
-                    className="flex w-[85%] max-w-[280px] sm:max-w-none sm:w-auto items-center justify-start sm:justify-center gap-3 sm:gap-2.5 rounded-full border px-5 sm:px-4 py-2 sm:py-1.5 transition-all duration-300"
-                    style={
-                      isActive
-                        ? { backgroundColor: NAVY, borderColor: NAVY, color: "#fff" }
-                        : { backgroundColor: "#fff", borderColor: "#e2e8f0", color: "#475569" }
-                    }
-                  >
-                    <img
-                      src={country.flagImage}
-                      alt={country.name}
-                      className="w-[36px] h-[26px] object-cover ring-1 ring-black/5 rounded-sm"
-                    />
-                    <span className={clsx("text-[14px] sm:text-[15px] ff-heading tracking-wider font-bold", isActive ? "text-white!" : "")}>
-                      {country.name}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
+            {/* Selected Country Badge */}
+            {/* <div className="mt-6 flex items-center justify-center">
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-4 py-2 shadow-xs">
+                <img
+                  src={selectedPricing.flagImage}
+                  alt={selectedPricing.name}
+                  className="h-4.5 w-6 rounded-xs object-cover ring-1 ring-black/5"
+                />
+                <span className="text-[13.5px] sm:text-[14px] font-bold text-[#10386D]">
+                  Pricing for {selectedPricing.name} ({selectedPricing.currency})
+                </span>
+              </div>
+            </div> */}
+          </div>
 
           {/* Pricing Cards */}
           <AnimatePresence mode="wait">
@@ -210,7 +217,7 @@ const PricingSection = ({ variant, hideTabs }: Props) => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.25, ease: "easeInOut" }}
-              className="mx-auto grid max-w-[1200px]! grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4"
+              className="mx-auto pt-20 grid max-w-[1200px]! grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4"
             >
               {selectedPricing.plans.map((plan) => (
                 <div
@@ -295,18 +302,22 @@ const PricingSection = ({ variant, hideTabs }: Props) => {
                     </li>
                   </ul>
 
-                  <Link href="/contact?trial=true" className="w-full">
-                    <button
-                      type="button"
-                      className={clsx(
-                        "mt-4 w-full cursor-pointer py-3! text-sm!",
-                        plan.isPopular ? "btn-secondary" : "btn-primary"
-                      )}
-                    >
-                      <span>{plan.isPopular ? "Get Started" : "Choose Plan"}</span>
-                      <FaArrowRightLong />
-                    </button>
-                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      openAssessmentModal({
+                        country: selectedPricing.name,
+                        pricingPlan: `${plan.name} Plan (${plan.classesPerWeek} ${plan.classesPerWeek === 1 ? "class" : "classes"}/week - ${selectedPricing.currencyPrefix}${plan.pricePerWeek}/month)`,
+                      });
+                    }}
+                    className={clsx(
+                      "mt-4 w-full cursor-pointer py-3! text-sm!",
+                      plan.isPopular ? "btn-secondary" : "btn-primary"
+                    )}
+                  >
+                    <span>{plan.isPopular ? "Get Started" : "Choose Plan"}</span>
+                    <FaArrowRightLong />
+                  </button>
                 </div>
               ))}
             </motion.div>

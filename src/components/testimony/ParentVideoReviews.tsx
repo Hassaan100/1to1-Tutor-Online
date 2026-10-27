@@ -25,7 +25,7 @@ const videos = [
 
 const ParentVideoReviews = () => {
   return (
-    <section className="bg-white py-16  relative overflow-hidden px-2">
+    <section className="bg-white py-10!  relative overflow-hidden px-2">
       <div className="container mx-auto max-w-[1250px] ] sm:px-6 lg:px-8 relative z-10">
         {/* Header Section */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 lg:gap-8 mb-8 lg:mb-16">

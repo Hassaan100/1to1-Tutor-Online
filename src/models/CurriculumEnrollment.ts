@@ -7,6 +7,7 @@ export interface ICurriculumEnrollment {
   category?: string;
   topic?: string;
   breakdown?: string;
+  pricingPlan?: string;
   studentName: string;
   email: string;
   phone?: string;
@@ -45,6 +46,11 @@ const CurriculumEnrollmentSchema =
         trim: true,
       },
       breakdown: {
+        type: String,
+        required: false,
+        trim: true,
+      },
+      pricingPlan: {
         type: String,
         required: false,
         trim: true,

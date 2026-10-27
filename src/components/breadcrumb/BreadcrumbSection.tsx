@@ -42,17 +42,17 @@ const BreadcrumbSection = ({
         viewBox="0 0 200 200"
         fill="none"
       >
-        <path
+        {/* <path
           d="M6 190c25-4 40-20 52-36 8-10 2-24-12-26-16-2-26 10-22 24 4 12 22 12 44-4 28-20 46-38 76-58"
           stroke="#19c3a1"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeDasharray="6 8"
-        />
+        /> */}
         {/* plane */}
-        <path d="M118 28 198 4l-48 78-14-30-18-24Z" fill="#17b38f" />
+        {/* <path d="M118 28 198 4l-48 78-14-30-18-24Z" fill="#17b38f" />
         <path d="M118 28 198 4 136 52l-18-24Z" fill="#32d1ae" />
-        <path d="m136 52 14 30 4-24-18-6Z" fill="#0f8f72" />
+        <path d="m136 52 14 30 4-24-18-6Z" fill="#0f8f72" /> */}
       </svg>
 
       {/* ---------- Right decorations ---------- */}
@@ -90,12 +90,12 @@ const BreadcrumbSection = ({
         width={420}
         height={440}
         priority
-        className="pointer-events-none absolute bottom-0 right-0 hidden h-[98%] w-auto object-contain object-bottom md:block"
+        className=" h-[75%] pointer-events-none absolute bottom-0 right-0 hidden lg:h-[98%] w-auto object-contain object-bottom md:block"
       />
 
       {/* ---------- Centre content ---------- */}
       <div className="container relative z-10 mx-auto px-4">
-        <div className="flex flex-col items-center py-16 text-center md:py-20">
+        <div className="flex flex-col items-center py-16 text-center md:items-start md:py-20 md:text-left">
           {/* badge */}
           <span className="inline-flex items-center gap-2 rounded-full border border-[#b9ecde] bg-[#e6f9f3] px-5! py-2! text-[13px]! font-bold uppercase  text-[#10b48f]">
             <span className="h-2 w-2 rounded-full bg-[#10b48f] tracking-normal" />
@@ -103,14 +103,14 @@ const BreadcrumbSection = ({
           </span>
 
           {/* heading */}
-          <h2 className="mt-6! text-[30px]! font-bold leading-[1.1] tracking-normal text-[#1e1e1e] md:text-[54px]!">
+          <h2 className="mt-6! text-[30px]! md:text-[30px]! lg:text-[45px]! font-bold leading-[1.1] tracking-normal text-[#1e1e1e] md:text-[54px]!">
             {title}{" "}
 
             <span className="text-[#0fbf97]">{highlight}</span>
           </h2>
 
           {/* description */}
-          <p className="mt-6 max-w-[590px] text-[16px] leading-[1.9] text-[#5d6785]">
+          <p className="mt-6 max-w-[590px] text-center! md:text-left! text-[16px] leading-[1.9] text-[#5d6785]">
             {description}
           </p>
         </div>

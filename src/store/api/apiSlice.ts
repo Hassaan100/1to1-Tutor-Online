@@ -50,7 +50,7 @@ export const apiSlice = createApi({
   reducerPath: "api",
   baseQuery: fetchBaseQuery({
     baseUrl: "/api",
-    timeout: 5000, // 5s timeout prevents any hung state
+    timeout: 15000, // 15s timeout prevents premature abort on email & DB operations
   }),
   tagTypes: ["Curriculum", "Subjects", "Resources", "Tutor", "Contact"],
   endpoints: (builder) => ({

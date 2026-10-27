@@ -1,10 +1,21 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { getAllCountryHomepages } from "@/lib/country-routing";
+import { useCountry } from "@/context/CountryContext";
 
 const SECONDARY = "#07B79A";
 const PRIMARY_BG = "#1e1e1e"; // "black like our headings" as requested
 
 export default function Footer() {
+  const { setCountry, activeCountry, isLoading } = useCountry();
+  const allCountries = getAllCountryHomepages();
+
+  const phone = isLoading ? "+44 7538 023657" : activeCountry?.phone || "+44 7538 023657";
+  const email = isLoading ? "info@1to1TutorOnline.com" : activeCountry?.email || "info@1to1TutorOnline.com";
+  const telLink = `tel:${phone.replace(/[^\d+]/g, "")}`;
+
   return (
     <footer className="w-full text-white" style={{ backgroundColor: PRIMARY_BG }}>
       {/* =========================
@@ -17,7 +28,7 @@ export default function Footer() {
             grid-cols-1
             gap-12!
             sm:grid-cols-2
-            lg:grid-cols-[1.3fr_0.75fr_0.95fr_0.85fr_1.15fr]
+            lg:grid-cols-[1.2fr_0.7fr_0.85fr_1.1fr_1.15fr]
             lg:gap-6!
             xl:gap-10!
           "
@@ -165,6 +176,16 @@ export default function Footer() {
                   <span className="absolute left-0 -bottom-1 h-[2px] bg-[#07B79A] w-0 transition-all duration-300 group-hover:w-full"></span>
                 </Link>
               </li>
+
+              <li>
+                <Link
+                  href="/faq"
+                  className="group relative inline-block text-gray-300! transition-colors duration-200 hover:text-[#07B79A]!"
+                >
+                  <span className="relative z-10">FAQ</span>
+                  <span className="absolute left-0 -bottom-1 h-[2px] bg-[#07B79A] w-0 transition-all duration-300 group-hover:w-full"></span>
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -245,31 +266,24 @@ export default function Footer() {
               />
             </h3>
 
-            <ul className="space-y-4! text-[15px]!">
-              {(
-                [
-                  ["gb", "United Kingdom", "/curriculum/gb"],
-                  ["us", "United States", "/curriculum/us"],
-                  ["ae", "United Arab Emirates", "/curriculum/aeh"],
-                  ["nz", "New Zealand", "/curriculum/nz"],
-                  ["au", "Australia", "/curriculum/au"],
-                  ["qa", "Qatar", "/curriculum/qa"],
-                ] as const
-              ).map(([countryCode, label, href]) => (
-                <li key={label}>
+            <ul className="space-y-2.5! text-[15px]!">
+              {allCountries.map((country) => (
+                <li key={country.key}>
                   <Link
-                    href={href}
-                    className="group relative inline-flex items-center gap-3! text-gray-300! transition-colors duration-200 hover:text-[#07B79A]!"
+                    href={country.slug}
+                    onClick={() => setCountry(country.countryCode)}
+                    className="group relative inline-flex items-center gap-2.5! text-gray-300! transition-colors duration-200 hover:text-[#07B79A]!"
                   >
                     <Image
-                      src={`https://flagcdn.com/w20/${countryCode}.png`}
-                      alt={label}
+                      src={country.flagImage}
+                      alt={country.countryName}
                       width={20}
-                      height={15}
-                      className="rounded-[2px]"
+                      height={14}
+                      className="h-3.5 w-5 object-cover rounded-[2px] shrink-0"
+                      unoptimized
                     />
-                    <span className="relative z-10">{label}</span>
-                    <span className="absolute left-8 -bottom-1 h-[2px] bg-[#07B79A] w-0 transition-all duration-300 group-hover:w-[calc(100%-32px)]"></span>
+                    <span className="relative z-10 whitespace-nowrap">{country.countryName}</span>
+                    <span className="absolute left-7 -bottom-1 h-[2px] bg-[#07B79A] w-0 transition-all duration-300 group-hover:w-[calc(100%-28px)]"></span>
                   </Link>
                 </li>
               ))}
@@ -299,10 +313,10 @@ export default function Footer() {
                     Email us
                   </p>
                   <a
-                    href="mailto:info@1to1tutoronline.com"
+                    href={`mailto:${email}`}
                     className="block break-all text-[15px]! text-gray-200! transition-colors duration-200 hover:text-[#07B79A]!"
                   >
-                    info@1to1tutoronline.com
+                    {email}
                   </a>
                 </div>
               </div>
@@ -317,10 +331,10 @@ export default function Footer() {
                     Call us
                   </p>
                   <a
-                    href="tel:+15551234567"
+                    href={telLink}
                     className="block text-[15px]! text-gray-200! transition-colors duration-200 hover:text-[#07B79A]!"
                   >
-                    +1 (555) 123-4567
+                    {phone}
                   </a>
                 </div>
               </div>

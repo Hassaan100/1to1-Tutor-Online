@@ -75,7 +75,7 @@ const Dots = ({ color, className }: { color: string; className: string }) => (
 const CounterSection = ({ style }: Props) => {
   return (
     <section
-      className={`relative pt-5! pb-12 sm:pb-16 overflow-hidden ${style ? style : ""} bg-[#FBFCFD]`}
+      className={`relative pt-5! pb-12 sm:pb-16 overflow-hidden ${style ? style : ""} bg-[#FBFCFD] pb-10!`}
     >
       {/* ============ Decorative background ============ */}
       {/* Left teal blob */}
@@ -115,7 +115,7 @@ const CounterSection = ({ style }: Props) => {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.1 }}
-          className="grid grid-cols-2 gap-y-12 lg:grid-cols-4 lg:gap-y-0"
+          className="grid grid-cols-2 gap-y-12 md:grid-cols-4 lg:grid-cols-4 lg:gap-y-0"
         >
           {counters.map((item, index) => (
             <motion.div

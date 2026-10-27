@@ -15,6 +15,7 @@ export interface AssessmentInitialData {
   grade?: string;
   category?: string;
   topic?: string;
+  pricingPlan?: string;
 }
 
 interface ContextData {
@@ -86,14 +87,13 @@ export const ContextProvider: React.FC<ContextProviderProps> = ({
   const [assessmentData, setAssessmentData] = useState<AssessmentInitialData | null>(null);
 
   const openAssessmentModal = (data?: AssessmentInitialData) => {
-    if (data) {
-      setAssessmentData(data);
-    }
+    setAssessmentData(data || null);
     setIsAssessmentModalOpen(true);
   };
 
   const closeAssessmentModal = () => {
     setIsAssessmentModalOpen(false);
+    setAssessmentData(null);
   };
 
   // Course Filter

@@ -81,17 +81,6 @@ const countryOptions: CountryOption[] = [
   },
 ];
 
-const availableCurriculumCountries = [
-  "United States",
-  "United Kingdom",
-  "Canada",
-  "Australia",
-  "United Arab Emirates",
-  "Qatar",
-  "New Zealand",
-  "Other / International",
-];
-
 const availableSubjects = [
   "Biology",
   "Chemistry",
@@ -120,6 +109,13 @@ const availableGrades = [
   "Grade 11 / Year 12 (AS / AP)",
   "Grade 12 / Year 13 (A2 / IB)",
   "College / University",
+];
+
+const availablePricingPlans = [
+  "Starter Plan (1 class / week)",
+  "Progress Plan (2 classes / week)",
+  "Accelerate Plan (3 classes / week)",
+  "Intensive Plan (5 classes / week)",
 ];
 
 const phonePatterns: Record<
@@ -166,6 +162,7 @@ const AssessmentModal = () => {
   const [country, setCountry] = useState("United States");
   const [subject, setSubject] = useState("Biology");
   const [grade, setGrade] = useState("Grade 9");
+  const [pricingPlan, setPricingPlan] = useState("");
   const [category, setCategory] = useState("");
   const [topic, setTopic] = useState("");
   const [notes, setNotes] = useState("");
@@ -183,6 +180,11 @@ const AssessmentModal = () => {
   const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);
   const [subjectDropdownOpen, setSubjectDropdownOpen] = useState(false);
   const [gradeDropdownOpen, setGradeDropdownOpen] = useState(false);
+  const [pricingPlanDropdownOpen, setPricingPlanDropdownOpen] = useState(false);
+
+  const selectedCountryObj =
+    countryOptions.find((c) => c.name.toLowerCase() === country.toLowerCase()) ||
+    countryOptions[0];
 
   // Sync pre-filled values
   useEffect(() => {
@@ -212,6 +214,11 @@ const AssessmentModal = () => {
       } else {
         setTopic("");
       }
+      if (assessmentData?.pricingPlan) {
+        setPricingPlan(assessmentData.pricingPlan);
+      } else {
+        setPricingPlan("");
+      }
     }
   }, [isAssessmentModalOpen, assessmentData]);
 
@@ -224,6 +231,7 @@ const AssessmentModal = () => {
       setCountryDropdownOpen(false);
       setSubjectDropdownOpen(false);
       setGradeDropdownOpen(false);
+      setPricingPlanDropdownOpen(false);
     }, 300);
   };
 
@@ -268,6 +276,7 @@ const AssessmentModal = () => {
         country: country.trim(),
         subject: subject.trim(),
         level: grade.trim(),
+        pricingPlan: pricingPlan.trim() || "Not specified / General Free Trial",
         category: category.trim() || "General Curriculum",
         topic: topic.trim() || "Full Subject Assessment & Trial",
         breakdown:
@@ -355,6 +364,12 @@ const AssessmentModal = () => {
                     <span>Grade / Level:</span>
                     <strong className="text-[#012454]">{grade}</strong>
                   </div>
+                  {pricingPlan && (
+                    <div className="flex justify-between text-[#012454]/70">
+                      <span>Pricing Plan:</span>
+                      <strong className="text-[#07B79A] truncate max-w-[200px]">{pricingPlan}</strong>
+                    </div>
+                  )}
                   {category && (
                     <div className="flex justify-between text-[#012454]/70">
                       <span>Category:</span>
@@ -482,6 +497,7 @@ const AssessmentModal = () => {
                               setCountryDropdownOpen(false);
                               setSubjectDropdownOpen(false);
                               setGradeDropdownOpen(false);
+                              setPricingPlanDropdownOpen(false);
                             }}
                             className="flex h-[46px] w-[100px] shrink-0 items-center justify-between rounded-none! border border-[#012454]/20 bg-white px-3 text-xs font-bold text-[#012454] transition hover:border-[#07B79A] cursor-pointer"
                           >
@@ -545,14 +561,14 @@ const AssessmentModal = () => {
                     </div>
                   </div>
 
-                  {/* Row 3: Curriculum Country & Subject (2 Columns) */}
+                  {/* Row 3: Country & Subject (2 Columns) */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                     {/* Country */}
                     <div>
                       <div className="mb-2 flex items-center gap-2">
                         <i className="fa-solid fa-globe text-[11px] text-[#07B79A]" />
                         <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
-                          Curriculum Country <span className="text-red-500">*</span>
+                          Country <span className="text-red-500">*</span>
                         </label>
                       </div>
                       <div className="relative">
@@ -563,27 +579,49 @@ const AssessmentModal = () => {
                             setPhoneCountryOpen(false);
                             setSubjectDropdownOpen(false);
                             setGradeDropdownOpen(false);
+                            setPricingPlanDropdownOpen(false);
                           }}
                           className="flex h-[46px] w-full items-center justify-between rounded-none! border border-[#012454]/20 bg-white px-3.5 text-sm text-left text-[#012454] transition hover:border-[#07B79A] cursor-pointer"
                         >
-                          <span className="font-medium truncate">{country}</span>
-                          <i className="fa-solid fa-chevron-down text-xs text-[#012454]/60" />
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            {selectedCountryObj?.flag && (
+                              <img
+                                src={selectedCountryObj.flag}
+                                alt={country}
+                                className="h-3.5 w-5 shrink-0 rounded-none! object-cover"
+                              />
+                            )}
+                            <span className="font-medium truncate">{country}</span>
+                          </div>
+                          <i className="fa-solid fa-chevron-down text-xs text-[#012454]/60 ml-2 shrink-0" />
                         </button>
 
                         {countryDropdownOpen && (
-                          <div className="absolute left-0 top-full z-[100] mt-1 max-h-52 w-full overflow-y-auto rounded-none! border border-[#012454]/20 bg-white py-1 shadow-2xl">
-                            {availableCurriculumCountries.map((c) => (
+                          <div className="absolute left-0 top-full z-[100] mt-1 max-h-56 w-full overflow-y-auto rounded-none! border border-[#012454]/20 bg-white py-1 shadow-2xl">
+                            {countryOptions.map((c) => (
                               <button
-                                key={c}
+                                key={c.name}
                                 type="button"
                                 onClick={() => {
-                                  setCountry(c);
+                                  setCountry(c.name);
+                                  setSelectedPhoneCountry(c);
                                   setCountryDropdownOpen(false);
                                 }}
-                                className={`flex w-full items-center px-3 py-1.5 text-left text-xs font-medium text-[#012454] hover:bg-[#07B79A]/10 cursor-pointer ${country === c ? "bg-[#07B79A]/15 font-bold" : ""
-                                  }`}
+                                className={`flex w-full items-center justify-between px-3.5 py-2 text-left text-xs font-medium text-[#012454] hover:bg-[#07B79A]/10 cursor-pointer ${
+                                  country.toLowerCase() === c.name.toLowerCase() ? "bg-[#07B79A]/15 font-bold" : ""
+                                }`}
                               >
-                                {c}
+                                <div className="flex items-center gap-2.5 min-w-0">
+                                  <img
+                                    src={c.flag}
+                                    alt={c.name}
+                                    className="h-3.5 w-5 shrink-0 rounded-none! object-cover"
+                                  />
+                                  <span className="truncate">{c.name}</span>
+                                </div>
+                                {country.toLowerCase() === c.name.toLowerCase() && (
+                                  <i className="fa-solid fa-check text-[10px] text-[#07B79A] ml-2 shrink-0" />
+                                )}
                               </button>
                             ))}
                           </div>
@@ -607,6 +645,7 @@ const AssessmentModal = () => {
                             setPhoneCountryOpen(false);
                             setCountryDropdownOpen(false);
                             setGradeDropdownOpen(false);
+                            setPricingPlanDropdownOpen(false);
                           }}
                           className="flex h-[46px] w-full items-center justify-between rounded-none! border border-[#012454]/20 bg-white px-3.5 text-sm text-left text-[#012454] transition hover:border-[#07B79A] cursor-pointer"
                         >
@@ -636,47 +675,110 @@ const AssessmentModal = () => {
                     </div>
                   </div>
 
-                  {/* Row 4: Grade / Class Level */}
-                  <div>
-                    <div className="mb-2 flex items-center gap-2">
-                      <i className="fa-solid fa-graduation-cap text-[11px] text-[#07B79A]" />
-                      <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
-                        Grade / Class Level <span className="text-red-500">*</span>
-                      </label>
-                    </div>
-                    <div className="relative">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setGradeDropdownOpen(!gradeDropdownOpen);
-                          setPhoneCountryOpen(false);
-                          setCountryDropdownOpen(false);
-                          setSubjectDropdownOpen(false);
-                        }}
-                        className="flex h-[46px] w-full items-center justify-between rounded-none! border border-[#012454]/20 bg-white px-3.5 text-sm text-left text-[#012454] transition hover:border-[#07B79A] cursor-pointer"
-                      >
-                        <span className="font-medium truncate">{grade}</span>
-                        <i className="fa-solid fa-chevron-down text-xs text-[#012454]/60" />
-                      </button>
+                  {/* Row 4: Grade / Class Level & Pricing Plan (2 Columns) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                    {/* Grade */}
+                    <div>
+                      <div className="mb-2 flex items-center gap-2">
+                        <i className="fa-solid fa-graduation-cap text-[11px] text-[#07B79A]" />
+                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
+                          Grade / Class Level <span className="text-red-500">*</span>
+                        </label>
+                      </div>
+                      <div className="relative">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setGradeDropdownOpen(!gradeDropdownOpen);
+                            setPhoneCountryOpen(false);
+                            setCountryDropdownOpen(false);
+                            setSubjectDropdownOpen(false);
+                            setPricingPlanDropdownOpen(false);
+                          }}
+                          className="flex h-[46px] w-full items-center justify-between rounded-none! border border-[#012454]/20 bg-white px-3.5 text-sm text-left text-[#012454] transition hover:border-[#07B79A] cursor-pointer"
+                        >
+                          <span className="font-medium truncate">{grade}</span>
+                          <i className="fa-solid fa-chevron-down text-xs text-[#012454]/60" />
+                        </button>
 
-                      {gradeDropdownOpen && (
-                        <div className="absolute left-0 top-full z-[100] mt-1 max-h-52 w-full overflow-y-auto rounded-none! border border-[#012454]/20 bg-white py-1 shadow-2xl">
-                          {availableGrades.map((g) => (
-                            <button
-                              key={g}
-                              type="button"
-                              onClick={() => {
-                                setGrade(g);
-                                setGradeDropdownOpen(false);
-                              }}
-                              className={`flex w-full items-center px-3 py-1.5 text-left text-xs font-medium text-[#012454] hover:bg-[#07B79A]/10 cursor-pointer ${grade === g ? "bg-[#07B79A]/15 font-bold" : ""
-                                }`}
-                            >
-                              {g}
-                            </button>
-                          ))}
+                        {gradeDropdownOpen && (
+                          <div className="absolute left-0 top-full z-[100] mt-1 max-h-52 w-full overflow-y-auto rounded-none! border border-[#012454]/20 bg-white py-1 shadow-2xl">
+                            {availableGrades.map((g) => (
+                              <button
+                                key={g}
+                                type="button"
+                                onClick={() => {
+                                  setGrade(g);
+                                  setGradeDropdownOpen(false);
+                                }}
+                                className={`flex w-full items-center px-3 py-1.5 text-left text-xs font-medium text-[#012454] hover:bg-[#07B79A]/10 cursor-pointer ${grade === g ? "bg-[#07B79A]/15 font-bold" : ""
+                                  }`}
+                              >
+                                {g}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Pricing Plan */}
+                    <div>
+                      <div className="mb-2 flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <i className="fa-solid fa-tags text-[11px] text-[#07B79A]" />
+                          <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
+                            Pricing Plan
+                          </label>
                         </div>
-                      )}
+                        <span className="text-[10px] text-slate-400 font-medium">
+                          (Editable)
+                        </span>
+                      </div>
+                      <div className="relative">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPricingPlanDropdownOpen(!pricingPlanDropdownOpen);
+                            setPhoneCountryOpen(false);
+                            setCountryDropdownOpen(false);
+                            setSubjectDropdownOpen(false);
+                            setGradeDropdownOpen(false);
+                          }}
+                          className="flex h-[46px] w-full items-center justify-between rounded-none! border border-[#012454]/20 bg-white px-3.5 text-sm text-left text-[#012454] transition hover:border-[#07B79A] cursor-pointer"
+                        >
+                          <span className={`font-medium truncate ${pricingPlan ? "text-[#012454]" : "text-slate-400"}`}>
+                            {pricingPlan || "Select a Pricing Plan"}
+                          </span>
+                          <i className="fa-solid fa-chevron-down text-xs text-[#012454]/60" />
+                        </button>
+
+                        {pricingPlanDropdownOpen && (
+                          <div className="absolute left-0 top-full z-[100] mt-1 max-h-56 w-full overflow-y-auto rounded-none! border border-[#012454]/20 bg-white py-1 shadow-2xl">
+                            {(pricingPlan && !availablePricingPlans.includes(pricingPlan)
+                              ? [pricingPlan, ...availablePricingPlans]
+                              : availablePricingPlans
+                            ).map((planOption) => (
+                              <button
+                                key={planOption}
+                                type="button"
+                                onClick={() => {
+                                  setPricingPlan(planOption);
+                                  setPricingPlanDropdownOpen(false);
+                                }}
+                                className={`flex w-full items-center justify-between px-3.5 py-2 text-left text-xs font-medium text-[#012454] hover:bg-[#07B79A]/10 cursor-pointer ${
+                                  pricingPlan === planOption ? "bg-[#07B79A]/15 font-bold text-[#07B79A]" : ""
+                                }`}
+                              >
+                                <span className="truncate">{planOption}</span>
+                                {pricingPlan === planOption && (
+                                  <i className="fa-solid fa-check text-[10px] text-[#07B79A] ml-2 shrink-0" />
+                                )}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </div>
 
@@ -739,7 +841,7 @@ const AssessmentModal = () => {
                       </span>
                     </div>
                     <textarea
-                      rows={5}
+                      rows={3}
                       placeholder="Mention specific exam boards (e.g. Edexcel, Cambridge, AP), target grades, or preferred tutoring timings..."
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
@@ -757,12 +859,19 @@ const AssessmentModal = () => {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="btn-secondary w-full sm:w-auto"
+                      className="btn-secondary w-full sm:w-auto cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                     >
-                      <span>
-                        {loading ? "Booking Assessment..." : "Book Free Assessment & Trial"}
-                      </span>
-                      <i className="fa-solid fa-arrow-right" />
+                      {loading ? (
+                        <div className="flex items-center gap-2">
+                          <i className="fa-solid fa-circle-notch fa-spin text-sm" />
+                          <span>Booking Assessment...</span>
+                        </div>
+                      ) : (
+                        <>
+                          <span>Book Free Assessment & Trial</span>
+                          <i className="fa-solid fa-arrow-right" />
+                        </>
+                      )}
                     </button>
                   </div>
                 </form>

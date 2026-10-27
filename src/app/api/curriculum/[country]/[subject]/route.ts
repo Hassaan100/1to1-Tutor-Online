@@ -804,12 +804,19 @@ async function handleCurriculumAction(
   // 4. DELETE CATEGORY
   if (action === "delete_category" && (categoryName || oldCategoryName)) {
     const targetCat = (categoryName || oldCategoryName || "").trim().toLowerCase();
+    const cleanPrefix = targetCat.replace(/[\.\:\-]/g, "").trim().toLowerCase();
     const beforeLen = matchedLevel.categories.length;
-    matchedLevel.categories = matchedLevel.categories.filter(
-      (c) =>
-        c.categoryName.trim().toLowerCase() !== targetCat &&
-        normalizeCat(c.categoryName) !== normalizeCat(targetCat)
-    );
+
+    matchedLevel.categories = matchedLevel.categories.filter((c) => {
+      const cLower = c.categoryName.trim().toLowerCase();
+      const cNorm = normalizeCat(c.categoryName);
+      const cPref = (c.categoryName.trim().match(/^([a-z0-9]+)[\.\:\-]/i)?.[1] || "").toLowerCase();
+
+      if (cLower === targetCat) return false;
+      if (cNorm === targetCat || cNorm === normalizeCat(targetCat)) return false;
+      if (cPref && cleanPrefix && cPref === cleanPrefix) return false;
+      return true;
+    });
 
     if (matchedLevel.categories.length === beforeLen) {
       return NextResponse.json(

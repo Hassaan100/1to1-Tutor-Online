@@ -1,6 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
-import { FaGraduationCap, FaRegCalendarCheck, FaRegUserCircle, FaLaptopHouse } from "react-icons/fa";
+import { FaGraduationCap, FaRegCalendarCheck, FaLaptopHouse } from "react-icons/fa";
 
 const steps = [
     {
@@ -11,18 +11,12 @@ const steps = [
     },
     {
         num: "02",
-        title: "Enrolment",
-        description: "Complete a simple enrolment process and get matched with the right tutor for your academic goals.",
-        icon: <FaRegUserCircle className="text-2xl" />,
-    },
-    {
-        num: "03",
-        title: "Get a Schedule",
+        title: "Get Schedule",
         description: "Receive a personalised lesson schedule that fits your routine and learning pace perfectly.",
         icon: <FaLaptopHouse className="text-2xl" />,
     },
     {
-        num: "04",
+        num: "03",
         title: "Start Learning",
         description: "Join live one-to-one sessions, get continuous feedback, and build the confidence to excel.",
         icon: <FaGraduationCap className="text-2xl" />,
@@ -96,7 +90,7 @@ const HowItWork = () => {
                         initial="hidden"
                         whileInView="show"
                         viewport={{ once: true, amount: 0.1 }}
-                        className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8 relative z-10 mt-12"
+                        className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8 relative z-10 mt-12"
                     >
                         {steps.map((item) => (
                             <motion.div

@@ -188,7 +188,7 @@ export default function HomeLearningPlans({
   };
 
   return (
-    <section className="relative overflow-hidden bg-white px-2 py-12 lg:py-16">
+    <section className="relative overflow-hidden bg-white px-2 py-12 lg:py-12">
       {/* Background decoration */}
       <motion.div
         aria-hidden
@@ -255,7 +255,7 @@ export default function HomeLearningPlans({
         </div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-2">
           {plans.map((plan, index) => {
             const dark = plan.isPrimary;
             return (

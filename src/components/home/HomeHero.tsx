@@ -71,10 +71,10 @@ export default function HomeHero({
         ))}
       </div>
 
-      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      <div className="container mx-auto md:max-w-4xl lg:max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 items-center ">
           {/* ================= LEFT CONTENT COLUMN ================= */}
-          <div className="lg:col-span-6 xl:col-span-6 text-start! lg:text-left! z-10">
+          <div className=" lg:col-span-6 xl:col-span-6 text-start! lg:text-left! z-10 w-9xl!">
             {/* Eyebrow Pill Badge */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
@@ -163,7 +163,7 @@ export default function HomeHero({
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.4 }}
-              className="mt-8 sm:mt-10 flex items-center justify-center lg:justify-start gap-6 sm:gap-8 text-white"
+              className="mt-8 sm:mt-10 flex items-center justify-start lg:justify-start gap-6 sm:gap-8 text-white"
             >
               {/* Badge 1 */}
               <div className="flex items-center gap-3">
@@ -192,7 +192,7 @@ export default function HomeHero({
 
           {/* ================= RIGHT VISUAL COLLAGE ================= */}
 
-          <div className=" hidden! md:block! lg:col-span-6 xl:col-span-6 !relative !mt-6 lg:!mt-0 !flex !items-center !justify-center">
+          <div className=" hidden! md:block lg:block! lg:col-span-6 xl:col-span-6 !relative !mt-6 lg:!mt-0 !flex !items-center !justify-center">
             {/* Visual container (square artboard) */}
             <div className="!relative !w-full !max-w-[560px] lg:!max-w-[600px] !aspect-square ![container-type:inline-size]">
               {/* ============ BACK DECOR LAYER (blob, dots, circle, dashed loop) ============ */}

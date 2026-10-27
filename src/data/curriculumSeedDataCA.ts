@@ -29,10 +29,6 @@ export const caBiologyData: SubjectCurriculumSeed = {
             {
               "code": "A.3",
               "name": "Microscope use, biological drawings, measurement, data tables, graphs and scientific communication"
-            },
-            {
-              "code": "A.4",
-              "name": "Placement note: Where Grade 9 is integrated science, coordinate biology concepts with chemistry, physics and Earth/space learning."
             }
           ]
         },
@@ -747,10 +743,6 @@ export const caChemistryData: SubjectCurriculumSeed = {
             {
               "code": "G.4",
               "name": "Chemistry in food, health, construction, agriculture and technology"
-            },
-            {
-              "code": "G.5",
-              "name": "Placement note: Where Grade 9 is integrated science, coordinate chemistry learning with biology, physics and Earth/space science outcomes."
             }
           ]
         }
@@ -764,7 +756,7 @@ export const caChemistryData: SubjectCurriculumSeed = {
       "description": "Develop foundational atomic, bonding, nomenclature, reaction and mole concepts, with quantitative problem solving as appropriate to local course placement.",
       "categories": [
         {
-          "categoryName": "A. Laboratory topics and quantitative chemistry",
+          "categoryName": "A. Laboratory skills and quantitative chemistry",
           "topics": [
             {
               "code": "A.1",

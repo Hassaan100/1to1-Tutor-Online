@@ -199,28 +199,12 @@ const nationalityOptions = [
 const genderOptions = ["Male", "Female", "Prefer not to say"];
 
 const subjectOptions = [
-  "Quran with Tajweed",
-  "Quran Reading & Hifz",
-  "Islamic Studies",
-  "Arabic",
-  "Urdu",
+  "Biology",
+  "Chemistry",
   "English",
+  "General Science",
   "Mathematics",
   "Physics",
-  "Chemistry",
-  "Biology",
-  "Computer Science",
-  "Programming & Coding",
-  "Web Development",
-  "Graphic Design",
-  "Accounting",
-  "Business Studies",
-  "Economics",
-  "History",
-  "Geography",
-  "Science",
-  "Primary Education",
-  "Other",
 ];
 
 const qualificationOptions = [

@@ -48,6 +48,7 @@ export async function POST(request: Request) {
       phone,
       parentOrStudent,
       notes,
+      pricingPlan,
     } = body;
 
     // -----------------------------
@@ -106,6 +107,7 @@ export async function POST(request: Request) {
         phone: phone || "",
         parentOrStudent: parentOrStudent || "Student",
         notes: notes || "",
+        pricingPlan: pricingPlan || "Not specified / General Free Trial",
       });
 
     // -----------------------------
@@ -175,7 +177,7 @@ export async function POST(request: Request) {
                     line-height:35px;
                   "
                 >
-                  New Curriculum Enrollment
+                  New Free Trial Booking
                 </h1>
 
                 <p
@@ -186,7 +188,7 @@ export async function POST(request: Request) {
                     line-height:22px;
                   "
                 >
-                  A new student enrollment request has
+                  A new free trial booking request has
                   been submitted through your website.
                 </p>
 
@@ -219,7 +221,7 @@ export async function POST(request: Request) {
                     color:#6b7280;
                   "
                 >
-                  Student Enrollment Request
+                  Free Trial Booking Request
                 </div>
 
               </div>
@@ -239,7 +241,7 @@ export async function POST(request: Request) {
                     color:#111827;
                   "
                 >
-                  Enrollment Details
+                  Free Trial Details
                 </h2>
 
                 <div
@@ -299,6 +301,21 @@ export async function POST(request: Request) {
                   <strong>Subject & Level</strong>
                   <div style="margin-top:5px;">
                     ${escapeHtml(subject)} — ${escapeHtml(level)}
+                  </div>
+                </div>
+
+                <div
+                  style="
+                    padding:14px 16px;
+                    background:#f8fafc;
+                    border:1px solid #e5e7eb;
+                    border-radius:10px;
+                    margin-bottom:10px;
+                  "
+                >
+                  <strong>Selected Pricing Plan / Package</strong>
+                  <div style="margin-top:5px;color:#07B79A;font-weight:700;">
+                    ${escapeHtml(pricingPlan || "Not specified / General Free Trial")}
                   </div>
                 </div>
 
@@ -369,7 +386,7 @@ export async function POST(request: Request) {
                     color:#9ca3af;
                   "
                 >
-                  This enrollment was submitted through
+                  This free trial request was submitted through
                   the 1TO1 Tutor Online website.
                 </p>
               </div>
@@ -383,34 +400,112 @@ export async function POST(request: Request) {
     `;
 
     // -----------------------------
-    // SEND ADMIN EMAIL
+    // DISPATCH NOTIFICATIONS (PARALLEL)
     // -----------------------------
+    try {
+      const emailTasks: Promise<any>[] = [
+        resend.emails.send({
+          from: FROM_EMAIL,
+          to: ADMIN_EMAIL,
+          subject: `New Free Trial Booking — ${studentName}`,
+          html: adminEmailHtml,
+        }),
+      ];
 
-    const adminResult =
-      await resend.emails.send({
-        from: FROM_EMAIL,
-        to: ADMIN_EMAIL,
-        subject:
-          `New Curriculum Enrollment — ${studentName}`,
-        html: adminEmailHtml,
-      });
+      if (email && email.includes("@")) {
+        const studentEmailHtml = `
+      <!DOCTYPE html>
+      <html>
+        <body style="margin:0;padding:0;background:#f5f7fb;font-family:Arial,Helvetica,sans-serif;color:#1f2937;">
+          <div style="width:100%;padding:36px 16px;box-sizing:border-box;">
+            <div style="max-width:650px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e5e7eb;box-shadow:0 8px 30px rgba(0,0,0,0.04);">
+              <div style="background:#012454;padding:32px;">
+                <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#07B79A;margin-bottom:8px;">
+                  1TO1 TUTOR ONLINE
+                </div>
+                <h1 style="margin:0;color:#ffffff;font-size:24px;line-height:32px;">
+                  Free Assessment & Trial Lesson Booked
+                </h1>
+                <p style="margin:8px 0 0;color:#dbeafe;font-size:14px;line-height:22px;">
+                  Thank you for booking with us. We have received your request.
+                </p>
+              </div>
 
-    if (adminResult.error) {
-      console.error(
-        "RESEND ADMIN ERROR:",
-        adminResult.error,
-      );
+              <div style="padding:28px 32px;">
+                <p style="margin:0 0 16px;font-size:16px;color:#111827;line-height:24px;">
+                  Dear <strong>${escapeHtml(studentName)}</strong>,
+                </p>
+                <p style="margin:0 0 20px;font-size:14.5px;color:#4b5563;line-height:24px;">
+                  Thank you for booking a complimentary one-to-one learning assessment and trial session with <strong>1TO1 Tutor Online</strong>. Our academic team is reviewing your requirements and our coordinator will reach out to you within 24 hours to schedule your session.
+                </p>
 
-      return Response.json(
-        {
-          success: false,
-          message:
-            "Enrollment was saved, but email could not be sent.",
-        },
-        {
-          status: 500,
-        },
-      );
+                <h3 style="margin:24px 0 14px;font-size:16px;color:#012454;">
+                  Your Booking Summary:
+                </h3>
+
+                <table width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;border-collapse:collapse;">
+                  <tr style="border-bottom:1px solid #f1f5f9;">
+                    <td style="padding:10px 0;color:#6b7280;width:40%;">Target Subject:</td>
+                    <td style="padding:10px 0;font-weight:600;color:#111827;">${escapeHtml(subject)}</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid #f1f5f9;">
+                    <td style="padding:10px 0;color:#6b7280;">Grade / Level:</td>
+                    <td style="padding:10px 0;font-weight:600;color:#111827;">${escapeHtml(level)}</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid #f1f5f9;">
+                    <td style="padding:10px 0;color:#6b7280;">Country:</td>
+                    <td style="padding:10px 0;font-weight:600;color:#111827;">${escapeHtml(country)}</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid #f1f5f9;">
+                    <td style="padding:10px 0;color:#6b7280;">Selected Pricing Plan:</td>
+                    <td style="padding:10px 0;font-weight:700;color:#07B79A;">${escapeHtml(pricingPlan || "Not specified / Free Trial")}</td>
+                  </tr>
+                  ${phone ? `
+                  <tr style="border-bottom:1px solid #f1f5f9;">
+                    <td style="padding:10px 0;color:#6b7280;">Contact Number:</td>
+                    <td style="padding:10px 0;color:#111827;">${escapeHtml(phone)}</td>
+                  </tr>` : ""}
+                </table>
+
+                <div style="margin-top:24px;padding:16px;background:#f0faf8;border-left:4px solid #07B79A;border-radius:4px;font-size:13.5px;color:#065f46;line-height:22px;">
+                  <strong>What happens next?</strong><br />
+                  One of our academic advisors will reach out via WhatsApp / Email to discuss your child's schedule and connect you with the most suitable expert tutor.
+                </div>
+
+                <p style="margin:24px 0 0;font-size:14px;color:#4b5563;line-height:22px;">
+                  If you have any questions in the meantime, feel free to reply to this email or contact us at <a href="mailto:info@1to1tutoronline.com" style="color:#07B79A;text-decoration:none;font-weight:600;">info@1to1tutoronline.com</a>.
+                </p>
+
+                <p style="margin:20px 0 0;font-size:14px;color:#111827;font-weight:600;">
+                  Warm regards,<br />
+                  <span style="font-weight:400;color:#6b7280;">The 1TO1 Tutor Online Academic Team</span>
+                </p>
+              </div>
+
+              <div style="padding:16px 32px;background:#f8fafc;border-top:1px solid #eef2f7;text-align:center;">
+                <p style="margin:0;font-size:11.5px;color:#9ca3af;">
+                  &copy; ${new Date().getFullYear()} 1TO1 Tutor Online. All rights reserved.
+                </p>
+              </div>
+            </div>
+          </div>
+        </body>
+      </html>
+      `;
+
+        emailTasks.push(
+          resend.emails.send({
+            from: FROM_EMAIL,
+            to: email.trim().toLowerCase(),
+            subject: `Your Free Assessment & Trial Booking Confirmation — 1TO1 Tutor Online`,
+            html: studentEmailHtml,
+          })
+        );
+      }
+
+      await Promise.allSettled(emailTasks);
+    } catch (mailError) {
+      console.warn("Curriculum enrollment email dispatch issue:", mailError);
     }
 
     // -----------------------------
