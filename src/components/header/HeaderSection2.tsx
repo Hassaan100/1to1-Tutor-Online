@@ -19,7 +19,7 @@ const HeaderSection2 = () => {
               <Image
                 width={180}
                 height={55}
-                src="/assets/img/1to1onlinetutor.png"
+                src="/assets/img/1to1tutoronline.webp"
                 alt="1to1 TutorOnline"
                 className="w-36 sm:w-44 object-contain"
                 priority
