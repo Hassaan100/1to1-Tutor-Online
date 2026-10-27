@@ -238,43 +238,50 @@ export default function StudentEnrolmentProcess({
     },
   ];
 
+  /*
+    Card layout:
+      [ badge ] [ heading            ] [ illustration ]
+                [ description (tight) ]
+    - Heading and description are one block, so the gap between them is small.
+    - Badge sits slightly lower, aligned with the heading.
+    - Illustration is hidden on very small phones to give the text full width.
+  */
   const renderCard = (step: StepItem) => (
     <motion.div
       initial={{ opacity: 0, y: 25 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-30px" }}
       transition={{ duration: 0.45 }}
-      className={`group relative border ${step.borderColor} ${step.hoverBorder} ${step.cardBg} p-6 sm:p-7 lg:p-8 rounded-2xl shadow-xs hover:shadow-xl ${step.glowColor} transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between h-full`}
+      className={`group relative border ${step.borderColor} ${step.hoverBorder} ${step.cardBg} p-3.5 sm:p-4 lg:p-5 rounded-2xl shadow-xs hover:shadow-xl ${step.glowColor} transition-all duration-300 hover:-translate-y-1.5 flex flex-row items-center gap-3 h-full`}
     >
-      <div className="flex items-start justify-between gap-5">
-        {/* Left Number + Content */}
-        <div className="flex-1 pr-2">
-          <div className="flex items-center gap-3.5 mb-3">
-            <div
-              className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center ${step.badgeColor} text-white font-black text-base sm:text-lg shadow-md shrink-0`}
-            >
-              {step.number}
-            </div>
-            <h3 className="text-base! sm:text-lg! lg:text-xl! font-extrabold! text-[#10386D] tracking-wide! ff-heading">
-              {step.title}
-            </h3>
-          </div>
-          <p className="text-sm! sm:text-[15px]! leading-relaxed! text-slate-600! font-normal!">
+      {/* Left: badge + (heading, description) */}
+      <div className="flex min-w-0 flex-1 items-start gap-3">
+        <div
+          className={`mt-1 w-10 h-10 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-full flex items-center justify-center ${step.badgeColor} text-white font-black text-base sm:text-lg lg:text-xl shadow-md shrink-0`}
+        >
+          {step.number}
+        </div>
+
+        <div className="min-w-0 flex-1">
+          <h3 className="m-0! text-base! sm:text-lg! lg:text-xl! font-extrabold! leading-tight! text-[#10386D] tracking-wide! ff-heading">
+            {step.title}
+          </h3>
+          <p className="m-0! mt-1! text-sm! sm:text-[14px]! lg:text-[15px]! leading-normal! text-slate-600! font-normal!">
             {step.description}
           </p>
         </div>
+      </div>
 
-        {/* Graphic Illustration */}
-        <div className="shrink-0 flex items-center justify-center p-2 bg-white/80 rounded-2xl border border-white shadow-xs">
-          {step.illustration}
-        </div>
+      {/* Illustration (sm and above) */}
+      <div className="hidden sm:flex shrink-0 items-center justify-center p-1.5 lg:p-2 bg-white/80 rounded-xl lg:rounded-2xl border border-white shadow-xs sm:[&_svg]:!w-14 sm:[&_svg]:!h-12 lg:[&_svg]:!w-24 lg:[&_svg]:!h-20">
+        {step.illustration}
       </div>
     </motion.div>
   );
 
   return (
     <section
-      className="relative bg-[#f8fafc] py-12 lg:py-16 overflow-hidden"
+      className="relative bg-[#f8fafc] py-10 sm:py-10! lg:py-10! overflow-hidden"
       id="enrolment-process"
     >
       {/* Background Decorative Blur Highlights */}
@@ -284,7 +291,7 @@ export default function StudentEnrolmentProcess({
 
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="mx-auto mb-12 lg:mb-14 max-w-3xl text-center">
+        <div className="mx-auto mb-6 sm:mb-8 lg:mb-8 max-w-3xl text-center">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -303,7 +310,7 @@ export default function StudentEnrolmentProcess({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-[32px] sm:text-[42px] lg:text-[46px] font-extrabold text-[#10386D] leading-[1.18] ff-heading tracking-tight"
+            className="text-[28px] sm:text-[38px] lg:text-[46px] font-extrabold text-[#10386D] leading-[1.18] ff-heading tracking-tight"
           >
             Student Enrolment <span className="text-[#108E85]">Process</span>
           </motion.h2>
@@ -313,30 +320,30 @@ export default function StudentEnrolmentProcess({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="mt-4 text-[15px] sm:text-[17px] leading-relaxed text-slate-600 max-w-2xl mx-auto"
+            className="mt-4 text-sm sm:text-[16px] lg:text-[17px] leading-relaxed text-slate-600 max-w-2xl mx-auto"
           >
             Start your learning journey in three simple steps — from booking your free trial to regular one-to-one lessons.
           </motion.p>
         </div>
 
-        {/* 3-Cards Workflow Layout: Matches full 7xl section width */}
+        {/* Workflow: 1 column on mobile, 2 columns from md, 3rd card centered */}
         <div className="relative w-full mx-auto">
-          {/* Row 1: 2 Cards Side by Side on md and above */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch w-full">
+          {/* Row 1: Cards 1 & 2 */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 lg:gap-5 items-stretch w-full">
             {renderCard(steps[0]!)}
             {renderCard(steps[1]!)}
           </div>
 
-          {/* Central Connecting Flow Downward Indicator (Desktop) */}
-          <div className="hidden md:flex justify-center my-4 lg:my-6 relative z-20">
-            <div className="flex items-center justify-center w-8 h-8 rounded-full bg-white border border-[#108E85]/35 text-[#108E85] shadow-xs text-xs font-bold">
+          {/* Central Connecting Flow Downward Indicator (md and above) */}
+          <div className="hidden md:flex justify-center my-2 relative z-20">
+            <div className="flex items-center justify-center w-6 h-6 rounded-full bg-white border border-[#108E85]/35 text-[#108E85] shadow-xs text-[10px] font-bold">
               ↓
             </div>
           </div>
 
-          {/* Row 2: 3rd Card Centered on Desktop */}
-          <div className="mt-6 md:mt-0 flex justify-center w-full">
-            <div className="w-full md:w-[calc(50%-12px)] lg:w-[calc(50%-16px)]">
+          {/* Row 2: Card 3 (full width on mobile, centered half width from md) */}
+          <div className="mt-3 md:mt-0 flex justify-center w-full">
+            <div className="w-full md:w-[calc(50%-8px)] lg:w-[calc(50%-10px)]">
               {renderCard(steps[2]!)}
             </div>
           </div>

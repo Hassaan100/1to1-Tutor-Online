@@ -19,6 +19,7 @@ import AssessmentModal from "@/components/modal/AssessmentModal";
 import TopBar from "@/components/header/TopBar";
 import ScrollToTop from "@/components/utils/ScrollToTop";
 import ScrollToTopButton from "@/components/utils/ScrollToTopButton";
+import WhatsAppButton from "@/components/utils/WhatsAppButton";
 
 import { Toaster } from "sonner";
 
@@ -63,6 +64,7 @@ export default function RootLayout({
             <ContextProvider>
               <ScrollToTop />
               <ScrollToTopButton />
+              <WhatsAppButton />
               <TopBar />
               <HeaderSection2 />
               {children}

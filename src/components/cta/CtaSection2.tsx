@@ -9,27 +9,29 @@ interface CtaSection2Props {
 
 const CtaSection2 = ({ countryName }: CtaSection2Props) => {
   return (
-    <section className="bg-[var(--clr-theme-primary)] px-2 py-12 lg:py-16 relative overflow-hidden rounded-none">
+    <section className="bg-[var(--clr-theme-primary)] px-2 py-10 sm:py-12 lg:py-16 relative overflow-hidden rounded-none">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1250px] relative z-10">
         <div className="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto">
-          <h2 className="text-[32px] sm:text-[40px] lg:text-[46px] font-extrabold text-white! ff-heading leading-[1.15] mb-4">
+          {/* Heading: scales from phones to large desktops */}
+          <h2 className="text-[24px] min-[400px]:text-[26px] sm:text-[30px] md:text-[34px] lg:text-[38px] xl:text-[42px] font-extrabold text-white! ff-heading leading-[1.2] text-balance mb-3 sm:mb-4">
             Are You Ready To Start{" "}
-            <span className="relative inline-block mt-2 sm:mt-0 text-white">
+            <span className="relative inline-block mt-1 sm:mt-0 text-white">
               Your Course?
             </span>
           </h2>
 
-          <p className="text-[16px] leading-relaxed text-white/90! font-medium mb-10 max-w-2xl mx-auto">
+          {/* Paragraph */}
+          <p className="text-[14px] sm:text-[15px] lg:text-[16px] leading-relaxed text-white/90! font-medium mb-7 sm:mb-8 lg:mb-10 max-w-xs min-[480px]:max-w-md sm:max-w-xl lg:max-w-2xl mx-auto">
             {countryName
               ? `Join thousands of students across ${countryName} and embark on a transformative learning journey tailored just for you.`
               : "Join thousands of students globally and embark on a transformative learning journey tailored just for you."}
           </p>
 
-          {/* Buttons Row - Modern Brand Responsive Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto mt-2">
+          {/* Buttons: stacked & full width on mobile, side by side from sm */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full max-w-xs min-[480px]:max-w-sm sm:max-w-none sm:w-auto">
             <Link
               href="/courses"
-              className="btn-secondary"
+              className="btn-secondary w-full sm:w-auto justify-center"
             >
               <span>View All Courses</span>
               <FaArrowRightLong />
@@ -37,7 +39,7 @@ const CtaSection2 = ({ countryName }: CtaSection2Props) => {
 
             <Link
               href="/contact"
-              className="btn-outline-white"
+              className="btn-outline-white w-full sm:w-auto justify-center"
             >
               <span>Contact Us</span>
               <FaArrowRightLong />
@@ -49,4 +51,4 @@ const CtaSection2 = ({ countryName }: CtaSection2Props) => {
   );
 };
 
-export default CtaSection2;
+export default CtaSection2; 

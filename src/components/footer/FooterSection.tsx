@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { getAllCountryHomepages } from "@/lib/country-routing";
+import { countries } from "@/components/curriculum/countries";
 import { useCountry } from "@/context/CountryContext";
 
 const SECONDARY = "#07B79A";
@@ -10,7 +10,6 @@ const PRIMARY_BG = "#1e1e1e"; // "black like our headings" as requested
 
 export default function Footer() {
   const { setCountry, activeCountry, isLoading } = useCountry();
-  const allCountries = getAllCountryHomepages();
 
   const phone = isLoading ? "+44 7538 023657" : activeCountry?.phone || "+44 7538 023657";
   const email = isLoading ? "info@1to1TutorOnline.com" : activeCountry?.email || "info@1to1TutorOnline.com";
@@ -267,22 +266,22 @@ export default function Footer() {
             </h3>
 
             <ul className="space-y-2.5! text-[15px]!">
-              {allCountries.map((country) => (
-                <li key={country.key}>
+              {countries.map((country) => (
+                <li key={country.code}>
                   <Link
-                    href={country.slug}
-                    onClick={() => setCountry(country.countryCode)}
+                    href={`/curriculum/${country.code}`}
+                    onClick={() => setCountry(country.code)}
                     className="group relative inline-flex items-center gap-2.5! text-gray-300! transition-colors duration-200 hover:text-[#07B79A]!"
                   >
                     <Image
                       src={country.flagImage}
-                      alt={country.countryName}
+                      alt={country.name}
                       width={20}
                       height={14}
                       className="h-3.5 w-5 object-cover rounded-[2px] shrink-0"
                       unoptimized
                     />
-                    <span className="relative z-10 whitespace-nowrap">{country.countryName}</span>
+                    <span className="relative z-10 whitespace-nowrap">{country.name}</span>
                     <span className="absolute left-7 -bottom-1 h-[2px] bg-[#07B79A] w-0 transition-all duration-300 group-hover:w-[calc(100%-28px)]"></span>
                   </Link>
                 </li>

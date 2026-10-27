@@ -17,68 +17,57 @@ import {
    TYPES & COUNTRY DEFINITIONS
 ========================================================= */
 
-type PhoneCountryCode =
-  | "+44"
-  | "+1"
-  | "+353"
-  | "+971"
-  | "+966"
-  | "+64"
-  | "+61"
-  | "+974";
-
 type CountryOption = {
   name: string;
-  code: PhoneCountryCode;
+  code: string;
   flag: string;
 };
 
 const countryOptions: CountryOption[] = [
-  {
-    name: "United Kingdom",
-    code: "+44",
-    flag: "https://flagcdn.com/w80/gb.png",
-  },
-  {
-    name: "United States",
-    code: "+1",
-    flag: "https://flagcdn.com/w80/us.png",
-  },
-  {
-    name: "Canada",
-    code: "+1",
-    flag: "https://flagcdn.com/w80/ca.png",
-  },
-  {
-    name: "Ireland",
-    code: "+353",
-    flag: "https://flagcdn.com/w80/ie.png",
-  },
-  {
-    name: "United Arab Emirates",
-    code: "+971",
-    flag: "https://flagcdn.com/w80/ae.png",
-  },
-  {
-    name: "Saudi Arabia",
-    code: "+966",
-    flag: "https://flagcdn.com/w80/sa.png",
-  },
-  {
-    name: "Australia",
-    code: "+61",
-    flag: "https://flagcdn.com/w80/au.png",
-  },
-  {
-    name: "Qatar",
-    code: "+974",
-    flag: "https://flagcdn.com/w80/qa.png",
-  },
-  {
-    name: "New Zealand",
-    code: "+64",
-    flag: "https://flagcdn.com/w80/nz.png",
-  },
+  // Core Curricula Countries
+  { name: "United Kingdom", code: "+44", flag: "https://flagcdn.com/w80/gb.png" },
+  { name: "United States", code: "+1", flag: "https://flagcdn.com/w80/us.png" },
+  { name: "Canada", code: "+1", flag: "https://flagcdn.com/w80/ca.png" },
+  { name: "United Arab Emirates", code: "+971", flag: "https://flagcdn.com/w80/ae.png" },
+  { name: "Saudi Arabia", code: "+966", flag: "https://flagcdn.com/w80/sa.png" },
+  { name: "Qatar", code: "+974", flag: "https://flagcdn.com/w80/qa.png" },
+  { name: "Australia", code: "+61", flag: "https://flagcdn.com/w80/au.png" },
+  { name: "New Zealand", code: "+64", flag: "https://flagcdn.com/w80/nz.png" },
+  { name: "Ireland", code: "+353", flag: "https://flagcdn.com/w80/ie.png" },
+
+  // Gulf / Middle East
+  { name: "Bahrain", code: "+973", flag: "https://flagcdn.com/w80/bh.png" },
+  { name: "Kuwait", code: "+965", flag: "https://flagcdn.com/w80/kw.png" },
+  { name: "Oman", code: "+968", flag: "https://flagcdn.com/w80/om.png" },
+  { name: "Egypt", code: "+20", flag: "https://flagcdn.com/w80/eg.png" },
+  { name: "Jordan", code: "+962", flag: "https://flagcdn.com/w80/jo.png" },
+
+  // South Asia & Asia Pacific
+  { name: "Pakistan", code: "+92", flag: "https://flagcdn.com/w80/pk.png" },
+  { name: "India", code: "+91", flag: "https://flagcdn.com/w80/in.png" },
+  { name: "Bangladesh", code: "+880", flag: "https://flagcdn.com/w80/bd.png" },
+  { name: "Malaysia", code: "+60", flag: "https://flagcdn.com/w80/my.png" },
+  { name: "Singapore", code: "+65", flag: "https://flagcdn.com/w80/sg.png" },
+  { name: "Hong Kong", code: "+852", flag: "https://flagcdn.com/w80/hk.png" },
+
+  // Europe
+  { name: "Germany", code: "+49", flag: "https://flagcdn.com/w80/de.png" },
+  { name: "France", code: "+33", flag: "https://flagcdn.com/w80/fr.png" },
+  { name: "Spain", code: "+34", flag: "https://flagcdn.com/w80/es.png" },
+  { name: "Italy", code: "+39", flag: "https://flagcdn.com/w80/it.png" },
+  { name: "Netherlands", code: "+31", flag: "https://flagcdn.com/w80/nl.png" },
+  { name: "Switzerland", code: "+41", flag: "https://flagcdn.com/w80/ch.png" },
+  { name: "Sweden", code: "+46", flag: "https://flagcdn.com/w80/se.png" },
+  { name: "Norway", code: "+47", flag: "https://flagcdn.com/w80/no.png" },
+  { name: "Denmark", code: "+45", flag: "https://flagcdn.com/w80/dk.png" },
+  { name: "Turkey", code: "+90", flag: "https://flagcdn.com/w80/tr.png" },
+
+  // Africa & Americas
+  { name: "South Africa", code: "+27", flag: "https://flagcdn.com/w80/za.png" },
+  { name: "Nigeria", code: "+234", flag: "https://flagcdn.com/w80/ng.png" },
+  { name: "Kenya", code: "+254", flag: "https://flagcdn.com/w80/ke.png" },
+  { name: "Brazil", code: "+55", flag: "https://flagcdn.com/w80/br.png" },
+  { name: "Other", code: "+", flag: "https://flagcdn.com/w80/un.png" },
 ];
 
 const availableSubjects = [
@@ -119,20 +108,33 @@ const availablePricingPlans = [
 ];
 
 const phonePatterns: Record<
-  PhoneCountryCode,
+  string,
   {
     maxLength: number;
     placeholder: string;
   }
 > = {
-  "+44": { maxLength: 10, placeholder: "7123 456789" },
+  "+44": { maxLength: 11, placeholder: "7123 456789" },
   "+1": { maxLength: 10, placeholder: "202 555 0123" },
   "+353": { maxLength: 10, placeholder: "85 123 4567" },
   "+971": { maxLength: 9, placeholder: "50 123 4567" },
   "+966": { maxLength: 9, placeholder: "50 123 4567" },
   "+64": { maxLength: 9, placeholder: "21 123 4567" },
   "+61": { maxLength: 9, placeholder: "412 345 678" },
-  "+974": { maxLength: 8, placeholder: "3312 3456" },
+  "+974": { maxLength: 9, placeholder: "3312 3456" },
+  "+973": { maxLength: 9, placeholder: "3612 3456" },
+  "+965": { maxLength: 9, placeholder: "9123 4567" },
+  "+968": { maxLength: 9, placeholder: "9123 4567" },
+  "+92": { maxLength: 11, placeholder: "300 1234567" },
+  "+91": { maxLength: 11, placeholder: "98765 43210" },
+  "+880": { maxLength: 11, placeholder: "1712 345678" },
+  "+60": { maxLength: 11, placeholder: "12 345 6789" },
+  "+65": { maxLength: 9, placeholder: "8123 4567" },
+  "+27": { maxLength: 10, placeholder: "71 234 5678" },
+  "+234": { maxLength: 11, placeholder: "803 123 4567" },
+  "+20": { maxLength: 11, placeholder: "10 1234 5678" },
+  "+49": { maxLength: 12, placeholder: "151 1234567" },
+  "+33": { maxLength: 10, placeholder: "6 12 34 56 78" },
 };
 
 /* Sharp Corners Clean Input Class with generous padding */
@@ -167,7 +169,6 @@ const AssessmentModal = () => {
   const [topic, setTopic] = useState("");
   const [notes, setNotes] = useState("");
 
-  // Dropdown states
   const [phoneCountryOpen, setPhoneCountryOpen] = useState(false);
   const [selectedPhoneCountry, setSelectedPhoneCountry] =
     useState<CountryOption>(
@@ -181,6 +182,20 @@ const AssessmentModal = () => {
   const [subjectDropdownOpen, setSubjectDropdownOpen] = useState(false);
   const [gradeDropdownOpen, setGradeDropdownOpen] = useState(false);
   const [pricingPlanDropdownOpen, setPricingPlanDropdownOpen] = useState(false);
+
+  // Search filter states
+  const [phoneSearch, setPhoneSearch] = useState("");
+  const [countrySearch, setCountrySearch] = useState("");
+
+  const filteredPhoneCountries = countryOptions.filter(
+    (c) =>
+      c.name.toLowerCase().includes(phoneSearch.toLowerCase()) ||
+      c.code.includes(phoneSearch)
+  );
+
+  const filteredCountries = countryOptions.filter((c) =>
+    c.name.toLowerCase().includes(countrySearch.toLowerCase())
+  );
 
   const selectedCountryObj =
     countryOptions.find((c) => c.name.toLowerCase() === country.toLowerCase()) ||
@@ -232,6 +247,8 @@ const AssessmentModal = () => {
       setSubjectDropdownOpen(false);
       setGradeDropdownOpen(false);
       setPricingPlanDropdownOpen(false);
+      setPhoneSearch("");
+      setCountrySearch("");
     }, 300);
   };
 
@@ -254,9 +271,8 @@ const AssessmentModal = () => {
       return;
     }
 
-    const settings = phonePatterns[selectedPhoneCountry.code];
-    if (settings && phone.length < 7) {
-      toast.error("Please enter a valid phone number.");
+    if (phone.trim().length < 6) {
+      toast.error("Please enter a valid phone number (at least 6 digits).");
       return;
     }
 
@@ -413,7 +429,7 @@ const AssessmentModal = () => {
                 {/* Header Card */}
                 <div className="border-b border-[#012454]/10 bg-gradient-to-r from-[#F4F7FC] via-white to-[#F0FAF8] px-6 py-4 sm:px-8 text-center">
                   <DialogHeader className="flex flex-col justify-center items-center">
-                    <DialogTitle className="text-2xl sm:text-3xl font-bold text-[#012454] font-['DM Sans',sans-serif]! tracking-tight">
+                    <DialogTitle className="text-2xl! sm:text-3xl! font-bold text-[#012454] font-['DM Sans',sans-serif]! tracking-tight">
                       Book a Free Assessment & Trial
                     </DialogTitle>
                     <DialogDescription className="mt-1 text-xs sm:text-sm text-[#012454]/75">
@@ -511,31 +527,52 @@ const AssessmentModal = () => {
                           </button>
 
                           {phoneCountryOpen && (
-                            <div className="absolute left-0 top-full z-[100] mt-1 w-72 sm:w-80 min-w-[290px] rounded-none! border border-[#012454]/20 bg-white py-1 shadow-2xl">
-                              {countryOptions.map((c) => (
-                                <button
-                                  key={c.name}
-                                  type="button"
-                                  onClick={() => {
-                                    setSelectedPhoneCountry(c);
-                                    setPhoneCountryOpen(false);
-                                  }}
-                                  className={`flex w-full items-center justify-between gap-5 px-3.5 py-2 text-left text-xs font-medium text-[#012454] hover:bg-[#07B79A]/10 cursor-pointer ${selectedPhoneCountry.name === c.name
-                                    ? "bg-[#07B79A]/15 font-bold"
-                                    : ""
-                                    }`}
-                                >
-                                  <div className="flex items-center gap-3 min-w-0">
-                                    <img
-                                      src={c.flag}
-                                      alt={c.name}
-                                      className="h-3.5 w-5 shrink-0 rounded-none! object-cover"
-                                    />
-                                    <span className="whitespace-nowrap font-medium text-[#012454]">{c.name}</span>
-                                  </div>
-                                  <span className="font-bold text-[#07B79A] shrink-0 pl-3">{c.code}</span>
-                                </button>
-                              ))}
+                            <div className="absolute left-0 top-full z-[100] mt-1 w-72 sm:w-80 min-w-[290px] max-h-64 overflow-hidden rounded-none! border border-[#012454]/20 bg-white shadow-2xl flex flex-col">
+                              {/* Search Input */}
+                              <div className="sticky top-0 z-10 bg-white p-2 border-b border-[#012454]/10">
+                                <div className="relative">
+                                  <i className="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400" />
+                                  <input
+                                    type="text"
+                                    placeholder="Search country or code..."
+                                    value={phoneSearch}
+                                    onChange={(e) => setPhoneSearch(e.target.value)}
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="w-full pl-7 pr-2 py-1.5 text-xs border border-slate-200 outline-none focus:border-[#07B79A]"
+                                  />
+                                </div>
+                              </div>
+                              <div className="overflow-y-auto max-h-52">
+                                {filteredPhoneCountries.length === 0 ? (
+                                  <p className="px-3.5 py-3 text-xs text-slate-400 text-center">No countries found</p>
+                                ) : (
+                                  filteredPhoneCountries.map((c) => (
+                                    <button
+                                      key={`${c.name}-${c.code}`}
+                                      type="button"
+                                      onClick={() => {
+                                        setSelectedPhoneCountry(c);
+                                        setPhoneCountryOpen(false);
+                                      }}
+                                      className={`flex w-full items-center justify-between gap-5 px-3.5 py-2 text-left text-xs font-medium text-[#012454] hover:bg-[#07B79A]/10 cursor-pointer ${
+                                        selectedPhoneCountry.name === c.name
+                                          ? "bg-[#07B79A]/15 font-bold"
+                                          : ""
+                                      }`}
+                                    >
+                                      <div className="flex items-center gap-3 min-w-0">
+                                        <img
+                                          src={c.flag}
+                                          alt={c.name}
+                                          className="h-3.5 w-5 shrink-0 rounded-none! object-cover"
+                                        />
+                                        <span className="whitespace-nowrap font-medium text-[#012454]">{c.name}</span>
+                                      </div>
+                                      <span className="font-bold text-[#07B79A] shrink-0 pl-3">{c.code}</span>
+                                    </button>
+                                  ))
+                                )}
+                              </div>
                             </div>
                           )}
                         </div>
@@ -545,11 +582,11 @@ const AssessmentModal = () => {
                           type="tel"
                           placeholder={
                             phonePatterns[selectedPhoneCountry.code]?.placeholder ||
-                            "12345678"
+                            "123456789"
                           }
                           value={phone}
                           maxLength={
-                            phonePatterns[selectedPhoneCountry.code]?.maxLength || 12
+                            phonePatterns[selectedPhoneCountry.code]?.maxLength || 15
                           }
                           onChange={(e) =>
                             setPhone(e.target.value.replace(/\D/g, ""))
@@ -597,33 +634,53 @@ const AssessmentModal = () => {
                         </button>
 
                         {countryDropdownOpen && (
-                          <div className="absolute left-0 top-full z-[100] mt-1 max-h-56 w-full overflow-y-auto rounded-none! border border-[#012454]/20 bg-white py-1 shadow-2xl">
-                            {countryOptions.map((c) => (
-                              <button
-                                key={c.name}
-                                type="button"
-                                onClick={() => {
-                                  setCountry(c.name);
-                                  setSelectedPhoneCountry(c);
-                                  setCountryDropdownOpen(false);
-                                }}
-                                className={`flex w-full items-center justify-between px-3.5 py-2 text-left text-xs font-medium text-[#012454] hover:bg-[#07B79A]/10 cursor-pointer ${
-                                  country.toLowerCase() === c.name.toLowerCase() ? "bg-[#07B79A]/15 font-bold" : ""
-                                }`}
-                              >
-                                <div className="flex items-center gap-2.5 min-w-0">
-                                  <img
-                                    src={c.flag}
-                                    alt={c.name}
-                                    className="h-3.5 w-5 shrink-0 rounded-none! object-cover"
-                                  />
-                                  <span className="truncate">{c.name}</span>
-                                </div>
-                                {country.toLowerCase() === c.name.toLowerCase() && (
-                                  <i className="fa-solid fa-check text-[10px] text-[#07B79A] ml-2 shrink-0" />
-                                )}
-                              </button>
-                            ))}
+                          <div className="absolute left-0 top-full z-[100] mt-1 max-h-64 w-full overflow-hidden rounded-none! border border-[#012454]/20 bg-white shadow-2xl flex flex-col">
+                            {/* Search Input */}
+                            <div className="sticky top-0 z-10 bg-white p-2 border-b border-[#012454]/10">
+                              <div className="relative">
+                                <i className="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400" />
+                                <input
+                                  type="text"
+                                  placeholder="Search country..."
+                                  value={countrySearch}
+                                  onChange={(e) => setCountrySearch(e.target.value)}
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="w-full pl-7 pr-2 py-1.5 text-xs border border-slate-200 outline-none focus:border-[#07B79A]"
+                                />
+                              </div>
+                            </div>
+                            <div className="overflow-y-auto max-h-52">
+                              {filteredCountries.length === 0 ? (
+                                <p className="px-3.5 py-3 text-xs text-slate-400 text-center">No countries found</p>
+                              ) : (
+                                filteredCountries.map((c) => (
+                                  <button
+                                    key={c.name}
+                                    type="button"
+                                    onClick={() => {
+                                      setCountry(c.name);
+                                      // NOTE: Do not overwrite selectedPhoneCountry, user can freely pick a different phone number!
+                                      setCountryDropdownOpen(false);
+                                    }}
+                                    className={`flex w-full items-center justify-between px-3.5 py-2 text-left text-xs font-medium text-[#012454] hover:bg-[#07B79A]/10 cursor-pointer ${
+                                      country.toLowerCase() === c.name.toLowerCase() ? "bg-[#07B79A]/15 font-bold" : ""
+                                    }`}
+                                  >
+                                    <div className="flex items-center gap-2.5 min-w-0">
+                                      <img
+                                        src={c.flag}
+                                        alt={c.name}
+                                        className="h-3.5 w-5 shrink-0 rounded-none! object-cover"
+                                      />
+                                      <span className="truncate">{c.name}</span>
+                                    </div>
+                                    {country.toLowerCase() === c.name.toLowerCase() && (
+                                      <i className="fa-solid fa-check text-[10px] text-[#07B79A] ml-2 shrink-0" />
+                                    )}
+                                  </button>
+                                ))
+                              )}
+                            </div>
                           </div>
                         )}
                       </div>
@@ -766,9 +823,8 @@ const AssessmentModal = () => {
                                   setPricingPlan(planOption);
                                   setPricingPlanDropdownOpen(false);
                                 }}
-                                className={`flex w-full items-center justify-between px-3.5 py-2 text-left text-xs font-medium text-[#012454] hover:bg-[#07B79A]/10 cursor-pointer ${
-                                  pricingPlan === planOption ? "bg-[#07B79A]/15 font-bold text-[#07B79A]" : ""
-                                }`}
+                                className={`flex w-full items-center justify-between px-3.5 py-2 text-left text-xs font-medium text-[#012454] hover:bg-[#07B79A]/10 cursor-pointer ${pricingPlan === planOption ? "bg-[#07B79A]/15 font-bold text-[#07B79A]" : ""
+                                  }`}
                               >
                                 <span className="truncate">{planOption}</span>
                                 {pricingPlan === planOption && (

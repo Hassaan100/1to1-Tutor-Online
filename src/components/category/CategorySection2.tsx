@@ -132,9 +132,9 @@ const CategorySection2 = () => {
           </motion.p>
         </div>
 
-        {/* Cards */}
+        {/* Cards: 1 column on mobile, 2 on tablet (sm+), 4 on desktop (lg+) */}
         <motion.div
-          className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-4  lg:grid-cols-4 lg:gap-5 pt-3"
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 lg:gap-5 pt-3"
           variants={container}
           initial="hidden"
           whileInView="show"
@@ -153,7 +153,7 @@ const CategorySection2 = () => {
                   className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_10px_30px_-12px_rgba(10,35,88,0.18)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_24px_50px_-16px_rgba(10,35,88,0.3)]"
                 >
                   {/* Image */}
-                  <Link href={subjectUrl} className="relative block  w-full overflow-hidden h-48">
+                  <Link href={subjectUrl} className="relative block w-full overflow-hidden h-48">
                     <motion.div
                       variants={{
                         initial: { scale: 1 },
@@ -165,7 +165,7 @@ const CategorySection2 = () => {
                         src={category.image}
                         alt={category.title}
                         fill
-                        sizes="(min-width: 1024px) 25vw, 50vw"
+                        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                         className="object-cover"
                       />
                     </motion.div>
@@ -179,11 +179,11 @@ const CategorySection2 = () => {
                   </Link>
 
                   {/* Content */}
-                  <div className="relative flex flex-1 flex-col bg-white px-3 pb-4 pt-1 text-start sm:px-5 sm:pb-5 lg:px-6 lg:pb-6">
+                  <div className="relative flex flex-1 flex-col bg-white px-5 pb-5 pt-1 text-start lg:px-6 lg:pb-6">
                     {/* notch that blends the icon tile into the image */}
                     <span
                       aria-hidden
-                      className="absolute -top-4 left-0 h-5 w-16 rounded-tr-2xl bg-white sm:w-20"
+                      className="absolute -top-4 left-0 h-5 w-20 rounded-tr-2xl bg-white"
                     />
 
                     <Link href={subjectUrl} className="inline-block w-fit">
@@ -191,23 +191,23 @@ const CategorySection2 = () => {
                         variants={{
                           initial: { rotate: 0, scale: 1 },
                         }}
-                        className="relative z-10 flex h-10 w-10 items-center justify-center rounded-xl bg-[#d9f5f1] text-[#14b8a6] transition-colors duration-300 group-hover:bg-[#14b8a6] group-hover:text-white sm:h-12 sm:w-12"
+                        className="relative z-10 flex h-12 w-12 items-center justify-center rounded-xl bg-[#d9f5f1] text-[#14b8a6] transition-colors duration-300 group-hover:bg-[#14b8a6] group-hover:text-white"
                       >
-                        <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
+                        <Icon className="h-5 w-5" />
                       </motion.span>
                     </Link>
 
-                    <h3 className="ff-heading m-0! mt-3! text-[16px]! font-extrabold! leading-tight! text-[#0a1f4d]! sm:text-[20px]!">
+                    <h3 className="ff-heading m-0! mt-3! text-[20px]! font-extrabold! leading-tight! text-[#0a1f4d]!">
                       <Link href={subjectUrl} className="transition-colors hover:text-[#14b8a6]">
                         {category.title}
                       </Link>
                     </h3>
 
-                    <p className="m-0! mt-2! line-clamp-3! text-[11px]! font-medium leading-relaxed! text-slate-600! sm:text-[14px]!">
+                    <p className="m-0! mt-2! line-clamp-3! text-[14px]! font-medium leading-relaxed! text-slate-600!">
                       {category.items}
                     </p>
 
-                    <div className="mt-auto pt-4 sm:pt-5">
+                    <div className="mt-auto pt-5">
                       <Link
                         href={subjectUrl}
                         className="btn-primary btn-sm w-fit"

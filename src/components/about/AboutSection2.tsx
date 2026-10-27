@@ -62,7 +62,7 @@ const Sparks = ({ className = "" }: { className?: string }) => (
 
 const AboutSection2 = () => {
   return (
-    <section className="relative overflow-hidden bg-[#f7fafc] py-16 lg:py-24">
+    <section className="relative overflow-hidden bg-[#f7fafc] py-10! lg:py-10!">
       {/* Background blobs */}
       <div
         aria-hidden
