@@ -9,7 +9,7 @@ interface WhatsAppButtonProps {
 
 export default function WhatsAppButton({
   phoneNumber = "447538023657",
-  message = "Hello! I would like to know more about Groomers Academy.",
+  message = "Hello! I would like to know more about 1to1 Tutors Online.",
 }: WhatsAppButtonProps) {
   // Clean phone number (strip spaces, dashes, parentheses, +)
   const cleanNumber = phoneNumber.replace(/[^0-9]/g, "");

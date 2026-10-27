@@ -179,7 +179,7 @@ const CategorySection2 = () => {
                   </Link>
 
                   {/* Content */}
-                  <div className="relative flex flex-1 flex-col bg-white px-5 pb-5 pt-1 text-start lg:px-6 lg:pb-6">
+                  <div className="relative flex flex-1 flex-col bg-white pb-5 pt-1 text-start lg:px-6 lg:pb-6">
                     {/* notch that blends the icon tile into the image */}
                     <span
                       aria-hidden
@@ -207,7 +207,7 @@ const CategorySection2 = () => {
                       {category.items}
                     </p>
 
-                    <div className="mt-auto pt-5">
+                    <div className="mt-auto pt-3">
                       <Link
                         href={subjectUrl}
                         className="btn-primary btn-sm w-fit"
