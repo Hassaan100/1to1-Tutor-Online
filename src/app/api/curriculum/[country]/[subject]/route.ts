@@ -75,28 +75,37 @@ export async function GET(
           ? formatUkGeneralScience(seeded)
           : seeded;
 
-        return NextResponse.json({
-          available: true,
-          data: finalData,
-        });
+        return NextResponse.json(
+          {
+            available: true,
+            data: finalData,
+          },
+          { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } }
+        );
       }
 
-      return NextResponse.json({
-        available: false,
-        countryCode: country,
-        subjectSlug: subject,
-        message: "Coming Soon",
-      });
+      return NextResponse.json(
+        {
+          available: false,
+          countryCode: country,
+          subjectSlug: subject,
+          message: "Coming Soon",
+        },
+        { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } }
+      );
     }
 
     const finalData = isUkGeneralScience
       ? formatUkGeneralScience(curriculum)
       : curriculum;
 
-    return NextResponse.json({
-      available: true,
-      data: finalData,
-    });
+    return NextResponse.json(
+      {
+        available: true,
+        data: finalData,
+      },
+      { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } }
+    );
   } catch (error) {
     console.error("Curriculum dynamic GET error:", error);
     const seedItem = allSeedCurriculum.find(

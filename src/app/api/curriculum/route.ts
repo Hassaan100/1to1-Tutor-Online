@@ -89,7 +89,7 @@ export async function GET(request: NextRequest) {
       const all = await Curriculum.find({}, { levels: 0 }).select("-__v").lean();
       return NextResponse.json(
         { success: true, count: all.length, data: all },
-        { headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" } }
+        { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } }
       );
     } catch {
       return NextResponse.json({ success: true, count: 0, data: [] });
@@ -102,7 +102,7 @@ export async function GET(request: NextRequest) {
     const cached = getCached(cacheKey);
     if (cached) {
       return NextResponse.json(cached, {
-        headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" },
+        headers: { "Cache-Control": "no-store, no-cache, must-revalidate" },
       });
     }
 
@@ -122,7 +122,7 @@ export async function GET(request: NextRequest) {
       setCache(cacheKey, response);
 
       return NextResponse.json(response, {
-        headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" },
+        headers: { "Cache-Control": "no-store, no-cache, must-revalidate" },
       });
     } catch {
       // Fallback to static seed data
@@ -178,7 +178,7 @@ export async function GET(request: NextRequest) {
       };
       setCache(cacheKey, response);
       return NextResponse.json(response, {
-        headers: { "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800" },
+        headers: { "Cache-Control": "no-store, no-cache, must-revalidate" },
       });
     }
 
@@ -207,7 +207,7 @@ export async function GET(request: NextRequest) {
       ).catch(() => {});
 
       return NextResponse.json(response, {
-        headers: { "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800" },
+        headers: { "Cache-Control": "no-store, no-cache, must-revalidate" },
       });
     }
 
