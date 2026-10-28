@@ -38,6 +38,41 @@ export function invalidateCurriculumCache(country?: string, subject?: string) {
   }
 }
 
+function formatUkGeneralScience(curriculumData: any) {
+  if (!curriculumData || !Array.isArray(curriculumData.levels)) {
+    return curriculumData;
+  }
+
+  const updatedLevels = curriculumData.levels.map((level: any) => {
+    if (!Array.isArray(level?.categories)) return level;
+
+    const updatedCategories = level.categories.map((cat: any, idx: number) => {
+      const letter = String.fromCharCode(65 + idx); // A, B, C, ...
+      const rawName = (cat.categoryName || "").trim();
+
+      // If it already starts with an alphabet prefix like "A. " or "A -", keep it clean
+      if (/^[A-Z]\.\s*/i.test(rawName)) {
+        return cat;
+      }
+
+      return {
+        ...cat,
+        categoryName: `${letter}. ${rawName}`,
+      };
+    });
+
+    return {
+      ...level,
+      categories: updatedCategories,
+    };
+  });
+
+  return {
+    ...curriculumData,
+    levels: updatedLevels,
+  };
+}
+
 /**
  * GET /api/curriculum?country=gb&subject=mathematics
  * Returns curriculum data in under 50ms (or 1ms with cache)
@@ -130,10 +165,16 @@ export async function GET(request: NextRequest) {
       .select("-__v")
       .lean();
 
+    const isUkGeneralScience =
+      (country === "gb" || country === "uk") && subject === "general-science";
+
     if (curriculum && curriculum.levels && curriculum.levels.length > 0) {
+      const finalData = isUkGeneralScience
+        ? formatUkGeneralScience(curriculum)
+        : curriculum;
       const response = {
         available: true,
-        data: curriculum,
+        data: finalData,
       };
       setCache(cacheKey, response);
       return NextResponse.json(response, {
@@ -149,9 +190,12 @@ export async function GET(request: NextRequest) {
     );
 
     if (seedItem && seedItem.levels && seedItem.levels.length > 0) {
+      const finalData = isUkGeneralScience
+        ? formatUkGeneralScience(seedItem)
+        : seedItem;
       const response = {
         available: true,
-        data: seedItem,
+        data: finalData,
       };
       setCache(cacheKey, response);
 
@@ -182,6 +226,9 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     console.error("Curriculum GET error:", error);
 
+    const isUkGeneralScience =
+      (country === "gb" || country === "uk") && subject === "general-science";
+
     // Fallback directly to seed data on any DB connection issues
     const seedItem = allSeedCurriculum.find(
       (s) =>
@@ -190,9 +237,12 @@ export async function GET(request: NextRequest) {
     );
 
     if (seedItem && seedItem.levels?.length > 0) {
+      const finalData = isUkGeneralScience
+        ? formatUkGeneralScience(seedItem)
+        : seedItem;
       return NextResponse.json({
         available: true,
-        data: seedItem,
+        data: finalData,
       });
     }
 

@@ -3,6 +3,41 @@ import { connectDB } from "@/lib/mongodb";
 import Curriculum from "@/models/Curriculum";
 import { allSeedCurriculum } from "@/data/curriculumSeedData";
 
+function formatUkGeneralScience(curriculumData: any) {
+  if (!curriculumData || !Array.isArray(curriculumData.levels)) {
+    return curriculumData;
+  }
+
+  const updatedLevels = curriculumData.levels.map((level: any) => {
+    if (!Array.isArray(level?.categories)) return level;
+
+    const updatedCategories = level.categories.map((cat: any, idx: number) => {
+      const letter = String.fromCharCode(65 + idx); // A, B, C, ...
+      const rawName = (cat.categoryName || "").trim();
+
+      // If it already starts with an alphabet prefix like "A. ", keep it as is
+      if (/^[A-Z]\.\s*/i.test(rawName)) {
+        return cat;
+      }
+
+      return {
+        ...cat,
+        categoryName: `${letter}. ${rawName}`,
+      };
+    });
+
+    return {
+      ...level,
+      categories: updatedCategories,
+    };
+  });
+
+  return {
+    ...curriculumData,
+    levels: updatedLevels,
+  };
+}
+
 export async function GET(
   _request: NextRequest,
   { params }: { params: Promise<{ country: string; subject: string }> }
@@ -10,6 +45,9 @@ export async function GET(
   const { country, subject } = await params;
   const cleanCountry = country.trim().toLowerCase();
   const cleanSubject = subject.trim().toLowerCase();
+  const isUkGeneralScience =
+    (cleanCountry === "gb" || cleanCountry === "uk") &&
+    cleanSubject === "general-science";
 
   try {
     await connectDB();
@@ -33,9 +71,13 @@ export async function GET(
           { upsert: true, new: true, setDefaultsOnInsert: true }
         ).lean();
 
+        const finalData = isUkGeneralScience
+          ? formatUkGeneralScience(seeded)
+          : seeded;
+
         return NextResponse.json({
           available: true,
-          data: seeded,
+          data: finalData,
         });
       }
 
@@ -47,9 +89,13 @@ export async function GET(
       });
     }
 
+    const finalData = isUkGeneralScience
+      ? formatUkGeneralScience(curriculum)
+      : curriculum;
+
     return NextResponse.json({
       available: true,
-      data: curriculum,
+      data: finalData,
     });
   } catch (error) {
     console.error("Curriculum dynamic GET error:", error);
@@ -60,9 +106,13 @@ export async function GET(
     );
 
     if (seedItem) {
+      const finalData = isUkGeneralScience
+        ? formatUkGeneralScience(seedItem)
+        : seedItem;
+
       return NextResponse.json({
         available: true,
-        data: seedItem,
+        data: finalData,
       });
     }
 

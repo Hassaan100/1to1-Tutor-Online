@@ -10,12 +10,12 @@ import { courses as allCourses } from "../data";
 import type { CourseDataType } from "../types";
 
 export interface AssessmentInitialData {
-  country?: string;
-  subject?: string;
-  grade?: string;
-  category?: string;
-  topic?: string;
-  pricingPlan?: string;
+  country?: string | undefined;
+  subject?: string | undefined;
+  grade?: string | undefined;
+  category?: string | undefined;
+  topic?: string | undefined;
+  pricingPlan?: string | undefined;
 }
 
 interface ContextData {

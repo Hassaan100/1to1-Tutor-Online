@@ -16,6 +16,7 @@ import {
   FaBolt,
   FaArrowRight,
 } from "react-icons/fa";
+import BookConsultationBtn from "@/components/curriculum/BookConsultationBtn";
 
 export async function generateMetadata({
   params,
@@ -107,13 +108,7 @@ export default async function CountryCurriculumPage({
             </div>
 
             <div className="shrink-0 flex justify-start lg:justify-end">
-              <Link
-                href="/contact"
-                className="btn-primary"
-              >
-                <span>Book a Free Consultation</span>
-                <FaArrowRight className="text-xs transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
+              <BookConsultationBtn countryName={country.name} />
             </div>
           </div>
         </div>
