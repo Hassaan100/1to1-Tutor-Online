@@ -10,7 +10,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const infoItems = [
   {
     label: "Phone",
-    value: "+123 548 6458 50",
+    value: "+44 7538 023657",
     href: "tel:+123548645850",
     icon: "fa-light fa-phone",
     bg: "bg-[#dcf6ee]",

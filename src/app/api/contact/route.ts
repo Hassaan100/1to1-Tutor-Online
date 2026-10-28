@@ -345,7 +345,7 @@ export async function POST(request: Request) {
                 <em>${safeMessage}</em>
               </div>
               <p style="margin:0 0 24px;font-size:14px;color:#475569;line-height:1.6;">
-                If your inquiry is urgent, you can also reach us directly at <a href="mailto:info@1to1tutoronline.com" style="color:#07B79A;text-decoration:none;font-weight:500;">info@1to1tutoronline.com</a> or via phone at <a href="tel:+123548645850" style="color:#012454;text-decoration:none;font-weight:500;">+123 548 6458 50</a>.
+                If your inquiry is urgent, you can also reach us directly at <a href="mailto:info@1to1tutoronline.com" style="color:#07B79A;text-decoration:none;font-weight:500;">info@1to1tutoronline.com</a> or via phone at <a href="tel:+123548645850" style="color:#012454;text-decoration:none;font-weight:500;">+44 7538 023657</a>.
               </p>
               <p style="margin:0;font-size:14px;color:#1e293b;font-weight:600;">
                 Warm regards,<br/>
