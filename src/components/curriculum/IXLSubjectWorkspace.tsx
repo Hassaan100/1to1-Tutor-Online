@@ -407,11 +407,11 @@ export default function IXLSubjectWorkspace({
               <div className="h-10 w-48 rounded-full bg-slate-200" />
             </div>
 
-            <div className="flex gap-4">
+            <div className="flex gap-3 sm:gap-4">
               {/* Vertical tabs skeleton */}
-              <div className="w-12 sm:w-14 shrink-0 space-y-2">
+              <div className="w-12 sm:w-14 shrink-0 space-y-2 py-2">
                 {[...Array(9)].map((_, i) => (
-                  <div key={i} className="h-11 w-full rounded-l-lg bg-slate-200" />
+                  <div key={i} className="h-11 w-full rounded-full bg-slate-200" />
                 ))}
               </div>
 
@@ -493,12 +493,12 @@ export default function IXLSubjectWorkspace({
           /* =========================================================================
              IXL EXACT SIDEBAR-ATTACHED LAYOUT WITH MASONRY MULTI-COLUMNS
           ========================================================================== */
-          <div className="relative flex items-start">
+          <div className="relative flex items-start gap-3 sm:gap-4">
             {/* =========================================================================
                 LEFT SIDE: IXL INTEGRATED VERTICAL TABS (ENLARGED GRADE NUMBERS)
             ========================================================================== */}
             <aside className="sticky top-20 z-30 w-12 sm:w-14 shrink-0 select-none">
-              <div className="flex flex-col gap-1.5 py-2">
+              <div className="flex flex-col gap-2 py-2">
                 {curriculumData.levels.map((lvl, idx) => {
                   const isSelected = lvl.levelSlug === activeLevelSlug;
                   const isHovered = lvl.levelSlug === hoveredLevelSlug;
@@ -508,14 +508,14 @@ export default function IXLSubjectWorkspace({
                     lvl.levelLabel && !lvl.levelLabel.toLowerCase().startsWith("grade ")
                       ? lvl.levelLabel
                       : getFullGradeName(
-                          lvl.levelNumber || badgeText,
-                          curriculumData.systemLabel
-                        );
+                        lvl.levelNumber || badgeText,
+                        curriculumData.systemLabel
+                      );
 
                   return (
                     <div
                       key={lvl.levelSlug}
-                      className="relative h-11 w-full"
+                      className="relative h-11 w-full flex items-center justify-center"
                       onMouseEnter={() => setHoveredLevelSlug(lvl.levelSlug)}
                       onMouseLeave={() => setHoveredLevelSlug(null)}
                     >
@@ -525,20 +525,24 @@ export default function IXLSubjectWorkspace({
                         onClick={() => handleLevelSelect(lvl)}
                         style={{
                           backgroundColor: tabColor,
-                          width: isHovered ? "220px" : isSelected ? "52px" : "44px",
+                          width: isHovered
+                            ? "220px"
+                            : isSelected
+                              ? "calc(100% + 20px)"
+                              : "100%",
                           maxWidth: "none",
                           zIndex: isHovered ? 9999 : isSelected ? 20 : 10,
                           boxShadow: isHovered
                             ? "0 10px 25px -3px rgba(0, 0, 0, 0.35), 0 4px 6px -4px rgba(0, 0, 0, 0.15)"
                             : isSelected
-                              ? "0 2px 5px rgba(0, 0, 0, 0.15)"
+                              ? "0 3px 8px rgba(0, 0, 0, 0.22)"
                               : "none",
                         }}
                         className={`absolute left-0 top-0 h-11 flex items-center text-white font-bold transition-all duration-200 cursor-pointer overflow-hidden ${isHovered
-                          ? "rounded-full pl-3.5 pr-4 pointer-events-auto"
+                          ? "rounded-full px-4 justify-start pointer-events-auto"
                           : isSelected
-                            ? "rounded-l-full pl-3 font-extrabold ring-1 ring-white/20"
-                            : "rounded-l-full opacity-90 hover:opacity-100 pl-2.5 "
+                            ? "rounded-full justify-center px-2 font-extrabold ring-2 ring-white/50 shadow-md"
+                            : "rounded-full justify-center px-2 opacity-90 hover:opacity-100"
                           }`}
                         aria-label={lvl.levelLabel}
                         aria-current={isSelected ? "true" : undefined}
@@ -564,7 +568,7 @@ export default function IXLSubjectWorkspace({
             {/* =========================================================================
                 RIGHT SIDE: CONTENT ATTACHED DIRECTLY WITH LEFT SHADOW
             ========================================================================== */}
-            <div className="min-w-0 flex-1 border-l border-slate-200/90 pl-6 sm:pl-8 lg:pl-10 shadow-[-8px_0_18px_-6px_rgba(0,0,0,0.04)] min-h-[600px] bg-white rounded-r-2xl py-6 pr-6 sm:pr-8">
+            <div className="min-w-0 flex-1 border border-slate-200/90 p-6 sm:p-8 lg:p-10 shadow-xs min-h-[600px] bg-white rounded-2xl">
               {activeLevel && (
                 <div>
                   {/* IXL Header: Big Title + Top-Right Assessment Button */}

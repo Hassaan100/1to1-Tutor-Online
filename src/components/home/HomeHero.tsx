@@ -81,12 +81,12 @@ export default function HomeHero({
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#E6F9F3] border border-[#B3EEDC] px-4 py-1.5 mb-6 md:mb-4 shadow-xs"
+              className="inline-flex items-center gap-1.5 sm:gap-2.5 rounded-full bg-[#E6F9F3] border border-[#B3EEDC] px-2.5 py-1 sm:px-4 sm:py-1.5 mb-4 sm:mb-6 md:mb-4 shadow-xs"
             >
-              <div className="w-5 h-5 rounded-full bg-[#07B79A] text-white flex items-center! justify-center! text-[10px] shadow-xs">
+              <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#07B79A] text-white flex items-center justify-center text-[9px] sm:text-[10px] shadow-xs shrink-0">
                 <FaGraduationCap />
               </div>
-              <span className="text-[11px]! sm:text-[12px]! font-extrabold uppercase tracking-wider text-[#012454]">
+              <span className="text-[10px]! sm:text-[11px]! md:text-[12px]! font-extrabold uppercase tracking-wide sm:tracking-wider text-[#012454] leading-none whitespace-nowrap">
                 {eyebrow}
               </span>
             </motion.div>
@@ -143,24 +143,24 @@ export default function HomeHero({
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.4 }}
-              className="mt-8 sm:mt-10 md:mt-6 lg:mt-10 flex flex-wrap md:flex-nowrap items-center justify-start lg:justify-start gap-4 sm:gap-8 md:gap-3 lg:gap-4 xl:gap-8 text-white"
+              className="mt-8 sm:mt-10 md:mt-6 lg:mt-10 flex flex-nowrap items-center justify-start gap-2.5 sm:gap-6 md:gap-3 lg:gap-4 xl:gap-8 text-white overflow-hidden"
             >
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 md:w-7 md:h-7 lg:w-8 lg:h-8 xl:w-10 xl:h-10 rounded-full bg-white text-[#07B79A] flex items-center justify-center text-base md:text-xs lg:text-base shadow-sm shrink-0">
+              <div className="flex items-center gap-1.5 sm:gap-2.5 md:gap-2 lg:gap-3 shrink-0">
+                <div className="w-7 h-7 sm:w-8 sm:h-8 md:w-7 md:h-7 lg:w-8 lg:h-8 xl:w-10 xl:h-10 rounded-full bg-white text-[#07B79A] flex items-center justify-center text-xs sm:text-sm md:text-xs lg:text-sm xl:text-base shadow-sm shrink-0">
                   <FaUsers />
                 </div>
-                <span className="font-semibold text-sm sm:text-[15px] md:text-[12px] lg:text-[13px] xl:text-[15px] text-white">
+                <span className="font-semibold text-xs sm:text-[14px] md:text-[12px] lg:text-[13px] xl:text-[15px] text-white whitespace-nowrap">
                   Trusted by Families
                 </span>
               </div>
 
-              <div className="h-6 w-px bg-white/40" />
+              <div className="h-4 sm:h-5 md:h-5 lg:h-6 w-px bg-white/40 shrink-0" />
 
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 md:w-7 md:h-7 lg:w-8 lg:h-8 xl:w-10 xl:h-10 rounded-full bg-white text-[#07B79A] flex items-center justify-center text-base md:text-xs lg:text-base shadow-sm shrink-0">
+              <div className="flex items-center gap-1.5 sm:gap-2.5 md:gap-2 lg:gap-3 shrink-0">
+                <div className="w-7 h-7 sm:w-8 sm:h-8 md:w-7 md:h-7 lg:w-8 lg:h-8 xl:w-10 xl:h-10 rounded-full bg-white text-[#07B79A] flex items-center justify-center text-xs sm:text-sm md:text-xs lg:text-sm xl:text-base shadow-sm shrink-0">
                   <FaLaptop />
                 </div>
-                <span className="font-semibold text-sm sm:text-[15px] md:text-[12px] lg:text-[13px] xl:text-[15px] text-white">
+                <span className="font-semibold text-xs sm:text-[14px] md:text-[12px] lg:text-[13px] xl:text-[15px] text-white whitespace-nowrap">
                   Flexible Online Lessons
                 </span>
               </div>

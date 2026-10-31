@@ -17,11 +17,11 @@ const HeaderSection2 = () => {
           <div className="flex-shrink-0 flex items-center h-full">
             <Link href="/" className="relative flex items-center">
               <Image
-                width={180}
-                height={55}
+                width={200}
+                height={60}
                 src="/assets/img/1to1tutoronline.webp"
                 alt="1to1 TutorOnline"
-                className="w-36 sm:w-44 object-contain"
+                className="w-[150px] sm:w-[175px] md:w-[190px] object-contain"
                 priority
               />
             </Link>

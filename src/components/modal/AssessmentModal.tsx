@@ -554,11 +554,10 @@ const AssessmentModal = () => {
                                         setSelectedPhoneCountry(c);
                                         setPhoneCountryOpen(false);
                                       }}
-                                      className={`flex w-full items-center justify-between gap-5 px-3.5 py-2 text-left text-xs font-medium text-[#012454] hover:bg-[#07B79A]/10 cursor-pointer ${
-                                        selectedPhoneCountry.name === c.name
-                                          ? "bg-[#07B79A]/15 font-bold"
-                                          : ""
-                                      }`}
+                                      className={`flex w-full items-center justify-between gap-5 px-3.5 py-2 text-left text-xs font-medium text-[#012454] hover:bg-[#07B79A]/10 cursor-pointer ${selectedPhoneCountry.name === c.name
+                                        ? "bg-[#07B79A]/15 font-bold"
+                                        : ""
+                                        }`}
                                     >
                                       <div className="flex items-center gap-3 min-w-0">
                                         <img
@@ -662,9 +661,8 @@ const AssessmentModal = () => {
                                       // NOTE: Do not overwrite selectedPhoneCountry, user can freely pick a different phone number!
                                       setCountryDropdownOpen(false);
                                     }}
-                                    className={`flex w-full items-center justify-between px-3.5 py-2 text-left text-xs font-medium text-[#012454] hover:bg-[#07B79A]/10 cursor-pointer ${
-                                      country.toLowerCase() === c.name.toLowerCase() ? "bg-[#07B79A]/15 font-bold" : ""
-                                    }`}
+                                    className={`flex w-full items-center justify-between px-3.5 py-2 text-left text-xs font-medium text-[#012454] hover:bg-[#07B79A]/10 cursor-pointer ${country.toLowerCase() === c.name.toLowerCase() ? "bg-[#07B79A]/15 font-bold" : ""
+                                      }`}
                                   >
                                     <div className="flex items-center gap-2.5 min-w-0">
                                       <img
@@ -908,8 +906,8 @@ const AssessmentModal = () => {
                   {/* Submit Button */}
                   <div className="pt-5 sm:pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#012454]/10">
                     <div className="flex items-center gap-2 text-xs text-[#012454]/70">
-                      <i className="fa-solid fa-shield-halved text-[#07B79A]" />
-                      <span>100% Free 45-min diagnostic trial & assessment</span>
+                      <i className="fa-solid fa-lock text-[#07B79A]" />
+                      <span>Your personal information is safe and securely encrypted.</span>
                     </div>
 
                     <button

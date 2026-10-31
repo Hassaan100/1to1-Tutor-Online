@@ -112,7 +112,7 @@ const CategorySection2 = () => {
             whileInView="show"
             viewport={{ once: true }}
             custom={0.05}
-            className="ff-heading m-0! text-[30px]! font-extrabold! leading-[1.15]! tracking-tight text-[#0a1f4d]! sm:text-[38px]! lg:text-[46px]!"
+            className="ff-heading m-0! text-[30px]! font-extrabold! leading-[1.15]! tracking-tight text-[#1E1E1E]! sm:text-[38px]! lg:text-[46px]!"
           >
             Master Every Subject with
             <br />
@@ -179,7 +179,7 @@ const CategorySection2 = () => {
                   </Link>
 
                   {/* Content */}
-                  <div className="relative flex flex-1 flex-col bg-white pb-5 pt-1 text-start lg:px-6 lg:pb-6">
+                  <div className="relative flex flex-1 flex-col bg-white pb-5 px-4 pt-1 text-start lg:px-4 lg:pb-6">
                     {/* notch that blends the icon tile into the image */}
                     <span
                       aria-hidden
