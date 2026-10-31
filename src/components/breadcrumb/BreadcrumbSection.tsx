@@ -11,8 +11,8 @@ interface Props {
 
 /*
   Breakpoint logic:
-  - below 950px  -> mobile/tablet version: centered content, NO image, NO decorations
-  - 950px and up -> content on the left, girl image + decorations on the right
+  - below 768px (Mobile) -> clean compact centered text, NO image
+  - 768px and up (Tablet & Desktop) -> content on left, full uncropped girl image on right flush to bottom
 */
 const BreadcrumbSection = ({
   badge = "Contact Us",
@@ -22,12 +22,12 @@ const BreadcrumbSection = ({
   image = "/assets/img/breadcrumb/1to1tutoronline.png",
 }: Props) => {
   return (
-    <section className="relative overflow-hidden bg-[#f8fbff] font-sans min-[950px]:min-h-[340px] lg:min-h-[400px]">
-      {/* ---------- Left decorations (950px+) ---------- */}
+    <section className="relative overflow-hidden bg-[#f8fbff] font-sans md:min-h-[280px] lg:min-h-[310px]">
+      {/* ---------- Left decorations (768px+) ---------- */}
       {/* bottom-left mint blob */}
       <svg
         aria-hidden
-        className="pointer-events-none absolute -bottom-10 -left-10 hidden h-[190px] w-[260px] min-[950px]:block"
+        className="pointer-events-none absolute -bottom-10 -left-10 hidden h-[180px] w-[240px] md:block"
         viewBox="0 0 260 190"
         fill="none"
       >
@@ -38,11 +38,11 @@ const BreadcrumbSection = ({
         />
       </svg>
 
-      {/* ---------- Right decorations (950px+) ---------- */}
+      {/* ---------- Right decorations (768px+) ---------- */}
       {/* dot grid */}
       <div
         aria-hidden
-        className="pointer-events-none absolute right-[1.5%] top-[10%] hidden h-[100px] w-[120px] min-[950px]:block"
+        className="pointer-events-none absolute right-[2%] lg:right-[4%] top-[12%] hidden h-[70px] w-[90px] md:block opacity-80"
         style={{
           backgroundImage: "radial-gradient(#19c3a1 2px, transparent 2.5px)",
           backgroundSize: "22px 22px",
@@ -52,7 +52,7 @@ const BreadcrumbSection = ({
       {/* big mint blob behind the girl */}
       <svg
         aria-hidden
-        className="pointer-events-none absolute -right-10 bottom-0 hidden h-[110%] w-[420px] lg:w-[560px] min-[950px]:block"
+        className="pointer-events-none absolute -right-6 bottom-0 hidden h-[92%] w-[340px] md:block md:w-[420px] lg:w-[480px] xl:w-[520px]"
         viewBox="0 0 560 400"
         fill="none"
       >
@@ -64,34 +64,34 @@ const BreadcrumbSection = ({
         <ellipse cx="470" cy="270" rx="110" ry="100" fill="#c9f0e6" opacity=".6" />
       </svg>
 
-      {/* girl photo: hidden below 950px */}
+      {/* girl photo: Desktop & Tablet (768px+) - Full uncropped photo flush to bottom */}
       <Image
         src={image}
         alt="Student smiling while learning online"
         width={420}
-        height={440}
+        height={350}
         priority
-        className="pointer-events-none absolute bottom-0 right-0 hidden h-[88%] w-auto object-contain object-bottom min-[950px]:block lg:h-[98%]"
+        className="pointer-events-none absolute bottom-0! right-2 md:right-4 lg:right-8 xl:right-14 hidden md:block h-[220px] md:h-[300px]! lg:h-[320px]! xl:h-[310px] w-auto max-w-[48%] object-contain object-bottom drop-shadow-xs"
       />
 
       {/* ---------- Content ---------- */}
       <div className="container relative z-10 mx-auto px-4 sm:px-6">
-        {/* Keep text clear of the image on 950px+ */}
-        <div className="flex flex-col items-center py-12 text-center sm:py-14 min-[950px]:max-w-[56%] min-[950px]:items-start min-[950px]:py-20 min-[950px]:text-left lg:max-w-[58%]">
+        {/* Keep text clear of the image on md+ */}
+        <div className="flex flex-col items-center py-6 text-center sm:py-8 md:max-w-[55%] md:items-start md:py-9 lg:py-11 md:text-left">
           {/* badge */}
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#b9ecde] bg-[#e6f9f3] px-4! py-1.5! text-[12px]! font-bold uppercase text-[#10b48f] sm:px-5! sm:py-2! sm:text-[13px]!">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#b9ecde] bg-[#e6f9f3] px-3.5! py-1! text-[11px]! font-bold uppercase text-[#10b48f] sm:px-4! sm:py-1.5! sm:text-[12px]!">
             <span className="h-2 w-2 rounded-full bg-[#10b48f] tracking-normal" />
             {badge}
           </span>
 
           {/* heading */}
-          <h2 className="mt-4! sm:mt-6! text-[28px]! sm:text-[36px]! min-[950px]:text-[38px]! lg:text-[45px]! xl:text-[54px]! font-bold leading-[1.15] tracking-normal text-[#1e1e1e]">
+          <h2 className="mt-3! sm:mt-4! text-[26px]! sm:text-[34px]! md:text-[36px]! lg:text-[42px]! xl:text-[50px]! font-bold leading-[1.15] tracking-normal text-[#1e1e1e] mb-0!">
             {title}{" "}
             <span className="text-[#0fbf97]">{highlight}</span>
           </h2>
 
           {/* description */}
-          <p className="mt-2 max-w-[590px] text-center! min-[950px]:text-left! text-[14px] sm:text-[16px] leading-[1.8] sm:leading-[1.9] text-[#5d6785]">
+          <p className="mt-2 mb-0! max-w-[580px] text-center! md:text-left! text-[13px] sm:text-[15px] leading-[1.7] sm:leading-[1.8] text-[#5d6785]">
             {description}
           </p>
         </div>

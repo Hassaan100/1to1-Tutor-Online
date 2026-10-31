@@ -19,6 +19,10 @@ import {
   FaArrowRight,
   FaGraduationCap,
   FaTimes,
+  FaChevronDown,
+  FaCheck,
+  FaChevronLeft,
+  FaChevronRight,
 } from "react-icons/fa";
 import { useCustomContext } from "@/context/context";
 
@@ -260,6 +264,76 @@ export default function IXLSubjectWorkspace({
     }
   };
 
+  // Country educational system label (Grade, Year, Class)
+  const currentSystemLabel = useMemo(() => {
+    return (curriculumData?.systemLabel || country.systemLabel || "Grade").trim();
+  }, [curriculumData?.systemLabel, country.systemLabel]);
+
+  // Mobile Dropdown state & outside click handler
+  const [isMobileDropdownOpen, setIsMobileDropdownOpen] = useState(false);
+  const mobileDropdownRef = React.useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        mobileDropdownRef.current &&
+        !mobileDropdownRef.current.contains(e.target as Node)
+      ) {
+        setIsMobileDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // Top subject switcher horizontal scroller with navigation arrows
+  const subjectScrollRef = React.useRef<HTMLDivElement | null>(null);
+  const activeSubjectRef = React.useRef<HTMLAnchorElement | null>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const checkSubjectScroll = useCallback(() => {
+    const el = subjectScrollRef.current;
+    if (!el) return;
+    const hasOverflow = el.scrollWidth > el.clientWidth + 4;
+    setCanScrollLeft(el.scrollLeft > 8);
+    setCanScrollRight(hasOverflow && el.scrollLeft < el.scrollWidth - el.clientWidth - 8);
+  }, []);
+
+  useEffect(() => {
+    checkSubjectScroll();
+    const el = subjectScrollRef.current;
+    if (!el) return;
+    el.addEventListener("scroll", checkSubjectScroll, { passive: true });
+    window.addEventListener("resize", checkSubjectScroll);
+    return () => {
+      el.removeEventListener("scroll", checkSubjectScroll);
+      window.removeEventListener("resize", checkSubjectScroll);
+    };
+  }, [checkSubjectScroll]);
+
+  // Ensure active subject is visible on load/switch
+  useEffect(() => {
+    let timer: NodeJS.Timeout | undefined;
+    if (activeSubjectRef.current && subjectScrollRef.current) {
+      activeSubjectRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+        inline: "center",
+      });
+      timer = setTimeout(checkSubjectScroll, 300);
+    }
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
+  }, [subject.slug, checkSubjectScroll]);
+
+  const scrollSubjects = (direction: "left" | "right") => {
+    if (!subjectScrollRef.current) return;
+    const offset = direction === "left" ? -220 : 220;
+    subjectScrollRef.current.scrollBy({ left: offset, behavior: "smooth" });
+  };
+
   const activeLevel = useMemo(() => {
     if (!curriculumData?.levels || curriculumData.levels.length === 0)
       return null;
@@ -323,13 +397,13 @@ export default function IXLSubjectWorkspace({
       {/* =========================================================================
           HERO HEADER BANNER (Identical layout to Country Curriculum page)
       ========================================================================== */}
-      <section className="relative border-b border-slate-200/80 bg-white py-8 sm:py-10">
+      <section className="relative border-b border-slate-200/80 bg-white py-4! sm:py-5!">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
 
 
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-            <div className="relative flex h-11 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50 shadow-2xs">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
+            <div className="relative flex h-10 w-14 sm:h-11 sm:w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50 shadow-2xs">
               <Image
                 src={country.flagImage}
                 alt={`${country.name} flag`}
@@ -339,17 +413,17 @@ export default function IXLSubjectWorkspace({
                 unoptimized
               />
             </div>
-            <div>
-              <div className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#108E85]/10 px-3 py-0.5 mb-1.5">
+            <div className="flex-1 min-w-0">
+              <div className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#108E85]/10 px-2.5 py-0.5 mb-1 mt-0!">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#108E85]" />
                 <span className="text-[10px]! font-bold uppercase tracking-wider text-[#108E85]">
                   National & International Curriculum
                 </span>
               </div>
-              <h1 className="text-2xl! sm:text-3xl! font-bold tracking-tight text-[#10386D]">
+              <h1 className="text-xl! sm:text-2xl! font-bold tracking-tight text-[#10386D] leading-tight mb-1! mt-0!">
                 {subject.title} Curriculum
               </h1>
-              <p className="mt-1 max-w-2xl text-sm! leading-relaxed text-slate-600">
+              <p className="max-w-2xl text-xs sm:text-sm leading-relaxed text-slate-600 mb-0! mt-0!">
                 {country.curriculum}. Explore our interactive {subject.title} topics and topics mapped to {country.name} {country.systemLabel.toLowerCase()} levels.
               </p>
             </div>
@@ -358,34 +432,65 @@ export default function IXLSubjectWorkspace({
       </section>
 
       {/* =========================================================================
-          TOP 6 SUBJECT SWITCHER PILLS BAR
+          TOP 6 SUBJECT SWITCHER PILLS BAR WITH SCROLL ARROWS
       ========================================================================== */}
-      <section className="border-b border-slate-200/80 bg-white px-4 py-3 sm:px-6 lg:px-8 shadow-xs">
-        <div className="container mx-auto max-w-7xl">
-          <div className="flex items-center gap-2 sm:gap-2.5 overflow-x-auto [scrollbar-width:none] py-1 w-full justify-start sm:justify-center lg:justify-start">
-            {curriculumSubjects.map((s) => {
-              const isActive = s.slug === subject.slug;
-              const gradeQuery = activeLevel ? `?grade=${activeLevel.levelNumber || activeLevel.levelSlug}` : "";
-              return (
-                <Link
-                  key={s.slug}
-                  href={`/curriculum/${country.code}/${s.slug}${gradeQuery}`}
-                  prefetch={true}
-                  onMouseEnter={() => {
-                    prefetchSubject({ country: country.code, subject: s.slug });
-                  }}
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 ${isActive
-                    ? "bg-[#012454] text-white shadow-md ring-2 ring-[#07B79A]/40"
-                    : "bg-white text-[#012454] border border-slate-200 hover:border-[#07B79A] hover:text-[#07B79A] hover:bg-[#f2faf8] shadow-2xs"
-                    }`}
-                >
-                  <span className={isActive ? "text-[#07B79A]" : "text-slate-500"}>
-                    {subjectIcons[s.slug]}
-                  </span>
-                  <span>{s.title}</span>
-                </Link>
-              );
-            })}
+      <section className="border-b border-slate-200/80 bg-white py-2 sm:py-2.5 shadow-xs relative">
+        <div className="container mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
+          <div className="relative flex items-center">
+            {/* Left Scroll Navigation Arrow */}
+            {canScrollLeft && (
+              <button
+                type="button"
+                onClick={() => scrollSubjects("left")}
+                className="absolute left-0 z-30 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-[#012454] hover:bg-[#02316e] active:bg-[#011c40] text-white border border-[#012454] shadow-md transition-all cursor-pointer"
+                aria-label="Scroll subjects left"
+              >
+                <FaChevronLeft className="text-[10px] sm:text-xs text-white" />
+              </button>
+            )}
+
+            {/* Scrollable Subjects Track (Never justify-center on mobile/tablet to avoid clipping 1st subject) */}
+            <div
+              ref={subjectScrollRef}
+              className="flex items-center gap-2 sm:gap-2.5 overflow-x-auto [scrollbar-width:none] py-1 w-full justify-start scroll-smooth px-1"
+            >
+              {curriculumSubjects.map((s) => {
+                const isActive = s.slug === subject.slug;
+                const gradeQuery = activeLevel ? `?grade=${activeLevel.levelNumber || activeLevel.levelSlug}` : "";
+                return (
+                  <Link
+                    key={s.slug}
+                    ref={isActive ? activeSubjectRef : undefined}
+                    href={`/curriculum/${country.code}/${s.slug}${gradeQuery}`}
+                    prefetch={true}
+                    onMouseEnter={() => {
+                      prefetchSubject({ country: country.code, subject: s.slug });
+                    }}
+                    className={`inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 ${isActive
+                      ? "bg-[#012454] text-white shadow-md ring-2 ring-[#07B79A]/40"
+                      : "bg-white text-[#012454] border border-slate-200 hover:border-[#07B79A] hover:text-[#07B79A] hover:bg-[#f2faf8] shadow-2xs"
+                      }`}
+                  >
+                    <span className={isActive ? "text-[#07B79A]" : "text-slate-500"}>
+                      {subjectIcons[s.slug]}
+                    </span>
+                    <span className="whitespace-nowrap">{s.title}</span>
+                  </Link>
+                );
+              })}
+            </div>
+
+            {/* Right Scroll Navigation Arrow */}
+            {canScrollRight && (
+              <button
+                type="button"
+                onClick={() => scrollSubjects("right")}
+                className="absolute right-0 z-30 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-[#012454] hover:bg-[#02316e] active:bg-[#011c40] text-white border border-[#012454] shadow-md transition-all cursor-pointer"
+                aria-label="Scroll subjects right"
+              >
+                <FaChevronRight className="text-[10px] sm:text-xs text-white" />
+              </button>
+            )}
           </div>
         </div>
       </section>
@@ -409,7 +514,7 @@ export default function IXLSubjectWorkspace({
 
             <div className="flex gap-3 sm:gap-4">
               {/* Vertical tabs skeleton */}
-              <div className="w-12 sm:w-14 shrink-0 space-y-2 py-2">
+              <div className="hidden md:block w-12 sm:w-14 shrink-0 space-y-2 py-2">
                 {[...Array(9)].map((_, i) => (
                   <div key={i} className="h-11 w-full rounded-full bg-slate-200" />
                 ))}
@@ -495,9 +600,9 @@ export default function IXLSubjectWorkspace({
           ========================================================================== */
           <div className="relative flex items-start gap-3 sm:gap-4">
             {/* =========================================================================
-                LEFT SIDE: IXL INTEGRATED VERTICAL TABS (ENLARGED GRADE NUMBERS)
+                LEFT SIDE: IXL INTEGRATED VERTICAL TABS (DESKTOP ONLY)
             ========================================================================== */}
-            <aside className="sticky top-20 z-30 w-12 sm:w-14 shrink-0 select-none">
+            <aside className="hidden md:block sticky top-20 z-30 w-12 sm:w-14 shrink-0 select-none">
               <div className="flex flex-col gap-2 py-2">
                 {curriculumData.levels.map((lvl, idx) => {
                   const isSelected = lvl.levelSlug === activeLevelSlug;
@@ -566,11 +671,89 @@ export default function IXLSubjectWorkspace({
             </aside>
 
             {/* =========================================================================
-                RIGHT SIDE: CONTENT ATTACHED DIRECTLY WITH LEFT SHADOW
+                RIGHT SIDE: CONTENT (FULL-WIDTH ON MOBILE, ATTACHED ON DESKTOP)
             ========================================================================== */}
-            <div className="min-w-0 flex-1 border border-slate-200/90 p-6 sm:p-8 lg:p-10 shadow-xs min-h-[600px] bg-white rounded-2xl">
+            <div className="min-w-0 flex-1 border border-slate-200/90 p-4 sm:p-6 md:p-8 lg:p-10 shadow-xs min-h-[600px] bg-white rounded-2xl">
               {activeLevel && (
                 <div>
+                  {/* =====================================================================
+                      MOBILE LEVEL DROPDOWN SELECTOR (< md screens only)
+                  ====================================================================== */}
+                  <div ref={mobileDropdownRef} className="md:hidden relative mb-5">
+                    <div className="mb-1 flex items-center justify-between px-1">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                        Select {currentSystemLabel}:
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setIsMobileDropdownOpen((prev) => !prev)}
+                      className="w-full flex items-center justify-between rounded-xl bg-white border border-slate-200 px-3.5 py-2.5 shadow-2xs hover:border-[#07B79A] transition-all cursor-pointer text-left"
+                      aria-expanded={isMobileDropdownOpen}
+                      aria-label={`Select ${currentSystemLabel}`}
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span
+                          style={{ backgroundColor: activeColor }}
+                          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-black text-white shadow-xs"
+                        >
+                          {activeLevel.shortCode || activeLevel.levelNumber}
+                        </span>
+                        <div className="truncate">
+                          <span className="block text-xs font-bold text-[#012454] truncate">
+                            {activeLevel.levelLabel}
+                          </span>
+                          <span className="block text-[10px] text-slate-400 font-medium">
+                            Tap to switch {currentSystemLabel.toLowerCase()}
+                          </span>
+                        </div>
+                      </div>
+
+                      <FaChevronDown
+                        className={`text-xs text-slate-400 transition-transform duration-200 shrink-0 ${isMobileDropdownOpen ? "rotate-180 text-[#07B79A]" : ""
+                          }`}
+                      />
+                    </button>
+
+                    {/* Dropdown Menu List */}
+                    {isMobileDropdownOpen && (
+                      <div className="absolute left-0 top-full mt-1.5 w-full z-50 max-h-64 overflow-y-auto rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl [scrollbar-width:thin]">
+                        {curriculumData.levels.map((lvl, idx) => {
+                          const isSelected = lvl.levelSlug === activeLevelSlug;
+                          const badgeText = lvl.shortCode || lvl.levelNumber;
+                          const tabColor = getLevelColor(lvl, idx);
+
+                          return (
+                            <button
+                              key={lvl.levelSlug}
+                              type="button"
+                              onClick={() => {
+                                handleLevelSelect(lvl);
+                                setIsMobileDropdownOpen(false);
+                              }}
+                              className={`w-full flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium transition-colors cursor-pointer ${isSelected
+                                ? "bg-[#e6fbf6] text-[#07B79A] font-bold"
+                                : "text-slate-700 hover:bg-slate-50 hover:text-[#012454]"
+                                }`}
+                            >
+                              <div className="flex items-center gap-2.5">
+                                <span
+                                  style={{ backgroundColor: tabColor }}
+                                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[11px] font-black text-white"
+                                >
+                                  {badgeText}
+                                </span>
+                                <span>{lvl.levelLabel}</span>
+                              </div>
+
+                              {isSelected && <FaCheck className="text-xs text-[#07B79A]" />}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
                   {/* IXL Header: Big Title + Top-Right Assessment Button */}
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-slate-100 pb-6">
                     <div>
