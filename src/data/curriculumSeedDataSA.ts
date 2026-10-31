@@ -4,12 +4,12 @@ export const saEnglishData: SubjectCurriculumSeed = {
   "countryCode": "sa",
   "subjectSlug": "english",
   "countryName": "Saudi Arabia",
-  "description": "Comprehensive Saudi Arabia English curriculum spanning Primary (Grades 1–6), Intermediate (Grades 7–9), and Secondary (Grades 10–12) education.",
+  "description": "Comprehensive Saudi Arabia English curriculum spanning Primary (Classes 1–6), Intermediate (Classes 7–9), and Secondary (Classes 10–12) education.",
   "levels": [
     {
       "levelNumber": "1",
-      "levelLabel": "Grade 1",
-      "levelSlug": "grade-1",
+      "levelLabel": "Class 1",
+      "levelSlug": "class-1",
       "shortCode": "1",
       "description": "Stage: Primary | Progression focus: oral language, foundational phonics, early reading and sentence writing.",
       "categories": [
@@ -106,8 +106,8 @@ export const saEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "2",
-      "levelLabel": "Grade 2",
-      "levelSlug": "grade-2",
+      "levelLabel": "Class 2",
+      "levelSlug": "class-2",
       "shortCode": "2",
       "description": "Stage: Primary | Progression focus: fluency, comprehension, vocabulary growth, and short connected writing.",
       "categories": [
@@ -200,8 +200,8 @@ export const saEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "3",
-      "levelLabel": "Grade 3",
-      "levelSlug": "grade-3",
+      "levelLabel": "Class 3",
+      "levelSlug": "class-3",
       "shortCode": "3",
       "description": "Stage: Primary | Progression focus: paragraph development, reading strategies, and language accuracy.",
       "categories": [
@@ -294,8 +294,8 @@ export const saEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "4",
-      "levelLabel": "Grade 4",
-      "levelSlug": "grade-4",
+      "levelLabel": "Class 4",
+      "levelSlug": "class-4",
       "shortCode": "4",
       "description": "Stage: Primary | Progression focus: genre awareness, presentation, inference, and revision.",
       "categories": [
@@ -388,8 +388,8 @@ export const saEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "5",
-      "levelLabel": "Grade 5",
-      "levelSlug": "grade-5",
+      "levelLabel": "Class 5",
+      "levelSlug": "class-5",
       "shortCode": "5",
       "description": "Stage: Primary | Progression focus: evidence-based discussion, extended writing, and analytical reading.",
       "categories": [
@@ -482,8 +482,8 @@ export const saEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "6",
-      "levelLabel": "Grade 6",
-      "levelSlug": "grade-6",
+      "levelLabel": "Class 6",
+      "levelSlug": "class-6",
       "shortCode": "6",
       "description": "Stage: Primary | Progression focus: independent literacy habits and transition to more academic language.",
       "categories": [
@@ -576,8 +576,8 @@ export const saEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "7",
-      "levelLabel": "Grade 7",
-      "levelSlug": "grade-7",
+      "levelLabel": "Class 7",
+      "levelSlug": "class-7",
       "shortCode": "7",
       "description": "Stage: Intermediate | Progression focus: formal discussion, analytical paragraphs, and source awareness.",
       "categories": [
@@ -670,8 +670,8 @@ export const saEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "8",
-      "levelLabel": "Grade 8",
-      "levelSlug": "grade-8",
+      "levelLabel": "Class 8",
+      "levelSlug": "class-8",
       "shortCode": "8",
       "description": "Stage: Intermediate | Progression focus: comparative analysis, rhetoric, media literacy, and sustained composition.",
       "categories": [
@@ -764,8 +764,8 @@ export const saEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "9",
-      "levelLabel": "Grade 9",
-      "levelSlug": "grade-9",
+      "levelLabel": "Class 9",
+      "levelSlug": "class-9",
       "shortCode": "9",
       "description": "Stage: Intermediate | Progression focus: secondary transition, research habits, and evidence-based interpretation.",
       "categories": [
@@ -858,8 +858,8 @@ export const saEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "10",
-      "levelLabel": "Grade 10",
-      "levelSlug": "grade-10",
+      "levelLabel": "Class 10",
+      "levelSlug": "class-10",
       "shortCode": "10",
       "description": "Stage: Secondary | Progression focus: complex texts, synthesis, formal argument, and academic integrity.",
       "categories": [
@@ -952,8 +952,8 @@ export const saEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "11",
-      "levelLabel": "Grade 11",
-      "levelSlug": "grade-11",
+      "levelLabel": "Class 11",
+      "levelSlug": "class-11",
       "shortCode": "11",
       "description": "Stage: Secondary | Progression focus: specialist study, independent inquiry, and professional communication.",
       "categories": [
@@ -1046,8 +1046,8 @@ export const saEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "12",
-      "levelLabel": "Grade 12",
-      "levelSlug": "grade-12",
+      "levelLabel": "Class 12",
+      "levelSlug": "class-12",
       "shortCode": "12",
       "description": "Stage: Secondary | Progression focus: advanced critical literacy, substantial research, and post-school transfer.",
       "categories": [
@@ -1115,7 +1115,7 @@ export const saEnglishData: SubjectCurriculumSeed = {
             },
             {
               "code": "D.3",
-              "name": "Transfer reading, writing, and speaking topics to new contexts"
+              "name": "Transfer reading, writing, and speaking skills to new contexts"
             }
           ]
         },
@@ -1140,22 +1140,19 @@ export const saEnglishData: SubjectCurriculumSeed = {
     }
   ],
   "subjectName": "English",
-  "systemLabel": "Grade"
+  "systemLabel": "Class"
 };
 
-
 export const saGeneralScienceData: SubjectCurriculumSeed = {
+  "subjectSlug": "general-science",
   "countryCode": "sa",
   "countryName": "Saudi Arabia",
-  "subjectSlug": "general-science",
-  "subjectName": "General Science",
-  "systemLabel": "Grade",
-  "description": "Comprehensive Saudi Arabia General Science curriculum spanning Primary (Grades 1–6) and Intermediate (Grades 7–9) education.",
+  "description": "Comprehensive Saudi Arabia General Science curriculum spanning Primary (Classes 1–6) and Intermediate (Classes 7–9) education.",
   "levels": [
     {
       "levelNumber": "1",
-      "levelLabel": "Grade 1",
-      "levelSlug": "grade-1",
+      "levelLabel": "Class 1",
+      "levelSlug": "class-1",
       "shortCode": "1",
       "description": "Stage: Primary | Progression focus: careful observation, basic classification, living needs, and familiar physical phenomena.",
       "categories": [
@@ -1244,8 +1241,8 @@ export const saGeneralScienceData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "2",
-      "levelLabel": "Grade 2",
-      "levelSlug": "grade-2",
+      "levelLabel": "Class 2",
+      "levelSlug": "class-2",
       "shortCode": "2",
       "description": "Stage: Primary | Progression focus: prediction, life cycles, material properties, forces, and local weather.",
       "categories": [
@@ -1334,8 +1331,8 @@ export const saGeneralScienceData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "3",
-      "levelLabel": "Grade 3",
-      "levelSlug": "grade-3",
+      "levelLabel": "Class 3",
+      "levelSlug": "class-3",
       "shortCode": "3",
       "description": "Stage: Primary | Progression focus: evidence recording, ecosystems, matter, light, sound, and water cycles.",
       "categories": [
@@ -1424,8 +1421,8 @@ export const saGeneralScienceData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "4",
-      "levelLabel": "Grade 4",
-      "levelSlug": "grade-4",
+      "levelLabel": "Class 4",
+      "levelSlug": "class-4",
       "shortCode": "4",
       "description": "Stage: Primary | Progression focus: fair testing, food chains, circuits, forces, and Earth materials.",
       "categories": [
@@ -1514,8 +1511,8 @@ export const saGeneralScienceData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "5",
-      "levelLabel": "Grade 5",
-      "levelSlug": "grade-5",
+      "levelLabel": "Class 5",
+      "levelSlug": "class-5",
       "shortCode": "5",
       "description": "Stage: Primary | Progression focus: variables, body systems, energy, electricity, and resource conservation.",
       "categories": [
@@ -1604,8 +1601,8 @@ export const saGeneralScienceData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "6",
-      "levelLabel": "Grade 6",
-      "levelSlug": "grade-6",
+      "levelLabel": "Class 6",
+      "levelSlug": "class-6",
       "shortCode": "6",
       "description": "Stage: Primary | Progression focus: cells, systems, physical and chemical change, Earth structure, and inquiry design.",
       "categories": [
@@ -1694,8 +1691,8 @@ export const saGeneralScienceData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "7",
-      "levelLabel": "Grade 7",
-      "levelSlug": "grade-7",
+      "levelLabel": "Class 7",
+      "levelSlug": "class-7",
       "shortCode": "7",
       "description": "Stage: Intermediate | Progression focus: measurement, cells, matter, forces, and environmental systems.",
       "categories": [
@@ -1801,8 +1798,8 @@ export const saGeneralScienceData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "8",
-      "levelLabel": "Grade 8",
-      "levelSlug": "grade-8",
+      "levelLabel": "Class 8",
+      "levelSlug": "class-8",
       "shortCode": "8",
       "description": "Stage: Intermediate | Progression focus: experimental design, heredity, atomic models, motion, waves, and sustainability.",
       "categories": [
@@ -1908,8 +1905,8 @@ export const saGeneralScienceData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "9",
-      "levelLabel": "Grade 9",
-      "levelSlug": "grade-9",
+      "levelLabel": "Class 9",
+      "levelSlug": "class-9",
       "shortCode": "9",
       "description": "Stage: Intermediate | Progression focus: independent investigation, genetics, reactions, energy, and environmental analysis.",
       "categories": [
@@ -2013,22 +2010,21 @@ export const saGeneralScienceData: SubjectCurriculumSeed = {
         }
       ]
     }
-  ]
+  ],
+  "subjectName": "General Science",
+  "systemLabel": "Class"
 };
-
 
 export const saMathematicsData: SubjectCurriculumSeed = {
   "countryCode": "sa",
-  "countryName": "Saudi Arabia",
   "subjectSlug": "mathematics",
-  "subjectName": "Mathematics",
-  "systemLabel": "Grade",
-  "description": "Comprehensive Saudi Arabia Mathematics curriculum spanning Primary (Grades 1–6), Intermediate (Grades 7–9), and Secondary (Grades 10–12) education.",
+  "countryName": "Saudi Arabia",
+  "description": "Comprehensive Saudi Arabia Mathematics curriculum spanning Primary (Classes 1–6), Intermediate (Classes 7–9), and Secondary (Classes 10–12) education.",
   "levels": [
     {
       "levelNumber": "1",
-      "levelLabel": "Grade 1",
-      "levelSlug": "grade-1",
+      "levelLabel": "Class 1",
+      "levelSlug": "class-1",
       "shortCode": "1",
       "description": "Stage: Primary | Progression focus: number meaning, concrete representations, and mathematical language.",
       "categories": [
@@ -2125,8 +2121,8 @@ export const saMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "2",
-      "levelLabel": "Grade 2",
-      "levelSlug": "grade-2",
+      "levelLabel": "Class 2",
+      "levelSlug": "class-2",
       "shortCode": "2",
       "description": "Stage: Primary | Progression focus: place value, operation strategies, and practical measurement.",
       "categories": [
@@ -2227,8 +2223,8 @@ export const saMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "3",
-      "levelLabel": "Grade 3",
-      "levelSlug": "grade-3",
+      "levelLabel": "Class 3",
+      "levelSlug": "class-3",
       "shortCode": "3",
       "description": "Stage: Primary | Progression focus: multiplicative reasoning, fractions, and data representation.",
       "categories": [
@@ -2329,8 +2325,8 @@ export const saMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "4",
-      "levelLabel": "Grade 4",
-      "levelSlug": "grade-4",
+      "levelLabel": "Class 4",
+      "levelSlug": "class-4",
       "shortCode": "4",
       "description": "Stage: Primary | Progression focus: efficient calculation, fraction-decimal links, and area.",
       "categories": [
@@ -2431,8 +2427,8 @@ export const saMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "5",
-      "levelLabel": "Grade 5",
-      "levelSlug": "grade-5",
+      "levelLabel": "Class 5",
+      "levelSlug": "class-5",
       "shortCode": "5",
       "description": "Stage: Primary | Progression focus: fraction operations, percentages, ratio, and financial awareness.",
       "categories": [
@@ -2533,8 +2529,8 @@ export const saMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "6",
-      "levelLabel": "Grade 6",
-      "levelSlug": "grade-6",
+      "levelLabel": "Class 6",
+      "levelSlug": "class-6",
       "shortCode": "6",
       "description": "Stage: Primary | Progression focus: proportional reasoning, pre-algebra, and statistical thinking.",
       "categories": [
@@ -2644,8 +2640,8 @@ export const saMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "7",
-      "levelLabel": "Grade 7",
-      "levelSlug": "grade-7",
+      "levelLabel": "Class 7",
+      "levelSlug": "class-7",
       "shortCode": "7",
       "description": "Stage: Intermediate | Progression focus: rational numbers, equations, geometry, and data interpretation.",
       "categories": [
@@ -2738,8 +2734,8 @@ export const saMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "8",
-      "levelLabel": "Grade 8",
-      "levelSlug": "grade-8",
+      "levelLabel": "Class 8",
+      "levelSlug": "class-8",
       "shortCode": "8",
       "description": "Stage: Intermediate | Progression focus: linear relationships, similarity, Pythagorean reasoning, and modelling.",
       "categories": [
@@ -2836,8 +2832,8 @@ export const saMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "9",
-      "levelLabel": "Grade 9",
-      "levelSlug": "grade-9",
+      "levelLabel": "Class 9",
+      "levelSlug": "class-9",
       "shortCode": "9",
       "description": "Stage: Intermediate | Progression focus: secondary transition, systems, trigonometry foundations, and statistical reasoning.",
       "categories": [
@@ -2930,8 +2926,8 @@ export const saMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "10",
-      "levelLabel": "Grade 10",
-      "levelSlug": "grade-10",
+      "levelLabel": "Class 10",
+      "levelSlug": "class-10",
       "shortCode": "10",
       "description": "Stage: Secondary | Progression focus: secondary foundations and pathway-sensitive algebra, geometry, and quantitative literacy.",
       "categories": [
@@ -3016,8 +3012,8 @@ export const saMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "11",
-      "levelLabel": "Grade 11",
-      "levelSlug": "grade-11",
+      "levelLabel": "Class 11",
+      "levelSlug": "class-11",
       "shortCode": "11",
       "description": "Stage: Secondary | Progression focus: advanced functions, trigonometry, and pathway-specific mathematical depth.",
       "categories": [
@@ -3102,8 +3098,8 @@ export const saMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "12",
-      "levelLabel": "Grade 12",
-      "levelSlug": "grade-12",
+      "levelLabel": "Class 12",
+      "levelSlug": "class-12",
       "shortCode": "12",
       "description": "Stage: Secondary | Progression focus: integration, advanced pathway study, and independent mathematical modelling.",
       "categories": [
@@ -3167,7 +3163,7 @@ export const saMathematicsData: SubjectCurriculumSeed = {
             },
             {
               "code": "D.2",
-              "name": "Review foundational topics and address individual learning gaps"
+              "name": "Review foundational skills and address individual learning gaps"
             },
             {
               "code": "D.3",
@@ -3190,21 +3186,21 @@ export const saMathematicsData: SubjectCurriculumSeed = {
         }
       ]
     }
-  ]
+  ],
+  "subjectName": "Mathematics",
+  "systemLabel": "Class"
 };
 
 export const saPhysicsData: SubjectCurriculumSeed = {
+  "subjectSlug": "physics",
   "countryCode": "sa",
   "countryName": "Saudi Arabia",
-  "subjectSlug": "physics",
-  "subjectName": "Physics",
-  "systemLabel": "Grade",
-  "description": "Comprehensive Saudi Arabia Physics curriculum covering Grades 9 through 12, focusing on measurement, mechanics, energy systems, waves and optics, electricity and magnetism, thermal physics, and modern/nuclear physics applications.",
+  "description": "Comprehensive Saudi Arabia Physics curriculum covering Classes 9 through 12, focusing on measurement, mechanics, energy systems, waves and optics, electricity and magnetism, thermal physics, and modern/nuclear physics applications.",
   "levels": [
     {
       "levelNumber": "9",
-      "levelLabel": "Grade 9",
-      "levelSlug": "grade-9",
+      "levelLabel": "Class 9",
+      "levelSlug": "class-9",
       "shortCode": "9",
       "description": "Year theme: Describing, measuring, and explaining the physical world. Grade 9 establishes the language, mathematical habits, and foundational models needed for later physics. Emphasis is placed on accurate measurement, clear diagrams, graph interpretation, and the distinction between describing a phenomenon and explaining it.",
       "categories": [
@@ -3446,8 +3442,8 @@ export const saPhysicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "10",
-      "levelLabel": "Grade 10",
-      "levelSlug": "grade-10",
+      "levelLabel": "Class 10",
+      "levelSlug": "class-10",
       "shortCode": "10",
       "description": "Year theme: Extending models from observable patterns to mechanisms. Grade 10 develops stronger explanatory models for waves, fields, and energy transfer. Learners move from descriptive patterns to quantitative relationships, while continuing to connect mathematical representations with physical meaning.",
       "categories": [
@@ -3656,8 +3652,8 @@ export const saPhysicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "11",
-      "levelLabel": "Grade 11",
-      "levelSlug": "grade-11",
+      "levelLabel": "Class 11",
+      "levelSlug": "class-11",
       "shortCode": "11",
       "description": "Year theme: Quantitative systems and the relationship between microscopic and macroscopic behaviour. Grade 11 strengthens mathematical modelling and practical independence. Learners connect circuit behaviour, electromagnetic effects, and thermal processes to the conservation principles that underpin physical systems.",
       "categories": [
@@ -3870,8 +3866,8 @@ export const saPhysicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "12",
-      "levelLabel": "Grade 12",
-      "levelSlug": "grade-12",
+      "levelLabel": "Class 12",
+      "levelSlug": "class-12",
       "shortCode": "12",
       "description": "Year theme: Using physics models to interpret contemporary technologies and complex systems. Grade 12 consolidates core principles and provides opportunities for advanced study, interdisciplinary design, and independent investigation. Schools should select the depth of optional topics in accordance with current course pathways, learner preparation, and approved teaching time.",
       "categories": [
@@ -4082,21 +4078,21 @@ export const saPhysicsData: SubjectCurriculumSeed = {
         }
       ]
     }
-  ]
+  ],
+  "subjectName": "Physics",
+  "systemLabel": "Class"
 };
 
 export const saBiologyData: SubjectCurriculumSeed = {
+  "subjectSlug": "biology",
   "countryCode": "sa",
   "countryName": "Saudi Arabia",
-  "subjectSlug": "biology",
-  "subjectName": "Biology",
-  "systemLabel": "Grade",
-  "description": "Comprehensive Saudi Arabia Biology curriculum covering Grades 9 through 12, focusing on cells, organisms, body systems, genetics, evolution, ecology, physiology, homeostasis, molecular biology, and biotechnology.",
+  "description": "Comprehensive Saudi Arabia Biology curriculum covering Classes 9 through 12, focusing on cells, organisms, body systems, genetics, evolution, ecology, physiology, homeostasis, molecular biology, and biotechnology.",
   "levels": [
     {
       "levelNumber": "9",
-      "levelLabel": "Grade 9",
-      "levelSlug": "grade-9",
+      "levelLabel": "Class 9",
+      "levelSlug": "class-9",
       "shortCode": "9",
       "description": "Year theme: Understanding the living cell and organization of life. Learners establish foundations of cell biology, organismal organization, and selected body systems, moving from observation to structure–function explanations.",
       "categories": [
@@ -4362,8 +4358,8 @@ export const saBiologyData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "10",
-      "levelLabel": "Grade 10",
-      "levelSlug": "grade-10",
+      "levelLabel": "Class 10",
+      "levelSlug": "class-10",
       "shortCode": "10",
       "description": "Year theme: Explaining variation, inheritance, and organism–environment relationships. Learners extend cell knowledge into reproduction, inheritance, evolution, and ecosystem dynamics, using models and data to explain population-level patterns.",
       "categories": [
@@ -4629,8 +4625,8 @@ export const saBiologyData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "11",
-      "levelLabel": "Grade 11",
-      "levelSlug": "grade-11",
+      "levelLabel": "Class 11",
+      "levelSlug": "class-11",
       "shortCode": "11",
       "description": "Year theme: Explaining regulation, response, and organism–environment relationships. Learners deepen physiology and connect internal regulation to environmental conditions through feedback, coordination, and systems models.",
       "categories": [
@@ -4900,8 +4896,8 @@ export const saBiologyData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "12",
-      "levelLabel": "Grade 12",
-      "levelSlug": "grade-12",
+      "levelLabel": "Class 12",
+      "levelSlug": "class-12",
       "shortCode": "12",
       "description": "Year theme: Integrating mechanisms, applications, and responsible scientific decisions. Learners consolidate molecular and organismal biology and explore biotechnology, conservation, and contemporary questions. Depth should reflect pathway and readiness.",
       "categories": [
@@ -5189,21 +5185,21 @@ export const saBiologyData: SubjectCurriculumSeed = {
         }
       ]
     }
-  ]
+  ],
+  "subjectName": "Biology",
+  "systemLabel": "Class"
 };
 
 export const saChemistryData: SubjectCurriculumSeed = {
   "countryCode": "sa",
-  "countryName": "Saudi Arabia",
   "subjectSlug": "chemistry",
-  "subjectName": "Chemistry",
-  "systemLabel": "Grade",
-  "description": "Comprehensive Saudi Arabia Chemistry curriculum covering Grades 9 through 12, focusing on matter, particles, atomic structure, bonding, reactions, quantitative chemistry, rates, equilibrium, electrochemistry, organic chemistry, environmental chemistry, and analytical techniques.",
+  "countryName": "Saudi Arabia",
+  "description": "Comprehensive Saudi Arabia Chemistry curriculum covering Classes 9 through 12, focusing on matter, particles, atomic structure, bonding, reactions, quantitative chemistry, rates, equilibrium, electrochemistry, organic chemistry, environmental chemistry, and analytical techniques.",
   "levels": [
     {
       "levelNumber": "9",
-      "levelLabel": "Grade 9",
-      "levelSlug": "grade-9",
+      "levelLabel": "Class 9",
+      "levelSlug": "class-9",
       "shortCode": "9",
       "description": "Year theme: From observations to particulate explanations. Grade 9 establishes laboratory routines and the particle model. Learners distinguish physical and chemical change, begin using chemical language, and build confidence in measurement, classification, and evidence-based explanation.",
       "categories": [
@@ -5457,8 +5453,8 @@ export const saChemistryData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "10",
-      "levelLabel": "Grade 10",
-      "levelSlug": "grade-10",
+      "levelLabel": "Class 10",
+      "levelSlug": "class-10",
       "shortCode": "10",
       "description": "Year theme: Explaining properties and measuring chemical change. Grade 10 strengthens the connection between atomic structure, bonding, material properties, and quantitative representation. Learners progress from simple formulae to systematic calculations, while developing more independent laboratory reasoning.",
       "categories": [
@@ -5736,8 +5732,8 @@ export const saChemistryData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "11",
-      "levelLabel": "Grade 11",
-      "levelSlug": "grade-11",
+      "levelLabel": "Class 11",
+      "levelSlug": "class-11",
       "shortCode": "11",
       "description": "Year theme: Understanding why reactions occur and how conditions shape outcomes. Grade 11 moves beyond identifying reactions to explaining their rates, energy changes, and dynamic behaviour. Organic chemistry introduces structure, naming, and reactivity through carefully chosen families and applications.",
       "categories": [
@@ -5970,8 +5966,8 @@ export const saChemistryData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "12",
-      "levelLabel": "Grade 12",
-      "levelSlug": "grade-12",
+      "levelLabel": "Class 12",
+      "levelSlug": "class-12",
       "shortCode": "12",
       "description": "Year theme: Integrating chemical knowledge with measurement, materials, and decision-making. Grade 12 consolidates core chemical reasoning and offers advanced or pathway-dependent study. The emphasis is on interpreting evidence, evaluating chemical processes, and communicating conclusions with appropriate caution.",
       "categories": [
@@ -6247,17 +6243,16 @@ export const saChemistryData: SubjectCurriculumSeed = {
         }
       ]
     }
-  ]
+  ],
+  "subjectName": "Chemistry",
+  "systemLabel": "Class"
 };
 
 export const allSASubjectsCurriculum: SubjectCurriculumSeed[] = [
-  saMathematicsData,
-  saGeneralScienceData,
   saEnglishData,
+  saGeneralScienceData,
+  saMathematicsData,
   saPhysicsData,
   saBiologyData,
   saChemistryData,
 ];
-
-
-

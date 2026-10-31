@@ -1,18 +1,16 @@
 import { SubjectCurriculumSeed } from "./curriculumSeedData";
 
 export const ieBiologyData: SubjectCurriculumSeed = {
+  "subjectSlug": "biology",
   "countryCode": "ie",
   "countryName": "Ireland",
-  "subjectSlug": "biology",
-  "subjectName": "Biology",
-  "systemLabel": "Grade",
   "description": "Comprehensive Irish Biology curriculum covering Junior Cycle Science biology foundations, Transition Year applied biology, and the Leaving Certificate Biology Fifth and Sixth Year syllabus.",
   "levels": [
     {
       "levelNumber": "9",
-      "levelLabel": "Grade 9",
-      "levelSlug": "grade-9",
-      "shortCode": "9",
+      "levelLabel": "1st Year",
+      "levelSlug": "1st-year",
+      "shortCode": "1Y",
       "description": "Foundations of Biology (Irish context: Junior Cycle Science pathway). Students explore living things from cells to ecosystems, using observation, models and investigations. Emphasise how structure supports function and how organisms interact with their environments.",
       "categories": [
         {
@@ -276,9 +274,9 @@ export const ieBiologyData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "10",
-      "levelLabel": "Grade 10",
-      "levelSlug": "grade-10",
-      "shortCode": "10",
+      "levelLabel": "2nd Year",
+      "levelSlug": "2nd-year",
+      "shortCode": "2Y",
       "description": "Applied Biology and Transition (Irish context: Junior Cycle consolidation / Transition Year (where offered)). This flexible bridge year is not a nationally fixed standalone biology syllabus. Schools may select investigations, fieldwork and interdisciplinary projects to suit local priorities, facilities and TY goals.",
       "categories": [
         {
@@ -509,10 +507,10 @@ export const ieBiologyData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "11",
-      "levelLabel": "Grade 11",
-      "levelSlug": "grade-11",
-      "shortCode": "11",
-      "description": "Leaving Certificate Biology: Core Development (Irish context: Leaving Certificate Biology, Fifth Year (approximate)). Students develop a systematic understanding of living systems, strengthen practical topics and learn to interpret biological evidence. Topic order should be aligned with the current official syllabus and school plan.",
+      "levelLabel": "3rd Year",
+      "levelSlug": "3rd-year",
+      "shortCode": "3Y",
+      "description": "Leaving Certificate Biology: Core Development (Irish context: Leaving Certificate Biology, Fifth Year (approximate)). Students develop a systematic understanding of living systems, strengthen practical skills and learn to interpret biological evidence. Topic order should be aligned with the current official syllabus and school plan.",
       "categories": [
         {
           "categoryName": "1. Scientific method and biological investigation",
@@ -746,9 +744,9 @@ export const ieBiologyData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "12",
-      "levelLabel": "Grade 12",
-      "levelSlug": "grade-12",
-      "shortCode": "12",
+      "levelLabel": "Transition Year",
+      "levelSlug": "transition-year",
+      "shortCode": "TY",
       "description": "Leaving Certificate Biology: Synthesis and Applications (Irish context: Leaving Certificate Biology, Sixth Year (approximate)). Students consolidate knowledge across the course, deepen understanding of complex systems and prepare for assessment. Verify all required content and practical work against current NCCA and SEC materials.",
       "categories": [
         {
@@ -934,7 +932,7 @@ export const ieBiologyData: SubjectCurriculumSeed = {
             },
             {
               "code": "7.3",
-              "name": "Use past papers diagnostically and track misconceptions by topic and topic."
+              "name": "Use past papers diagnostically and track misconceptions by topic and skill."
             },
             {
               "code": "7.4",
@@ -952,23 +950,22 @@ export const ieBiologyData: SubjectCurriculumSeed = {
         }
       ]
     }
-  ]
+  ],
+  "subjectName": "Biology",
+  "systemLabel": "Class & Year"
 };
 
-
 export const ieChemistryData: SubjectCurriculumSeed = {
+  "subjectSlug": "chemistry",
   "countryCode": "ie",
   "countryName": "Ireland",
-  "subjectSlug": "chemistry",
-  "subjectName": "Chemistry",
-  "systemLabel": "Grade",
   "description": "Comprehensive Irish Chemistry curriculum covering Junior Cycle Science chemistry foundations, Transition Year applied chemistry, and the Leaving Certificate Chemistry Fifth and Sixth Year syllabus.",
   "levels": [
     {
       "levelNumber": "9",
-      "levelLabel": "Grade 9",
-      "levelSlug": "grade-9",
-      "shortCode": "9",
+      "levelLabel": "1st Year",
+      "levelSlug": "1st-year",
+      "shortCode": "1Y",
       "description": "Foundations of Chemistry (Irish context: Junior Cycle Science pathway). Students explore materials and chemical change through observation, models and safe investigations. Emphasise the relationship between particle explanations and macroscopic evidence.",
       "categories": [
         {
@@ -1199,13 +1196,13 @@ export const ieChemistryData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "10",
-      "levelLabel": "Grade 10",
-      "levelSlug": "grade-10",
-      "shortCode": "10",
+      "levelLabel": "2nd Year",
+      "levelSlug": "2nd-year",
+      "shortCode": "2Y",
       "description": "Applied Chemistry and Transition (Irish context: Junior Cycle consolidation / Transition Year (where offered)). This flexible bridge year can be adapted to school priorities, student interests and available facilities. It is not a nationally fixed standalone chemistry syllabus. Prioritise applied inquiry, interdisciplinary work and preparation for senior-cycle demands.",
       "categories": [
         {
-          "categoryName": "1. Quantitative and representational topics",
+          "categoryName": "1. Quantitative and representational skills",
           "topics": [
             {
               "code": "1.1",
@@ -1416,10 +1413,10 @@ export const ieChemistryData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "11",
-      "levelLabel": "Grade 11",
-      "levelSlug": "grade-11",
-      "shortCode": "11",
-      "description": "Leaving Certificate Chemistry: Core Development (Irish context: Leaving Certificate Chemistry, Fifth Year (approximate)). Students develop systematic chemical knowledge, quantitative topics and practical competence. The order and depth of topics should be mapped to the current official syllabus and school sequence.",
+      "levelLabel": "3rd Year",
+      "levelSlug": "3rd-year",
+      "shortCode": "3Y",
+      "description": "Leaving Certificate Chemistry: Core Development (Irish context: Leaving Certificate Chemistry, Fifth Year (approximate)). Students develop systematic chemical knowledge, quantitative skills and practical competence. The order and depth of topics should be mapped to the current official syllabus and school sequence.",
       "categories": [
         {
           "categoryName": "1. Atomic structure and periodicity",
@@ -1657,10 +1654,10 @@ export const ieChemistryData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "12",
-      "levelLabel": "Grade 12",
-      "levelSlug": "grade-12",
-      "shortCode": "12",
-      "description": "Leaving Certificate Chemistry: Synthesis and Applications (Irish context: Leaving Certificate Chemistry, Sixth Year (approximate)). Students integrate the course, refine practical and analytical topics and prepare for assessment. Confirm topic coverage, required experiments and examination expectations against the current SEC documentation.",
+      "levelLabel": "Transition Year",
+      "levelSlug": "transition-year",
+      "shortCode": "TY",
+      "description": "Leaving Certificate Chemistry: Synthesis and Applications (Irish context: Leaving Certificate Chemistry, Sixth Year (approximate)). Students integrate the course, refine practical and analytical skills and prepare for assessment. Confirm topic coverage, required experiments and examination expectations against the current SEC documentation.",
       "categories": [
         {
           "categoryName": "1. Advanced stoichiometry and quantitative problem-solving",
@@ -1843,23 +1840,22 @@ export const ieChemistryData: SubjectCurriculumSeed = {
         }
       ]
     }
-  ]
+  ],
+  "subjectName": "Chemistry",
+  "systemLabel": "Class & Year"
 };
 
-
 export const ieEnglishData: SubjectCurriculumSeed = {
+  "subjectSlug": "english",
   "countryCode": "ie",
   "countryName": "Ireland",
-  "subjectSlug": "english",
-  "subjectName": "English",
-  "systemLabel": "Grade",
   "description": "Comprehensive Irish English curriculum spanning Primary (First to Sixth Class), Junior Cycle (First to Third Year), Transition Year (TY), and Senior Cycle (Fifth and Sixth Year).",
   "levels": [
     {
       "levelNumber": "1",
-      "levelLabel": "Grade 1 — First Class",
-      "levelSlug": "grade-1",
-      "shortCode": "1",
+      "levelLabel": "Junior Infants",
+      "levelSlug": "junior-infants",
+      "shortCode": "JI",
       "description": "First Class English curriculum focusing on oral language, phonological decoding, reading fluency, emergent writing, and language response.",
       "categories": [
         {
@@ -1946,9 +1942,9 @@ export const ieEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "2",
-      "levelLabel": "Grade 2 — Second Class",
-      "levelSlug": "grade-2",
-      "shortCode": "2",
+      "levelLabel": "Senior Infants",
+      "levelSlug": "senior-infants",
+      "shortCode": "SI",
       "description": "Second Class English curriculum developing paired/group communication, decoding and inference, paragraph writing, and language awareness.",
       "categories": [
         {
@@ -2035,9 +2031,9 @@ export const ieEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "3",
-      "levelLabel": "Grade 3 — Third Class",
-      "levelSlug": "grade-3",
-      "shortCode": "3",
+      "levelLabel": "1st Class",
+      "levelSlug": "1st-class",
+      "shortCode": "1st",
       "description": "Third Class English curriculum emphasizing reasoned discussion, multi-paragraph writing, genre reading, and literary response.",
       "categories": [
         {
@@ -2124,9 +2120,9 @@ export const ieEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "4",
-      "levelLabel": "Grade 4 — Fourth Class",
-      "levelSlug": "grade-4",
-      "shortCode": "4",
+      "levelLabel": "2nd Class",
+      "levelSlug": "2nd-class",
+      "shortCode": "2nd",
       "description": "Fourth Class English curriculum covering structured inquiry and debate, deep comprehension, multi-genre composition, and media literacy.",
       "categories": [
         {
@@ -2213,9 +2209,9 @@ export const ieEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "5",
-      "levelLabel": "Grade 5 — Fifth Class",
-      "levelSlug": "grade-5",
-      "shortCode": "5",
+      "levelLabel": "3rd Class",
+      "levelSlug": "3rd-class",
+      "shortCode": "3rd",
       "description": "Fifth Class English curriculum focusing on formal/informal debate, critical analysis of literary and media texts, and argumentative writing.",
       "categories": [
         {
@@ -2302,9 +2298,9 @@ export const ieEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "6",
-      "levelLabel": "Grade 6 — Sixth Class",
-      "levelSlug": "grade-6",
-      "shortCode": "6",
+      "levelLabel": "4th Class",
+      "levelSlug": "4th-class",
+      "shortCode": "4th",
       "description": "Sixth Class English curriculum culminating primary education with advanced oral presentation, analytical reading, extended composition, and transition readiness.",
       "categories": [
         {
@@ -2391,9 +2387,9 @@ export const ieEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "7",
-      "levelLabel": "Grade 7 — First Year (Junior Cycle)",
-      "levelSlug": "grade-7",
-      "shortCode": "7",
+      "levelLabel": "5th Class",
+      "levelSlug": "5th-class",
+      "shortCode": "5th",
       "description": "Junior Cycle First Year English curriculum establishing key oral, reading, and writing foundations across varied genres and text types.",
       "categories": [
         {
@@ -2480,9 +2476,9 @@ export const ieEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "8",
-      "levelLabel": "Grade 8 — Second Year (Junior Cycle)",
-      "levelSlug": "grade-8",
-      "shortCode": "8",
+      "levelLabel": "6th Class",
+      "levelSlug": "6th-class",
+      "shortCode": "6th",
       "description": "Junior Cycle Second Year English curriculum deepening comparative analysis, ethical research integration, and multimodal responses.",
       "categories": [
         {
@@ -2569,9 +2565,9 @@ export const ieEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "9",
-      "levelLabel": "Grade 9 — Third Year (Junior Cycle)",
-      "levelSlug": "grade-9",
-      "shortCode": "9",
+      "levelLabel": "1st Year",
+      "levelSlug": "1st-year",
+      "shortCode": "1Y",
       "description": "Junior Cycle Third Year English curriculum consolidating learning outcomes, Classroom-Based Assessments (CBAs), and preparation for state-certified examination.",
       "categories": [
         {
@@ -2650,9 +2646,9 @@ export const ieEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "10",
-      "levelLabel": "Grade 10 — Transition Year (TY)",
-      "levelSlug": "grade-10",
-      "shortCode": "10",
+      "levelLabel": "2nd Year",
+      "levelSlug": "2nd-year",
+      "shortCode": "2Y",
       "description": "Transition Year (TY) English curriculum offering flexible enrichment, real-world communication, guided inquiry, and publication portfolios.",
       "categories": [
         {
@@ -2731,7 +2727,7 @@ export const ieEnglishData: SubjectCurriculumSeed = {
             },
             {
               "code": "4.4",
-              "name": "Reflect on interests and topics in preparation for Senior Cycle"
+              "name": "Reflect on interests and skills in preparation for Senior Cycle"
             }
           ]
         }
@@ -2739,9 +2735,9 @@ export const ieEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "11",
-      "levelLabel": "Grade 11 — Fifth Year (Senior Cycle)",
-      "levelSlug": "grade-11",
-      "shortCode": "11",
+      "levelLabel": "3rd Year",
+      "levelSlug": "3rd-year",
+      "shortCode": "3Y",
       "description": "Leaving Certificate English Fifth Year curriculum covering prescribed literary study, advanced composition, critical literacy, and seminar inquiry.",
       "categories": [
         {
@@ -2828,9 +2824,9 @@ export const ieEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "12",
-      "levelLabel": "Grade 12 — Sixth Year (Senior Cycle)",
-      "levelSlug": "grade-12",
-      "shortCode": "12",
+      "levelLabel": "Transition Year",
+      "levelSlug": "transition-year",
+      "shortCode": "TY",
       "description": "Leaving Certificate English Sixth Year curriculum focusing on sophisticated literary interpretation, nuanced composition, synthesis, and SEC exam readiness.",
       "categories": [
         {
@@ -2915,23 +2911,22 @@ export const ieEnglishData: SubjectCurriculumSeed = {
         }
       ]
     }
-  ]
+  ],
+  "subjectName": "English",
+  "systemLabel": "Class & Year"
 };
 
-
 export const ieGeneralScienceData: SubjectCurriculumSeed = {
+  "subjectSlug": "general-science",
   "countryCode": "ie",
   "countryName": "Ireland",
-  "subjectSlug": "general-science",
-  "subjectName": "General Science",
-  "systemLabel": "Grade",
   "description": "Comprehensive Irish General Science curriculum spanning Primary Science (First to Sixth Class) and Junior Cycle Science (First to Third Year).",
   "levels": [
     {
       "levelNumber": "1",
-      "levelLabel": "Grade 1 — First Class",
-      "levelSlug": "grade-1",
-      "shortCode": "1",
+      "levelLabel": "Junior Infants",
+      "levelSlug": "junior-infants",
+      "shortCode": "JI",
       "description": "First Class science introducing living things, everyday materials and changes, energy, pushes and pulls, and environmental care.",
       "categories": [
         {
@@ -3010,9 +3005,9 @@ export const ieGeneralScienceData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "2",
-      "levelLabel": "Grade 2 — Second Class",
-      "levelSlug": "grade-2",
-      "shortCode": "2",
+      "levelLabel": "Senior Infants",
+      "levelSlug": "senior-infants",
+      "shortCode": "SI",
       "description": "Second Class science exploring plant parts, animal habitats, material properties, sound, light, weather, and scientific predictions.",
       "categories": [
         {
@@ -3091,9 +3086,9 @@ export const ieGeneralScienceData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "3",
-      "levelLabel": "Grade 3 — Third Class",
-      "levelSlug": "grade-3",
-      "shortCode": "3",
+      "levelLabel": "1st Class",
+      "levelSlug": "1st-class",
+      "shortCode": "1st",
       "description": "Third Class science covering plant/animal life cycles, states of matter, mixtures, forces and magnets, water conservation, and soil/rocks.",
       "categories": [
         {
@@ -3176,9 +3171,9 @@ export const ieGeneralScienceData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "4",
-      "levelLabel": "Grade 4 — Fourth Class",
-      "levelSlug": "grade-4",
-      "shortCode": "4",
+      "levelLabel": "2nd Class",
+      "levelSlug": "2nd-class",
+      "shortCode": "2nd",
       "description": "Fourth Class science investigating vertebrate/invertebrate groups, separation methods, circuits and reflection, water cycle, and fair testing.",
       "categories": [
         {
@@ -3265,9 +3260,9 @@ export const ieGeneralScienceData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "5",
-      "levelLabel": "Grade 5 — Fifth Class",
-      "levelSlug": "grade-5",
-      "shortCode": "5",
+      "levelLabel": "3rd Class",
+      "levelSlug": "3rd-class",
+      "shortCode": "3rd",
       "description": "Fifth Class science focusing on body systems, physical vs chemical changes, simple machines and forces, weather, climate, and renewable energy.",
       "categories": [
         {
@@ -3358,9 +3353,9 @@ export const ieGeneralScienceData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "6",
-      "levelLabel": "Grade 6 — Sixth Class",
-      "levelSlug": "grade-6",
-      "shortCode": "6",
+      "levelLabel": "4th Class",
+      "levelSlug": "4th-class",
+      "shortCode": "4th",
       "description": "Sixth Class science culminating primary science with cell models, particle theory, series circuits, Solar System, fossils, and post-primary transition inquiry.",
       "categories": [
         {
@@ -3451,9 +3446,9 @@ export const ieGeneralScienceData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "7",
-      "levelLabel": "Grade 7 — First Year (Junior Cycle)",
-      "levelSlug": "grade-7",
-      "shortCode": "7",
+      "levelLabel": "5th Class",
+      "levelSlug": "5th-class",
+      "shortCode": "5th",
       "description": "Junior Cycle Science First Year curriculum integrating the Nature of Science, Biological World, Chemical World, and Physical World & Earth.",
       "categories": [
         {
@@ -3548,9 +3543,9 @@ export const ieGeneralScienceData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "8",
-      "levelLabel": "Grade 8 — Second Year (Junior Cycle)",
-      "levelSlug": "grade-8",
-      "shortCode": "8",
+      "levelLabel": "6th Class",
+      "levelSlug": "6th-class",
+      "shortCode": "6th",
       "description": "Junior Cycle Science Second Year curriculum advancing experimental precision, cellular respiration/photosynthesis, the periodic table, and Earth/energy conservation.",
       "categories": [
         {
@@ -3641,9 +3636,9 @@ export const ieGeneralScienceData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "9",
-      "levelLabel": "Grade 9 — Third Year (Junior Cycle)",
-      "levelSlug": "grade-9",
-      "shortCode": "9",
+      "levelLabel": "1st Year",
+      "levelSlug": "1st-year",
+      "shortCode": "1Y",
       "description": "Junior Cycle Science Third Year curriculum consolidating scientific inquiry across biology, chemistry, and physics in preparation for CBAs, Junior Cycle examinations, and Senior Cycle pathways.",
       "categories": [
         {
@@ -3724,23 +3719,22 @@ export const ieGeneralScienceData: SubjectCurriculumSeed = {
         }
       ]
     }
-  ]
+  ],
+  "subjectName": "General Science",
+  "systemLabel": "Class & Year"
 };
 
-
 export const ieMathematicsData: SubjectCurriculumSeed = {
+  "subjectSlug": "mathematics",
   "countryCode": "ie",
   "countryName": "Ireland",
-  "subjectSlug": "mathematics",
-  "subjectName": "Mathematics",
-  "systemLabel": "Grade",
   "description": "Comprehensive Irish Mathematics curriculum spanning Primary Mathematics (First to Sixth Class), Junior Cycle Mathematics (First to Third Year), Transition Year (TY), and Leaving Certificate Mathematics (Fifth and Sixth Year).",
   "levels": [
     {
       "levelNumber": "1",
-      "levelLabel": "Grade 1 — First Class",
-      "levelSlug": "grade-1",
-      "shortCode": "1",
+      "levelLabel": "Junior Infants",
+      "levelSlug": "junior-infants",
+      "shortCode": "JI",
       "description": "First Class mathematics focusing on counting and place value within tens and ones, addition/subtraction, repeating/growing patterns, 2-D/3-D shapes, and early measures/data.",
       "categories": [
         {
@@ -3823,9 +3817,9 @@ export const ieMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "2",
-      "levelLabel": "Grade 2 — Second Class",
-      "levelSlug": "grade-2",
-      "shortCode": "2",
+      "levelLabel": "Senior Infants",
+      "levelSlug": "senior-infants",
+      "shortCode": "SI",
       "description": "Second Class mathematics developing place value into hundreds, regrouping addition/subtraction, early multiplication and division, fractions (halves, quarters, thirds), and data displays.",
       "categories": [
         {
@@ -3908,9 +3902,9 @@ export const ieMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "3",
-      "levelLabel": "Grade 3 — Third Class",
-      "levelSlug": "grade-3",
-      "shortCode": "3",
+      "levelLabel": "1st Class",
+      "levelSlug": "1st-class",
+      "shortCode": "1st",
       "description": "Third Class mathematics expanding place value to thousands, multiplication/division facts, equivalent fractions, simple equations, right angles, perimeter/area, and likelihood language.",
       "categories": [
         {
@@ -3997,9 +3991,9 @@ export const ieMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "4",
-      "levelLabel": "Grade 4 — Fourth Class",
-      "levelSlug": "grade-4",
-      "shortCode": "4",
+      "levelLabel": "2nd Class",
+      "levelSlug": "2nd-class",
+      "shortCode": "2nd",
       "description": "Fourth Class mathematics covering multi-digit operations, factors and divisibility, fractions/decimals connection, angle classification, perimeter/area decomposition, and simple chance experiments.",
       "categories": [
         {
@@ -4086,9 +4080,9 @@ export const ieMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "5",
-      "levelLabel": "Grade 5 — Fifth Class",
-      "levelSlug": "grade-5",
-      "shortCode": "5",
+      "levelLabel": "3rd Class",
+      "levelSlug": "3rd-class",
+      "shortCode": "3rd",
       "description": "Fifth Class mathematics covering long multiplication and division, percentages, decimal operations, protractor angle measurement, triangle/parallelogram area, volume, and mean calculation.",
       "categories": [
         {
@@ -4179,9 +4173,9 @@ export const ieMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "6",
-      "levelLabel": "Grade 6 — Sixth Class",
-      "levelSlug": "grade-6",
-      "shortCode": "6",
+      "levelLabel": "4th Class",
+      "levelSlug": "4th-class",
+      "shortCode": "4th",
       "description": "Sixth Class mathematics completing primary school mathematics with financial percentage applications, ratio and proportion, negative numbers, algebraic generalisation, polygon geometry, and transition statistics.",
       "categories": [
         {
@@ -4276,9 +4270,9 @@ export const ieMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "7",
-      "levelLabel": "Grade 7 — First Year (Junior Cycle)",
-      "levelSlug": "grade-7",
-      "shortCode": "7",
+      "levelLabel": "5th Class",
+      "levelSlug": "5th-class",
+      "shortCode": "5th",
       "description": "Junior Cycle Mathematics First Year curriculum bridging arithmetic to algebra, linear equations, 2-D/3-D geometry, scale conversions, and exploratory data analysis.",
       "categories": [
         {
@@ -4373,9 +4367,9 @@ export const ieMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "8",
-      "levelLabel": "Grade 8 — Second Year (Junior Cycle)",
-      "levelSlug": "grade-8",
-      "shortCode": "8",
+      "levelLabel": "6th Class",
+      "levelSlug": "6th-class",
+      "shortCode": "6th",
       "description": "Junior Cycle Mathematics Second Year curriculum covering rational numbers, financial maths, algebraic factorisation, Pythagoras' theorem, and theoretical/experimental probability.",
       "categories": [
         {
@@ -4466,9 +4460,9 @@ export const ieMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "9",
-      "levelLabel": "Grade 9 — Third Year (Junior Cycle)",
-      "levelSlug": "grade-9",
-      "shortCode": "9",
+      "levelLabel": "1st Year",
+      "levelSlug": "1st-year",
+      "shortCode": "1Y",
       "description": "Junior Cycle Mathematics Third Year curriculum consolidating mathematical modelling, algebraic generalisation, trigonometry, surface area/volume, and preparation for Junior Cycle exams.",
       "categories": [
         {
@@ -4555,9 +4549,9 @@ export const ieMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "10",
-      "levelLabel": "Grade 10 — Transition Year (TY)",
-      "levelSlug": "grade-10",
-      "shortCode": "10",
+      "levelLabel": "2nd Year",
+      "levelSlug": "2nd-year",
+      "shortCode": "2Y",
       "description": "Transition Year (TY) Mathematics curriculum emphasizing financial numeracy, statistical evaluation, applied real-world projects, coding/logic, and bridge-building to Senior Cycle.",
       "categories": [
         {
@@ -4623,9 +4617,9 @@ export const ieMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "11",
-      "levelLabel": "Grade 11 — Fifth Year (Senior Cycle)",
-      "levelSlug": "grade-11",
-      "shortCode": "11",
+      "levelLabel": "3rd Year",
+      "levelSlug": "3rd-year",
+      "shortCode": "3Y",
       "description": "Leaving Certificate Mathematics Fifth Year curriculum focusing on functions and graphs, coordinate geometry, trigonometry, introductory calculus, and statistical modelling.",
       "categories": [
         {
@@ -4708,9 +4702,9 @@ export const ieMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "12",
-      "levelLabel": "Grade 12 — Sixth Year (Senior Cycle)",
-      "levelSlug": "grade-12",
-      "shortCode": "12",
+      "levelLabel": "Transition Year",
+      "levelSlug": "transition-year",
+      "shortCode": "TY",
       "description": "Leaving Certificate Mathematics Sixth Year curriculum synthesizing calculus, algebra, trigonometry, probability, and comprehensive SEC examination preparation.",
       "categories": [
         {
@@ -4791,23 +4785,22 @@ export const ieMathematicsData: SubjectCurriculumSeed = {
         }
       ]
     }
-  ]
+  ],
+  "subjectName": "Mathematics",
+  "systemLabel": "Class & Year"
 };
 
-
 export const iePhysicsData: SubjectCurriculumSeed = {
+  "subjectSlug": "physics",
   "countryCode": "ie",
   "countryName": "Ireland",
-  "subjectSlug": "physics",
-  "subjectName": "Physics",
-  "systemLabel": "Grade",
   "description": "Comprehensive Irish Physics curriculum covering Junior Cycle Science physics foundations, Transition Year applied physics, and the Leaving Certificate Physics Fifth and Sixth Year syllabus.",
   "levels": [
     {
       "levelNumber": "9",
-      "levelLabel": "Grade 9",
-      "levelSlug": "grade-9",
-      "shortCode": "9",
+      "levelLabel": "1st Year",
+      "levelSlug": "1st-year",
+      "shortCode": "1Y",
       "description": "Foundations of Physics (Irish context: Junior Cycle Science pathway). Students develop a secure understanding of physical quantities and explanatory models. Lessons should connect abstract ideas to observable phenomena and reinforce the Junior Cycle emphasis on investigating, communicating and applying science.",
       "categories": [
         {
@@ -5025,13 +5018,13 @@ export const iePhysicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "10",
-      "levelLabel": "Grade 10",
-      "levelSlug": "grade-10",
-      "shortCode": "10",
+      "levelLabel": "2nd Year",
+      "levelSlug": "2nd-year",
+      "shortCode": "2Y",
       "description": "Applied Physics and Transition (Irish context: Junior Cycle consolidation / Transition Year (where offered)). This year is designed as a flexible bridge rather than a nationally fixed physics syllabus. Schools may adapt projects to local interests, available equipment and TY priorities. Emphasise independent inquiry, interdisciplinary design and readiness for senior-cycle mathematical and practical demands.",
       "categories": [
         {
-          "categoryName": "1. Quantitative topics and data handling",
+          "categoryName": "1. Quantitative skills and data handling",
           "topics": [
             {
               "code": "1.1",
@@ -5213,9 +5206,9 @@ export const iePhysicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "11",
-      "levelLabel": "Grade 11",
-      "levelSlug": "grade-11",
-      "shortCode": "11",
+      "levelLabel": "3rd Year",
+      "levelSlug": "3rd-year",
+      "shortCode": "3Y",
       "description": "Leaving Certificate Physics: Core Development (Irish context: Leaving Certificate Physics, Fifth Year (approximate)). This section organises core senior-cycle physics learning into teachable strands. Teachers should map the order and depth to the current official syllabus and examination guidance, as schools may sequence topics differently.",
       "categories": [
         {
@@ -5467,10 +5460,10 @@ export const iePhysicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "12",
-      "levelLabel": "Grade 12",
-      "levelSlug": "grade-12",
-      "shortCode": "12",
-      "description": "Leaving Certificate Physics: Synthesis and Applications (Irish context: Leaving Certificate Physics, Sixth Year (approximate)). Students consolidate the full course, deepen conceptual connections and develop independent problem-solving and examination topics. Topic coverage and assessment must be aligned with the current SEC syllabus and examination format.",
+      "levelLabel": "Transition Year",
+      "levelSlug": "transition-year",
+      "shortCode": "TY",
+      "description": "Leaving Certificate Physics: Synthesis and Applications (Irish context: Leaving Certificate Physics, Sixth Year (approximate)). Students consolidate the full course, deepen conceptual connections and develop independent problem-solving and examination skills. Topic coverage and assessment must be aligned with the current SEC syllabus and examination format.",
       "categories": [
         {
           "categoryName": "1. Consolidation of mechanics",
@@ -5635,7 +5628,7 @@ export const iePhysicsData: SubjectCurriculumSeed = {
             },
             {
               "code": "7.3",
-              "name": "Use past examination questions diagnostically and maintain an error log by concept or topic."
+              "name": "Use past examination questions diagnostically and maintain an error log by concept or skill."
             },
             {
               "code": "7.4",
@@ -5653,7 +5646,9 @@ export const iePhysicsData: SubjectCurriculumSeed = {
         }
       ]
     }
-  ]
+  ],
+  "subjectName": "Physics",
+  "systemLabel": "Class & Year"
 };
 
 export const allIESubjectsCurriculum: SubjectCurriculumSeed[] = [

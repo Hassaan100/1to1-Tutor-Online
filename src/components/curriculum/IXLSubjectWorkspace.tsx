@@ -95,6 +95,31 @@ const levelColorMap: Record<string, string> = {
   "11": "#1E88E5",
   "12": "#6D4C41",
   "13": "#455A64",
+  // Class & Year Palette
+  ji: "#00A3E0",
+  "junior-infants": "#00A3E0",
+  si: "#E5A93C",
+  "senior-infants": "#E5A93C",
+  ty: "#5E35B1",
+  "transition-year": "#5E35B1",
+  "1st": "#5CB85C",
+  "2nd": "#F4511E",
+  "3rd": "#039BE5",
+  "4th": "#8E24AA",
+  "5th": "#00897B",
+  "6th": "#FB8C00",
+  "7th": "#2E7D32",
+  "8th": "#3949AB",
+  "9th": "#C2185B",
+  "10th": "#5E35B1",
+  "11th": "#1E88E5",
+  "12th": "#6D4C41",
+  "1y": "#2E7D32",
+  "2y": "#3949AB",
+  "3y": "#C2185B",
+  "4y": "#5E35B1",
+  "5y": "#1E88E5",
+  "6y": "#6D4C41",
 };
 
 const defaultPalette: string[] = [
@@ -116,12 +141,20 @@ function getFullGradeName(numStr: string, systemLabel: string = "Grade"): string
   const cleaned = numStr.trim().toLowerCase();
   if (cleaned === "p" || cleaned === "pre-k") return "Pre-K";
   if (cleaned === "k" || cleaned === "kindergarten") return "Kindergarten";
+  if (cleaned === "ji" || cleaned === "junior-infants") return "Junior Infants";
+  if (cleaned === "si" || cleaned === "senior-infants") return "Senior Infants";
+  if (cleaned === "ty" || cleaned === "transition-year") return "Transition Year";
+  if (/class|year|infant/i.test(numStr)) return numStr;
 
   const n = parseInt(numStr, 10);
   if (isNaN(n)) return numStr;
 
   if (systemLabel.toLowerCase() === "year") {
     return `Year ${n}`;
+  }
+
+  if (systemLabel.toLowerCase() === "class") {
+    return `Class ${n}`;
   }
 
   const ordinalWords: Record<number, string> = {
@@ -160,7 +193,7 @@ export default function IXLSubjectWorkspace({
   } = useGetCurriculumSubjectQuery(
     { country: country.code, subject: subject.slug },
     {
-      refetchOnMountOrArgChange: false,
+      refetchOnMountOrArgChange: true,
     }
   );
 
@@ -182,11 +215,14 @@ export default function IXLSubjectWorkspace({
   const findLevelByParam = useCallback((levels: ILevel[], param: string | null) => {
     if (!param || !levels || levels.length === 0) return null;
     const p = param.trim().toLowerCase();
+    const pSlug = p.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
     return (
       levels.find(
         (l) =>
           l.levelNumber.toLowerCase() === p ||
           l.levelSlug.toLowerCase() === p ||
+          l.levelSlug.toLowerCase() === pSlug ||
+          l.levelLabel.toLowerCase() === p ||
           l.levelSlug.toLowerCase() === `grade-${p}` ||
           l.levelSlug.toLowerCase() === `year-${p}` ||
           (l.shortCode && l.shortCode.toLowerCase() === p)
@@ -468,10 +504,13 @@ export default function IXLSubjectWorkspace({
                   const isHovered = lvl.levelSlug === hoveredLevelSlug;
                   const badgeText = lvl.shortCode || lvl.levelNumber;
                   const tabColor = getLevelColor(lvl, idx);
-                  const fullName = getFullGradeName(
-                    lvl.levelNumber || badgeText,
-                    curriculumData.systemLabel
-                  );
+                  const fullName =
+                    lvl.levelLabel && !lvl.levelLabel.toLowerCase().startsWith("grade ")
+                      ? lvl.levelLabel
+                      : getFullGradeName(
+                          lvl.levelNumber || badgeText,
+                          curriculumData.systemLabel
+                        );
 
                   return (
                     <div

@@ -69,7 +69,7 @@ export const apiSlice = createApi({
           id: `${country.toLowerCase().trim()}-${subject.toLowerCase().trim()}`,
         },
       ],
-      keepUnusedDataFor: 86400, // Cache for 24h client-side
+      keepUnusedDataFor: 60, // 60s cache allows instant tab switches while picking up fresh updates quickly
     }),
 
     // 2. Fetch all subjects available for a country
@@ -79,7 +79,7 @@ export const apiSlice = createApi({
       providesTags: (_result, _error, country) => [
         { type: "Subjects", id: country.toLowerCase().trim() },
       ],
-      keepUnusedDataFor: 86400,
+      keepUnusedDataFor: 60,
     }),
 
     // 3. Curriculum Resources by country, subject, and level

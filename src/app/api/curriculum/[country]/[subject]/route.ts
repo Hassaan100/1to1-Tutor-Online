@@ -2,6 +2,16 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Curriculum from "@/models/Curriculum";
 import { allSeedCurriculum } from "@/data/curriculumSeedData";
+import { invalidateCurriculumCache } from "@/lib/curriculumCache";
+
+async function saveCurriculumAndInvalidate(
+  curriculum: any,
+  cleanCountry: string,
+  cleanSubject: string
+) {
+  await curriculum.save();
+  invalidateCurriculumCache(cleanCountry, cleanSubject);
+}
 
 function formatUkGeneralScience(curriculumData: any) {
   if (!curriculumData || !Array.isArray(curriculumData.levels)) {
@@ -331,7 +341,7 @@ export async function POST(
         }
         matchedLevel.categories = uniqueCategories;
 
-        await curriculum.save();
+        await saveCurriculumAndInvalidate(curriculum, cleanCountry, cleanSubject);
 
         return NextResponse.json({
           success: true,
@@ -348,7 +358,7 @@ export async function POST(
         };
 
         matchedLevel.categories.push(newCategory);
-        await curriculum.save();
+        await saveCurriculumAndInvalidate(curriculum, cleanCountry, cleanSubject);
 
         return NextResponse.json({
           success: true,
@@ -373,7 +383,7 @@ export async function POST(
       }
 
       curriculum.levels.push(body.newLevel);
-      await curriculum.save();
+      await saveCurriculumAndInvalidate(curriculum, cleanCountry, cleanSubject);
 
       return NextResponse.json({
         success: true,
@@ -394,6 +404,8 @@ export async function POST(
       },
       { upsert: true, new: true, setDefaultsOnInsert: true }
     );
+
+    invalidateCurriculumCache(cleanCountry, cleanSubject);
 
     return NextResponse.json({
       success: true,
@@ -472,7 +484,7 @@ export async function PUT(
       // Case A: Agar poora categories array update karna hai
       if (Array.isArray(body.categories)) {
         matchedLevel.categories = body.categories;
-        await curriculum.save();
+        await saveCurriculumAndInvalidate(curriculum, cleanCountry, cleanSubject);
         return NextResponse.json({
           success: true,
           message: `Categories updated successfully for ${matchedLevel.levelLabel} in ${country} - ${subject}!`,
@@ -558,7 +570,7 @@ export async function PUT(
         }
         matchedLevel.categories = cleanedCategories;
 
-        await curriculum.save();
+        await saveCurriculumAndInvalidate(curriculum, cleanCountry, cleanSubject);
         return NextResponse.json({
           success: true,
           message: `Category '${incomingCatName}' updated successfully in ${matchedLevel.levelLabel}!`,
@@ -567,7 +579,7 @@ export async function PUT(
       }
 
       // Case C: Sirf level info (levelLabel / shortCode / description) update hua ho
-      await curriculum.save();
+      await saveCurriculumAndInvalidate(curriculum, cleanCountry, cleanSubject);
       return NextResponse.json({
         success: true,
         message: `Level ${matchedLevel.levelNumber} updated to '${matchedLevel.levelLabel}' successfully!`,
@@ -590,7 +602,7 @@ export async function PUT(
       if (body.description) curriculum.description = body.description.trim();
       if (Array.isArray(body.levels)) curriculum.levels = body.levels;
 
-      await curriculum.save();
+      await saveCurriculumAndInvalidate(curriculum, cleanCountry, cleanSubject);
 
       return NextResponse.json({
         success: true,
@@ -611,6 +623,8 @@ export async function PUT(
       },
       { upsert: true, new: true, setDefaultsOnInsert: true }
     );
+
+    invalidateCurriculumCache(cleanCountry, cleanSubject);
 
     return NextResponse.json({
       success: true,
@@ -693,7 +707,7 @@ async function handleCurriculumAction(
     curriculum.subjectName = (newSubjectName || subjectName).trim();
     if (description) curriculum.description = description.trim();
     if (body.systemLabel) curriculum.systemLabel = body.systemLabel.trim();
-    await curriculum.save();
+    await saveCurriculumAndInvalidate(curriculum, cleanCountry, cleanSubject);
 
     return NextResponse.json({
       success: true,
@@ -741,7 +755,7 @@ async function handleCurriculumAction(
     if (description) {
       matchedLevel.description = description.trim();
     }
-    await curriculum.save();
+    await saveCurriculumAndInvalidate(curriculum, cleanCountry, cleanSubject);
 
     return NextResponse.json({
       success: true,
@@ -773,7 +787,7 @@ async function handleCurriculumAction(
 
     const prevName = cat.categoryName;
     cat.categoryName = newCategoryName.trim();
-    await curriculum.save();
+    await saveCurriculumAndInvalidate(curriculum, cleanCountry, cleanSubject);
 
     return NextResponse.json({
       success: true,
@@ -816,7 +830,7 @@ async function handleCurriculumAction(
 
     const prevTopicName = topic.name;
     topic.name = newTopicName.trim();
-    await curriculum.save();
+    await saveCurriculumAndInvalidate(curriculum, cleanCountry, cleanSubject);
 
     return NextResponse.json({
       success: true,
@@ -852,7 +866,7 @@ async function handleCurriculumAction(
       );
     }
 
-    await curriculum.save();
+    await saveCurriculumAndInvalidate(curriculum, cleanCountry, cleanSubject);
     return NextResponse.json({
       success: true,
       message: `Topic '${topicName}' deleted from category '${cat.categoryName}'!`,
@@ -884,7 +898,7 @@ async function handleCurriculumAction(
       );
     }
 
-    await curriculum.save();
+    await saveCurriculumAndInvalidate(curriculum, cleanCountry, cleanSubject);
     return NextResponse.json({
       success: true,
       message: `Category '${categoryName}' deleted from ${matchedLevel.levelLabel}!`,
@@ -896,7 +910,7 @@ async function handleCurriculumAction(
   if (action === "delete_level") {
     const prevLabel = matchedLevel.levelLabel;
     curriculum.levels.splice(levelIndex, 1);
-    await curriculum.save();
+    await saveCurriculumAndInvalidate(curriculum, cleanCountry, cleanSubject);
 
     return NextResponse.json({
       success: true,
@@ -978,7 +992,7 @@ export async function DELETE(
       const deletedLabel = targetLevelObj?.levelLabel || targetLevel;
       const deletedNumber = targetLevelObj?.levelNumber || targetLevel;
       curriculum.levels.splice(levelIndex, 1);
-      await curriculum.save();
+      await saveCurriculumAndInvalidate(curriculum, cleanCountry, cleanSubject);
 
       return NextResponse.json({
         success: true,
@@ -998,6 +1012,8 @@ export async function DELETE(
         { status: 404 }
       );
     }
+
+    invalidateCurriculumCache(cleanCountry, cleanSubject);
 
     return NextResponse.json({
       success: true,

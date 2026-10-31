@@ -5,13 +5,13 @@ export const aeBiologyData: SubjectCurriculumSeed = {
   "countryName": "United Arab Emirates",
   "subjectSlug": "biology",
   "subjectName": "Biology",
-  "systemLabel": "Grade",
+  "systemLabel": "Class",
   "description": "Comprehensive UAE secondary school Biology curriculum covering Grades 9 through 12, focusing on cellular and molecular biology, human physiology, genetics, ecology, UAE-connected environmental applications, and biological practices.",
   "levels": [
     {
       "levelNumber": "9",
-      "levelLabel": "Grade 9",
-      "levelSlug": "grade-9",
+      "levelLabel": "Class 9",
+      "levelSlug": "class-9",
       "shortCode": "9",
       "description": "Foundations of biological systems",
       "categories": [
@@ -90,8 +90,8 @@ export const aeBiologyData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "10",
-      "levelLabel": "Grade 10",
-      "levelSlug": "grade-10",
+      "levelLabel": "Class 10",
+      "levelSlug": "class-10",
       "shortCode": "10",
       "description": "Organisms, inheritance and ecological relationships",
       "categories": [
@@ -174,8 +174,8 @@ export const aeBiologyData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "11",
-      "levelLabel": "Grade 11",
-      "levelSlug": "grade-11",
+      "levelLabel": "Class 11",
+      "levelSlug": "class-11",
       "shortCode": "11",
       "description": "Molecular biology, genetics and systems",
       "categories": [
@@ -258,8 +258,8 @@ export const aeBiologyData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "12",
-      "levelLabel": "Grade 12",
-      "levelSlug": "grade-12",
+      "levelLabel": "Class 12",
+      "levelSlug": "class-12",
       "shortCode": "12",
       "description": "Integration, ecology and contemporary biological challenges",
       "categories": [
@@ -461,13 +461,13 @@ export const aeChemistryData: SubjectCurriculumSeed = {
   "countryName": "United Arab Emirates",
   "subjectSlug": "chemistry",
   "subjectName": "Chemistry",
-  "systemLabel": "Grade",
+  "systemLabel": "Class",
   "description": "Comprehensive UAE secondary school Chemistry curriculum covering Grades 9 through 12, focusing on matter and particle models, atomic structure, bonding, stoichiometry, energetics, equilibrium, organic and polymer chemistry, environmental and industrial processes, and UAE-specific chemistry applications.",
   "levels": [
     {
       "levelNumber": "9",
-      "levelLabel": "Grade 9",
-      "levelSlug": "grade-9",
+      "levelLabel": "Class 9",
+      "levelSlug": "class-9",
       "shortCode": "9",
       "description": "Establish laboratory foundations, matter and particle models, atomic structure, chemical language, reactions and UAE materials application.",
       "categories": [
@@ -529,8 +529,8 @@ export const aeChemistryData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "10",
-      "levelLabel": "Grade 10",
-      "levelSlug": "grade-10",
+      "levelLabel": "Class 10",
+      "levelSlug": "class-10",
       "shortCode": "10",
       "description": "Develop understanding of periodic patterns, chemical bonding, mole calculations, solutions, acids, bases, salts and UAE water analysis.",
       "categories": [
@@ -592,8 +592,8 @@ export const aeChemistryData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "11",
-      "levelLabel": "Grade 11",
-      "levelSlug": "grade-11",
+      "levelLabel": "Class 11",
+      "levelSlug": "class-11",
       "shortCode": "11",
       "description": "Explore quantitative reaction chemistry, chemical energetics, reaction kinetics, dynamic equilibrium, electrochemistry and corrosion/battery systems.",
       "categories": [
@@ -655,8 +655,8 @@ export const aeChemistryData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "12",
-      "levelLabel": "Grade 12",
-      "levelSlug": "grade-12",
+      "levelLabel": "Class 12",
+      "levelSlug": "class-12",
       "shortCode": "12",
       "description": "Integrate advanced equilibrium, organic and polymer chemistry, analytical methods, environmental systems, independent inquiry and UAE capstone research.",
       "categories": [
@@ -734,13 +734,13 @@ export const aeEnglishData: SubjectCurriculumSeed = {
   "countryName": "United Arab Emirates",
   "subjectSlug": "english",
   "subjectName": "English",
-  "systemLabel": "Grade",
+  "systemLabel": "Class",
   "description": "Comprehensive UAE English curriculum covering Grade 1 through Grade 12, focusing on listening and speaking, reading foundations and literary analysis, writing, language conventions, and authentic UAE-linked communication applications.",
   "levels": [
     {
       "levelNumber": "1",
-      "levelLabel": "Grade 1",
-      "levelSlug": "grade-1",
+      "levelLabel": "Class 1",
+      "levelSlug": "class-1",
       "shortCode": "1",
       "description": "Build foundational listening, phonics, reading, basic sentence writing and UAE community language connections.",
       "categories": [
@@ -784,8 +784,8 @@ export const aeEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "2",
-      "levelLabel": "Grade 2",
-      "levelSlug": "grade-2",
+      "levelLabel": "Class 2",
+      "levelSlug": "class-2",
       "shortCode": "2",
       "description": "Develop reading fluency, sequential retelling, structured paragraph writing and UAE-connected descriptions.",
       "categories": [
@@ -829,8 +829,8 @@ export const aeEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "3",
-      "levelLabel": "Grade 3",
-      "levelSlug": "grade-3",
+      "levelLabel": "Class 3",
+      "levelSlug": "class-3",
       "shortCode": "3",
       "description": "Strengthen multi-paragraph writing, reading comprehension across genres, oral presentation and UAE habitat guides.",
       "categories": [
@@ -874,8 +874,8 @@ export const aeEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "4",
-      "levelLabel": "Grade 4",
-      "levelSlug": "grade-4",
+      "levelLabel": "Class 4",
+      "levelSlug": "class-4",
       "shortCode": "4",
       "description": "Enhance analytical reading, note-taking, opinion writing, complex syntax and UAE sustainability proposals.",
       "categories": [
@@ -919,8 +919,8 @@ export const aeEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "5",
-      "levelLabel": "Grade 5",
-      "levelSlug": "grade-5",
+      "levelLabel": "Class 5",
+      "levelSlug": "class-5",
       "shortCode": "5",
       "description": "Deepen structured essay composition, text feature and figurative language analysis, and multimedia UAE cultural presentations.",
       "categories": [
@@ -964,8 +964,8 @@ export const aeEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "6",
-      "levelLabel": "Grade 6",
-      "levelSlug": "grade-6",
+      "levelLabel": "Class 6",
+      "levelSlug": "class-6",
       "shortCode": "6",
       "description": "Advance academic seminar participation, source annotation, analytical writing and UAE sustainability inquiries.",
       "categories": [
@@ -1009,8 +1009,8 @@ export const aeEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "7",
-      "levelLabel": "Grade 7",
-      "levelSlug": "grade-7",
+      "levelLabel": "Class 7",
+      "levelSlug": "class-7",
       "shortCode": "7",
       "description": "Refine small-group leadership, rhetorical analysis, multi-paragraph argument drafting and balanced community perspectives.",
       "categories": [
@@ -1054,8 +1054,8 @@ export const aeEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "8",
-      "levelLabel": "Grade 8",
-      "levelSlug": "grade-8",
+      "levelLabel": "Class 8",
+      "levelSlug": "class-8",
       "shortCode": "8",
       "description": "Master formal debate, critical evaluation of bias, evidence-based essays and public data proposals in the UAE.",
       "categories": [
@@ -1099,8 +1099,8 @@ export const aeEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "9",
-      "levelLabel": "Grade 9",
-      "levelSlug": "grade-9",
+      "levelLabel": "Class 9",
+      "levelSlug": "class-9",
       "shortCode": "9",
       "description": "Consolidate academic presentation topics, complex text analysis, formal argumentative writing and regional research.",
       "categories": [
@@ -1144,8 +1144,8 @@ export const aeEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "10",
-      "levelLabel": "Grade 10",
-      "levelSlug": "grade-10",
+      "levelLabel": "Class 10",
+      "levelSlug": "class-10",
       "shortCode": "10",
       "description": "Facilitate academic discourse, synthesize multiple texts, produce advanced research reports and examine UAE industry communication.",
       "categories": [
@@ -1189,8 +1189,8 @@ export const aeEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "11",
-      "levelLabel": "Grade 11",
-      "levelSlug": "grade-11",
+      "levelLabel": "Class 11",
+      "levelSlug": "class-11",
       "shortCode": "11",
       "description": "Deliver research seminars, interpret sophisticated literary forms, compose critical essays and conduct ethical national development inquiries.",
       "categories": [
@@ -1234,8 +1234,8 @@ export const aeEnglishData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "12",
-      "levelLabel": "Grade 12",
-      "levelSlug": "grade-12",
+      "levelLabel": "Class 12",
+      "levelSlug": "class-12",
       "shortCode": "12",
       "description": "Demonstrate polished communication across academic, civic and professional contexts, textual critique and a UAE capstone portfolio.",
       "categories": [
@@ -1286,13 +1286,13 @@ export const aeGeneralScienceData: SubjectCurriculumSeed = {
   "countryName": "United Arab Emirates",
   "subjectSlug": "general-science",
   "subjectName": "General Science",
-  "systemLabel": "Grade",
+  "systemLabel": "Class",
   "description": "Comprehensive UAE General Science curriculum covering Grade 1 through Grade 9, integrating biology, chemistry, physics, Earth systems, environmental science, and UAE inquiry-based investigation.",
   "levels": [
     {
       "levelNumber": "1",
-      "levelLabel": "Grade 1",
-      "levelSlug": "grade-1",
+      "levelLabel": "Class 1",
+      "levelSlug": "class-1",
       "shortCode": "1",
       "description": "Explore living things, materials and movement, Earth and sky observations, foundational science practice, and shaded seed growth inquiry.",
       "categories": [
@@ -1345,8 +1345,8 @@ export const aeGeneralScienceData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "2",
-      "levelLabel": "Grade 2",
-      "levelSlug": "grade-2",
+      "levelLabel": "Class 2",
+      "levelSlug": "class-2",
       "shortCode": "2",
       "description": "Investigate habitats and life cycles, materials and change, weather patterns, forces and sound, and UAE shelter design.",
       "categories": [
@@ -1399,8 +1399,8 @@ export const aeGeneralScienceData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "3",
-      "levelLabel": "Grade 3",
-      "levelSlug": "grade-3",
+      "levelLabel": "Class 3",
+      "levelSlug": "class-3",
       "shortCode": "3",
       "description": "Study organisms and body systems, matter and separation techniques, light and electricity safety, Earth materials, and UAE soil comparisons.",
       "categories": [
@@ -1453,8 +1453,8 @@ export const aeGeneralScienceData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "4",
-      "levelLabel": "Grade 4",
-      "levelSlug": "grade-4",
+      "levelLabel": "Class 4",
+      "levelSlug": "class-4",
       "shortCode": "4",
       "description": "Explore arid and coastal ecosystems, particle models of phase change, forces and simple machines, celestial motions, and UAE food-web modelling.",
       "categories": [
@@ -1507,8 +1507,8 @@ export const aeGeneralScienceData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "5",
-      "levelLabel": "Grade 5",
-      "levelSlug": "grade-5",
+      "levelLabel": "Class 5",
+      "levelSlug": "class-5",
       "shortCode": "5",
       "description": "Examine human body systems and health, density and solutions, electrical circuits and magnets, the water cycle, and UAE cooling material tests.",
       "categories": [
@@ -1561,8 +1561,8 @@ export const aeGeneralScienceData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "6",
-      "levelLabel": "Grade 6",
-      "levelSlug": "grade-6",
+      "levelLabel": "Class 6",
+      "levelSlug": "class-6",
       "shortCode": "6",
       "description": "Develop cellular understanding, chemical vs physical changes, speed and energy efficiency, Earth resources, and UAE energy-use surveys.",
       "categories": [
@@ -1615,8 +1615,8 @@ export const aeGeneralScienceData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "7",
-      "levelLabel": "Grade 7",
-      "levelSlug": "grade-7",
+      "levelLabel": "Class 7",
+      "levelSlug": "class-7",
       "shortCode": "7",
       "description": "Analyse desert and marine ecology, particle reaction models, wave applications, Earth climate spheres, and UAE inland vs coastal dataset inquiries.",
       "categories": [
@@ -1669,8 +1669,8 @@ export const aeGeneralScienceData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "8",
-      "levelLabel": "Grade 8",
-      "levelSlug": "grade-8",
+      "levelLabel": "Class 8",
+      "levelSlug": "class-8",
       "shortCode": "8",
       "description": "Explore genetics and inheritance, atomic concepts and the periodic table, force and energy systems, space exploration, and UAE satellite data applications.",
       "categories": [
@@ -1723,8 +1723,8 @@ export const aeGeneralScienceData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "9",
-      "levelLabel": "Grade 9",
-      "levelSlug": "grade-9",
+      "levelLabel": "Class 9",
+      "levelSlug": "class-9",
       "shortCode": "9",
       "description": "Synthesize systems biology, foundational chemistry and physics, sustainability and climate solutions, engineering design, and UAE capstone research.",
       "categories": [
@@ -1793,13 +1793,13 @@ export const aeMathematicsData: SubjectCurriculumSeed = {
   "countryName": "United Arab Emirates",
   "subjectSlug": "mathematics",
   "subjectName": "Mathematics",
-  "systemLabel": "Grade",
+  "systemLabel": "Class",
   "description": "Comprehensive UAE Mathematics curriculum framework covering Grade 1 through Grade 12, focusing on number sense, algebraic reasoning, geometry, measurement, statistics, calculus, discrete mathematics, and authentic UAE-rich applications.",
   "levels": [
     {
       "levelNumber": "1",
-      "levelLabel": "Grade 1",
-      "levelSlug": "grade-1",
+      "levelLabel": "Class 1",
+      "levelSlug": "class-1",
       "shortCode": "1",
       "description": "Build number sense, addition and subtraction meanings, shape and measurement comparisons, picture data, and classroom mini souq task.",
       "categories": [
@@ -1852,8 +1852,8 @@ export const aeMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "2",
-      "levelLabel": "Grade 2",
-      "levelSlug": "grade-2",
+      "levelLabel": "Class 2",
+      "levelSlug": "class-2",
       "shortCode": "2",
       "description": "Develop place value to 1,000, multi-digit operations, equal grouping, fractions, time, shapes, and timetable elapsed-time tasks.",
       "categories": [
@@ -1906,8 +1906,8 @@ export const aeMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "3",
-      "levelLabel": "Grade 3",
-      "levelSlug": "grade-3",
+      "levelLabel": "Class 3",
+      "levelSlug": "class-3",
       "shortCode": "3",
       "description": "Master four-digit numbers, written calculations, fractions and tenths, perimeter, coordinates, and emirate map distance estimations.",
       "categories": [
@@ -1960,8 +1960,8 @@ export const aeMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "4",
-      "levelLabel": "Grade 4",
-      "levelSlug": "grade-4",
+      "levelLabel": "Class 4",
+      "levelSlug": "class-4",
       "shortCode": "4",
       "description": "Extend multi-digit operations, decimal fractions to hundredths, area and perimeter, line graph interpretation, and water conservation proposals.",
       "categories": [
@@ -2014,8 +2014,8 @@ export const aeMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "5",
-      "levelLabel": "Grade 5",
-      "levelSlug": "grade-5",
+      "levelLabel": "Class 5",
+      "levelSlug": "class-5",
       "shortCode": "5",
       "description": "Deepen proportional thinking, percentage relationships, volume and rectilinear areas, first-quadrant coordinates, and sustainable event budgeting.",
       "categories": [
@@ -2068,8 +2068,8 @@ export const aeMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "6",
-      "levelLabel": "Grade 6",
-      "levelSlug": "grade-6",
+      "levelLabel": "Class 6",
+      "levelSlug": "class-6",
       "shortCode": "6",
       "description": "Master integers and ratios, variable expressions and one-step equations, 2D/3D geometry and angle constructions, averages, and outdoor shade design.",
       "categories": [
@@ -2122,8 +2122,8 @@ export const aeMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "7",
-      "levelLabel": "Grade 7",
-      "levelSlug": "grade-7",
+      "levelLabel": "Class 7",
+      "levelSlug": "class-7",
       "shortCode": "7",
       "description": "Apply rational numbers and financial math, linear equations and direct proportion, circle geometry and transformations, and inter-city travel model analysis.",
       "categories": [
@@ -2176,8 +2176,8 @@ export const aeMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "8",
-      "levelLabel": "Grade 8",
-      "levelSlug": "grade-8",
+      "levelLabel": "Class 8",
+      "levelSlug": "class-8",
       "shortCode": "8",
       "description": "Explore standard form and compound units, linear graphs and gradient, Pythagoras' theorem and 3D prisms, scatter plots, and solar-panel output modeling.",
       "categories": [
@@ -2230,8 +2230,8 @@ export const aeMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "9",
-      "levelLabel": "Grade 9",
-      "levelSlug": "grade-9",
+      "levelLabel": "Class 9",
+      "levelSlug": "class-9",
       "shortCode": "9",
       "description": "Solve quadratics and simultaneous systems, graph non-linear functions, right-triangle trigonometry, distribution plots, and architectural height triangulation.",
       "categories": [
@@ -2284,8 +2284,8 @@ export const aeMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "10",
-      "levelLabel": "Grade 10",
-      "levelSlug": "grade-10",
+      "levelLabel": "Class 10",
+      "levelSlug": "class-10",
       "shortCode": "10",
       "description": "Advance polynomial and exponential functions, sine/cosine laws and 3D trigonometry, conditional probability, and transport logistics modeling.",
       "categories": [
@@ -2338,8 +2338,8 @@ export const aeMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "11",
-      "levelLabel": "Grade 11",
-      "levelSlug": "grade-11",
+      "levelLabel": "Class 11",
+      "levelSlug": "class-11",
       "shortCode": "11",
       "description": "Develop pathway-specific mathematical fluency, composite functions and rate models, vectors and proof, and UAE quantitative data case studies.",
       "categories": [
@@ -2392,8 +2392,8 @@ export const aeMathematicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "12",
-      "levelLabel": "Grade 12",
-      "levelSlug": "grade-12",
+      "levelLabel": "Class 12",
+      "levelSlug": "class-12",
       "shortCode": "12",
       "description": "Synthesize calculus, differentiation/integration, discrete networks and optimization, statistical risk assessment, and independent UAE capstone inquiry.",
       "categories": [
@@ -2453,13 +2453,13 @@ export const aePhysicsData: SubjectCurriculumSeed = {
   "countryName": "United Arab Emirates",
   "subjectSlug": "physics",
   "subjectName": "Physics",
-  "systemLabel": "Grade",
+  "systemLabel": "Class",
   "description": "Comprehensive UAE Physics curriculum covering Grades 9 through 12, focusing on kinematics, Newtonian mechanics, work and energy, thermal physics, wave mechanics, electromagnetism, modern and quantum physics, and UAE aerospace, energy and environmental applications.",
   "levels": [
     {
       "levelNumber": "9",
-      "levelLabel": "Grade 9",
-      "levelSlug": "grade-9",
+      "levelLabel": "Class 9",
+      "levelSlug": "class-9",
       "shortCode": "9",
       "description": "Establish foundational kinematics, force interactions, energy accounting, fluid pressure, motion experiments, and road-safety braking analysis.",
       "categories": [
@@ -2521,8 +2521,8 @@ export const aePhysicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "10",
-      "levelLabel": "Grade 10",
-      "levelSlug": "grade-10",
+      "levelLabel": "Class 10",
+      "levelSlug": "class-10",
       "shortCode": "10",
       "description": "Develop Newtonian mechanics, work and efficiency, thermal transfer, wave and sound properties, circuit analysis, and UAE building heat-gain reduction testing.",
       "categories": [
@@ -2584,8 +2584,8 @@ export const aePhysicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "11",
-      "levelLabel": "Grade 11",
-      "levelSlug": "grade-11",
+      "levelLabel": "Class 11",
+      "levelSlug": "class-11",
       "shortCode": "11",
       "description": "Explore advanced dynamics and circular motion, gravitational and electrostatic fields, electromagnetic induction, thermodynamics, and UAE satellite energy systems.",
       "categories": [
@@ -2647,8 +2647,8 @@ export const aePhysicsData: SubjectCurriculumSeed = {
     },
     {
       "levelNumber": "12",
-      "levelLabel": "Grade 12",
-      "levelSlug": "grade-12",
+      "levelLabel": "Class 12",
+      "levelSlug": "class-12",
       "shortCode": "12",
       "description": "Integrate harmonic oscillations, optical wave models, quantum and nuclear physics, semiconductor electronics, independent investigation, and UAE capstone research.",
       "categories": [

@@ -2,41 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Curriculum from "@/models/Curriculum";
 import { allSeedCurriculum } from "@/data/curriculumSeedData";
+import {
+  getCached,
+  setCache,
+  invalidateCurriculumCache,
+} from "@/lib/curriculumCache";
 
-// Global in-memory cache to guarantee instantaneous responses (< 10ms)
-// Key: "countryCode:subjectSlug"
-interface CacheEntry {
-  data: any;
-  timestamp: number;
-}
-const memoryCache = new Map<string, CacheEntry>();
-const CACHE_TTL_MS = 1000 * 60 * 30; // 30 minutes in-memory cache
-
-function getCached(key: string) {
-  const entry = memoryCache.get(key);
-  if (entry && Date.now() - entry.timestamp < CACHE_TTL_MS) {
-    return entry.data;
-  }
-  return null;
-}
-
-function setCache(key: string, data: any) {
-  memoryCache.set(key, { data, timestamp: Date.now() });
-}
-
-export function invalidateCurriculumCache(country?: string, subject?: string) {
-  if (country && subject) {
-    memoryCache.delete(`${country.toLowerCase().trim()}:${subject.toLowerCase().trim()}`);
-  } else if (country) {
-    for (const key of memoryCache.keys()) {
-      if (key.startsWith(`${country.toLowerCase().trim()}:`)) {
-        memoryCache.delete(key);
-      }
-    }
-  } else {
-    memoryCache.clear();
-  }
-}
+export { invalidateCurriculumCache };
 
 function formatUkGeneralScience(curriculumData: any) {
   if (!curriculumData || !Array.isArray(curriculumData.levels)) {
@@ -150,7 +122,7 @@ export async function GET(request: NextRequest) {
   const cached = getCached(cacheKey);
   if (cached) {
     return NextResponse.json(cached, {
-      headers: { "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800" },
+      headers: { "Cache-Control": "no-store, no-cache, must-revalidate" },
     });
   }
 
