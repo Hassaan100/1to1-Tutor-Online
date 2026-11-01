@@ -52,7 +52,7 @@ export default function RefundPolicyPage() {
                 </h2>
                 <div className="space-y-3 text-[15px]! sm:text-[16px]! leading-[1.8] text-gray-600 pl-0 sm:pl-10">
                   <p className="m-0">
-                    This Refund Policy sets out how 1to1 Tutor Online (&ldquo;the Company&rdquo;) receives, assesses, and processes refund requests for tutoring services purchased directly from the Company. It applies to clients, parents, guardians, and students who pay for individual lessons, lesson packages, or other tutoring services.
+                    This Refund Policy sets out how 1to1 Tutor Online receives, assesses, and processes refund requests for tutoring services purchased directly from the Company. It applies to clients, parents, guardians, and students who pay for individual lessons, lesson packages, or other tutoring services.
                   </p>
                   <p className="m-0">
                     This policy should be read together with the Client Service Agreement, Lesson Policy, Makeup Lesson Policy, and Trial Lesson Policy. If a term conflicts with a mandatory legal right, the applicable law will prevail.
@@ -259,7 +259,7 @@ export default function RefundPolicyPage() {
                     ))}
                   </div>
                   <p className="m-0 pt-2">
-                    Requests should be sent to: <span className="text-gray-800 font-medium">[Insert official support email/contact form]</span>. The Company will assist clients who need an accessible alternative method of submitting a request.
+                    Requests should be sent to: <span className="text-gray-800 font-medium">info@1to1tutoronline</span>. The Company will assist clients who need an accessible alternative method of submitting a request.
                   </p>
                 </div>
               </section>
@@ -273,15 +273,11 @@ export default function RefundPolicyPage() {
                   Review, Decision, and Processing
                 </h2>
                 <div className="space-y-3 text-[15px]! sm:text-[16px]! leading-[1.8] text-gray-600 pl-0 sm:pl-10">
-                  <p className="m-0">
-                    The Company will acknowledge receipt within [X] business days and aim to issue a decision within [Y] business days after receiving the information reasonably needed to review the request.
-                  </p>
+
                   <p className="m-0">
                     If additional information is required, the Company will explain what is needed and provide a reasonable opportunity to respond.
                   </p>
-                  <p className="m-0">
-                    Where a refund is approved, the Company will submit it to the payment provider within [Z] business days. The time for funds to appear may depend on the bank, card issuer, or payment provider.
-                  </p>
+
                   <p className="m-0">
                     The Company will communicate the decision and, where a request is declined or partly approved, provide a clear explanation and information about how to request a review.
                   </p>
@@ -372,7 +368,8 @@ export default function RefundPolicyPage() {
                     </p>
                     <p className="m-0 text-sm">
                       <strong>Support email/contact:</strong>{" "}
-                      <span className="text-gray-600">[Insert official details]</span>
+                      <span className="text-gray-600">info@1to1tutoronline.com
+                      </span>
                     </p>
                   </div>
                 </div>

@@ -52,7 +52,7 @@ export default function MakeupLessonPolicyPage() {
                 </h2>
                 <div className="space-y-3 text-[15px]! sm:text-[16px]! leading-[1.8] text-gray-600 pl-0 sm:pl-10">
                   <p className="m-0">
-                    This policy explains how 1to1 Tutor Online (&ldquo;the Company&rdquo;) handles requests to reschedule or replace a scheduled lesson that a student or tutor cannot attend. It applies to individual lessons, recurring bookings, and lesson packages arranged through the Company, subject to the terms confirmed at booking and mandatory legal rights.
+                    This policy explains how 1to1 Tutor Online handles requests to reschedule or replace a scheduled lesson that a student or tutor cannot attend. It applies to individual lessons, recurring bookings, and lesson packages arranged through the Company, subject to the terms confirmed at booking and mandatory legal rights.
                   </p>
                   <p className="m-0">
                     Read this policy alongside the Refund Policy, Lesson Policy, Trial Lesson Policy, and applicable Client Service Agreement.
@@ -357,7 +357,8 @@ export default function MakeupLessonPolicyPage() {
                     </p>
                     <p className="m-0 text-sm">
                       <strong>Support email/contact:</strong>{" "}
-                      <span className="text-gray-600">[Insert official details]</span>
+                      <span className="text-gray-600">info@1to1tutoronline.com
+                      </span>
                     </p>
                   </div>
                 </div>

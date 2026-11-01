@@ -111,14 +111,14 @@ export default function PolicyPageLayout({
                         key={item.slug}
                         href={item.href}
                         className={`group flex items-start gap-3.5 p-3.5 rounded-xl transition-all duration-200 ${isActive
-                            ? "bg-[#07B79A]/10 text-[#07B79A] font-semibold shadow-xs"
-                            : "text-gray-700 hover:bg-gray-50 hover:text-[#07B79A]"
+                          ? "bg-[#07B79A]/10 text-[#07B79A] font-semibold shadow-xs"
+                          : "text-gray-700 hover:bg-gray-50 hover:text-[#07B79A]"
                           }`}
                       >
                         <span
                           className={`mt-0.5 p-2 rounded-lg transition-colors duration-200 ${isActive
-                              ? "bg-[#07B79A] text-white"
-                              : "bg-gray-100 text-gray-500 group-hover:bg-[#07B79A]/15 group-hover:text-[#07B79A]"
+                            ? "bg-[#07B79A] text-white"
+                            : "bg-gray-100 text-gray-500 group-hover:bg-[#07B79A]/15 group-hover:text-[#07B79A]"
                             }`}
                         >
                           {item.icon}

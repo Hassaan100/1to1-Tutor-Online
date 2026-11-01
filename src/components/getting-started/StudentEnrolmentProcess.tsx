@@ -310,9 +310,9 @@ export default function StudentEnrolmentProcess({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-[28px] sm:text-[38px] lg:text-[46px] font-extrabold text-[#10386D] leading-[1.18] ff-heading tracking-tight"
+            className="text-[28px] sm:text-[38px] lg:text-[46px] font-bold! text-[#10386D] leading-[1.18] ff-heading tracking-tight"
           >
-            Student Enrolment <span className="text-[#108E85]">Process</span>
+            Student Enrolment <span className="text-[var(--clr-theme-secondary)] font-bold!">Process</span>
           </motion.h2>
 
           <motion.p

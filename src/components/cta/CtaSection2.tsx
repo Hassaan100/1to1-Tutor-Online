@@ -13,11 +13,12 @@ const CtaSection2 = ({ countryName }: CtaSection2Props) => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1250px] relative z-10">
         <div className="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto">
           {/* Heading: scales from phones to large desktops */}
-          <h2 className="text-[24px] min-[400px]:text-[26px] sm:text-[30px] md:text-[34px] lg:text-[38px] xl:text-[42px] font-extrabold text-white! ff-heading leading-[1.2] text-balance mb-3 sm:mb-4">
-            Are You Ready To Start{" "}
-            <span className="relative inline-block mt-1 sm:mt-0 text-white">
-              Your Course?
+          <h2 className="text-[24px] min-[400px]:text-[26px] sm:text-[30px] md:text-[34px] lg:text-[45px]!  font-bold text-white! ff-heading leading-[1.2] text-balance mb-3 sm:mb-4">
+            Are You {" "}
+            <span className="relative inline-block mt-1 sm:mt-0 text-[var(--clr-theme-secondary)] font-bold!">
+              Ready To Start {" "}
             </span>
+            {" "}Your Course?
           </h2>
 
           {/* Paragraph */}

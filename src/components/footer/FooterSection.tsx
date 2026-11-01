@@ -12,7 +12,7 @@ export default function Footer() {
   const { setCountry, activeCountry, isLoading } = useCountry();
 
   const phone = isLoading ? "+44 7538 023657" : activeCountry?.phone || "+44 7538 023657";
-  const email = isLoading ? "info@1to1TutorOnline.com" : activeCountry?.email || "info@1to1TutorOnline.com";
+  const email = isLoading ? "info@1to1tutoronline.com" : activeCountry?.email || "info@1to1tutoronline.com";
   const telLink = `tel:${phone.replace(/[^\d+]/g, "")}`;
 
   return (

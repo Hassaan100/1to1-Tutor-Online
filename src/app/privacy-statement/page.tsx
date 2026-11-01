@@ -52,7 +52,7 @@ export default function PrivacyStatementPage() {
                 </h2>
                 <div className="space-y-3 text-[15px]! sm:text-[16px]! leading-[1.8] text-gray-600 pl-0 sm:pl-10">
                   <p className="m-0">
-                    1to1 Tutor Online (&ldquo;the Company&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo; or &ldquo;our&rdquo;) respects the privacy of students, parents and guardians, tutors, prospective customers, website visitors and other individuals who interact with our services.
+                    1to1 Tutor Online respects the privacy of students, parents and guardians, tutors, prospective customers, website visitors and other individuals who interact with our services.
                   </p>
                   <p className="m-0">
                     This Privacy Statement explains what personal information we may collect, why we use it, how we protect it, when we share it, and the choices and rights available to individuals. It applies to our website, enquiries, trial lessons, tutoring services, communications and related business operations.
@@ -69,15 +69,11 @@ export default function PrivacyStatementPage() {
                   Who We Are and How to Contact Us
                 </h2>
                 <div className="space-y-3 text-[15px]! sm:text-[16px]! leading-[1.8] text-gray-600 pl-0 sm:pl-10">
-                  <p className="m-0">
-                    The organisation responsible for deciding how personal information is used is: <span className="text-gray-800 font-medium">[Insert full legal entity name and registration details, if applicable]</span>.
-                  </p>
+
                   <p className="m-0">
                     Privacy contact: <span className="text-gray-800 font-medium">info@1to1tutoronline.com</span>.
                   </p>
-                  <p className="m-0">
-                    If a Data Protection Officer or other privacy lead is appointed, their contact details should be inserted here: <span className="text-gray-800 font-medium">[Insert details]</span>.
-                  </p>
+
                 </div>
               </section>
 
@@ -402,7 +398,7 @@ export default function PrivacyStatementPage() {
                 </h2>
                 <div className="space-y-3 text-[15px]! sm:text-[16px]! leading-[1.8] text-gray-600 pl-0 sm:pl-10">
                   <p className="m-0">
-                    If you have a concern about how we handle personal information, please contact <span className="text-gray-800 font-medium">[Insert privacy email]</span> and describe your concern. We will review and respond as promptly as reasonably possible.
+                    If you have a concern about how we handle personal information, please contact <span className="text-gray-800 font-medium">info@1to1tutoronline</span> and describe your concern. We will review and respond as promptly as reasonably possible.
                   </p>
                   <p className="m-0">
                     You may also have the right to complain to the data protection or privacy regulator in your country or region. The relevant regulator will depend on where you live and which entity provides the service.
@@ -444,12 +440,9 @@ export default function PrivacyStatementPage() {
                     </p>
                     <p className="m-0 text-sm">
                       <strong>Email:</strong>{" "}
-                      <span className="text-gray-600">[Insert privacy email]</span>
+                      <span className="text-gray-600">info@1to1tutoronline.com</span>
                     </p>
-                    <p className="m-0 text-sm">
-                      <strong>Address:</strong>{" "}
-                      <span className="text-gray-600">[Insert business address]</span>
-                    </p>
+
                     <p className="m-0 text-sm">
                       <strong>Website:</strong>{" "}
                       <Link

@@ -175,10 +175,10 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
 
           <h2
             id="countries-we-serve-title"
-            className="ff-heading mt-6! text-[36px] font-extrabold leading-[1.1] tracking-tight text-[#0A0A2E] sm:text-5xl lg:text-[60px]"
+            className="ff-heading mt-6! text-[36px] font-bold! leading-[1.1] tracking-tight text-[#0A0A2E] sm:text-5xl lg:text-[60px]"
           >
             Support,{" "}
-            <span className="inline-block bg-gradient-to-r from-[#07B79A] to-[#00CBA9] bg-clip-text text-transparent">
+            <span className="inline-block font-bold!  text-[var(--clr-theme-secondary)]!">
               wherever
             </span>{" "}
             you are.

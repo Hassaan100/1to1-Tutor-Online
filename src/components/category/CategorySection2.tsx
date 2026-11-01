@@ -112,11 +112,11 @@ const CategorySection2 = () => {
             whileInView="show"
             viewport={{ once: true }}
             custom={0.05}
-            className="ff-heading m-0! text-[30px]! font-extrabold! leading-[1.15]! tracking-tight text-[#0a1f4d]! sm:text-[38px]! lg:text-[46px]!"
+            className="ff-heading m-0! text-[30px]! font-bold! leading-[1.15]! tracking-tight text-[#1E1E1E]! sm:text-[38px]! lg:text-[46px]!"
           >
             Master Every Subject with
             <br />
-            <span className="text-[#14b8a6]!">Expert Tutors</span>
+            <span className="text-[#14b8a6]! font-bold!">Expert Tutors</span>
           </motion.h2>
 
           <motion.p

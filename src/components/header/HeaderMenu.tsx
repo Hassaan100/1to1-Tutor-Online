@@ -108,11 +108,10 @@ const HeaderMenu = ({ menuStyle }: Props) => {
                 <button
                   type="button"
                   onClick={() => setIsCurriculumOpen((prev) => !prev)}
-                  className={`flex items-center gap-1.5 font-bold text-[13px] sm:text-[14px] lg:text-[15px] tracking-wide relative group transition-colors duration-300 bg-transparent border-none p-0 cursor-pointer ${
-                    isActive || isCurriculumOpen
-                      ? "active text-[var(--clr-theme-primary)]"
-                      : "text-black hover:text-[var(--clr-theme-secondary)]"
-                  }`}
+                  className={`flex items-center gap-1.5 font-bold text-[13px] sm:text-[14px] lg:text-[15px] tracking-wide relative group transition-colors duration-300 bg-transparent border-none p-0 cursor-pointer ${isActive || isCurriculumOpen
+                    ? "active text-[var(--clr-theme-primary)]"
+                    : "text-black hover:text-[var(--clr-theme-secondary)]"
+                    }`}
                   aria-expanded={isCurriculumOpen}
                   aria-haspopup="true"
                 >
@@ -120,18 +119,16 @@ const HeaderMenu = ({ menuStyle }: Props) => {
                     className={`relative inline-block py-1 font-[DM Sans]! text-[16px]
             after:content-[''] after:absolute after:left-0 after:bottom-0 tracking-[0.5px]
             after:h-[2px] after:bg-[var(--clr-theme-secondary)] after:transition-all after:duration-300
-            ${
-              isActive || isCurriculumOpen
-                ? "active after:w-full text-[var(--clr-theme-primary)]"
-                : "after:w-0 group-hover:after:w-full group-hover:text-[var(--clr-theme-secondary)]"
-            }`}
+            ${isActive || isCurriculumOpen
+                        ? "active after:w-full text-[var(--clr-theme-secondary)]"
+                        : "after:w-0 group-hover:after:w-full group-hover:text-[var(--clr-theme-secondary)]"
+                      }`}
                   >
                     {menu.label}
                   </span>
                   <FaChevronDown
-                    className={`text-[10px] transition-transform duration-200 ${
-                      isCurriculumOpen ? "rotate-180 text-[var(--clr-theme-secondary)]" : "text-slate-400"
-                    }`}
+                    className={`text-[10px] transition-transform duration-200 ${isCurriculumOpen ? "rotate-180 text-[var(--clr-theme-secondary)]" : "text-black"
+                      }`}
                   />
                 </button>
 
@@ -149,21 +146,19 @@ const HeaderMenu = ({ menuStyle }: Props) => {
             <li key={menu.key} className={`list-none py-2 ${isActive ? "active" : ""}`}>
               <Link
                 href={menu.link}
-                className={`block font-bold text-[13px] sm:text-[14px] lg:text-[15px] tracking-wide relative group transition-colors duration-300 ${
-                  isActive
-                    ? "active text-[var(--clr-theme-primary)]"
-                    : "text-black hover:text-[var(--clr-theme-secondary)]"
-                }`}
+                className={`block font-bold text-[13px] sm:text-[14px] lg:text-[15px] tracking-wide relative group transition-colors duration-300 ${isActive
+                  ? "active text-[var(--clr-theme-primary)]"
+                  : "text-black hover:text-[var(--clr-theme-secondary)]"
+                  }`}
               >
                 <span
                   className={`relative inline-block py-1 font-[DM Sans]! text-[16px]
           after:content-[''] after:absolute after:left-0 after:bottom-0 tracking-[0.5px]
           after:h-[2px] after:bg-[var(--clr-theme-secondary)] after:transition-all after:duration-300
-          ${
-            isActive
-              ? "active after:w-full text-[var(--clr-theme-primary)]"
-              : "after:w-0 group-hover:after:w-full group-hover:text-[var(--clr-theme-secondary)]"
-          }`}
+          ${isActive
+                      ? "active after:w-full text-[var(--clr-theme-primary)]"
+                      : "after:w-0 group-hover:after:w-full group-hover:text-[var(--clr-theme-secondary)]"
+                    }`}
                 >
                   {menu.label}
                 </span>

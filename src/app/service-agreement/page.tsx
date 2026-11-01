@@ -48,9 +48,7 @@ export default function ServiceAgreementPage() {
                   Parties and Purpose
                 </h2>
                 <div className="space-y-3 text-[15px]! sm:text-[16px]! leading-[1.8] text-gray-600 pl-0 sm:pl-10">
-                  <p className="m-0">
-                    This Service Agreement (&ldquo;Agreement&rdquo;) is entered into between [Insert full legal entity name], trading as 1to1 Tutor Online (&ldquo;Company&rdquo;), and [Insert Tutor full legal name] (&ldquo;Tutor&rdquo;).
-                  </p>
+
                   <p className="m-0">
                     The Agreement sets out the terms on which the Tutor may provide educational tutoring services to students referred or assigned by the Company. It should be read with any written assignment, tutor handbook and policies supplied by the Company.
                   </p>
@@ -168,7 +166,7 @@ export default function ServiceAgreementPage() {
                     The Tutor must not engage in harassment, discrimination, bullying, exploitation, grooming, inappropriate personal contact, or any conduct that places a Student at risk.
                   </p>
                   <p className="m-0">
-                    Any safeguarding concern, disclosure, allegation, boundary issue or suspected abuse must be reported promptly through [Insert safeguarding contact and process]. The Tutor must not promise secrecy where a disclosure indicates risk of harm.
+                    Any safeguarding concern, disclosure, allegation, boundary issue or suspected abuse must be reported promptly through info@1to1tutoronline.com. The Tutor must not promise secrecy where a disclosure indicates risk of harm.
                   </p>
                   <p className="m-0">
                     The Company may take immediate protective measures, including pausing assignments or access to systems, while concerns are assessed. Reports will be handled sensitively and shared only with those who need to know, subject to legal duties.
@@ -192,7 +190,7 @@ export default function ServiceAgreementPage() {
                     The Tutor must keep confidential all non-public information obtained through the engagement, including student records, contact details, learning needs, lesson notes, pricing, business processes and other Tutors’ information.
                   </p>
                   <p className="m-0">
-                    The Tutor must use secure devices and accounts, protect passwords, avoid unauthorised downloads or disclosures, and promptly report suspected loss, unauthorised access or data breach to [Insert privacy/security contact].
+                    The Tutor must use secure devices and accounts, protect passwords, avoid unauthorised downloads or disclosures, and promptly report suspected loss, unauthorised access or data breach to info@1to1tutoronline.com.
                   </p>
                   <p className="m-0">
                     Student information must not be retained, copied, shared, used for personal purposes or transferred to another service after the assignment ends, except where the Company has authorised it or the law requires it.
@@ -236,9 +234,7 @@ export default function ServiceAgreementPage() {
                   <p className="m-0">
                     The Tutor’s rate, payment currency, payment basis (for example, per completed lesson or agreed service period), invoicing requirements and payment schedule will be set out in Schedule A or a written assignment confirmation.
                   </p>
-                  <p className="m-0">
-                    Unless otherwise agreed, the Tutor must submit accurate lesson records and invoices by [Insert deadline]. The Company will review and pay approved, undisputed amounts within [Insert payment period] by the agreed method.
-                  </p>
+
                   <p className="m-0">
                     The Company may query inaccurate or incomplete records and will communicate the reason for any payment hold or adjustment. Any deductions, withholding, tax reporting or social contributions will be handled in accordance with the applicable law and the agreed legal status of the Tutor.
                   </p>
@@ -359,12 +355,8 @@ export default function ServiceAgreementPage() {
                   Term and Termination
                 </h2>
                 <div className="space-y-3 text-[15px]! sm:text-[16px]! leading-[1.8] text-gray-600 pl-0 sm:pl-10">
-                  <p className="m-0">
-                    This Agreement begins on [Insert start date] and continues until ended under this section or replaced by a new written agreement.
-                  </p>
-                  <p className="m-0">
-                    Either party may terminate the Agreement by giving [Insert notice period] written notice, subject to applicable employment and contractor laws and any accepted assignment commitments.
-                  </p>
+
+
                   <p className="m-0">
                     The Company may suspend or terminate the engagement immediately where reasonably necessary for serious misconduct, safeguarding concerns, fraud, material breach, serious confidentiality or data-security failure, loss of required qualifications, or other grounds permitted by law.
                   </p>
@@ -428,9 +420,7 @@ export default function ServiceAgreementPage() {
                   <p className="m-0">
                     The parties will first attempt to resolve disputes through good-faith discussion and the Company’s designated contact. This does not prevent either party from seeking advice, reporting a concern to a regulator or exercising a legal right.
                   </p>
-                  <p className="m-0">
-                    This Agreement is governed by the laws of [Insert governing law after legal review], and disputes will be handled by the courts or tribunal with jurisdiction under applicable law. This clause is subject to mandatory employment, worker, contractor and other protections.
-                  </p>
+
                 </div>
               </section>
 

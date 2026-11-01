@@ -143,9 +143,9 @@ export default function HomeFaqSection({
             </motion.div>
 
             {/* Heading */}
-            <h2 className="ff-heading text-[36px] font-extrabold leading-[1.1] tracking-tight text-[#0B1B3F] sm:text-[44px] lg:text-[52px]">
+            <h2 className="ff-heading text-[36px] font-bold! leading-[1.1] tracking-tight text-[#0B1B3F] sm:text-[44px] lg:text-[52px]">
               Frequently Asked <br className="hidden lg:block" />
-              <span className="text-[var(--clr-theme-secondary)]">
+              <span className="text-[var(--clr-theme-secondary)] font-bold!">
                 Questions
               </span>
             </h2>
@@ -233,7 +233,7 @@ export default function HomeFaqSection({
                       </AccordionTrigger>
 
                       <AccordionContent className="px-0 pb-3! pt-0">
-                        <div className="rounded-xl bg-[#F1F8F8] px-5! py-5! text-[16px] font-medium leading-relaxed text-slate-600">
+                        <div className="rounded-xl bg-[#F1F8F8] px-5! py-5! text-[15px]! font-medium leading-relaxed text-slate-600">
                           {answer}
                         </div>
                       </AccordionContent>

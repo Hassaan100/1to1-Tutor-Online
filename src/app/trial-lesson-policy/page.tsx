@@ -171,9 +171,7 @@ export default function TrialLessonPolicyPage() {
                   Rescheduling and Cancellation
                 </h2>
                 <div className="space-y-3 text-[15px]! sm:text-[16px]! leading-[1.8] text-gray-600 pl-0 sm:pl-10">
-                  <p className="m-0">
-                    Clients who need to change or cancel a trial should contact the Company as early as possible using [Insert booking/support contact]. Requests are subject to Tutor availability and any cancellation window disclosed at booking.
-                  </p>
+
                   <p className="m-0">
                     Where the Client provides sufficient notice, the Company will make reasonable efforts to reschedule the trial without an additional charge, subject to the stated offer terms.
                   </p>
@@ -312,7 +310,7 @@ export default function TrialLessonPolicyPage() {
                     Trial sessions must not be recorded unless the Company has authorised recording in advance and the required notice, consent and safeguards are in place.
                   </p>
                   <p className="m-0">
-                    Any safeguarding concern or inappropriate conduct should be reported promptly to [Insert safeguarding contact]. The Company may take reasonable protective action and make disclosures where required or permitted by law.
+                    Any safeguarding concern or inappropriate conduct should be reported promptly to info@1to1tutoronline.com. The Company may take reasonable protective action and make disclosures where required or permitted by law.
                   </p>
                 </div>
               </section>
@@ -327,7 +325,7 @@ export default function TrialLessonPolicyPage() {
                 </h2>
                 <div className="space-y-3 text-[15px]! sm:text-[16px]! leading-[1.8] text-gray-600 pl-0 sm:pl-10">
                   <p className="m-0">
-                    If the Client has concerns about the trial, they should contact [Insert support email/contact], ideally providing the Student’s name, trial date and a description of the issue.
+                    If the Client has concerns about the trial, they should contact info@1to1tutoronline.com, ideally providing the Student’s name, trial date and a description of the issue.
                   </p>
                   <p className="m-0">
                     The Company will review concerns fairly and seek an appropriate resolution. A Client’s decision not to continue after a trial will not, by itself, be treated as a complaint.

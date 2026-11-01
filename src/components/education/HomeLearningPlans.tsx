@@ -231,13 +231,13 @@ export default function HomeLearningPlans({
             whileInView="show"
             viewport={{ once: true }}
             custom={0.05}
-            className="ff-heading relative m-0! text-[30px]! font-extrabold! leading-[1.15]! tracking-tight text-[#0a1f4d]! sm:text-[36px]! md:text-[42px]!"
+            className="ff-heading relative m-0! text-[30px]! font-bold! leading-[1.15]! tracking-tight text-[#1e1e1e]! sm:text-[36px]! md:text-[42px]!"
           >
             {h1}
             {hFor && (
               <>
                 <br />
-                {hFor} <span style={{ color: TEAL }}>{hHi}</span>
+                {hFor} <span className="font-bold!" style={{ color: TEAL }}>{hHi}</span>
               </>
             )}
           </motion.h2>

@@ -47,10 +47,10 @@ const ParentVideoReviews = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="text-[36px]  sm:text-[44px] lg:text-[50px] font-extrabold text-[var(--clr-theme-primary)] ff-heading leading-[1.15]"
+              className="text-[36px]  sm:text-[44px] lg:text-[50px] font-bold text-[var(--clr-theme-primary)] ff-heading leading-[1.15]"
             >
               Hear directly from{" "}
-              <span className="text-[var(--clr-theme-secondary)] font-[DM Sans]!">
+              <span className="text-[var(--clr-theme-secondary)] font-bold! font-[DM Sans]!">
                 Parents
               </span>
             </motion.h2>

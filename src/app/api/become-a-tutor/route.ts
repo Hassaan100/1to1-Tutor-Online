@@ -1004,9 +1004,9 @@ Personal Information
 >
 
 ${infoBox(
-  "First Name",
-  safe.firstName,
-)}
+      "First Name",
+      safe.firstName,
+    )}
 
 </td>
 
@@ -1018,9 +1018,9 @@ ${infoBox(
 >
 
 ${infoBox(
-  "Last Name",
-  safe.lastName,
-)}
+      "Last Name",
+      safe.lastName,
+    )}
 
 </td>
 
@@ -1035,9 +1035,9 @@ ${infoBox(
 >
 
 ${infoBox(
-  "Email",
-  safe.email,
-)}
+      "Email",
+      safe.email,
+    )}
 
 </td>
 
@@ -1048,9 +1048,9 @@ ${infoBox(
 >
 
 ${infoBox(
-  "Phone / WhatsApp",
-  safe.phone,
-)}
+      "Phone / WhatsApp",
+      safe.phone,
+    )}
 
 </td>
 
@@ -1065,9 +1065,9 @@ ${infoBox(
 >
 
 ${infoBox(
-  "Country",
-  safe.country,
-)}
+      "Country",
+      safe.country,
+    )}
 
 </td>
 
@@ -1078,9 +1078,9 @@ ${infoBox(
 >
 
 ${infoBox(
-  "City",
-  safe.city,
-)}
+      "City",
+      safe.city,
+    )}
 
 </td>
 
@@ -1095,9 +1095,9 @@ ${infoBox(
 >
 
 ${infoBox(
-  "Gender",
-  safe.gender,
-)}
+      "Gender",
+      safe.gender,
+    )}
 
 </td>
 
@@ -1108,9 +1108,9 @@ ${infoBox(
 >
 
 ${infoBox(
-  "Nationality",
-  safe.nationality,
-)}
+      "Nationality",
+      safe.nationality,
+    )}
 
 </td>
 
@@ -1143,21 +1143,21 @@ Teaching Profile
 
 
 ${infoBox(
-  "Subjects",
-  safe.subjects,
-)}
+      "Subjects",
+      safe.subjects,
+    )}
 
 
 ${infoBox(
-  "Qualification",
-  safe.qualification,
-)}
+      "Qualification",
+      safe.qualification,
+    )}
 
 
 ${infoBox(
-  "Teaching Experience",
-  safe.experienceYears,
-)}
+      "Teaching Experience",
+      safe.experienceYears,
+    )}
 
 </div>
 
@@ -1184,21 +1184,21 @@ Experience & Introduction
 
 
 ${textBox(
-  "Teaching Experience Details",
-  safe.experienceDetails,
-)}
+      "Teaching Experience Details",
+      safe.experienceDetails,
+    )}
 
 
 ${textBox(
-  "Short Introduction",
-  safe.introduction,
-)}
+      "Short Introduction",
+      safe.introduction,
+    )}
 
 
 ${textBox(
-  "Cover Letter",
-  safe.coverLetter,
-)}
+      "Cover Letter",
+      safe.coverLetter,
+    )}
 
 </div>
 
@@ -1225,21 +1225,21 @@ Teaching Availability
 
 
 ${infoBox(
-  "General Availability",
-  safe.availability,
-)}
+      "General Availability",
+      safe.availability,
+    )}
 
 
 ${infoBox(
-  "Preferred Teaching Time",
-  safe.preferredTime,
-)}
+      "Preferred Teaching Time",
+      safe.preferredTime,
+    )}
 
 
 ${infoBox(
-  "Teaching Time Zone",
-  safe.teachingTimeZone,
-)}
+      "Teaching Time Zone",
+      safe.teachingTimeZone,
+    )}
 
 </div>
 
@@ -1289,8 +1289,8 @@ Profile Image:
 </strong>
 
 ${escapeHtml(
-  profileImage.name,
-)}
+      profileImage.name,
+    )}
 
 <br />
 
@@ -1300,8 +1300,8 @@ CV / Resume:
 </strong>
 
 ${escapeHtml(
-  cvFile.name,
-)}
+      cvFile.name,
+    )}
 
 <br />
 
