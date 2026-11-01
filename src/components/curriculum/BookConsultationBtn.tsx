@@ -19,7 +19,7 @@ export default function BookConsultationBtn({ countryName }: BookConsultationBtn
           pricingPlan: "Book a Free Consultation",
         })
       }
-      className="btn-primary cursor-pointer"
+      className="btn-primary cursor-pointer text-[14px]! px-5! py-4!"
     >
       <span>Book a Free Consultation</span>
       <FaArrowRight className="text-xs transition-transform duration-300 group-hover:translate-x-1" />

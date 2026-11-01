@@ -440,7 +440,7 @@ export default function IXLSubjectWorkspace({
                   National & International Curriculum
                 </span>
               </div>
-              <h1 className="text-xl! sm:text-2xl! font-bold tracking-tight text-[#10386D] leading-tight mb-1! mt-0!">
+              <h1 className="mt-3! text-xl! sm:text-2xl! lg:text-3xl! font-bold tracking-tight text-[#10386D] leading-tight mb-3! ">
                 {subject.title} Curriculum
               </h1>
               <p className="max-w-2xl text-xs sm:text-sm leading-relaxed text-slate-600 mb-0! mt-0!">
@@ -775,13 +775,13 @@ export default function IXLSubjectWorkspace({
                     )}
                   </div>
                   {/* IXL Header: Big Title + Top-Right Assessment Button */}
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-slate-100 pb-6">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-slate-100 ">
                     <div>
                       <h1
                         style={{ color: activeColor }}
-                        className="font-['DM Sans']! text-2xl! font-bold tracking-tight sm:text-3xl` lg:text-[42px]! leading-tight"
+                        className="font-['DM Sans']! text-2xl! font-bold tracking-tight sm:text-2xl` lg:text-[36px]! leading-tight "
                       >
-                        {activeLevel.levelLabel} <span className="text-[var(--clr-theme-secondary)] font-['DM Sans']!">{subject.title} </span>
+                        {activeLevel.levelLabel} <span className="text-[var(--clr-theme-secondary)] font-['DM Sans']! font-bold!">{subject.title} </span>
                       </h1>
                       <p className="mt-1.5 font-['Inter'] text-sm leading-relaxed text-slate-600 max-w-2xl">
                         {activeLevel.description ||
@@ -800,10 +800,10 @@ export default function IXLSubjectWorkspace({
                             grade: activeLevel?.levelLabel,
                           })
                         }
-                        className="btn-secondary"
+                        className="btn-secondary py-3! text-[15px]! font-bold"
                       >
                         <span>Need help with {activeLevel.levelLabel}?</span>
-                        <FaArrowRight className="text-xs transition-transform duration-300 group-hover:translate-x-1" />
+                        <FaArrowRight className="text-sm!  transition-transform duration-300 group-hover:translate-x-1" />
                       </button>
                     </div>
                   </div>

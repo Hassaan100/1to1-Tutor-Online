@@ -82,8 +82,8 @@ export default async function CountryCurriculumPage({
           {/* Breadcrumb */}
 
 
-          <div className="flex flex-col gap-3 sm:gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
+          <div className="flex flex-col gap-3 sm:gap-4! lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4!">
               <div className="relative flex h-10 w-14 sm:h-11 sm:w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50 shadow-2xs">
                 <Image
                   src={country.flagImage}
@@ -94,14 +94,14 @@ export default async function CountryCurriculumPage({
                   unoptimized
                 />
               </div>
-              <div className="flex-1 min-w-0">
+              <div className=" min-w-0! flex-1  gap-5! ">
                 <div className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#108E85]/10 px-2.5 py-0.5 mb-1 mt-0!">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#108E85]" />
-                  <span className="text-[10px]! font-bold uppercase tracking-wider text-[#108E85]">
+                  <span className="text-[10px]! font-bold uppercase tracking-wider text-[#108E85] ">
                     National & International Curriculum
                   </span>
                 </div>
-                <h1 className="text-xl! sm:text-2xl! font-bold tracking-tight text-[#10386D] leading-tight mb-1! mt-0!">
+                <h1 className="mt-3! text-xl! sm:text-3xl! font-bold tracking-tight text-[#10386D] leading-tight mb-3! ">
                   {country.name} Curriculum
                 </h1>
                 <p className="max-w-2xl text-xs sm:text-sm leading-relaxed text-slate-600 mb-0! mt-0!">
