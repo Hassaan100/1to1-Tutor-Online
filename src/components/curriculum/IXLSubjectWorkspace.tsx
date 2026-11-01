@@ -197,9 +197,8 @@ export default function IXLSubjectWorkspace({
   } = useGetCurriculumSubjectQuery(
     { country: country.code, subject: subject.slug },
     {
-      refetchOnMountOrArgChange: true,
-      refetchOnFocus: true,
-      refetchOnReconnect: true,
+      refetchOnFocus: false,
+      refetchOnReconnect: false,
     }
   );
 
