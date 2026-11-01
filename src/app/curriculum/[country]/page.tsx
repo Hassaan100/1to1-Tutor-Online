@@ -18,6 +18,9 @@ import {
 } from "react-icons/fa";
 import BookConsultationBtn from "@/components/curriculum/BookConsultationBtn";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function generateMetadata({
   params,
 }: {

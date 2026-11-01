@@ -8,6 +8,18 @@ import {
   invalidateCurriculumCache,
 } from "@/lib/curriculumCache";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+export const fetchCache = "force-no-store";
+
+export const NO_CACHE_HEADERS = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0, s-maxage=0",
+  "CDN-Cache-Control": "no-store",
+  "Surrogate-Control": "no-store",
+  "Pragma": "no-cache",
+  "Expires": "0",
+};
+
 export { invalidateCurriculumCache };
 
 function formatUkGeneralScience(curriculumData: any) {
@@ -53,6 +65,11 @@ export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const country = searchParams.get("country")?.trim().toLowerCase();
   const subject = searchParams.get("subject")?.trim().toLowerCase();
+  const bypassCache =
+    request.headers.get("cache-control")?.includes("no-cache") ||
+    request.headers.get("pragma")?.includes("no-cache") ||
+    searchParams.has("_t") ||
+    searchParams.has("nocache");
 
   // If no params, list all available curriculum headers
   if (!country && !subject) {
@@ -61,20 +78,23 @@ export async function GET(request: NextRequest) {
       const all = await Curriculum.find({}, { levels: 0 }).select("-__v").lean();
       return NextResponse.json(
         { success: true, count: all.length, data: all },
-        { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } }
+        { headers: NO_CACHE_HEADERS }
       );
     } catch {
-      return NextResponse.json({ success: true, count: 0, data: [] });
+      return NextResponse.json(
+        { success: true, count: 0, data: [] },
+        { headers: NO_CACHE_HEADERS }
+      );
     }
   }
 
   // If only country provided, get all subjects for that country
   if (country && !subject) {
     const cacheKey = `country:${country}`;
-    const cached = getCached(cacheKey);
+    const cached = getCached(cacheKey, bypassCache);
     if (cached) {
       return NextResponse.json(cached, {
-        headers: { "Cache-Control": "no-store, no-cache, must-revalidate" },
+        headers: NO_CACHE_HEADERS,
       });
     }
 
@@ -94,35 +114,38 @@ export async function GET(request: NextRequest) {
       setCache(cacheKey, response);
 
       return NextResponse.json(response, {
-        headers: { "Cache-Control": "no-store, no-cache, must-revalidate" },
+        headers: NO_CACHE_HEADERS,
       });
     } catch {
       // Fallback to static seed data
       const seedItems = allSeedCurriculum.filter(
         (s) => s.countryCode.toLowerCase() === country
       );
-      return NextResponse.json({
-        success: true,
-        available: seedItems.length > 0,
-        countryCode: country,
-        count: seedItems.length,
-        data: seedItems,
-      });
+      return NextResponse.json(
+        {
+          success: true,
+          available: seedItems.length > 0,
+          countryCode: country,
+          count: seedItems.length,
+          data: seedItems,
+        },
+        { headers: NO_CACHE_HEADERS }
+      );
     }
   }
 
   if (!country || !subject) {
     return NextResponse.json(
       { error: "Both 'country' and 'subject' query parameters are required." },
-      { status: 400 }
+      { status: 400, headers: NO_CACHE_HEADERS }
     );
   }
 
   const cacheKey = `${country}:${subject}`;
-  const cached = getCached(cacheKey);
+  const cached = getCached(cacheKey, bypassCache);
   if (cached) {
     return NextResponse.json(cached, {
-      headers: { "Cache-Control": "no-store, no-cache, must-revalidate" },
+      headers: NO_CACHE_HEADERS,
     });
   }
 
@@ -150,7 +173,7 @@ export async function GET(request: NextRequest) {
       };
       setCache(cacheKey, response);
       return NextResponse.json(response, {
-        headers: { "Cache-Control": "no-store, no-cache, must-revalidate" },
+        headers: NO_CACHE_HEADERS,
       });
     }
 
@@ -179,7 +202,7 @@ export async function GET(request: NextRequest) {
       ).catch(() => {});
 
       return NextResponse.json(response, {
-        headers: { "Cache-Control": "no-store, no-cache, must-revalidate" },
+        headers: NO_CACHE_HEADERS,
       });
     }
 
@@ -193,7 +216,7 @@ export async function GET(request: NextRequest) {
     setCache(cacheKey, emptyResponse);
 
     return NextResponse.json(emptyResponse, {
-      headers: { "Cache-Control": "public, s-maxage=1800, stale-while-revalidate=3600" },
+      headers: NO_CACHE_HEADERS,
     });
   } catch (error) {
     console.error("Curriculum GET error:", error);
@@ -212,18 +235,24 @@ export async function GET(request: NextRequest) {
       const finalData = isUkGeneralScience
         ? formatUkGeneralScience(seedItem)
         : seedItem;
-      return NextResponse.json({
-        available: true,
-        data: finalData,
-      });
+      return NextResponse.json(
+        {
+          available: true,
+          data: finalData,
+        },
+        { headers: NO_CACHE_HEADERS }
+      );
     }
 
-    return NextResponse.json({
-      available: false,
-      countryCode: country,
-      subjectSlug: subject,
-      message: "Coming Soon",
-    });
+    return NextResponse.json(
+      {
+        available: false,
+        countryCode: country,
+        subjectSlug: subject,
+        message: "Coming Soon",
+      },
+      { headers: NO_CACHE_HEADERS }
+    );
   }
 }
 

@@ -8,6 +8,7 @@ import {
 import { getCountry } from "@/components/curriculum/countries";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 function resolveCountryCode(pref?: string | null): string {
   if (!pref) return "gb";

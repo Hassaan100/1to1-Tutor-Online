@@ -17,9 +17,10 @@ if (process.env.NODE_ENV !== "production") {
   globalForCache.curriculumMemoryCache = curriculumMemoryCache;
 }
 
-const CACHE_TTL_MS = 1000 * 60 * 30; // 30 minutes in-memory cache
+const CACHE_TTL_MS = 1000 * 5; // 5 seconds micro-cache for burst protection; keeps live updates fresh
 
-export function getCached(key: string) {
+export function getCached(key: string, bypass = false) {
+  if (bypass) return null;
   const entry = curriculumMemoryCache.get(key.toLowerCase().trim());
   if (entry && Date.now() - entry.timestamp < CACHE_TTL_MS) {
     return entry.data;

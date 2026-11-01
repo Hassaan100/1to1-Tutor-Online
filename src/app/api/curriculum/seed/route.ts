@@ -2,6 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Curriculum from "@/models/Curriculum";
 import { allSeedCurriculum } from "@/data/curriculumSeedData";
+import { invalidateCurriculumCache } from "@/lib/curriculumCache";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export async function POST(_request: NextRequest) {
   try {
@@ -16,6 +20,8 @@ export async function POST(_request: NextRequest) {
       );
       seededItems.push(`${doc.countryName} - ${doc.subjectName}`);
     }
+
+    invalidateCurriculumCache();
 
     return NextResponse.json({
       success: true,

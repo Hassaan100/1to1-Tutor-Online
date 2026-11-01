@@ -4,6 +4,18 @@ import Curriculum from "@/models/Curriculum";
 import { allSeedCurriculum } from "@/data/curriculumSeedData";
 import { invalidateCurriculumCache } from "@/lib/curriculumCache";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+export const fetchCache = "force-no-store";
+
+export const NO_CACHE_HEADERS = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0, s-maxage=0",
+  "CDN-Cache-Control": "no-store",
+  "Surrogate-Control": "no-store",
+  "Pragma": "no-cache",
+  "Expires": "0",
+};
+
 async function saveCurriculumAndInvalidate(
   curriculum: any,
   cleanCountry: string,
@@ -90,7 +102,7 @@ export async function GET(
             available: true,
             data: finalData,
           },
-          { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } }
+          { headers: NO_CACHE_HEADERS }
         );
       }
 
@@ -101,7 +113,7 @@ export async function GET(
           subjectSlug: subject,
           message: "Coming Soon",
         },
-        { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } }
+        { headers: NO_CACHE_HEADERS }
       );
     }
 
@@ -114,7 +126,7 @@ export async function GET(
         available: true,
         data: finalData,
       },
-      { headers: { "Cache-Control": "no-store, no-cache, must-revalidate" } }
+      { headers: NO_CACHE_HEADERS }
     );
   } catch (error) {
     console.error("Curriculum dynamic GET error:", error);
@@ -129,15 +141,18 @@ export async function GET(
         ? formatUkGeneralScience(seedItem)
         : seedItem;
 
-      return NextResponse.json({
-        available: true,
-        data: finalData,
-      });
+      return NextResponse.json(
+        {
+          available: true,
+          data: finalData,
+        },
+        { headers: NO_CACHE_HEADERS }
+      );
     }
 
     return NextResponse.json(
       { error: "Failed to retrieve curriculum." },
-      { status: 500 }
+      { status: 500, headers: NO_CACHE_HEADERS }
     );
   }
 }

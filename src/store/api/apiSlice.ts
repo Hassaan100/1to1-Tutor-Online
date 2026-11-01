@@ -51,6 +51,11 @@ export const apiSlice = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: "/api",
     timeout: 15000, // 15s timeout prevents premature abort on email & DB operations
+    prepareHeaders: (headers) => {
+      headers.set("Cache-Control", "no-cache");
+      headers.set("Pragma", "no-cache");
+      return headers;
+    },
   }),
   tagTypes: ["Curriculum", "Subjects", "Resources", "Tutor", "Contact"],
   endpoints: (builder) => ({

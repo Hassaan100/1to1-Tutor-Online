@@ -6,6 +6,9 @@ import {
 } from "@/components/curriculum/countries";
 import IXLSubjectWorkspace from "@/components/curriculum/IXLSubjectWorkspace";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function generateMetadata({
   params,
 }: {

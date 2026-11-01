@@ -198,6 +198,8 @@ export default function IXLSubjectWorkspace({
     { country: country.code, subject: subject.slug },
     {
       refetchOnMountOrArgChange: true,
+      refetchOnFocus: true,
+      refetchOnReconnect: true,
     }
   );
 
@@ -352,13 +354,32 @@ export default function IXLSubjectWorkspace({
     );
   }, [activeLevel]);
 
-  // Filtered categories based on search query
+  // Filtered categories based on search query with alphabet prefix support
   const filteredCategories = useMemo(() => {
-    if (!activeLevel) return [];
-    if (!searchQuery.trim()) return activeLevel.categories;
+    if (!activeLevel || !Array.isArray(activeLevel.categories)) return [];
+
+    // Ensure every category has an alphabet prefix (e.g., A. B. C. ...) if not already present
+    const normalizedCategories: ICategory[] = activeLevel.categories.map((cat, idx) => {
+      const rawName = (cat.categoryName || "").trim();
+      // If it already starts with an alphabet prefix like "A. ", "B. ", keep it as is
+      if (/^[A-Z]\.\s*/i.test(rawName)) {
+        return cat;
+      }
+
+      // Check if topics have a code prefix like "A.1", "B.2"
+      const codeMatch = cat.topics?.find((t) => t.code)?.code?.match(/^([A-Z]+)[.\-_]/i);
+      const letter = codeMatch && codeMatch[1] ? codeMatch[1].toUpperCase() : String.fromCharCode(65 + idx);
+
+      return {
+        ...cat,
+        categoryName: `${letter}. ${rawName}`,
+      };
+    });
+
+    if (!searchQuery.trim()) return normalizedCategories;
 
     const q = searchQuery.toLowerCase().trim();
-    return activeLevel.categories
+    return normalizedCategories
       .map((cat) => {
         const matchingTopics = cat.topics.filter(
           (t) =>

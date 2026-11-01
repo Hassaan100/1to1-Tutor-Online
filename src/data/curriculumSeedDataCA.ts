@@ -4713,15 +4713,6 @@ export const caPhysicsData: SubjectCurriculumSeed = {
               "name": "Communication technologies and wave applications"
             }
           ]
-        },
-        {
-          "categoryName": "G. Placement and contextual note",
-          "topics": [
-            {
-              "code": "G.1",
-              "name": "Placement note: In jurisdictions where Grade 9 science is integrated, these physics concepts should be coordinated with biology, chemistry and Earth/space learning rather than treated as a separate course."
-            }
-          ]
         }
       ]
     },
