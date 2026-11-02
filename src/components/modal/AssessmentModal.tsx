@@ -1,6 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
+import { countries as curriculumCountries } from "@/components/curriculum/countries";
+import curriculumSubjectLevels from "@/data/curriculumSubjectLevels.json";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { useCustomContext } from "@/context/context";
@@ -22,6 +24,19 @@ type CountryOption = {
   code: string;
   flag: string;
 };
+
+// Top-level supported curriculum countries
+const topLevelCountries: CountryOption[] = [
+  { name: "United Kingdom", code: "+44", flag: "https://flagcdn.com/w80/gb.png" },
+  { name: "United States", code: "+1", flag: "https://flagcdn.com/w80/us.png" },
+  { name: "Canada", code: "+1", flag: "https://flagcdn.com/w80/ca.png" },
+  { name: "United Arab Emirates", code: "+971", flag: "https://flagcdn.com/w80/ae.png" },
+  { name: "Saudi Arabia", code: "+966", flag: "https://flagcdn.com/w80/sa.png" },
+  { name: "Qatar", code: "+974", flag: "https://flagcdn.com/w80/qa.png" },
+  { name: "Australia", code: "+61", flag: "https://flagcdn.com/w80/au.png" },
+  { name: "New Zealand", code: "+64", flag: "https://flagcdn.com/w80/nz.png" },
+  { name: "Ireland", code: "+353", flag: "https://flagcdn.com/w80/ie.png" },
+];
 
 const countryOptions: CountryOption[] = [
   // Core Curricula Countries
@@ -77,27 +92,6 @@ const availableSubjects = [
   "General Science",
   "Mathematics",
   "Physics",
-  "Computer Science",
-  "Islamic Studies & Quran",
-  "Other",
-];
-
-const availableGrades = [
-  "Pre-K / Reception",
-  "Kindergarten / Year 1",
-  "Grade 1 / Year 2",
-  "Grade 2 / Year 3",
-  "Grade 3 / Year 4",
-  "Grade 4 / Year 5",
-  "Grade 5 / Year 6",
-  "Grade 6 / Year 7",
-  "Grade 7 / Year 8",
-  "Grade 8 / Year 9",
-  "Grade 9 / Year 10",
-  "Grade 10 / Year 11 (IGCSE / GCSE)",
-  "Grade 11 / Year 12 (AS / AP)",
-  "Grade 12 / Year 13 (A2 / IB)",
-  "College / University",
 ];
 
 const availablePricingPlans = [
@@ -139,7 +133,7 @@ const phonePatterns: Record<
 
 /* Sharp Corners Clean Input Class with generous padding */
 const inputClass =
-  "w-full rounded-none! border border-[#012454]/20 bg-white px-4 py-2.5! text-sm! text-[#012454] outline-none transition-all duration-200 placeholder:text-slate-400! hover:border-[#07B79A] focus:border-[#07B79A] focus:ring-1 focus:ring-[#07B79A] font-['Inter',sans-serif]!";
+  "w-full rounded-none! border border-[#012454]/20 bg-white px-4 py-2.5! text-[15px]! text-[#012454] outline-none transition-all duration-200 placeholder:text-slate-400! placeholder:text-[15px]! hover:border-[#07B79A] focus:border-[#07B79A] focus:ring-1 focus:ring-[#07B79A] font-['Inter',sans-serif]!";
 
 /* =========================================================
    MAIN COMPONENT
@@ -162,8 +156,8 @@ const AssessmentModal = () => {
 
   // Learning values (Pre-filled from context)
   const [country, setCountry] = useState("United States");
-  const [subject, setSubject] = useState("Biology");
-  const [grade, setGrade] = useState("Grade 9");
+  const [subject, setSubject] = useState("");
+  const [grade, setGrade] = useState("");
   const [pricingPlan, setPricingPlan] = useState("");
   const [category, setCategory] = useState("");
   const [topic, setTopic] = useState("");
@@ -193,13 +187,111 @@ const AssessmentModal = () => {
       c.code.includes(phoneSearch)
   );
 
-  const filteredCountries = countryOptions.filter((c) =>
+  const filteredCountries = topLevelCountries.filter((c) =>
     c.name.toLowerCase().includes(countrySearch.toLowerCase())
   );
 
+  // Active curriculum country matching the currently selected country
+  const activeCurriculumCountry = useMemo(() => {
+    if (!country) return undefined;
+    const clean = country.toLowerCase().trim();
+    return curriculumCountries.find(
+      (c) =>
+        c.name.toLowerCase() === clean ||
+        c.code.toLowerCase() === clean ||
+        c.name.toLowerCase().includes(clean) ||
+        clean.includes(c.name.toLowerCase())
+    );
+  }, [country]);
+
+  // Subject slug helper
+  const subjectSlug = useMemo(() => {
+    if (!subject) return "";
+    const clean = subject.toLowerCase().trim();
+    const aliasMap: Record<string, string> = {
+      math: "mathematics",
+      maths: "mathematics",
+      science: "general-science",
+      "general science": "general-science",
+      "computer science": "computer-science",
+      "islamic studies & quran": "islamic-studies",
+    };
+    return aliasMap[clean] || clean.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }, [subject]);
+
+  // Dynamic levels matching this country's exact curriculum for the SELECTED subject
+  const dynamicLevels = useMemo(() => {
+    // If no subject selected yet, no levels to display
+    if (!subject) return [];
+
+    const countryCode = activeCurriculumCountry?.code?.toLowerCase();
+    if (countryCode && (curriculumSubjectLevels as any)[countryCode]) {
+      const countrySubjects = (curriculumSubjectLevels as any)[countryCode];
+      if (countrySubjects[subjectSlug] && Array.isArray(countrySubjects[subjectSlug]) && countrySubjects[subjectSlug].length > 0) {
+        return countrySubjects[subjectSlug] as string[];
+      }
+    }
+
+    // If this country and subject do not have curriculum levels defined, return empty
+    return [];
+  }, [activeCurriculumCountry, subject, subjectSlug]);
+
+  // Dynamic Label for Grade / Class Level field based on country's education pattern
+  const levelFieldLabel = useMemo(() => {
+    const system = activeCurriculumCountry?.systemLabel?.trim();
+    if (!system) return "Grade / Class Level";
+    if (system.toLowerCase() === "year") return "Year Level";
+    if (system.toLowerCase() === "grade") return "Grade Level";
+    if (system.toLowerCase() === "class") return "Class Level";
+    if (system.toLowerCase().includes("class") && system.toLowerCase().includes("year")) {
+      return "Class / Year Level";
+    }
+    return `${system} Level`;
+  }, [activeCurriculumCountry]);
+
+  // Synchronize grade when country or subject changes
+  useEffect(() => {
+    if (!subject) {
+      setGrade("");
+      return;
+    }
+
+    // If no levels are supported yet for this subject in the selected country
+    if (dynamicLevels.length === 0) {
+      setGrade("Not any levels supported yet");
+      return;
+    }
+
+    if (dynamicLevels.includes(grade)) return;
+
+    if (assessmentData?.grade && dynamicLevels.includes(assessmentData.grade)) {
+      setGrade(assessmentData.grade);
+      return;
+    }
+
+    const matchNumber = grade.match(/\b([0-9]+)\b/);
+    if (matchNumber) {
+      const num = matchNumber[1];
+      const matched = dynamicLevels.find((lvl) => {
+        const lvlMatch = lvl.match(/\b([0-9]+)\b/);
+        return lvlMatch && lvlMatch[1] === num;
+      });
+      if (matched) {
+        setGrade(matched);
+        return;
+      }
+    }
+
+    if (dynamicLevels.length > 0) {
+      setGrade(dynamicLevels[0] || "");
+    } else {
+      setGrade("Not any levels supported yet");
+    }
+  }, [country, subject, dynamicLevels, assessmentData?.grade]);
+
   const selectedCountryObj =
-    countryOptions.find((c) => c.name.toLowerCase() === country.toLowerCase()) ||
-    countryOptions[0];
+    topLevelCountries.find((c) => c.name.toLowerCase() === country.toLowerCase()) ||
+    topLevelCountries[0];
 
   // Sync pre-filled values
   useEffect(() => {
@@ -215,9 +307,13 @@ const AssessmentModal = () => {
       }
       if (assessmentData?.subject) {
         setSubject(assessmentData.subject);
+      } else {
+        setSubject("");
       }
       if (assessmentData?.grade) {
         setGrade(assessmentData.grade);
+      } else {
+        setGrade("");
       }
       if (assessmentData?.category) {
         setCategory(assessmentData.category);
@@ -445,7 +541,7 @@ const AssessmentModal = () => {
                     <div>
                       <div className="mb-2 flex items-center gap-2">
                         <i className="fa-solid fa-user text-[11px] text-[#07B79A]" />
-                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
+                        <label className="text-sm font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                           First Name <span className="text-red-500">*</span>
                         </label>
                       </div>
@@ -462,7 +558,7 @@ const AssessmentModal = () => {
                     <div>
                       <div className="mb-2 flex items-center gap-2">
                         <i className="fa-solid fa-user text-[11px] text-[#07B79A]" />
-                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
+                        <label className="text-sm font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                           Last Name <span className="text-red-500">*</span>
                         </label>
                       </div>
@@ -482,7 +578,7 @@ const AssessmentModal = () => {
                     <div>
                       <div className="mb-2 flex items-center gap-2">
                         <i className="fa-solid fa-envelope text-[11px] text-[#07B79A]" />
-                        <label className="text-xs! font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
+                        <label className="text-sm! font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                           Email Address <span className="text-red-500">*</span>
                         </label>
                       </div>
@@ -499,7 +595,7 @@ const AssessmentModal = () => {
                     <div>
                       <div className="mb-2 flex items-center gap-2">
                         <i className="fa-solid fa-phone text-[11px] text-[#07B79A]" />
-                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
+                        <label className="text-sm font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                           Phone / WhatsApp <span className="text-red-500">*</span>
                         </label>
                       </div>
@@ -603,7 +699,7 @@ const AssessmentModal = () => {
                     <div>
                       <div className="mb-2 flex items-center gap-2">
                         <i className="fa-solid fa-globe text-[11px] text-[#07B79A]" />
-                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
+                        <label className="text-sm font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                           Country <span className="text-red-500">*</span>
                         </label>
                       </div>
@@ -688,7 +784,7 @@ const AssessmentModal = () => {
                     <div>
                       <div className="mb-2 flex items-center gap-2">
                         <i className="fa-solid fa-book-open text-[11px] text-[#07B79A]" />
-                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
+                        <label className="text-sm font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                           Subject <span className="text-red-500">*</span>
                         </label>
                       </div>
@@ -704,7 +800,7 @@ const AssessmentModal = () => {
                           }}
                           className="flex h-[46px] w-full items-center justify-between rounded-none! border border-[#012454]/20 bg-white px-3.5 text-sm text-left text-[#012454] transition hover:border-[#07B79A] cursor-pointer"
                         >
-                          <span className="font-medium truncate">{subject}</span>
+                          <span className={`truncate ${!subject ? "text-slate-400 font-normal" : "font-medium"}`}>{subject || "Select Subject"}</span>
                           <i className="fa-solid fa-chevron-down text-xs text-[#012454]/60" />
                         </button>
 
@@ -736,42 +832,78 @@ const AssessmentModal = () => {
                     <div>
                       <div className="mb-2 flex items-center gap-2">
                         <i className="fa-solid fa-graduation-cap text-[11px] text-[#07B79A]" />
-                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
-                          Grade / Class Level <span className="text-red-500">*</span>
+                        <label className="text-[14px]! font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
+                          {levelFieldLabel} <span className="text-red-500">*</span>
                         </label>
                       </div>
                       <div className="relative">
                         <button
                           type="button"
                           onClick={() => {
+                            if (!subject) {
+                              toast.info("Please select a subject first.");
+                              setSubjectDropdownOpen(true);
+                              return;
+                            }
+                            if (dynamicLevels.length === 0) {
+                              toast.info(`Curriculum levels for ${subject} in ${country} are not supported yet.`);
+                              return;
+                            }
                             setGradeDropdownOpen(!gradeDropdownOpen);
                             setPhoneCountryOpen(false);
                             setCountryDropdownOpen(false);
                             setSubjectDropdownOpen(false);
                             setPricingPlanDropdownOpen(false);
                           }}
-                          className="flex h-[46px] w-full items-center justify-between rounded-none! border border-[#012454]/20 bg-white px-3.5 text-sm text-left text-[#012454] transition hover:border-[#07B79A] cursor-pointer"
+                          className={`flex h-[46px] w-full items-center justify-between rounded-none! border border-[#012454]/20 bg-white px-3.5 text-sm text-left text-[#012454] transition hover:border-[#07B79A] cursor-pointer ${
+                            !subject || dynamicLevels.length === 0 ? "bg-slate-50" : ""
+                          }`}
                         >
-                          <span className="font-medium truncate">{grade}</span>
+                          <span
+                            className={`truncate ${
+                              !subject
+                                ? "text-slate-400 font-normal"
+                                : dynamicLevels.length === 0
+                                ? "text-amber-700 font-medium"
+                                : !grade
+                                ? "text-slate-400 font-normal"
+                                : "font-medium"
+                            }`}
+                          >
+                            {!subject
+                              ? "Select Subject First"
+                              : dynamicLevels.length === 0
+                              ? "Not any levels supported yet"
+                              : grade || `Select ${levelFieldLabel}`}
+                          </span>
                           <i className="fa-solid fa-chevron-down text-xs text-[#012454]/60" />
                         </button>
 
                         {gradeDropdownOpen && (
                           <div className="absolute left-0 top-full z-[100] mt-1 max-h-52 w-full overflow-y-auto rounded-none! border border-[#012454]/20 bg-white py-1 shadow-2xl">
-                            {availableGrades.map((g) => (
-                              <button
-                                key={g}
-                                type="button"
-                                onClick={() => {
-                                  setGrade(g);
-                                  setGradeDropdownOpen(false);
-                                }}
-                                className={`flex w-full items-center px-3 py-1.5 text-left text-xs font-medium text-[#012454] hover:bg-[#07B79A]/10 cursor-pointer ${grade === g ? "bg-[#07B79A]/15 font-bold" : ""
-                                  }`}
-                              >
-                                {g}
-                              </button>
-                            ))}
+                            {dynamicLevels.length > 0 ? (
+                              dynamicLevels.map((g) => (
+                                <button
+                                  key={g}
+                                  type="button"
+                                  onClick={() => {
+                                    setGrade(g);
+                                    setGradeDropdownOpen(false);
+                                  }}
+                                  className={`flex w-full items-center px-3 py-1.5 text-left text-xs font-medium text-[#012454] hover:bg-[#07B79A]/10 cursor-pointer ${grade === g ? "bg-[#07B79A]/15 font-bold" : ""
+                                    }`}
+                                >
+                                  {g}
+                                </button>
+                              ))
+                            ) : (
+                              <div className="p-3 text-center text-xs text-amber-700 bg-amber-50">
+                                <p className="font-semibold mb-0.5">Not any levels supported yet</p>
+                                <p className="text-[11px] text-slate-500">
+                                  Curriculum levels for {subject} in {country} are not available yet.
+                                </p>
+                              </div>
+                            )}
                           </div>
                         )}
                       </div>
@@ -782,13 +914,11 @@ const AssessmentModal = () => {
                       <div className="mb-2 flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <i className="fa-solid fa-tags text-[11px] text-[#07B79A]" />
-                          <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
+                          <label className="text-[14px]! font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                             Pricing Plan
                           </label>
                         </div>
-                        <span className="text-[10px] text-slate-400 font-medium">
-                          (Editable)
-                        </span>
+
                       </div>
                       <div className="relative">
                         <button
@@ -842,13 +972,11 @@ const AssessmentModal = () => {
                       <div className="mb-2 flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <i className="fa-solid fa-folder-tree text-[11px] text-[#07B79A]" />
-                          <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
+                          <label className="text-sm font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                             Category / Section
                           </label>
                         </div>
-                        <span className="text-[10px] text-slate-400 font-medium">
-                          (Optional)
-                        </span>
+
                       </div>
                       <input
                         type="text"
@@ -863,13 +991,10 @@ const AssessmentModal = () => {
                       <div className="mb-2 flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <i className="fa-solid fa-lightbulb text-[11px] text-[#07B79A]" />
-                          <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
+                          <label className="text-sm font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                             Specific Topic / topic
                           </label>
                         </div>
-                        <span className="text-[10px] text-slate-400 font-medium">
-                          (Optional)
-                        </span>
                       </div>
                       <input
                         type="text"
@@ -886,7 +1011,7 @@ const AssessmentModal = () => {
                     <div className="mb-2 flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <i className="fa-solid fa-comment-dots text-[11px] text-[#07B79A]" />
-                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
+                        <label className="text-sm font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
                           Learning Goals / Preferred Timings
                         </label>
                       </div>

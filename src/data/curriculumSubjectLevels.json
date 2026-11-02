@@ -1,0 +1,434 @@
+{
+  "sa": {
+    "english": [
+      "Class 1",
+      "Class 2",
+      "Class 3",
+      "Class 4",
+      "Class 5",
+      "Class 6",
+      "Class 7",
+      "Class 8",
+      "Class 9",
+      "Class 10",
+      "Class 11",
+      "Class 12"
+    ],
+    "general-science": [
+      "Class 1",
+      "Class 2",
+      "Class 3",
+      "Class 4",
+      "Class 5",
+      "Class 6",
+      "Class 7",
+      "Class 8",
+      "Class 9"
+    ],
+    "mathematics": [
+      "Class 1",
+      "Class 2",
+      "Class 3",
+      "Class 4",
+      "Class 5",
+      "Class 6",
+      "Class 7",
+      "Class 8",
+      "Class 9",
+      "Class 10",
+      "Class 11",
+      "Class 12"
+    ],
+    "physics": [
+      "Class 9",
+      "Class 10",
+      "Class 11",
+      "Class 12"
+    ],
+    "biology": [
+      "Class 9",
+      "Class 10",
+      "Class 11",
+      "Class 12"
+    ],
+    "chemistry": [
+      "Class 9",
+      "Class 10",
+      "Class 11",
+      "Class 12"
+    ]
+  },
+  "ie": {
+    "physics": [
+      "1st Year",
+      "2nd Year",
+      "3rd Year",
+      "Transition Year"
+    ],
+    "mathematics": [
+      "Junior Infants",
+      "Senior Infants",
+      "1st Class",
+      "2nd Class",
+      "3rd Class",
+      "4th Class",
+      "5th Class",
+      "6th Class",
+      "1st Year",
+      "2nd Year",
+      "3rd Year",
+      "Transition Year"
+    ],
+    "general-science": [
+      "Junior Infants",
+      "Senior Infants",
+      "1st Class",
+      "2nd Class",
+      "3rd Class",
+      "4th Class",
+      "5th Class",
+      "6th Class",
+      "1st Year"
+    ],
+    "english": [
+      "Junior Infants",
+      "Senior Infants",
+      "1st Class",
+      "2nd Class",
+      "3rd Class",
+      "4th Class",
+      "5th Class",
+      "6th Class",
+      "1st Year",
+      "2nd Year",
+      "3rd Year",
+      "Transition Year"
+    ],
+    "chemistry": [
+      "1st Year",
+      "2nd Year",
+      "3rd Year",
+      "Transition Year"
+    ],
+    "biology": [
+      "1st Year",
+      "2nd Year",
+      "3rd Year",
+      "Transition Year"
+    ]
+  },
+  "ae": {
+    "physics": [
+      "Class 9",
+      "Class 10",
+      "Class 11",
+      "Class 12"
+    ],
+    "mathematics": [
+      "Class 1",
+      "Class 2",
+      "Class 3",
+      "Class 4",
+      "Class 5",
+      "Class 6",
+      "Class 7",
+      "Class 8",
+      "Class 9",
+      "Class 10",
+      "Class 11",
+      "Class 12"
+    ],
+    "general-science": [
+      "Class 1",
+      "Class 2",
+      "Class 3",
+      "Class 4",
+      "Class 5",
+      "Class 6",
+      "Class 7",
+      "Class 8",
+      "Class 9"
+    ],
+    "english": [
+      "Class 1",
+      "Class 2",
+      "Class 3",
+      "Class 4",
+      "Class 5",
+      "Class 6",
+      "Class 7",
+      "Class 8",
+      "Class 9",
+      "Class 10",
+      "Class 11",
+      "Class 12"
+    ],
+    "chemistry": [
+      "Class 9",
+      "Class 10",
+      "Class 11",
+      "Class 12"
+    ],
+    "biology": [
+      "Class 9",
+      "Class 10",
+      "Class 11",
+      "Class 12"
+    ]
+  },
+  "ca": {
+    "physics": [
+      "Grade 9",
+      "Grade 10",
+      "Grade 11",
+      "Grade 12"
+    ],
+    "mathematics": [
+      "Grade 1",
+      "Grade 2",
+      "Grade 3",
+      "Grade 4",
+      "Grade 5",
+      "Grade 6",
+      "Grade 7",
+      "Grade 8",
+      "Grade 9",
+      "Grade 10",
+      "Grade 11",
+      "Grade 12"
+    ],
+    "general-science": [
+      "Grade 1",
+      "Grade 2",
+      "Grade 3",
+      "Grade 4",
+      "Grade 5",
+      "Grade 6",
+      "Grade 7",
+      "Grade 8",
+      "Grade 9"
+    ],
+    "english": [
+      "Grade 1",
+      "Grade 2",
+      "Grade 3",
+      "Grade 4",
+      "Grade 5",
+      "Grade 6",
+      "Grade 7",
+      "Grade 8",
+      "Grade 9",
+      "Grade 10",
+      "Grade 11",
+      "Grade 12"
+    ],
+    "chemistry": [
+      "Grade 9",
+      "Grade 10",
+      "Grade 11",
+      "Grade 12"
+    ],
+    "biology": [
+      "Grade 9",
+      "Grade 10",
+      "Grade 11",
+      "Grade 12"
+    ]
+  },
+  "gb": {
+    "mathematics": [
+      "Year 1",
+      "Year 2",
+      "Year 3",
+      "Year 4",
+      "Year 5",
+      "Year 6",
+      "Year 7",
+      "Year 8",
+      "Year 9",
+      "Year 10",
+      "Year 11",
+      "Year 12"
+    ],
+    "english": [
+      "Year 1",
+      "Year 2",
+      "Year 3",
+      "Year 4",
+      "Year 5",
+      "Year 6",
+      "Year 7",
+      "Year 8",
+      "Year 9",
+      "Year 10",
+      "Year 11",
+      "Year 12"
+    ],
+    "general-science": [
+      "Year 1",
+      "Year 2",
+      "Year 3",
+      "Year 4",
+      "Year 5",
+      "Year 6",
+      "Year 7",
+      "Year 8",
+      "Year 9"
+    ],
+    "biology": [
+      "Year 9",
+      "Year 10",
+      "Year 11",
+      "Year 12",
+      "Year 13"
+    ],
+    "chemistry": [
+      "Year 9",
+      "Year 10",
+      "Year 11",
+      "Year 12"
+    ],
+    "physics": [
+      "Year 9",
+      "Year 10",
+      "Year 11",
+      "Year 12"
+    ]
+  },
+  "us": {
+    "english": [
+      "Grade 1",
+      "Grade 2",
+      "Grade 3",
+      "Grade 4",
+      "Grade 5",
+      "Grade 6",
+      "Grade 7",
+      "Grade 8",
+      "Grade 9",
+      "Grade 10",
+      "Grade 11",
+      "Grade 12"
+    ],
+    "biology": [
+      "Grade 9",
+      "Grade 10",
+      "Grade 11",
+      "Grade 12"
+    ],
+    "chemistry": [
+      "Grade 9",
+      "Grade 10",
+      "Grade 11",
+      "Grade 12"
+    ],
+    "general-science": [
+      "Grade 1",
+      "Grade 2",
+      "Grade 3",
+      "Grade 4",
+      "Grade 5",
+      "Grade 6",
+      "Grade 7",
+      "Grade 8",
+      "Grade 9",
+      "Grade 10",
+      "Grade 11",
+      "Grade 12"
+    ],
+    "mathematics": [
+      "Grade 1",
+      "Grade 2",
+      "Grade 3",
+      "Grade 4",
+      "Grade 5",
+      "Grade 6",
+      "Grade 7",
+      "Grade 8",
+      "Grade 9",
+      "Grade 10",
+      "Grade 11",
+      "Grade 12"
+    ],
+    "physics": [
+      "Grade 9",
+      "Grade 10",
+      "Grade 11",
+      "Grade 12"
+    ]
+  },
+  "qa": {
+    "english": [
+      "Grade 1",
+      "Grade 2",
+      "Grade 3",
+      "Grade 4",
+      "Grade 5",
+      "Grade 6",
+      "Grade 7",
+      "Grade 8",
+      "Grade 9",
+      "Grade 10",
+      "Grade 11",
+      "Grade 12"
+    ],
+    "general-science": [
+      "Grade 1",
+      "Grade 2",
+      "Grade 3",
+      "Grade 4",
+      "Grade 5",
+      "Grade 6",
+      "Grade 7",
+      "Grade 8",
+      "Grade 9",
+      "Grade 10",
+      "Grade 11",
+      "Grade 12"
+    ]
+  },
+  "au": {
+    "general-science": [
+      "Year 1",
+      "Year 2",
+      "Year 3",
+      "Year 4",
+      "Year 5",
+      "Year 6",
+      "Year 7",
+      "Year 8",
+      "Year 9",
+      "Year 10",
+      "Year 11",
+      "Year 12"
+    ],
+    "mathematics": [
+      "Year 1",
+      "Year 2",
+      "Year 3",
+      "Year 4",
+      "Year 5",
+      "Year 6",
+      "Year 7",
+      "Year 8",
+      "Year 9",
+      "Year 10",
+      "Year 11",
+      "Year 12"
+    ],
+    "english": [
+      "Year 1",
+      "Year 2",
+      "Year 3",
+      "Year 4",
+      "Year 5",
+      "Year 6",
+      "Year 7",
+      "Year 8",
+      "Year 9",
+      "Year 10",
+      "Year 11",
+      "Year 12"
+    ]
+  }
+}
