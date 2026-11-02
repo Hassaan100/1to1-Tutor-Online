@@ -2,12 +2,17 @@
 
 import Link from "next/link";
 import { FaArrowRightLong } from "react-icons/fa6";
+import { useCountry } from "@/context/CountryContext";
 
 interface CtaSection2Props {
   countryName?: string;
+  countryCode?: string;
 }
 
-const CtaSection2 = ({ countryName }: CtaSection2Props) => {
+const CtaSection2 = ({ countryName, countryCode }: CtaSection2Props) => {
+  const { activeCountry } = useCountry();
+  const resolvedCode = (countryCode || activeCountry?.code || "gb").toLowerCase();
+  const curriculumUrl = `/curriculum/${resolvedCode}`;
   return (
     <section className="bg-[var(--clr-theme-primary)] px-2 py-10 sm:py-12 lg:py-16 relative overflow-hidden rounded-none">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1250px] relative z-10">
@@ -31,10 +36,10 @@ const CtaSection2 = ({ countryName }: CtaSection2Props) => {
           {/* Buttons: stacked & full width on mobile, side by side from sm */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full max-w-xs min-[480px]:max-w-sm sm:max-w-none sm:w-auto">
             <Link
-              href="/courses"
+              href={curriculumUrl}
               className="btn-secondary w-full sm:w-auto justify-center"
             >
-              <span>View All Courses</span>
+              <span>View All Subjects</span>
               <FaArrowRightLong />
             </Link>
 

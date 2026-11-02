@@ -5,6 +5,7 @@ import Link from "next/link";
 import clsx from "clsx";
 import type { ReactNode } from "react";
 import type { LearningPlansData } from "@/lib/country-routing";
+import { useCustomContext } from "@/context/context";
 
 /* Brand colours from the reference (change here if you want your CSS vars instead) */
 const TEAL = "#14b8a6";
@@ -105,7 +106,7 @@ type Plan = {
   text: string;
   points: string[];
   action: string;
-  href: string;
+  href?: string;
   isPrimary: boolean; // true = navy card
   icon: ReactNode;
   image?: string; // optional real photo (transparent PNG works best)
@@ -122,7 +123,6 @@ const plans: Plan[] = [
       "Flexible lessons for busy families",
     ],
     action: "Start Learning",
-    href: "/sign-up",
     isPrimary: false,
     icon: <FamilyIcon />,
     illustration: <BooksLaptop />,
@@ -154,6 +154,7 @@ export default function HomeLearningPlans({
   countryName: _countryName,
 }: HomeLearningPlansProps) {
   const reduce = useReducedMotion();
+  const { openAssessmentModal } = useCustomContext();
 
   const heading =
     learningPlansData?.heading || "More support for every learning journey";
@@ -345,16 +346,30 @@ export default function HomeLearningPlans({
                   </motion.ul>
 
                   <div className="mt-auto pt-7">
-                    <Link
-                      href={plan.href}
-                      className={clsx(
-                        "w-full sm:w-auto text-sm! py-3!",
-                        dark ? "btn-secondary" : "btn-primary"
-                      )}
-                    >
-                      <span>{plan.action}</span>
-                      <FaArrowRightLong />
-                    </Link>
+                    {plan.href ? (
+                      <Link
+                        href={plan.href}
+                        className={clsx(
+                          "w-full sm:w-auto text-sm! py-3!",
+                          dark ? "btn-secondary" : "btn-primary"
+                        )}
+                      >
+                        <span>{plan.action}</span>
+                        <FaArrowRightLong />
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => openAssessmentModal()}
+                        className={clsx(
+                          "w-full sm:w-auto text-sm! py-3! cursor-pointer",
+                          dark ? "btn-secondary" : "btn-primary"
+                        )}
+                      >
+                        <span>{plan.action}</span>
+                        <FaArrowRightLong />
+                      </button>
+                    )}
                   </div>
                 </div>
 
