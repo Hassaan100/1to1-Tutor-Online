@@ -102,7 +102,7 @@ export default function HomePage({ countryData }: HomePageProps) {
           countryKey={data.key}
           countryName={data.countryName}
         />
-        <ParentVideoReviews />
+        {/* <ParentVideoReviews /> */}
         <HomeLearningPlans />
         <HomeFaqSection />
         <CtaSection2 countryName={data.countryName} countryCode={data.countryCode} />
