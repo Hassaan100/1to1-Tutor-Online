@@ -9,7 +9,6 @@ import CountriesWeServe from "@/components/curriculum/CountriesWeServe";
 import StudentEnrolmentProcess from "@/components/getting-started/StudentEnrolmentProcess";
 import HassleFreeRelationship from "@/components/getting-started/HassleFreeRelationship";
 import HomeTestimonialSection from "@/components/testimony/HomeTestimonialSection";
-import ParentVideoReviews from "@/components/testimony/ParentVideoReviews";
 import HomeLearningPlans from "@/components/education/HomeLearningPlans";
 import HomeFaqSection from "@/components/faq/HomeFaqSection";
 import CtaSection2 from "@/components/cta/CtaSection2";
