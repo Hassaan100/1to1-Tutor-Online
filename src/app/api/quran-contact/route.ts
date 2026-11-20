@@ -1,9 +1,14 @@
 import { Resend } from "resend";
+import { rateLimit } from "@/lib/security";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(request: Request) {
   try {
+    // 5 requests per IP every 10 minutes
+    const limited = rateLimit(request, "quran-contact", 5, 10 * 60 * 1000);
+    if (limited) return limited;
+
     const body = await request.json();
 
     const {
@@ -605,7 +610,6 @@ export async function POST(request: Request) {
         {
           success: false,
           message: "Failed to send email.",
-          error: error.message,
         },
         { status: 500 }
       );

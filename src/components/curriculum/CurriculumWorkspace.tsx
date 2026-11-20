@@ -127,13 +127,18 @@ export default function CurriculumWorkspace({
   const getPdfViewerUrl = (url: string) => {
     const match = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
 
-    if (match) {
+    if (match?.[1]) {
       const fileId = match[1];
 
-      return `https://drive.google.com/file/d/${fileId}/preview?embedded=true`;
+      return `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/preview?embedded=true`;
     }
 
-    return url;
+    // Only load https links in the viewer (blocks javascript:, data:, http:)
+    try {
+      return new URL(url).protocol === "https:" ? url : "about:blank";
+    } catch {
+      return "about:blank";
+    }
   };
 
   const list =
@@ -698,6 +703,9 @@ export default function CurriculumWorkspace({
                 }}
                 allow="autoplay"
                 allowFullScreen
+                // Embedded page cannot redirect our site or open forms/popups on our behalf
+                sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                referrerPolicy="no-referrer"
               />
             </div>
 

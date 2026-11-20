@@ -1,4 +1,5 @@
 import { connectDB } from "@/lib/mongodb";
+import { rateLimit } from "@/lib/security";
 import TutorApplication from "@/models/TutorApplication";
 
 export const runtime = "nodejs";
@@ -12,6 +13,10 @@ export const runtime = "nodejs";
 
 export async function GET(request: Request) {
   try {
+    // 30 requests per IP every 10 minutes
+    const limited = rateLimit(request, "check-email", 30, 10 * 60 * 1000);
+    if (limited) return limited;
+
     const { searchParams } = new URL(request.url);
     const email = searchParams.get("email")?.trim().toLowerCase();
 

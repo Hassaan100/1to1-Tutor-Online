@@ -152,41 +152,10 @@ export const apiSlice = createApi({
       }),
     }),
 
-    // 9. Save / Upsert Curriculum (Admin / Postman tool)
-    saveCurriculum: builder.mutation<any, Partial<ICurriculumData>>({
-      query: (body) => ({
-        url: "/curriculum/",
-        method: "POST",
-        body,
-      }),
-      invalidatesTags: (_result, _error, arg) => [
-        {
-          type: "Curriculum",
-          id: `${arg.countryCode?.toLowerCase()}-${arg.subjectSlug?.toLowerCase()}`,
-        },
-        { type: "Subjects" },
-      ],
-    }),
-
-    // 10. Delete Curriculum
-    deleteCurriculum: builder.mutation<
-      any,
-      { country: string; subject: string }
-    >({
-      query: ({ country, subject }) => ({
-        url: `/curriculum/?country=${encodeURIComponent(
-          country
-        )}&subject=${encodeURIComponent(subject)}`,
-        method: "DELETE",
-      }),
-      invalidatesTags: (_result, _error, { country, subject }) => [
-        {
-          type: "Curriculum",
-          id: `${country.toLowerCase()}-${subject.toLowerCase()}`,
-        },
-        { type: "Subjects" },
-      ],
-    }),
+    // NOTE: Curriculum create/update/delete is intentionally NOT exposed
+    // to the frontend. Those API routes require the server-only
+    // ADMIN_API_KEY header and must be called from an admin tool
+    // (Postman / curl), never from the public website.
   }),
 });
 
@@ -201,7 +170,5 @@ export const {
   useSubmitTutorApplicationMutation,
   useSubmitContactMutation,
   useSubmitQuranContactMutation,
-  useSaveCurriculumMutation,
-  useDeleteCurriculumMutation,
   usePrefetch,
 } = apiSlice;

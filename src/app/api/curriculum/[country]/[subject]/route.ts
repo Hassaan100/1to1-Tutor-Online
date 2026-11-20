@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireAdmin } from "@/lib/security";
 import { connectDB } from "@/lib/mongodb";
 import Curriculum from "@/models/Curriculum";
 import { allSeedCurriculum } from "@/data/curriculumSeedData";
@@ -221,6 +222,9 @@ export async function POST(
   { params }: { params: Promise<{ country: string; subject: string }> }
 ) {
   try {
+    const denied = requireAdmin(request);
+    if (denied) return denied;
+
     await connectDB();
     const { country, subject } = await params;
     const body = await parseRequestBody(request);
@@ -441,6 +445,9 @@ export async function PUT(
   { params }: { params: Promise<{ country: string; subject: string }> }
 ) {
   try {
+    const denied = requireAdmin(request);
+    if (denied) return denied;
+
     await connectDB();
     const { country, subject } = await params;
     const body = await parseRequestBody(request);
@@ -660,6 +667,9 @@ export async function PATCH(
   { params }: { params: Promise<{ country: string; subject: string }> }
 ) {
   try {
+    const denied = requireAdmin(request);
+    if (denied) return denied;
+
     await connectDB();
     const { country, subject } = await params;
     const body = await parseRequestBody(request);
@@ -948,6 +958,9 @@ export async function DELETE(
   { params }: { params: Promise<{ country: string; subject: string }> }
 ) {
   try {
+    const denied = requireAdmin(request);
+    if (denied) return denied;
+
     await connectDB();
     const { country, subject } = await params;
     const cleanCountry = country.trim().toLowerCase();

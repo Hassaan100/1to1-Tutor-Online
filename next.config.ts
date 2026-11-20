@@ -56,6 +56,28 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // Security headers for every page and API response
+        source: "/(.*)",
+        headers: [
+          // Stop other sites from embedding this site in an iframe (clickjacking)
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          // Stop browsers from guessing file types
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          // Do not leak full URLs to other sites
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          // Site does not use camera / mic / location
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+          // Always use HTTPS once visited (ignored on http://localhost)
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=31536000; includeSubDomains",
+          },
+        ],
+      },
     ];
   },
 };

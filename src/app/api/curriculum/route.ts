@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireAdmin } from "@/lib/security";
 import { connectDB } from "@/lib/mongodb";
 import Curriculum from "@/models/Curriculum";
 import { allSeedCurriculum } from "@/data/curriculumSeedData";
@@ -261,6 +262,9 @@ export async function GET(request: NextRequest) {
  */
 export async function POST(request: NextRequest) {
   try {
+    const denied = requireAdmin(request);
+    if (denied) return denied;
+
     await connectDB();
 
     const body = await request.json();
@@ -339,6 +343,9 @@ export async function POST(request: NextRequest) {
  */
 export async function DELETE(request: NextRequest) {
   try {
+    const denied = requireAdmin(request);
+    if (denied) return denied;
+
     await connectDB();
 
     const { searchParams } = new URL(request.url);

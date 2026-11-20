@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireAdmin } from "@/lib/security";
 import { connectDB } from "@/lib/mongodb";
 import Curriculum from "@/models/Curriculum";
 import { allSeedCurriculum } from "@/data/curriculumSeedData";
@@ -7,8 +8,11 @@ import { invalidateCurriculumCache } from "@/lib/curriculumCache";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-export async function POST(_request: NextRequest) {
+export async function POST(request: NextRequest) {
   try {
+    const denied = requireAdmin(request);
+    if (denied) return denied;
+
     await connectDB();
 
     const seededItems = [];

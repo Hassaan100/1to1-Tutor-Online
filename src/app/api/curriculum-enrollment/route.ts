@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { rateLimit } from "@/lib/security";
 import { connectDB } from "@/lib/mongodb";
 import CurriculumEnrollment from "@/models/CurriculumEnrollment";
 
@@ -22,6 +23,10 @@ function escapeHtml(value: unknown): string {
 
 export async function POST(request: Request) {
   try {
+    // 5 requests per IP every 10 minutes
+    const limited = rateLimit(request, "enrollment", 5, 10 * 60 * 1000);
+    if (limited) return limited;
+
     if (!process.env.RESEND_API_KEY) {
       return Response.json(
         {
@@ -533,9 +538,7 @@ export async function POST(request: Request) {
       {
         success: false,
         message:
-          error instanceof Error
-            ? error.message
-            : "Something went wrong. Please try again.",
+          "Something went wrong. Please try again.",
       },
       {
         status: 500,

@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { rateLimit } from "@/lib/security";
 import {
   SUPPORTED_QUERY_COUNTRIES,
   SupportedCountryCode,
@@ -29,6 +30,10 @@ function validateEmail(email: string): boolean {
 
 export async function POST(request: Request) {
   try {
+    // 5 requests per IP every 10 minutes
+    const limited = rateLimit(request, "submit-query", 5, 10 * 60 * 1000);
+    if (limited) return limited;
+
     if (!process.env.RESEND_API_KEY) {
       console.error("RESEND_API_KEY is not configured.");
       return Response.json(

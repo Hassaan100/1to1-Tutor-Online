@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { rateLimit, isHttpsUrl } from "@/lib/security";
 import dns from "dns/promises";
 import { connectDB } from "@/lib/mongodb";
 import TutorApplication from "@/models/TutorApplication";
@@ -231,17 +232,9 @@ export async function POST(
   request: Request,
 ) {
   try {
-    console.log(
-      "================================",
-    );
-
-    console.log(
-      "BECOME TUTOR REQUEST",
-    );
-
-    console.log(
-      "================================",
-    );
+    // 5 requests per IP every 60 minutes
+    const limited = rateLimit(request, "become-a-tutor", 5, 60 * 60 * 1000);
+    if (limited) return limited;
 
     /* =======================================================
        RESEND KEY
@@ -270,27 +263,6 @@ export async function POST(
 
     const formData =
       await request.formData();
-
-    /* =======================================================
-       DEBUG — TEMPORARY
-       Ye block sirf debugging ke liye hai. Issue solve hone
-       ke baad ise hata dein.
-    ======================================================== */
-
-    console.log(
-      "DEBUG: all formData keys ->",
-      Array.from(formData.keys()),
-    );
-
-    console.log(
-      "DEBUG: raw videoUrl value ->",
-      formData.get("videoUrl"),
-    );
-
-    console.log(
-      "DEBUG: typeof videoUrl value ->",
-      typeof formData.get("videoUrl"),
-    );
 
     /* =======================================================
        PERSONAL INFORMATION
@@ -480,11 +452,6 @@ export async function POST(
         "videoUrl",
       );
 
-    console.log(
-      "DEBUG: parsed videoUrl (after trim) ->",
-      JSON.stringify(videoUrl),
-    );
-
     /* =======================================================
        VALIDATION
     ======================================================== */
@@ -509,10 +476,6 @@ export async function POST(
       !preferredTime ||
       !teachingTimeZone
     ) {
-      console.log(
-        "DEBUG: failed at general required-fields check",
-      );
-
       return Response.json(
         {
           success: false,
@@ -572,10 +535,6 @@ export async function POST(
     ======================================================== */
 
     if (!profileImage) {
-      console.log(
-        "DEBUG: failed at profileImage check",
-      );
-
       return Response.json(
         {
           success: false,
@@ -589,10 +548,6 @@ export async function POST(
     }
 
     if (!cvFile) {
-      console.log(
-        "DEBUG: failed at cvFile check",
-      );
-
       return Response.json(
         {
           success: false,
@@ -606,10 +561,6 @@ export async function POST(
     }
 
     if (!videoUrl) {
-      console.log(
-        "DEBUG: failed at videoUrl check — videoUrl was empty/missing in formData",
-      );
-
       return Response.json(
         {
           success: false,
@@ -665,6 +616,48 @@ export async function POST(
     }
 
     /* =======================================================
+       FILE TYPE
+       Only allow the same types the form offers, so nobody
+       can email the admin an .exe / .html attachment.
+    ======================================================== */
+
+    const imageExt = profileImage.name.split(".").pop()?.toLowerCase() || "";
+    const cvExt = cvFile.name.split(".").pop()?.toLowerCase() || "";
+
+    if (
+      !["jpg", "jpeg", "png", "webp"].includes(imageExt) ||
+      !["image/jpeg", "image/png", "image/webp"].includes(profileImage.type)
+    ) {
+      return Response.json(
+        {
+          success: false,
+          message: "Profile image must be a JPG, PNG or WEBP file.",
+        },
+        { status: 400 },
+      );
+    }
+
+    if (!["pdf", "doc", "docx"].includes(cvExt)) {
+      return Response.json(
+        {
+          success: false,
+          message: "CV must be a PDF, DOC or DOCX file.",
+        },
+        { status: 400 },
+      );
+    }
+
+    if (!isHttpsUrl(videoUrl)) {
+      return Response.json(
+        {
+          success: false,
+          message: "Video introduction link is invalid. Please upload it again.",
+        },
+        { status: 400 },
+      );
+    }
+
+    /* =======================================================
        PHONE
     ======================================================== */
 
@@ -690,10 +683,6 @@ export async function POST(
       });
 
     if (existingApplication) {
-      console.log(
-        "DEBUG: duplicate application found",
-      );
-
       let duplicateMessage =
         "An application with this email address already exists.";
 
@@ -1731,10 +1720,6 @@ Thank you for choosing
        SEND ADMIN EMAIL
     ======================================================== */
 
-    console.log(
-      "Sending admin email...",
-    );
-
     const adminResult =
       await resend.emails.send({
         from: FROM_EMAIL,
@@ -1759,19 +1744,13 @@ Thank you for choosing
         {
           success: false,
           message:
-            adminResult.error.message ||
-            "Admin email could not be sent.",
+            "Your application could not be sent. Please try again later.",
         },
         {
           status: 500,
         },
       );
     }
-
-    console.log(
-      "Admin email sent:",
-      adminResult.data,
-    );
 
     /* =======================================================
        SEND APPLICANT EMAIL
@@ -1840,11 +1819,6 @@ Thank you for choosing
       );
     }
 
-    console.log(
-      "Applicant email sent:",
-      applicantResult.data,
-    );
-
     /* =======================================================
        SAVE TO MONGODB (NEW)
 
@@ -1874,10 +1848,6 @@ Thank you for choosing
       profileImageName: profileImage.name,
       cvFileName: cvFile.name,
     });
-
-    console.log(
-      "Application saved to MongoDB successfully.",
-    );
 
     /* =======================================================
        SUCCESS
@@ -1914,9 +1884,7 @@ Thank you for choosing
         success: false,
 
         message:
-          error instanceof Error
-            ? error.message
-            : "Internal server error. Please try again later.",
+          "Internal server error. Please try again later.",
       },
       {
         status: 500,

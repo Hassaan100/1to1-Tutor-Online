@@ -1,5 +1,27 @@
 import { NextResponse } from "next/server";
+import {
+  requireAdmin,
+  isAllowedResourceUrl,
+  isHttpsUrl,
+} from "@/lib/security";
 import { connectDB } from "@/lib/mongodb";
+import curriculumCountryContent from "@/data/curriculum-country-content.json";
+
+/**
+ * Only real country / subject / level combinations from the site's own
+ * curriculum data are accepted. This stops anyone from creating junk
+ * database records by calling this API with made-up values.
+ */
+function isKnownCurriculum(country: string, subject: string, level: string) {
+  const c = curriculumCountryContent.countries.find(
+    (item) => item.code === country.toLowerCase(),
+  );
+  if (!c) return false;
+  if (!curriculumCountryContent.subjects.some((s) => s.slug === subject.toLowerCase())) {
+    return false;
+  }
+  return c.levels.includes(level);
+}
 import CurriculumResource, {
   type ResourceKind,
 } from "@/models/CurriculumResource";
@@ -106,6 +128,13 @@ export async function GET(request: Request) {
       );
     }
 
+    if (!isKnownCurriculum(country, subject, level)) {
+      return NextResponse.json(
+        { error: "Unknown country, subject or level" },
+        { status: 400 },
+      );
+    }
+
     const filter = {
       country,
       subject,
@@ -189,6 +218,9 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
+    const denied = requireAdmin(request);
+    if (denied) return denied;
+
     await connectDB();
 
     const body = (await request.json()) as Record<string, unknown>;
@@ -234,6 +266,33 @@ export async function POST(request: Request) {
       );
     }
 
+    if (!isAllowedResourceUrl(url)) {
+      return NextResponse.json(
+        {
+          error:
+            "url must be an https link to Google Drive, YouTube, Cloudinary or the site's own domain",
+        },
+        { status: 400 },
+      );
+    }
+
+    const coverUrl =
+      typeof body.coverUrl === "string" ? body.coverUrl.trim() : "";
+
+    if (coverUrl && !isHttpsUrl(coverUrl)) {
+      return NextResponse.json(
+        { error: "coverUrl must be an https link" },
+        { status: 400 },
+      );
+    }
+
+    if (!isKnownCurriculum(country, subject, level)) {
+      return NextResponse.json(
+        { error: "Unknown country, subject or level" },
+        { status: 400 },
+      );
+    }
+
     const resource = await CurriculumResource.create({
       kind: kind as ResourceKind,
       title,
@@ -241,10 +300,7 @@ export async function POST(request: Request) {
       country,
       subject,
       level,
-      coverUrl:
-        typeof body.coverUrl === "string"
-          ? body.coverUrl.trim()
-          : "",
+      coverUrl,
       description:
         typeof body.description === "string"
           ? body.description.trim()
