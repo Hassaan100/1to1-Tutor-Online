@@ -1,5 +1,0 @@
-⚠ Port 3000 is in use by process 22860, using available port 3002 instead.
-
-thread 'tokio-runtime-worker' (15604) panicked at turbopack\crates\turbo-persistence\src\static_sorted_file.rs:387:51:
-range start index 2429254 out of range for slice of length 2429142
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
