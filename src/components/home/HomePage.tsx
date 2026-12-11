@@ -24,7 +24,6 @@ import {
 interface HomePageProps {
   countryData?: CountryHomepageData;
 }
-
 /**
  * Client-side auto-redirect for first-time visitors on root '/' without a saved preference.
  * Only triggers if hosting environment doesn't provide server-side geo headers.

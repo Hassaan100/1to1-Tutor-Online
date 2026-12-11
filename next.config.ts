@@ -1,5 +1,40 @@
 import type { NextConfig } from "next";
 
+const isDev = process.env.NODE_ENV !== "production";
+
+/* =========================================================
+   CONTENT SECURITY POLICY
+
+   Tells the browser which outside sites this website may
+   load scripts, styles, fonts, frames and data from.
+   Anything not listed here is blocked.
+   If you add a new outside service (analytics, chat widget,
+   video host...), add its domain to the right line below.
+========================================================= */
+const GOOGLE_TRANSLATE = [
+  "https://translate.google.com",
+  "https://translate.googleapis.com",
+  "https://translate-pa.googleapis.com",
+  "https://www.gstatic.com",
+];
+
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  // 'unsafe-inline' is needed by Next.js page scripts; 'unsafe-eval' only in dev
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${GOOGLE_TRANSLATE.join(" ")}`,
+  `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com ${GOOGLE_TRANSLATE.join(" ")}`,
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "img-src 'self' data: blob: https:",
+  "media-src 'self' blob: https://res.cloudinary.com",
+  `connect-src 'self' https://ipapi.co https://api.cloudinary.com ${GOOGLE_TRANSLATE.join(" ")}${isDev ? " ws: wss:" : ""}`,
+  "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://drive.google.com https://docs.google.com https://res.cloudinary.com https://translate.google.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
+].join("; ");
+
 const nextConfig: NextConfig = {
   // Explicitly set the Turbopack root to this project directory so that
   // Sass @forward partial imports resolve correctly even when a parent
@@ -62,6 +97,8 @@ const nextConfig: NextConfig = {
         headers: [
           // Stop other sites from embedding this site in an iframe (clickjacking)
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          // Only allow scripts/styles/frames from trusted sites (see above)
+          { key: "Content-Security-Policy", value: contentSecurityPolicy },
           // Stop browsers from guessing file types
           { key: "X-Content-Type-Options", value: "nosniff" },
           // Do not leak full URLs to other sites

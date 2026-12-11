@@ -127,6 +127,34 @@ export function isHttpsUrl(value: string): boolean {
   }
 }
 
+/**
+ * True only for a video uploaded to OUR Cloudinary account, e.g.
+ *   https://res.cloudinary.com/<cloud-name>/video/upload/v123/abc.mp4
+ * Stops people from sending any random link as their "video".
+ */
+export function isOwnCloudinaryVideoUrl(value: string): boolean {
+  const cloudName =
+    process.env.CLOUDINARY_CLOUD_NAME ||
+    process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+
+  // Fail closed: without a configured cloud name, accept nothing
+  if (!cloudName) {
+    console.error("Cloudinary cloud name is not configured.");
+    return false;
+  }
+
+  try {
+    const url = new URL(value);
+    return (
+      url.protocol === "https:" &&
+      url.hostname === "res.cloudinary.com" &&
+      url.pathname.startsWith(`/${cloudName}/video/upload/`)
+    );
+  } catch {
+    return false;
+  }
+}
+
 /** Hosts allowed for curriculum resources (PDFs, books, videos). */
 const RESOURCE_HOSTS = [
   "drive.google.com",

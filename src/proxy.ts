@@ -28,7 +28,7 @@ const CODE_MAP: Record<string, string> = {
   nz: "nz",
 };
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // 1. Handle /curriculum and /curriculum/ redirection

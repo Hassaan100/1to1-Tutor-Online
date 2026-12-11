@@ -1,5 +1,5 @@
 import { Resend } from "resend";
-import { rateLimit, isHttpsUrl } from "@/lib/security";
+import { rateLimit, isOwnCloudinaryVideoUrl } from "@/lib/security";
 import dns from "dns/promises";
 import { connectDB } from "@/lib/mongodb";
 import TutorApplication from "@/models/TutorApplication";
@@ -647,7 +647,7 @@ export async function POST(
       );
     }
 
-    if (!isHttpsUrl(videoUrl)) {
+    if (!isOwnCloudinaryVideoUrl(videoUrl)) {
       return Response.json(
         {
           success: false,
