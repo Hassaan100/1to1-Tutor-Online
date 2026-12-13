@@ -6,150 +6,11 @@ import { useCustomContext } from "@/context/context";
 import { FaCheck, FaArrowRightLong } from "react-icons/fa6";
 import clsx from "clsx";
 import { useMemo } from "react";
-
-interface PricingPlan {
-  id: string;
-  name: string;
-  classesPerWeek: number;
-  pricePerWeek: number;
-  effectivePerClass: number;
-  supportText: string;
-  savePercentage?: number;
-  isPopular?: boolean;
-}
-
-interface CountryPricing {
-  code: string;
-  name: string;
-  flagImage: string;
-  currency: string;
-  currencyPrefix: string;
-  plans: PricingPlan[];
-}
+import { pricingData, type CountryPricing } from "@/data/pricing";
 
 const NAVY = "#10386D";
 const TEAL = "#108E85";
 const TEAL_LIGHT = "#E5F5F4";
-
-const pricingData: CountryPricing[] = [
-  {
-    code: "gb",
-    name: "United Kingdom",
-    flagImage: "https://flagcdn.com/w80/gb.png",
-    currency: "GBP",
-    currencyPrefix: "£",
-    plans: [
-      { id: "starter", name: "Starter", classesPerWeek: 1, pricePerWeek: 30, effectivePerClass: 25, supportText: "Basic support" },
-      { id: "progress", name: "Progress", classesPerWeek: 2, pricePerWeek: 58, effectivePerClass: 24, supportText: "Regular learning" },
-      { id: "accelerate", name: "Accelerate", classesPerWeek: 3, pricePerWeek: 86, effectivePerClass: 22.6, supportText: "Best progress", savePercentage: 14, isPopular: true },
-      { id: "intensive", name: "Intensive", classesPerWeek: 5, pricePerWeek: 138, effectivePerClass: 21, supportText: "Intensive support", savePercentage: 20 },
-    ],
-  },
-  {
-    code: "us",
-    name: "United States",
-    flagImage: "https://flagcdn.com/w80/us.png",
-    currency: "USD",
-    currencyPrefix: "$",
-    plans: [
-      { id: "starter", name: "Starter", classesPerWeek: 1, pricePerWeek: 34, effectivePerClass: 35, supportText: "Basic support" },
-      { id: "progress", name: "Progress", classesPerWeek: 2, pricePerWeek: 66, effectivePerClass: 33, supportText: "Regular learning" },
-      { id: "accelerate", name: "Accelerate", classesPerWeek: 3, pricePerWeek: 97, effectivePerClass: 30, supportText: "Best progress", savePercentage: 14, isPopular: true },
-      { id: "intensive", name: "Intensive", classesPerWeek: 5, pricePerWeek: 156, effectivePerClass: 28, supportText: "Intensive support", savePercentage: 20 },
-    ],
-  },
-  {
-    code: "ae",
-    name: "United Arab Emirates",
-    flagImage: "https://flagcdn.com/w80/ae.png",
-    currency: "AED",
-    currencyPrefix: "AED ",
-    plans: [
-      { id: "starter", name: "Starter", classesPerWeek: 1, pricePerWeek: 90, effectivePerClass: 75, supportText: "Basic support" },
-      { id: "progress", name: "Progress", classesPerWeek: 2, pricePerWeek: 175, effectivePerClass: 70, supportText: "Regular learning" },
-      { id: "accelerate", name: "Accelerate", classesPerWeek: 3, pricePerWeek: 257, effectivePerClass: 65, supportText: "Best progress", savePercentage: 14, isPopular: true },
-      { id: "intensive", name: "Intensive", classesPerWeek: 5, pricePerWeek: 414, effectivePerClass: 62, supportText: "Intensive support", savePercentage: 20 },
-    ],
-  },
-  {
-    code: "nz",
-    name: "New Zealand",
-    flagImage: "https://flagcdn.com/w80/nz.png",
-    currency: "NZD",
-    currencyPrefix: "NZD ",
-    plans: [
-      { id: "starter", name: "Starter", classesPerWeek: 1, pricePerWeek: 51, effectivePerClass: 40, supportText: "Basic support" },
-      { id: "progress", name: "Progress", classesPerWeek: 2, pricePerWeek: 99, effectivePerClass: 37.5, supportText: "Regular learning" },
-      { id: "accelerate", name: "Accelerate", classesPerWeek: 3, pricePerWeek: 145, effectivePerClass: 35, supportText: "Best progress", savePercentage: 14, isPopular: true },
-      { id: "intensive", name: "Intensive", classesPerWeek: 5, pricePerWeek: 235, effectivePerClass: 33, supportText: "Intensive support", savePercentage: 20 },
-    ],
-  },
-  {
-    code: "au",
-    name: "Australia",
-    flagImage: "https://flagcdn.com/w80/au.png",
-    currency: "AUD",
-    currencyPrefix: "AUD ",
-    plans: [
-      { id: "starter", name: "Starter", classesPerWeek: 1, pricePerWeek: 43, effectivePerClass: 45, supportText: "Basic support" },
-      { id: "progress", name: "Progress", classesPerWeek: 2, pricePerWeek: 83, effectivePerClass: 42.5, supportText: "Regular learning" },
-      { id: "accelerate", name: "Accelerate", classesPerWeek: 3, pricePerWeek: 123, effectivePerClass: 38.3, supportText: "Best progress", savePercentage: 14, isPopular: true },
-      { id: "intensive", name: "Intensive", classesPerWeek: 5, pricePerWeek: 198, effectivePerClass: 36, supportText: "Intensive support", savePercentage: 20 },
-    ],
-  },
-  {
-    code: "qa",
-    name: "Qatar",
-    flagImage: "https://flagcdn.com/w80/qa.png",
-    currency: "QAR",
-    currencyPrefix: "QAR ",
-    plans: [
-      { id: "starter", name: "Starter", classesPerWeek: 1, pricePerWeek: 90, effectivePerClass: 130, supportText: "Basic support" },
-      { id: "progress", name: "Progress", classesPerWeek: 2, pricePerWeek: 175, effectivePerClass: 120, supportText: "Regular learning" },
-      { id: "accelerate", name: "Accelerate", classesPerWeek: 3, pricePerWeek: 257, effectivePerClass: 110, supportText: "Best progress", savePercentage: 14, isPopular: true },
-      { id: "intensive", name: "Intensive", classesPerWeek: 5, pricePerWeek: 414, effectivePerClass: 102, supportText: "Intensive support", savePercentage: 20 },
-    ],
-  },
-  {
-    code: "ca",
-    name: "Canada",
-    flagImage: "https://flagcdn.com/w80/ca.png",
-    currency: "CAD",
-    currencyPrefix: "CAD $",
-    plans: [
-      { id: "starter", name: "Starter", classesPerWeek: 1, pricePerWeek: 47, effectivePerClass: 40, supportText: "Basic support" },
-      { id: "progress", name: "Progress", classesPerWeek: 2, pricePerWeek: 91, effectivePerClass: 38, supportText: "Regular learning" },
-      { id: "accelerate", name: "Accelerate", classesPerWeek: 3, pricePerWeek: 134, effectivePerClass: 35, supportText: "Best progress", savePercentage: 14, isPopular: true },
-      { id: "intensive", name: "Intensive", classesPerWeek: 5, pricePerWeek: 216, effectivePerClass: 33, supportText: "Intensive support", savePercentage: 20 },
-    ],
-  },
-  {
-    code: "ie",
-    name: "Ireland",
-    flagImage: "https://flagcdn.com/w80/ie.png",
-    currency: "EUR",
-    currencyPrefix: "€",
-    plans: [
-      { id: "starter", name: "Starter", classesPerWeek: 1, pricePerWeek: 35, effectivePerClass: 30, supportText: "Basic support" },
-      { id: "progress", name: "Progress", classesPerWeek: 2, pricePerWeek: 68, effectivePerClass: 29, supportText: "Regular learning" },
-      { id: "accelerate", name: "Accelerate", classesPerWeek: 3, pricePerWeek: 100, effectivePerClass: 27.3, supportText: "Best progress", savePercentage: 14, isPopular: true },
-      { id: "intensive", name: "Intensive", classesPerWeek: 5, pricePerWeek: 161, effectivePerClass: 25, supportText: "Intensive support", savePercentage: 20 },
-    ],
-  },
-  {
-    code: "sa",
-    name: "Saudi Arabia",
-    flagImage: "https://flagcdn.com/w80/sa.png",
-    currency: "SAR",
-    currencyPrefix: "SAR ",
-    plans: [
-      { id: "starter", name: "Starter", classesPerWeek: 1, pricePerWeek: 92, effectivePerClass: 80, supportText: "Basic support" },
-      { id: "progress", name: "Progress", classesPerWeek: 2, pricePerWeek: 179, effectivePerClass: 75, supportText: "Regular learning" },
-      { id: "accelerate", name: "Accelerate", classesPerWeek: 3, pricePerWeek: 262, effectivePerClass: 70, supportText: "Best progress", savePercentage: 14, isPopular: true },
-      { id: "intensive", name: "Intensive", classesPerWeek: 5, pricePerWeek: 423, effectivePerClass: 66, supportText: "Intensive support", savePercentage: 20 },
-    ],
-  },
-];
 
 interface Props {
   variant?: boolean;
@@ -168,29 +29,29 @@ const PricingSection = ({ variant }: Props) => {
 
   return (
     <div className="bg-[#f7f9fb]">
-      <section className={clsx("relative overflow-hidden pt-12 sm:pt-12! pb-30", { "pt-16": variant })}>
+      <section className={clsx("relative overflow-hidden! pt-12 sm:pt-12! pb-[30px]!", { "pt-16": variant })}>
         {/* Subtle background accent */}
-        <div className="pointer-events-none absolute inset-0 bg-[url('/assets/img/banner/2/banner-bg2.webp')] bg-cover bg-center opacity-[0.04]" />
+        <div className="pointer-events-none absolute inset-0 bg-[url('/images/banners/section-bg.webp')] bg-cover bg-center opacity-[0.04]" />
 
-        <div className="container relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="w-full mx-auto! max-w-full! px-[50px]! max-[1200px]:px-[20px]! max-[768px]:px-[10px]! relative z-10 max-w-7xl sm:px-6 lg:px-8">
           {/* Section heading */}
-          <div className="mx-auto mb-10 max-w-2xl text-center">
+          <div className="mx-auto! mb-[10px]! max-w-2xl text-center!">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#108E85]/10 px-4 py-2 mb-4 w-fit!"
+              className="inline-flex items-center justify-center gap-2! rounded-full bg-[#108E85]/10 px-6! py-2! mb-6! w-fit!"
             >
               <span className="h-2 w-2 rounded-full bg-[var(--clr-theme-secondary)]" />
-              <span className="text-sm font-bold uppercase tracking-wider text-[var(--clr-theme-secondary)]!">
+              <span className="text-sm font-bold uppercase! tracking-wider text-[var(--clr-theme-secondary)]!">
                 Simple, Transparent Pricing
               </span>
             </motion.div>
             <h2 className="ff-heading text-3xl font-extrabold sm:text-4xl text-[#0B1B3F]">
               Choose Your <span className="text-[var(--clr-theme-secondary)] font-[DM Sans]!">Learning Plan</span>
             </h2>
-            <p className="mt-3 text-[15px] sm:text-[16px] text-slate-500 max-w-xl mx-auto">
+            <p className="mt-4! text-[15px] sm:text-[16px] text-slate-500 max-w-xl mx-auto!">
               Transparent one-to-one tutoring plans with no hidden fees and flexible scheduling.
             </p>
 
@@ -200,7 +61,7 @@ const PricingSection = ({ variant }: Props) => {
                 <img
                   src={selectedPricing.flagImage}
                   alt={selectedPricing.name}
-                  className="h-4.5 w-6 rounded-xs object-cover ring-1 ring-black/5"
+                  className="h-4.5! w-6! rounded-xs object-cover ring-1 ring-black/5"
                 />
                 <span className="text-[13.5px] sm:text-[14px] font-bold text-[#10386D]">
                   Pricing for {selectedPricing.name} ({selectedPricing.currency})
@@ -217,7 +78,7 @@ const PricingSection = ({ variant }: Props) => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.25, ease: "easeInOut" }}
-              className="mx-auto pt-20 grid max-w-[1200px]! grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4"
+              className="mx-auto! pt-[20px]! grid max-w-[1200px]! grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4"
             >
               {selectedPricing.plans.map((plan) => (
                 <div
@@ -226,13 +87,13 @@ const PricingSection = ({ variant }: Props) => {
                     "relative flex flex-col  p-8 transition-all duration-300",
                     plan.isPopular
                       ? "shadow-xl lg:-translate-y-3"
-                      : "border border-slate-200 bg-white shadow-[0_2px_12px_rgba(16,56,109,0.05)] hover:-translate-y-1 hover:shadow-lg"
+                      : "[border:1px_solid_#dee2e6]! border-slate-200 bg-white! shadow-[0_2px_12px_rgba(16,56,109,0.05)] hover:-translate-y-1 hover:shadow-lg"
                   )}
                   style={plan.isPopular ? { backgroundColor: NAVY } : undefined}
                 >
                   {plan.isPopular && (
                     <span
-                      className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-4 py-1 text-[10px] font-bold uppercase tracking-widest text-white shadow-sm bg-[var(--clr-theme-secondary)]!"
+                      className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-6! py-1! text-[10px] font-bold uppercase! tracking-widest text-white! [box-shadow:0_.125rem_.25rem_rgba(0,0,0,.075)]! bg-[var(--clr-theme-secondary)]!"
 
                     >
                       Most Popular
@@ -240,16 +101,16 @@ const PricingSection = ({ variant }: Props) => {
                   )}
 
                   <h3
-                    className={clsx("ff-heading text-black! mb-1 text-[25px]! font-bold uppercase tracking-wide", plan.isPopular ? "text-white!" : "")}
+                    className={clsx("ff-heading text-black! mb-1! text-[25px]! font-bold uppercase! tracking-wide", plan.isPopular ? "text-white!" : "")}
                     style={!plan.isPopular ? { color: NAVY } : undefined}
                   >
                     {plan.name}
                   </h3>
-                  <p className={clsx("mb-6 text-[13px]", plan.isPopular ? "text-white" : "text-slate-500")}>
+                  <p className={clsx("mb-6 text-[13px]", plan.isPopular ? "text-white!" : "text-slate-500")}>
                     {plan.classesPerWeek} {plan.classesPerWeek === 1 ? "class" : "classes"} / week
                   </p>
 
-                  <div className="mb-6 flex items-baseline gap-1">
+                  <div className="mb-6 flex items-baseline gap-1!">
                     <span
                       className={clsx("ff-heading text-4xl! font-extrabold leading-none", plan.isPopular ? "text-white!" : "text-[var(--clr-theme-primary)]!")}
                     >
@@ -264,7 +125,7 @@ const PricingSection = ({ variant }: Props) => {
                   {
                     plan.savePercentage && (
                       <span
-                        className="mb-6 inline-flex w-fit items-center rounded-md px-3 py-1 text-[11px] font-bold uppercase tracking-wide"
+                        className="mb-6 inline-flex w-fit items-center rounded-md px-4! py-1! text-[11px] font-bold uppercase! tracking-wide"
                         style={
                           plan.isPopular
                             ? { backgroundColor: "rgba(255,255,255,0.12)", color: "#fff" }
@@ -279,7 +140,7 @@ const PricingSection = ({ variant }: Props) => {
                   < ul className="mb-8 flex-1 space-y-3" >
                     <li className="flex items-start gap-2.5">
                       <span
-                        className="mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full text-[9px]"
+                        className="mt-0.5 flex h-4 w-4 shrink-0! items-center justify-center rounded-full text-[9px]"
                         style={plan.isPopular ? { backgroundColor: TEAL, color: "#fff" } : { backgroundColor: TEAL_LIGHT, color: TEAL }}
                       >
                         <FaCheck />
@@ -290,7 +151,7 @@ const PricingSection = ({ variant }: Props) => {
                     </li>
                     <li className="flex items-start gap-2.5">
                       <span
-                        className="mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full text-[9px]"
+                        className="mt-0.5 flex h-4 w-4 shrink-0! items-center justify-center rounded-full text-[9px]"
                         style={plan.isPopular ? { backgroundColor: TEAL, color: "#fff" } : { backgroundColor: TEAL_LIGHT, color: TEAL }}
                       >
                         <FaCheck />
@@ -311,8 +172,8 @@ const PricingSection = ({ variant }: Props) => {
                       });
                     }}
                     className={clsx(
-                      "mt-4 w-full cursor-pointer py-3! text-sm!",
-                      plan.isPopular ? "btn-secondary" : "btn-primary"
+                      "mt-6! w-full cursor-pointer py-3! text-sm!",
+                      plan.isPopular ? "inline-flex! items-center! justify-center! gap-[12px]! w-full! sm:w-auto! px-[22px]! sm:px-[28px]! rounded-[12px]! font-['Lexend',sans-serif]! font-bold! no-underline! text-center! cursor-pointer! [outline:none]! touch-manipulation! [transition:all_0.3s_cubic-bezier(0.4,0,0.2,1)]! select-none! whitespace-nowrap! box-border! [&_svg]:text-[14px]! [&_i]:text-[14px]! [&_svg]:shrink-0! [&_i]:shrink-0! [&_svg]:[transition:transform_0.3s_ease]! [&_i]:[transition:transform_0.3s_ease]! hover:[transform:translateY(-2px)]! hover:no-underline! [&:hover_svg]:[transform:translateX(4px)]! [&:hover_i]:[transform:translateX(4px)]! active:[transform:translateY(0)]! disabled:opacity-[0.65]! disabled:cursor-not-allowed! disabled:[transform:none]! disabled:[box-shadow:none]! [&:disabled_svg]:[transform:none]! [&:disabled_i]:[transform:none]! after:hidden! [border:1px_solid_#07B79A]! bg-[#07B79A]! text-white! [box-shadow:0_10px_15px_-3px_rgba(7,183,154,0.151),0_4px_6px_-4px_rgba(7,183,154,0.25)]! hover:bg-[#059e85]! hover:[border-color:#059e85]! hover:text-white! hover:[box-shadow:0_20px_25px_-5px_rgba(7,183,154,0.19),0_8px_10px_-6px_rgba(7,183,154,0.245)]! focus-visible:[outline:3px_solid_rgba(7,183,154,0.4)]! focus-visible:[outline-offset:3px]!" : "inline-flex! items-center! justify-center! gap-[12px]! w-full! sm:w-auto! px-[22px]! sm:px-[28px]! rounded-[12px]! font-['Lexend',sans-serif]! font-bold! no-underline! text-center! cursor-pointer! [outline:none]! touch-manipulation! [transition:all_0.3s_cubic-bezier(0.4,0,0.2,1)]! select-none! whitespace-nowrap! box-border! [&_svg]:text-[14px]! [&_i]:text-[14px]! [&_svg]:shrink-0! [&_i]:shrink-0! [&_svg]:[transition:transform_0.3s_ease]! [&_i]:[transition:transform_0.3s_ease]! hover:[transform:translateY(-2px)]! hover:no-underline! [&:hover_svg]:[transform:translateX(4px)]! [&:hover_i]:[transform:translateX(4px)]! active:[transform:translateY(0)]! disabled:opacity-[0.65]! disabled:cursor-not-allowed! disabled:[transform:none]! disabled:[box-shadow:none]! [&:disabled_svg]:[transform:none]! [&:disabled_i]:[transform:none]! after:hidden! [border:1px_solid_var(--clr-theme-primary,#012454)]! bg-[var(--clr-theme-primary,#012454)]! text-white! [box-shadow:0_10px_15px_-3px_rgba(1,36,84,0.25),0_4px_6px_-4px_rgba(1,36,84,0.25)]! hover:bg-[rgba(0,24,59,0.9294117647)]! hover:[border-color:rgba(0,24,59,0.9294117647)]! hover:text-white! hover:[box-shadow:0_20px_25px_-5px_rgba(1,36,84,0.197),0_8px_10px_-6px_rgba(1,36,84,0.35)]! focus-visible:[outline:3px_solid_rgba(1,36,84,0.4)]! focus-visible:[outline-offset:3px]!"
                     )}
                   >
                     <span>{plan.isPopular ? "Get Started" : "Choose Plan"}</span>

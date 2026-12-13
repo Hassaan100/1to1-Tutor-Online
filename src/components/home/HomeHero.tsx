@@ -59,34 +59,34 @@ export default function HomeHero({
     props.secondaryBtnUrl || heroData?.secondaryBtnUrl || "/contact";
 
   return (
-    <section className="relative overflow-hidden bg-[var(--clr-theme-secondary)]! pt-5! pb-10! md:pb-6! lg:pb-10! sm:pt-24 sm:pb-24 lg:pt-5! lg:pb-10 px-2">
+    <section className="relative overflow-hidden! bg-[var(--clr-theme-secondary)]! pt-5! pb-10! md:pb-6! lg:pb-10! sm:pt-24 sm:pb-24 lg:pt-5! lg:pb-10 px-2!">
       {/* Subtle Ambient Brand Glows */}
       <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-white/10 blur-3xl pointer-events-none" />
       <div className="absolute top-1/4 right-0 w-[500px] h-[500px] rounded-full bg-white/10 blur-3xl pointer-events-none" />
 
       {/* Background Dot Matrix Pattern (Top Right) */}
-      <div className="hidden lg:grid absolute top-10 right-10 xl:right-16 grid-cols-6 gap-2.5 opacity-75 pointer-events-none z-0">
+      <div className="hidden lg:grid absolute top-10 right-10 xl:right-16 grid-cols-6 gap-2.5 opacity-75! pointer-events-none z-0">
         {Array.from({ length: 30 }).map((_, i) => (
-          <span key={i} className="w-1.5 h-1.5 rounded-full bg-white" />
+          <span key={i} className="w-1.5 h-1.5 rounded-full bg-white!" />
         ))}
       </div>
 
       {/* Wider container on large screens */}
-      <div className="container mx-auto md:max-w-4xl lg:max-w-7xl 2xl:max-w-[1400px] px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="w-full mx-auto! max-w-full! px-[50px]! max-[1200px]:px-[20px]! max-[768px]:px-[10px]! md:max-w-4xl lg:max-w-7xl 2xl:max-w-[1400px] sm:px-6 lg:px-8 relative z-10">
         <div className="grid md:grid-cols-[1.25fr_1fr] lg:grid-cols-12 gap-12 md:gap-6 lg:gap-8 items-center">
           {/* ================= LEFT CONTENT COLUMN (wider) ================= */}
-          <div className="lg:col-span-7 xl:col-span-7 text-start! lg:text-left! z-10">
+          <div className="lg:col-span-7 xl:col-span-7 text-start! lg:text-left! z-10 min-w-0!">
             {/* Eyebrow Pill Badge */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-1.5 sm:gap-2.5 rounded-full bg-[#E6F9F3] border border-[#B3EEDC] px-2.5 py-1 sm:px-4 sm:py-1.5 mb-4 sm:mb-6 md:mb-4 shadow-xs"
+              className="inline-flex items-center gap-1.5 sm:gap-2.5 rounded-full bg-[#E6F9F3] [border:1px_solid_#dee2e6]! border-[#B3EEDC] px-2.5 py-1! sm:px-4 sm:py-1.5 mb-6! sm:mb-6 md:mb-4 shadow-xs"
             >
-              <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#07B79A] text-white flex items-center justify-center text-[9px] sm:text-[10px] shadow-xs shrink-0">
+              <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#07B79A] text-white! flex items-center justify-center text-[9px] sm:text-[10px] shadow-xs shrink-0">
                 <FaGraduationCap />
               </div>
-              <span className="text-[10px]! sm:text-[11px]! md:text-[12px]! font-extrabold uppercase tracking-wide sm:tracking-wider text-[#012454] leading-none whitespace-nowrap">
+              <span className="text-[10px]! sm:text-[11px]! md:text-[12px]! font-extrabold uppercase! tracking-wide sm:tracking-wider text-[#012454] leading-none whitespace-nowrap">
                 {eyebrow}
               </span>
             </motion.div>
@@ -108,7 +108,7 @@ export default function HomeHero({
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.2 }}
-              className="mt-6 md:mt-4 text-sm! sm:text-base! md:text-[14px]! lg:text-[15px]! xl:text-[16px]! text-white leading-relaxed font-normal max-w-xl lg:max-w-2xl"
+              className="mt-6 md:mt-4 text-sm! sm:text-base! md:text-[14px]! lg:text-[15px]! xl:text-[16px]! text-white! leading-relaxed font-normal max-w-xl lg:max-w-2xl"
             >
               {description}
             </motion.p>
@@ -118,20 +118,20 @@ export default function HomeHero({
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.3 }}
-              className="mt-8 sm:mt-10 md:mt-6 lg:mt-10 flex flex-wrap flex-col sm:flex-row md:flex-nowrap lg:flex-nowrap xl:flex-wrap items-start justify-start! lg:justify-start gap-4 sm:gap-5 md:gap-3 lg:gap-3 xl:gap-5"
+              className="mt-8 sm:mt-10 md:mt-6 lg:mt-10 flex flex-wrap! flex-col sm:flex-row md:flex-nowrap lg:flex-nowrap xl:flex-wrap items-start justify-start! lg:justify-start gap-6! sm:gap-5 md:gap-3 lg:gap-3 xl:gap-5"
             >
               <button
                 type="button"
                 onClick={() => openAssessmentModal()}
-                className="group inline-flex items-center justify-center gap-3 md:gap-2 lg:gap-3 rounded-xl! bg-[#012454] hover:bg-[#001735] text-white font-bold text-[15px] sm:text-[16px] md:text-[12px] lg:text-[13px] xl:text-[16px] px-7 py-3.5 sm:py-4 md:px-3 md:py-2.5 lg:px-4 lg:py-3 xl:px-7 xl:py-4 shadow-lg shadow-[#012454]/25 transition-all duration-300 hover:-translate-y-0.5 w-auto! text-center"
+                className="group inline-flex items-center justify-center gap-4! md:gap-2 lg:gap-3 rounded-xl! bg-[#012454] hover:bg-[#001735] text-white! font-bold text-[15px] sm:text-[16px] md:text-[12px] lg:text-[13px] xl:text-[16px] px-7 py-3.5 sm:py-4 md:px-3 md:py-2.5 lg:px-4 lg:py-3 xl:px-7 xl:py-4 [box-shadow:0_1rem_3rem_rgba(0,0,0,.175)]! shadow-[#012454]/25 transition-all duration-300 hover:-translate-y-0.5 w-auto! text-center!"
               >
                 <span>{primaryBtnText}</span>
-                <FaArrowRight className="text-sm transition-transform duration-300 group-hover:translate-x-1 text-white" />
+                <FaArrowRight className="text-sm transition-transform duration-300 group-hover:translate-x-1 text-white!" />
               </button>
 
               <Link
                 href={secondaryBtnUrl}
-                className="group inline-flex items-center justify-center gap-3 md:gap-2 lg:gap-3 rounded-xl bg-white hover:bg-slate-50 text-[black]! font-bold! text-[15px] sm:text-[16px] md:text-[12px] lg:text-[13px] xl:text-[16px] px-7 py-3.5 sm:py-4 md:px-3 md:py-2.5 lg:px-4 lg:py-3 xl:px-7 xl:py-4 shadow-md transition-all duration-300 hover:-translate-y-0.5 w-auto! text-center"
+                className="group inline-flex items-center justify-center gap-4! md:gap-2 lg:gap-3 rounded-xl bg-white! hover:bg-slate-50 text-[black]! font-bold! text-[15px] sm:text-[16px] md:text-[12px] lg:text-[13px] xl:text-[16px] px-7 py-3.5 sm:py-4 md:px-3 md:py-2.5 lg:px-4 lg:py-3 xl:px-7 xl:py-4 shadow-md transition-all duration-300 hover:-translate-y-0.5 w-auto! text-center!"
               >
                 <span>{secondaryBtnText}</span>
                 <FaArrowRight className="text-sm transition-transform duration-300 group-hover:translate-x-1 text-[#07B79A]" />
@@ -143,13 +143,13 @@ export default function HomeHero({
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.4 }}
-              className="mt-8 sm:mt-10 md:mt-6 lg:mt-10 flex flex-nowrap items-center justify-start gap-2.5 sm:gap-6 md:gap-3 lg:gap-4 xl:gap-8 text-white overflow-hidden"
+              className="mt-8 sm:mt-10 md:mt-6 lg:mt-10 flex flex-nowrap! items-center justify-start gap-2.5 sm:gap-6 md:gap-3 lg:gap-4 xl:gap-8 text-white! overflow-hidden!"
             >
               <div className="flex items-center gap-1.5 sm:gap-2.5 md:gap-2 lg:gap-3 shrink-0">
-                <div className="w-7 h-7 sm:w-8 sm:h-8 md:w-7 md:h-7 lg:w-8 lg:h-8 xl:w-10 xl:h-10 rounded-full bg-white text-[#07B79A] flex items-center justify-center text-xs sm:text-sm md:text-xs lg:text-sm xl:text-base shadow-sm shrink-0">
+                <div className="w-7 h-7 sm:w-8 sm:h-8 md:w-7 md:h-7 lg:w-8 lg:h-8 xl:w-10 xl:h-10 rounded-full bg-white! text-[#07B79A] flex items-center justify-center text-xs sm:text-sm md:text-xs lg:text-sm xl:text-base [box-shadow:0_.125rem_.25rem_rgba(0,0,0,.075)]! shrink-0">
                   <FaUsers />
                 </div>
-                <span className="font-semibold text-xs sm:text-[14px] md:text-[12px] lg:text-[13px] xl:text-[15px] text-white whitespace-nowrap">
+                <span className="font-semibold text-xs sm:text-[14px] md:text-[12px] lg:text-[13px] xl:text-[15px] text-white! whitespace-nowrap">
                   Trusted by Families
                 </span>
               </div>
@@ -157,10 +157,10 @@ export default function HomeHero({
               <div className="h-4 sm:h-5 md:h-5 lg:h-6 w-px bg-white/40 shrink-0" />
 
               <div className="flex items-center gap-1.5 sm:gap-2.5 md:gap-2 lg:gap-3 shrink-0">
-                <div className="w-7 h-7 sm:w-8 sm:h-8 md:w-7 md:h-7 lg:w-8 lg:h-8 xl:w-10 xl:h-10 rounded-full bg-white text-[#07B79A] flex items-center justify-center text-xs sm:text-sm md:text-xs lg:text-sm xl:text-base shadow-sm shrink-0">
+                <div className="w-7 h-7 sm:w-8 sm:h-8 md:w-7 md:h-7 lg:w-8 lg:h-8 xl:w-10 xl:h-10 rounded-full bg-white! text-[#07B79A] flex items-center justify-center text-xs sm:text-sm md:text-xs lg:text-sm xl:text-base [box-shadow:0_.125rem_.25rem_rgba(0,0,0,.075)]! shrink-0">
                   <FaLaptop />
                 </div>
-                <span className="font-semibold text-xs sm:text-[14px] md:text-[12px] lg:text-[13px] xl:text-[15px] text-white whitespace-nowrap">
+                <span className="font-semibold text-xs sm:text-[14px] md:text-[12px] lg:text-[13px] xl:text-[15px] text-white! whitespace-nowrap">
                   Flexible Online Lessons
                 </span>
               </div>
@@ -168,7 +168,7 @@ export default function HomeHero({
           </div>
 
           {/* ================= RIGHT VISUAL COLLAGE (narrower) ================= */}
-          <div className="hidden md:!flex lg:col-span-5 xl:col-span-5 !relative !mt-6 lg:!mt-0 !items-center !justify-center">
+          <div className="hidden md:!flex lg:col-span-5 xl:col-span-5 !relative !mt-6 lg:!mt-0 !items-center !justify-center min-w-0!">
             <div className="!relative !w-full !max-w-[520px] lg:!max-w-[540px] !aspect-square ![container-type:inline-size]">
               {/* BACK DECOR LAYER */}
               <svg
@@ -238,7 +238,7 @@ export default function HomeHero({
               >
                 <div className="!relative !overflow-hidden !bg-white !aspect-[1.44/1] !rounded-[5cqw] !border-solid !border-white !border-[0.9cqw] !shadow-[0_2cqw_5cqw_rgba(0,0,0,0.14)]">
                   <Image
-                    src="/assets/img/hero/hero-boy-student.jpg"
+                    src="/images/home/hero-boy-student.jpg"
                     alt="Student with headphones learning online with tutor"
                     fill
                     sizes="(max-width: 768px) 85vw, 45vw"
@@ -258,7 +258,7 @@ export default function HomeHero({
               >
                 <div className="!relative !overflow-hidden !bg-white !aspect-[1.38/1] !rounded-[4.4cqw] !border-solid !border-white !border-[0.9cqw] !shadow-[0_1.8cqw_4.5cqw_rgba(0,0,0,0.18)]">
                   <Image
-                    src="/assets/img/hero/hero-girl-student.jpg"
+                    src="/images/home/hero-girl-student.jpg"
                     alt="Young student in interactive online lesson with teacher"
                     fill
                     sizes="(max-width: 768px) 60vw, 30vw"

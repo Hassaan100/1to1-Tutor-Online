@@ -16,14 +16,14 @@ export default function TopBar() {
   const telLink = `tel:${phone.replace(/[^\d+]/g, "")}`;
 
   return (
-    <div className="site-topbar relative z-[9999] bg-[var(--clr-theme-primary)]! border-b border-white/10 text-white">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1400px]">
-        <div className="flex items-center justify-between min-h-[38px] py-1 lg:py-0">
+    <div className="min-h-[34px] text-[12px] [&_a]:text-white! [&_a:hover]:text-white/75! [&_i]:mr-[6px]! [&_i]:text-[11px]! relative z-[9999] bg-[var(--clr-theme-primary)]! border-b border-white/10 text-white!">
+      <div className="w-full mx-auto! max-w-full! px-[50px]! max-[1200px]:px-[20px]! max-[768px]:px-[10px]! sm:px-6 lg:px-8 max-w-[1400px]">
+        <div className="flex items-center justify-between min-h-[38px] py-1! lg:py-0">
           {/* Left Contact - Hidden on Mobile and Tablet */}
-          <div className="hidden lg:flex items-center gap-4 xl:gap-5 whitespace-nowrap shrink-0">
+          <div className="hidden lg:flex items-center gap-6! xl:gap-5 whitespace-nowrap shrink-0">
             <a
               href={telLink}
-              className="inline-flex items-center gap-2 text-[12.5px] xl:text-[13px] font-medium text-white hover:text-white/80 transition-colors"
+              className="inline-flex items-center gap-2! text-[12.5px] xl:text-[13px] font-medium text-white! hover:text-white/80 transition-colors"
             >
               <FaPhone className="text-[11px] text-white/90 shrink-0" />
               <span>{phone}</span>
@@ -33,7 +33,7 @@ export default function TopBar() {
 
             <a
               href={`mailto:${email}`}
-              className="inline-flex items-center gap-2 text-[12.5px] xl:text-[13px] font-medium text-white hover:text-white/80 transition-colors"
+              className="inline-flex items-center gap-2! text-[12.5px] xl:text-[13px] font-medium text-white! hover:text-white/80 transition-colors"
             >
               <FaEnvelope className="text-[12px] text-white/90 shrink-0" />
               <span>{email}</span>
@@ -41,7 +41,7 @@ export default function TopBar() {
           </div>
 
           {/* Right Controls Bar - Language | Country | Become a Tutor */}
-          <div className="flex items-center justify-between w-full lg:w-auto lg:justify-end gap-3 sm:gap-4 shrink-0 lg:ml-auto">
+          <div className="flex items-center justify-between w-full lg:w-auto lg:justify-end gap-4! sm:gap-4 shrink-0 lg:ml-auto">
             {/* Language Switcher */}
             <div className="flex items-center">
               <GoogleTranslate />
@@ -60,7 +60,7 @@ export default function TopBar() {
             <div className="flex items-center">
               <Link
                 href="/become-a-tutor"
-                className="inline-flex items-center gap-2 text-[12.5px] xl:text-[13px] font-medium text-white hover:text-white/80 transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2! text-[12.5px] xl:text-[13px] font-medium text-white! hover:text-white/80 transition-colors whitespace-nowrap"
               >
                 <FaUser className="text-[11px] text-white/90 shrink-0" />
                 <span>Become a Tutor</span>

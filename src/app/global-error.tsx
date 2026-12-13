@@ -16,8 +16,8 @@ export default function Error({
 
   return (
     <div className="error-boundary-wrapper">
-      <div className="d-flex align-items-center justify-content-center min-vh-100 p-4">
-        <div className="error-card p-5 text-center">
+      <div className="flex! items-center! justify-center! min-h-[100vh]! p-6!">
+        <div className="error-card p-12! text-center!">
           {/* Error Icon */}
           <div className="error-icon">
             <svg
@@ -40,19 +40,19 @@ export default function Error({
           <div className="status-badge">APPLICATION ERROR</div>
 
           {/* Error Title */}
-          <h2 className="mb-3 fw-bold text-dark">Oops! Something went wrong</h2>
+          <h2 className="mb-4! font-bold! text-[#212529]!">Oops! Something went wrong</h2>
 
           {/* Error Description */}
-          <p className="text-muted mb-4 lead">
+          <p className="text-[#6c757d]! mb-6! text-[1.25rem]! font-light!">
             We encountered an unexpected error while loading this page. Don't
             worry, our team has been notified and we're working on a fix.
           </p>
 
           {/* Action Buttons */}
-          <div className="d-flex flex-column flex-sm-row gap-3 justify-content-center mb-4">
+          <div className="flex! flex-col! min-[576px]:flex-row! gap-4! justify-center! mb-6!">
             <button
               onClick={() => window.location.reload()}
-              className="btn btn-enhanced btn-primary-enhanced"
+              className="inline-block! px-[0.75rem]! py-[0.375rem]! text-[1rem]! font-normal! leading-[1.5]! text-[#212529]! text-center! no-underline! align-middle! cursor-pointer! select-none! [border:1px_solid_transparent]! rounded-[0.375rem]! bg-transparent! [transition:color_.15s_ease-in-out,background-color_.15s_ease-in-out,border-color_.15s_ease-in-out,box-shadow_.15s_ease-in-out]! motion-reduce:[transition:none]! hover:text-inherit! hover:[border-color:currentcolor]! btn-enhanced btn-primary-enhanced"
             >
               <svg
                 width="16"
@@ -63,7 +63,7 @@ export default function Error({
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="me-2"
+                className="mr-2!"
               >
                 <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
                 <path d="M21 3v5h-5"></path>
@@ -77,7 +77,7 @@ export default function Error({
                 // Attempt to recover by trying to re-render the segment
                 () => reset()
               }
-              className="btn btn-enhanced btn-secondary-enhanced"
+              className="inline-block! px-[0.75rem]! py-[0.375rem]! text-[1rem]! font-normal! leading-[1.5]! text-[#212529]! text-center! no-underline! align-middle! cursor-pointer! select-none! [border:1px_solid_transparent]! rounded-[0.375rem]! bg-transparent! [transition:color_.15s_ease-in-out,background-color_.15s_ease-in-out,border-color_.15s_ease-in-out,box-shadow_.15s_ease-in-out]! motion-reduce:[transition:none]! hover:text-inherit! hover:[border-color:currentcolor]! btn-enhanced btn-secondary-enhanced"
             >
               <svg
                 width="16"
@@ -88,7 +88,7 @@ export default function Error({
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="me-2"
+                className="mr-2!"
               >
                 <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
               </svg>
@@ -97,8 +97,8 @@ export default function Error({
           </div>
 
           {/* Help Text */}
-          <div className="mt-4 pt-3 border-top">
-            <small className="text-muted">
+          <div className="mt-6! pt-4! [border-top:1px_solid_#dee2e6]!">
+            <small className="text-[#6c757d]!">
               If this problem persists, please contact our support team with the
               error details above.
             </small>

@@ -55,7 +55,7 @@
     {
       "code": "gb",
       "name": "United Kingdom",
-      "flagImage": "https://flagcdn.com/w160/gb.png",
+      "flagImage": "/images/flags/gb.svg",
       "description": "Tutoring for UK National Curriculum, GCSE, and A-Level support.",
       "curriculum": "British curriculum, GCSE and A-Level support",
       "systemLabel": "Year",
@@ -80,7 +80,7 @@
     {
       "code": "ae",
       "name": "United Arab Emirates",
-      "flagImage": "https://flagcdn.com/w160/ae.png",
+      "flagImage": "/images/flags/ae.svg",
       "description": "Flexible tutoring for international schools and UAE curriculum.",
       "curriculum": "International school and UAE-based curriculum support",
       "systemLabel": "Class",
@@ -104,7 +104,7 @@
     {
       "code": "sa",
       "name": "Saudi Arabia",
-      "flagImage": "https://flagcdn.com/w160/sa.png",
+      "flagImage": "/images/flags/sa.svg",
       "description": "Expert tutoring tailored for Saudi Arabia curriculum and international schools.",
       "curriculum": "Saudi Arabia Ministry of Education and International school support",
       "systemLabel": "Class",
@@ -128,7 +128,7 @@
     {
       "code": "us",
       "name": "United States",
-      "flagImage": "https://flagcdn.com/w160/us.png",
+      "flagImage": "/images/flags/us.svg",
       "description": "Personalised support for American Common Core, AP, and college readiness.",
       "curriculum": "American curriculum, Common Core, AP and college readiness support",
       "systemLabel": "Grade",
@@ -153,7 +153,7 @@
     {
       "code": "ca",
       "name": "Canada",
-      "flagImage": "https://flagcdn.com/w160/ca.png",
+      "flagImage": "/images/flags/ca.svg",
       "description": "Personalised support for Canadian provincial curricula and exams.",
       "curriculum": "Canadian curriculum and provincial exam support",
       "systemLabel": "Grade",
@@ -177,7 +177,7 @@
     {
       "code": "ie",
       "name": "Ireland",
-      "flagImage": "https://flagcdn.com/w160/ie.png",
+      "flagImage": "/images/flags/ie.svg",
       "description": "Tutoring for Junior Cycle, Senior Cycle, and Leaving Certificate.",
       "curriculum": "Irish National Curriculum, Junior Cycle & Leaving Cert support",
       "systemLabel": "Class & Year",
@@ -201,7 +201,7 @@
     {
       "code": "nz",
       "name": "New Zealand",
-      "flagImage": "https://flagcdn.com/w160/nz.png",
+      "flagImage": "/images/flags/nz.svg",
       "description": "Expert online guidance for New Zealand Curriculum and NCEA support.",
       "curriculum": "New Zealand Curriculum and NCEA support",
       "systemLabel": "Year",
@@ -226,7 +226,7 @@
     {
       "code": "qa",
       "name": "Qatar",
-      "flagImage": "https://flagcdn.com/w160/qa.png",
+      "flagImage": "/images/flags/qa.svg",
       "description": "Trusted academic support for Qatar national and international curriculum.",
       "curriculum": "International curriculum support for Qatar-based learners",
       "systemLabel": "Grade",
@@ -252,7 +252,7 @@
     {
       "code": "au",
       "name": "Australia",
-      "flagImage": "https://flagcdn.com/w160/au.png",
+      "flagImage": "/images/flags/au.svg",
       "description": "One-to-one support for Australian Curriculum, HSC, VCE, and ATAR.",
       "curriculum": "Australian Curriculum and senior secondary support",
       "systemLabel": "Year",

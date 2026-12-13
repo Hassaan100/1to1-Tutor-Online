@@ -2,12 +2,9 @@
 import {
   createContext,
   useContext,
-  useMemo,
   useState,
   type ReactNode,
 } from "react";
-import { courses as allCourses } from "../data";
-import type { CourseDataType } from "../types";
 
 export interface AssessmentInitialData {
   country?: string | undefined;
@@ -32,13 +29,6 @@ interface ContextData {
   assessmentData: AssessmentInitialData | null;
   openAssessmentModal: (data?: AssessmentInitialData) => void;
   closeAssessmentModal: () => void;
-  search: string;
-  handleSearchChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  filteredCourses: CourseDataType[];
-  currentPage: number;
-  handlePageClick: (page: number) => void;
-  handleCategoryChange: (value: string) => void;
-  category: string;
 }
 
 const Context = createContext<ContextData | undefined>(undefined);
@@ -69,7 +59,7 @@ export const ContextProvider: React.FC<ContextProviderProps> = ({
   };
   // Video Modal Modal
   const [modalImg, setModalImg] = useState<string>(
-    "/assets/img/gallery/innerPage/1.jpg"
+    ""
   );
   const [showImageModal, setShowImageModal] = useState<boolean>(false);
 
@@ -96,30 +86,6 @@ export const ContextProvider: React.FC<ContextProviderProps> = ({
     setAssessmentData(null);
   };
 
-  // Course Filter
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
-  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearch(e.target.value.toLowerCase());
-    setCurrentPage(1);
-  };
-
-  const handleCategoryChange = (value: string) => {
-    setCategory(value);
-    setCurrentPage(1);
-  };
-
-  const filteredCourses = useMemo(() => {
-    return allCourses.filter((course) => {
-      const matchesSearch = course.title.toLowerCase().includes(search);
-      const matchesCategory = category ? course.category === category : true;
-      return matchesSearch && matchesCategory;
-    });
-  }, [search, category]);
-
-  const handlePageClick = (page: number) => setCurrentPage(page);
-
   // Return
   const contextValue: ContextData = {
     isMenuOpen,
@@ -135,13 +101,6 @@ export const ContextProvider: React.FC<ContextProviderProps> = ({
     assessmentData,
     openAssessmentModal,
     closeAssessmentModal,
-    search,
-    handleSearchChange,
-    filteredCourses,
-    currentPage,
-    handleCategoryChange,
-    handlePageClick,
-    category,
   };
 
   return <Context.Provider value={contextValue}>{children}</Context.Provider>;

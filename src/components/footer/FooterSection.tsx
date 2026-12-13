@@ -1,5 +1,7 @@
 "use client";
 
+import { FaTwitter, FaFacebookF, FaLinkedinIn } from "react-icons/fa6";
+import { PiEnvelopeThin, PiPhoneThin } from "react-icons/pi";
 import Image from "next/image";
 import Link from "next/link";
 import { countries } from "@/components/curriculum/countries";
@@ -16,11 +18,11 @@ export default function Footer() {
   const telLink = `tel:${phone.replace(/[^\d+]/g, "")}`;
 
   return (
-    <footer className="w-full text-white" style={{ backgroundColor: PRIMARY_BG }}>
+    <footer className="w-full text-white!" style={{ backgroundColor: PRIMARY_BG }}>
       {/* =========================
           FOOTER MAIN
       ========================== */}
-      <div className="w-[90vw] mx-auto py-12 sm:py-16 lg:py-20">
+      <div className="w-[90vw] mx-auto! py-12 sm:py-16 lg:py-20">
         <div
           className="
             grid
@@ -42,21 +44,21 @@ export default function Footer() {
               className="inline-block mb-6!"
             >
               <Image
-                src="/assets/img/logo.png"
+                src="/images/brand/logo-footer.png"
                 alt="1to1 Tutor Online"
                 width={350}
                 height={250}
                 priority
                 className="
-                  block
-                  h-auto
-                  w-[180px]
-                  object-contain
-                  sm:w-[190px]!
-                  lg:w-[200px]!
-                  xl:w-[215px]!
-                  bg-white rounded-lg p-2
-                "
+ block
+ h-auto!
+ w-[180px]
+ object-contain
+ sm:w-[190px]!
+ lg:w-[200px]!
+ xl:w-[215px]!
+ bg-white! rounded-lg p-2!
+ "
               />
             </Link>
 
@@ -82,7 +84,7 @@ export default function Footer() {
                   hover:-translate-y-1!
                 "
               >
-                <i className="fa-brands fa-twitter text-lg!"></i>
+                <FaTwitter className="text-lg! align-[-0.125em]!" aria-hidden="true" />
               </a>
 
               {/* Facebook */}
@@ -100,7 +102,7 @@ export default function Footer() {
                   hover:-translate-y-1!
                 "
               >
-                <i className="fa-brands fa-facebook-f text-lg!"></i>
+                <FaFacebookF className="text-lg! align-[-0.125em]!" aria-hidden="true" />
               </a>
 
               {/* LinkedIn */}
@@ -118,7 +120,7 @@ export default function Footer() {
                   hover:-translate-y-1!
                 "
               >
-                <i className="fa-brands fa-linkedin-in text-lg!"></i>
+                <FaLinkedinIn className="text-lg! align-[-0.125em]!" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -278,7 +280,7 @@ export default function Footer() {
                       alt={country.name}
                       width={20}
                       height={14}
-                      className="h-3.5 w-5 object-cover rounded-[2px] shrink-0"
+                      className="h-3.5! w-5! object-cover rounded-[2px] shrink-0"
                       unoptimized
                     />
                     <span className="relative z-10 whitespace-nowrap">{country.name}</span>
@@ -304,11 +306,11 @@ export default function Footer() {
             <div className="space-y-6!">
               {/* Email */}
               <div className="flex items-start gap-4!">
-                <div className="mt-1 flex h-10! w-10! items-center justify-center rounded-full! bg-white/10! text-[#07B79A]! flex-shrink-0!">
-                  <i className="fa-thin fa-envelope text-lg!"></i>
+                <div className="mt-1! flex h-10! w-10! items-center justify-center rounded-full! bg-white/10! text-[#07B79A]! flex-shrink-0!">
+                  <PiEnvelopeThin className="text-lg! align-[-0.125em]!" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="mb-1! text-[13px]! font-medium uppercase tracking-wider text-gray-400!">
+                  <p className="mb-1! text-[13px]! font-medium uppercase! tracking-wider text-gray-400!">
                     Email us
                   </p>
                   <a
@@ -322,11 +324,11 @@ export default function Footer() {
 
               {/* Phone */}
               <div className="flex items-start gap-4!">
-                <div className="mt-1 flex h-10! w-10! items-center justify-center rounded-full! bg-white/10! text-[#07B79A]! flex-shrink-0!">
-                  <i className="fa-thin fa-phone text-lg!"></i>
+                <div className="mt-1! flex h-10! w-10! items-center justify-center rounded-full! bg-white/10! text-[#07B79A]! flex-shrink-0!">
+                  <PiPhoneThin className="text-lg! align-[-0.125em]!" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="mb-1! text-[13px]! font-medium uppercase tracking-wider text-gray-400!">
+                  <p className="mb-1! text-[13px]! font-medium uppercase! tracking-wider text-gray-400!">
                     Call us
                   </p>
                   <a
@@ -349,18 +351,18 @@ export default function Footer() {
       <div className="w-full bg-[#07B79A]! grid place-items-center! py-2!">
         <div
           className="
-      mx-auto
-      flex
-      w-[90vw]
-      flex-col
-      items-center!
-      justify-center
-      gap-4!
-      text-center!
-      sm:flex-row
-      
-      sm:text-center!
-    "
+ mx-auto!
+ flex
+ w-[90vw]
+ flex-col
+ items-center!
+ justify-center
+ gap-4!
+ text-center!
+ sm:flex-row
+ 
+ sm:text-center!
+ "
         >
           <p className="text-[14px]! font-medium! text-white! m-0!">
             © 2026 1to1 TutorOnline. All rights reserved.

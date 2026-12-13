@@ -121,14 +121,14 @@ const itemVariants: Variants = {
 
 export default function FaqPageSection() {
   return (
-    <section className="relative overflow-hidden bg-[#F8FBFD] px-4 py-14 sm:py-10 lg:py-12">
+    <section className="relative overflow-hidden! bg-[#F8FBFD] px-6! py-14 sm:py-10 lg:py-12">
       {/* Decorative background shapes matching brand */}
       <div className="pointer-events-none absolute -left-32 -top-40 h-[420px] w-[420px] rounded-full bg-[var(--clr-theme-secondary,#07B79A)]/[0.06]" />
-      <div className="pointer-events-none absolute -left-24 top-24 h-[200px] w-[200px] rounded-full border border-[var(--clr-theme-secondary,#07B79A)]/15" />
+      <div className="pointer-events-none absolute -left-24 top-24 h-[200px] w-[200px] rounded-full [border:1px_solid_#dee2e6]! border-[var(--clr-theme-secondary,#07B79A)]/15" />
       <div className="pointer-events-none absolute -bottom-40 -left-20 h-[340px] w-[340px] rounded-full bg-[var(--clr-theme-secondary,#07B79A)]/[0.07]" />
       <div className="pointer-events-none absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-[#10386D]/[0.03] blur-[120px]" />
 
-      <div className="container relative z-10 mx-auto max-w-[1300px] px-4 sm:px-6 lg:px-8">
+      <div className="w-full mx-auto! max-w-full! px-[50px]! max-[1200px]:px-[20px]! max-[768px]:px-[10px]! relative z-10 max-w-[1300px] sm:px-6 lg:px-8">
 
 
 
@@ -138,13 +138,13 @@ export default function FaqPageSection() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.1 }}
-          className="lg:col-span-10 justify-center! items-center!"
+          className="lg:col-span-10 justify-center! items-center! min-w-0!"
         >
           <Accordion
             type="single"
             collapsible
             defaultValue="faq-1"
-            className="flex w-full flex-col gap-4 mx-auto!"
+            className="flex w-full flex-col gap-6! mx-auto!"
           >
             {faqs.map(([question, answer], index) => {
               const colorStyle =
@@ -156,32 +156,32 @@ export default function FaqPageSection() {
                 <motion.div key={question} variants={itemVariants}>
                   <AccordionItem
                     value={`faq-${index + 1}`}
-                    className="overflow-hidden rounded-2xl border border-slate-100! border-b! bg-white px-4 shadow-[0_4px_20px_rgb(15,27,61,0.05)] transition-all duration-300 hover:shadow-[0_8px_30px_rgb(15,27,61,0.09)] data-[state=open]:shadow-[0_10px_36px_rgb(15,27,61,0.09)] sm:px-4"
+                    className="overflow-hidden! rounded-2xl border! border-solid! border-slate-100! border-b! bg-white! px-6! shadow-[0_4px_20px_rgb(15,27,61,0.05)] transition-all duration-300 hover:shadow-[0_8px_30px_rgb(15,27,61,0.09)] data-[state=open]:shadow-[0_10px_36px_rgb(15,27,61,0.09)] sm:px-4"
                   >
                     <AccordionTrigger
                       className="
-                                          group min-h-[84px] w-full items-center justify-between
-                                          px-2 py-0!
-                                          text-left text-[17px] font-bold text-[#0B1B3F]
-                                          hover:no-underline
-                                          sm:text-[18px]
-                                          [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-[#0B1B3F]/70
-                                          [&[data-state=open]>svg]:text-[#0B1B3F]
-                                        "
+ group min-h-[84px] w-full items-center justify-between
+ px-2! py-0!
+ text-left text-[17px] font-bold text-[#0B1B3F]
+ hover:no-underline
+ sm:text-[18px]
+ [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-[#0B1B3F]/70
+ [&[data-state=open]>svg]:text-[#0B1B3F]
+ "
                     >
                       <div className="flex flex-1 items-center gap-3.5 sm:gap-4 pr-3 text-left">
                         <span
-                          className={`flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl text-[14px] sm:text-[15px] font-extrabold border shadow-xs transition-transform duration-300 group-hover:scale-105 ${colorStyle.bg} ${colorStyle.text} ${colorStyle.border}`}
+                          className={`flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl text-[14px] sm:text-[15px] font-extrabold [border:1px_solid_#dee2e6]! shadow-xs transition-transform duration-300 group-hover:scale-105 ${colorStyle.bg} ${colorStyle.text} ${colorStyle.border}`}
                         >
                           {numberFormatted}
                         </span>
-                        <h3 className="m-0 flex-1 text-[17px]! font-bold! leading-snug text-[#0B1B3F] sm:text-[18px]!">
+                        <h3 className="m-0! flex-1 text-[17px]! font-bold! leading-snug text-[#0B1B3F] sm:text-[18px]!">
                           {question}
                         </h3>
                       </div>
                     </AccordionTrigger>
 
-                    <AccordionContent className="px-0 pb-3! pt-0">
+                    <AccordionContent className="px-0! pb-3! pt-0!">
                       <div className="rounded-xl bg-[#F1F8F8] px-5! py-5! text-[16px] font-medium leading-relaxed text-slate-600">
                         {answer}
                       </div>

@@ -38,7 +38,7 @@ const subjectIcons: Record<string, { icon: React.ReactNode; bg: string }> = {
     bg: "bg-cyan-50 text-cyan-600 group-hover:bg-cyan-100",
   },
   mathematics: {
-    icon: <FaCalculator className="text-blue-600" />,
+    icon: <FaCalculator className="text-[var(--clr-theme-secondary)]!" />,
     bg: "bg-blue-50 text-blue-600 group-hover:bg-blue-100",
   },
   physics: {
@@ -63,13 +63,13 @@ export default function CurriculumMegaMenu({
 
   return (
     <div
-      className={`absolute left-0 top-full z-[999] mt-2 w-[280px] overflow-hidden rounded-2xl border border-slate-100 bg-white p-2.5 shadow-[0_18px_45px_rgba(1,36,84,0.14)] transition-all duration-200 ease-out origin-top ${panelState}`}
+      className={`absolute left-0 top-full z-[999] mt-2! w-[280px] overflow-hidden! rounded-2xl [border:1px_solid_#dee2e6]! border-slate-100 bg-white! p-2.5 shadow-[0_18px_45px_rgba(1,36,84,0.14)] transition-all duration-200 ease-out origin-top ${panelState}`}
       role="region"
       aria-label="Curriculum subjects dropdown"
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-1!">
         {curriculumSubjects.map((subject) => {
           const itemMeta = subjectIcons[subject.slug] || {
             icon: <FaAtom className="text-teal-600" />,
@@ -81,9 +81,9 @@ export default function CurriculumMegaMenu({
               key={subject.slug}
               href={`/curriculum/${activeCountry.code}/${subject.slug}`}
               onClick={() => onNavigate?.()}
-              className="group flex items-center justify-between rounded-xl px-3 py-2.5 text-slate-700 transition-all duration-150 hover:bg-[#e6fbf6]/60 hover:text-[var(--clr-theme-secondary)]"
+              className="group flex items-center justify-between rounded-xl px-4! py-2.5 text-slate-700 transition-all duration-150 hover:bg-[#e6fbf6]/60 hover:text-[var(--clr-theme-secondary)]"
             >
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-4!">
                 <div
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm transition-transform duration-200 group-hover:scale-110 ${itemMeta.bg}`}
                 >

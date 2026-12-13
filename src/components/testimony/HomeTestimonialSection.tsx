@@ -112,7 +112,7 @@ export default function HomeTestimonialSection({
   );
 
   return (
-    <section className="relative px-3 md:px-0 py-20 lg:py-10! bg-gradient-to-b from-[#F8FBFF] to-[#F3F8FC] overflow-hidden">
+    <section className="relative px-4! md:px-0 py-20 lg:py-10! bg-gradient-to-b from-[#F8FBFF] to-[#F3F8FC] overflow-hidden!">
       {/* Decorative soft shapes (no image) */}
       <div className="absolute top-[-10%] right-[-6%] w-[420px] h-[420px] rounded-full bg-[#9DEBD8]/25 blur-[80px] pointer-events-none" />
       <div className="absolute bottom-[-12%] left-[-6%] w-[380px] h-[380px] rounded-full bg-[#9DEBD8]/20 blur-[80px] pointer-events-none" />
@@ -128,7 +128,7 @@ export default function HomeTestimonialSection({
         <rect width="100%" height="100%" fill="url(#testi-dots)" />
       </svg>
 
-      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="w-full mx-auto! max-w-full! px-[50px]! max-[1200px]:px-[20px]! max-[768px]:px-[10px]! max-w-7xl sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Testimonial Slider */}
           <motion.div
@@ -136,11 +136,11 @@ export default function HomeTestimonialSection({
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-7 relative order-2 lg:order-1 min-w-0"
+            className="lg:col-span-7 relative order-2! lg:order-1 min-w-0 min-w-0!"
           >
             {/* Slider header with navigation arrows */}
             <div className="flex items-center justify-between mb-8">
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-6!">
                 <div className="h-14 w-14 rounded-full bg-[#DDF6F0] flex items-center justify-center text-[#0FB394] shrink-0">
                   <QuoteIcon className="h-6 w-6" />
                 </div>
@@ -149,17 +149,17 @@ export default function HomeTestimonialSection({
                   <span className="text-[var(--clr-theme-secondary)] font-[DM Sans]! font-[800]!">Say</span>
                 </h3>
               </div>
-              <div className="flex gap-3">
+              <div className="flex gap-4!">
                 <button
                   type="button"
-                  className="home-testimonial-prev flex items-center justify-center w-12 h-12 rounded-full bg-[#0FB394] text-white shadow-[0_8px_20px_-8px_rgba(15,179,148,0.7)] hover:bg-[#0a9c80] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0FB394] focus-visible:ring-offset-2"
+                  className="home-testimonial-prev flex items-center justify-center w-12 h-12 rounded-full bg-[#0FB394] text-white! shadow-[0_8px_20px_-8px_rgba(15,179,148,0.7)] hover:bg-[#0a9c80] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0FB394] focus-visible:ring-offset-2"
                   aria-label="Previous testimonial"
                 >
                   <ArrowIcon dir="left" />
                 </button>
                 <button
                   type="button"
-                  className="home-testimonial-next flex items-center justify-center w-12 h-12 rounded-full bg-[#0FB394] text-white shadow-[0_8px_20px_-8px_rgba(15,179,148,0.7)] hover:bg-[#0a9c80] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0FB394] focus-visible:ring-offset-2"
+                  className="home-testimonial-next flex items-center justify-center w-12 h-12 rounded-full bg-[#0FB394] text-white! shadow-[0_8px_20px_-8px_rgba(15,179,148,0.7)] hover:bg-[#0a9c80] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0FB394] focus-visible:ring-offset-2"
                   aria-label="Next testimonial"
                 >
                   <ArrowIcon dir="right" />
@@ -193,28 +193,28 @@ export default function HomeTestimonialSection({
                 return (
                   <SwiperSlide
                     key={`${story.name || ""}-${index}`}
-                    className="h-auto"
+                    className="h-auto!"
                   >
                     <motion.div
                       whileHover={{ y: -5 }}
                       transition={{ duration: 0.3 }}
-                      className="bg-white rounded-2xl p-7 lg:p-8 shadow-[0_14px_36px_-20px_rgba(30,41,90,0.25)] border border-slate-100 h-full flex flex-col relative"
+                      className="bg-white! rounded-2xl p-7 lg:p-8 shadow-[0_14px_36px_-20px_rgba(30,41,90,0.25)] [border:1px_solid_#dee2e6]! border-slate-100 h-full flex flex-col relative"
                     >
                       {/* Big quote mark */}
                       <QuoteIcon className="absolute top-6 right-7 h-9 w-9 text-[#0FB394]/25 rotate-180" />
 
-                      <p className="text-[15px]! leading-relaxed text-slate-600 mb-8! pr-10 flex-grow relative z-10">
+                      <p className="text-[15px]! leading-relaxed text-slate-600 mb-8! pr-[10px]! flex-grow relative z-10">
                         &ldquo;{story.quote}&rdquo;
                       </p>
 
-                      <div className="flex items-center gap-4 mt-auto border-t border-slate-100 pt-6">
+                      <div className="flex items-center gap-6! mt-auto! border-t border-slate-100 pt-6">
                         <div
                           className={`h-14 w-14 rounded-full flex items-center justify-center font-bold text-xl ff-heading shrink-0 shadow-xs ${avatarColor.bg} ${avatarColor.text}`}
                         >
                           {(story.name || "").charAt(0)}
                         </div>
                         <div>
-                          <h4 className="text-lg! font-extrabold text-[#0B1437] ff-heading leading-tight mb-1">
+                          <h4 className="text-lg! font-extrabold text-[#0B1437] ff-heading leading-tight mb-1!">
                             {story.name || ""}
                           </h4>
                           <span className="text-[13px] font-medium text-slate-500 block">
@@ -229,7 +229,7 @@ export default function HomeTestimonialSection({
             </Swiper>
 
             {/* Pagination dots (clickable) */}
-            <div className="mt-2 flex justify-center gap-3" role="tablist" aria-label="Testimonial position">
+            <div className="mt-2! flex justify-center gap-4!" role="tablist" aria-label="Testimonial position">
               {Array.from({ length: DOT_COUNT }, (_, i) => (
                 <button
                   key={i}
@@ -251,7 +251,7 @@ export default function HomeTestimonialSection({
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-5 order-1 lg:order-2 relative"
+            className="lg:col-span-5 order-1! lg:order-2 relative min-w-0!"
           >
             {/* Sparkle ticks */}
 
@@ -261,10 +261,10 @@ export default function HomeTestimonialSection({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#DDF6F0] px-5 py-2.5 mb-6"
+              className="inline-flex items-center justify-center gap-2! rounded-full bg-[#DDF6F0] px-12! py-2.5 mb-6"
             >
               <span className="h-2 w-2 rounded-full bg-[#0FB394]" />
-              <span className="text-sm font-bold uppercase tracking-wide text-[#0A8F77]">
+              <span className="text-sm font-bold uppercase! tracking-wide text-[#0A8F77]">
                 Student Success Stories
               </span>
             </motion.div>
@@ -285,12 +285,12 @@ export default function HomeTestimonialSection({
             </p>
 
             <div className="flex flex-col sm:flex-row gap-6">
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-6!">
                 <div className="flex -space-x-3">
                   {["#DDF6F0", "#E3EDFF", "#FFEBD3", "#EDE4FF"].map((bg, i) => (
                     <div
                       key={i}
-                      className="w-11 h-11 rounded-full border-2 border-white flex items-center justify-center overflow-hidden shrink-0"
+                      className="w-11 h-11 rounded-full border-2 border-white! flex items-center justify-center overflow-hidden! shrink-0"
                       style={{ background: bg }}
                     >
                       <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 text-slate-400" aria-hidden="true">
@@ -299,12 +299,12 @@ export default function HomeTestimonialSection({
                       </svg>
                     </div>
                   ))}
-                  <div className="w-11 h-11 rounded-full border-2 border-white bg-[#DDF6F0] flex items-center justify-center text-[#0A8F77] text-[12px] font-bold z-10 relative shrink-0">
+                  <div className="w-11 h-11 rounded-full border-2 border-white! bg-[#DDF6F0] flex items-center justify-center text-[#0A8F77] text-[12px] font-bold z-10 relative shrink-0">
                     +500
                   </div>
                 </div>
                 <div className="flex flex-col">
-                  <div className="flex text-[#FFB013] gap-0.5 mb-1" aria-label="5 out of 5 stars">
+                  <div className="flex text-[#FFB013] gap-0.5 mb-1!" aria-label="5 out of 5 stars">
                     {[1, 2, 3, 4, 5].map((i) => (
                       <StarIcon key={i} />
                     ))}

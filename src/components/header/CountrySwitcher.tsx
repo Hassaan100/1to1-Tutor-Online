@@ -90,7 +90,7 @@ export default function CountrySwitcher() {
       <div className="relative z-[9999] inline-block text-left" ref={dropdownRef}>
         <button
           type="button"
-          className="inline-flex items-center justify-center gap-1.5 bg-transparent py-1 text-[12.5px] xl:text-[13px] font-medium text-white hover:text-white/80 whitespace-nowrap cursor-pointer transition-colors"
+          className="inline-flex items-center justify-center gap-1.5 bg-transparent! py-1! text-[12.5px] xl:text-[13px] font-medium text-white! hover:text-white/80 whitespace-nowrap cursor-pointer transition-colors"
           id="country-menu-button"
           aria-expanded={isOpen}
           aria-haspopup="true"
@@ -101,7 +101,7 @@ export default function CountrySwitcher() {
             alt={currentCountry.countryName}
             width={20}
             height={14}
-            className="h-3.5 w-5 object-cover rounded-[2px] shrink-0"
+            className="h-3.5! w-5! object-cover rounded-[2px] shrink-0"
             unoptimized
           />
           <span className="whitespace-nowrap inline-block font-medium">
@@ -116,13 +116,13 @@ export default function CountrySwitcher() {
 
         {isOpen && (
           <div
-            className="absolute left-0 lg:right-0 lg:left-auto z-[10000] mt-2 w-64 origin-top-left lg:origin-top-right rounded-md bg-white shadow-xl ring-1 ring-black ring-opacity-5 focus:outline-none divide-y divide-gray-100"
+            className="absolute left-0 lg:right-0 lg:left-auto z-[10000] mt-2! w-64 origin-top-left lg:origin-top-right rounded-md bg-white! shadow-xl ring-1 ring-black ring-opacity-5 focus:outline-none divide-y divide-gray-100"
             role="menu"
             aria-orientation="vertical"
             aria-labelledby="country-menu-button"
             tabIndex={-1}
           >
-            <div className="py-1" role="none">
+            <div className="py-1!" role="none">
               {allCountries.map((country) => {
                 const isSelected = currentCountry.key === country.key;
                 return (
@@ -132,7 +132,7 @@ export default function CountrySwitcher() {
                       isSelected
                         ? "bg-slate-100 !text-gray-900 font-bold"
                         : "!text-gray-700 hover:bg-slate-50 font-medium"
-                    } group flex w-full items-center justify-between px-3.5 py-2 text-xs sm:text-sm text-left transition-colors cursor-pointer`}
+                    } group flex w-full items-center justify-between px-3.5 py-2! text-xs sm:text-sm text-left transition-colors cursor-pointer`}
                     role="menuitem"
                     onClick={() => handleSelectCountry(country)}
                   >
@@ -142,7 +142,7 @@ export default function CountrySwitcher() {
                         alt={country.countryName}
                         width={22}
                         height={15}
-                        className="h-3.5 w-5 object-cover rounded-[2px] shrink-0"
+                        className="h-3.5! w-5! object-cover rounded-[2px] shrink-0"
                         unoptimized
                       />
                       <span className="font-bold text-[#012454] shrink-0">

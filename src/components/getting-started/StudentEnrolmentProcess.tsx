@@ -252,12 +252,12 @@ export default function StudentEnrolmentProcess({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-30px" }}
       transition={{ duration: 0.45 }}
-      className={`group relative border ${step.borderColor} ${step.hoverBorder} ${step.cardBg} p-3.5 sm:p-4 lg:p-5 rounded-2xl shadow-xs hover:shadow-xl ${step.glowColor} transition-all duration-300 hover:-translate-y-1.5 flex flex-row items-center gap-3 h-full`}
+      className={`group relative [border:1px_solid_#dee2e6]! ${step.borderColor} ${step.hoverBorder} ${step.cardBg} p-3.5 sm:p-4 lg:p-5 rounded-2xl shadow-xs hover:shadow-xl ${step.glowColor} transition-all duration-300 hover:-translate-y-1.5 flex flex-row! items-center gap-4! h-full`}
     >
       {/* Left: badge + (heading, description) */}
-      <div className="flex min-w-0 flex-1 items-start gap-3">
+      <div className="flex min-w-0 flex-1 items-start gap-4!">
         <div
-          className={`mt-1 w-10 h-10 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-full flex items-center justify-center ${step.badgeColor} text-white font-black text-base sm:text-lg lg:text-xl shadow-md shrink-0`}
+          className={`mt-1! w-10 h-10 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-full flex items-center justify-center ${step.badgeColor} text-white! font-black text-base sm:text-lg lg:text-xl shadow-md shrink-0`}
         >
           {step.number}
         </div>
@@ -273,7 +273,7 @@ export default function StudentEnrolmentProcess({
       </div>
 
       {/* Illustration (sm and above) */}
-      <div className="hidden sm:flex shrink-0 items-center justify-center p-1.5 lg:p-2 bg-white/80 rounded-xl lg:rounded-2xl border border-white shadow-xs sm:[&_svg]:!w-14 sm:[&_svg]:!h-12 lg:[&_svg]:!w-24 lg:[&_svg]:!h-20">
+      <div className="hidden sm:flex shrink-0 items-center justify-center p-1.5 lg:p-2 bg-white/80 rounded-xl lg:rounded-2xl [border:1px_solid_#fff]! shadow-xs sm:[&_svg]:!w-14 sm:[&_svg]:!h-12 lg:[&_svg]:!w-24 lg:[&_svg]:!h-20">
         {step.illustration}
       </div>
     </motion.div>
@@ -281,26 +281,26 @@ export default function StudentEnrolmentProcess({
 
   return (
     <section
-      className="relative bg-[#f8fafc] py-10 sm:py-10! lg:py-10! overflow-hidden"
+      className="relative bg-[#f8fafc] py-10 sm:py-10! lg:py-10! overflow-hidden!"
       id="enrolment-process"
     >
       {/* Background Decorative Blur Highlights */}
-      <div className="absolute top-0 right-0 -mt-24 -mr-24 w-[480px] h-[480px] rounded-full bg-[#108E85]/5 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 -mb-24 -ml-24 w-[480px] h-[480px] rounded-full bg-[#10386D]/5 blur-[120px] pointer-events-none" />
+      <div className="absolute top-0! right-0 -mt-24 -mr-24 w-[480px] h-[480px] rounded-full bg-[#108E85]/5 blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0! left-0 -mb-24 -ml-24 w-[480px] h-[480px] rounded-full bg-[#10386D]/5 blur-[120px] pointer-events-none" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-[#07B79A]/3 blur-[140px] pointer-events-none" />
 
-      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="w-full mx-auto! max-w-full! px-[50px]! max-[1200px]:px-[20px]! max-[768px]:px-[10px]! max-w-7xl sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="mx-auto mb-6 sm:mb-8 lg:mb-8 max-w-3xl text-center">
+        <div className="mx-auto! mb-6 sm:mb-8 lg:mb-8 max-w-3xl text-center!">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#108E85]/10 px-4 py-2 mb-4"
+            className="inline-flex items-center justify-center gap-2! rounded-full bg-[#108E85]/10 px-6! py-2! mb-6!"
           >
             <span className="h-2 w-2 rounded-full bg-[#108E85]" />
-            <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#108E85]">
+            <span className="text-xs sm:text-sm font-bold uppercase! tracking-wider text-[#108E85]">
               How It Works
             </span>
           </motion.div>
@@ -320,29 +320,29 @@ export default function StudentEnrolmentProcess({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="mt-4 text-sm sm:text-[16px] lg:text-[17px] leading-relaxed text-slate-600 max-w-2xl mx-auto"
+            className="mt-6! text-sm sm:text-[16px] lg:text-[17px] leading-relaxed text-slate-600 max-w-2xl mx-auto!"
           >
             Start your learning journey in three simple steps — from booking your free trial to regular one-to-one lessons.
           </motion.p>
         </div>
 
         {/* Workflow: 1 column on mobile, 2 columns from md, 3rd card centered */}
-        <div className="relative w-full mx-auto">
+        <div className="relative w-full mx-auto!">
           {/* Row 1: Cards 1 & 2 */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 lg:gap-5 items-stretch w-full">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4! md:gap-4 lg:gap-5 items-stretch w-full">
             {renderCard(steps[0]!)}
             {renderCard(steps[1]!)}
           </div>
 
           {/* Central Connecting Flow Downward Indicator (md and above) */}
-          <div className="hidden md:flex justify-center my-2 relative z-20">
-            <div className="flex items-center justify-center w-6 h-6 rounded-full bg-white border border-[#108E85]/35 text-[#108E85] shadow-xs text-[10px] font-bold">
+          <div className="hidden md:flex justify-center my-2! relative z-20">
+            <div className="flex items-center justify-center w-6 h-6 rounded-full bg-white! [border:1px_solid_#dee2e6]! border-[#108E85]/35 text-[#108E85] shadow-xs text-[10px] font-bold">
               ↓
             </div>
           </div>
 
           {/* Row 2: Card 3 (full width on mobile, centered half width from md) */}
-          <div className="mt-3 md:mt-0 flex justify-center w-full">
+          <div className="mt-4! md:mt-0 flex justify-center w-full">
             <div className="w-full md:w-[calc(50%-8px)] lg:w-[calc(50%-10px)]">
               {renderCard(steps[2]!)}
             </div>

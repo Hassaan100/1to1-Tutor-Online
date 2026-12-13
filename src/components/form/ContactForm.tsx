@@ -43,7 +43,7 @@ export const TOPBAR_PHONE_COUNTRIES: PhoneCountryOption[] = [
     name: "United Kingdom",
     code: "+44",
     shortLabel: "UK",
-    flag: "https://flagcdn.com/w80/gb.png",
+    flag: "/images/flags/gb.svg",
     placeholder: "7123 456789",
     maxLength: 11,
   },
@@ -53,7 +53,7 @@ export const TOPBAR_PHONE_COUNTRIES: PhoneCountryOption[] = [
     name: "United States",
     code: "+1",
     shortLabel: "USA",
-    flag: "https://flagcdn.com/w80/us.png",
+    flag: "/images/flags/us.svg",
     placeholder: "202 555 0123",
     maxLength: 10,
   },
@@ -63,7 +63,7 @@ export const TOPBAR_PHONE_COUNTRIES: PhoneCountryOption[] = [
     name: "Canada",
     code: "+1",
     shortLabel: "CA",
-    flag: "https://flagcdn.com/w80/ca.png",
+    flag: "/images/flags/ca.svg",
     placeholder: "416 555 0199",
     maxLength: 10,
   },
@@ -73,7 +73,7 @@ export const TOPBAR_PHONE_COUNTRIES: PhoneCountryOption[] = [
     name: "Ireland",
     code: "+353",
     shortLabel: "IE",
-    flag: "https://flagcdn.com/w80/ie.png",
+    flag: "/images/flags/ie.svg",
     placeholder: "85 123 4567",
     maxLength: 10,
   },
@@ -83,7 +83,7 @@ export const TOPBAR_PHONE_COUNTRIES: PhoneCountryOption[] = [
     name: "United Arab Emirates",
     code: "+971",
     shortLabel: "UAE",
-    flag: "https://flagcdn.com/w80/ae.png",
+    flag: "/images/flags/ae.svg",
     placeholder: "50 123 4567",
     maxLength: 10,
   },
@@ -93,7 +93,7 @@ export const TOPBAR_PHONE_COUNTRIES: PhoneCountryOption[] = [
     name: "Saudi Arabia",
     code: "+966",
     shortLabel: "KSA",
-    flag: "https://flagcdn.com/w80/sa.png",
+    flag: "/images/flags/sa.svg",
     placeholder: "50 123 4567",
     maxLength: 10,
   },
@@ -103,7 +103,7 @@ export const TOPBAR_PHONE_COUNTRIES: PhoneCountryOption[] = [
     name: "Australia",
     code: "+61",
     shortLabel: "AU",
-    flag: "https://flagcdn.com/w80/au.png",
+    flag: "/images/flags/au.svg",
     placeholder: "412 345 678",
     maxLength: 10,
   },
@@ -113,7 +113,7 @@ export const TOPBAR_PHONE_COUNTRIES: PhoneCountryOption[] = [
     name: "Qatar",
     code: "+974",
     shortLabel: "QA",
-    flag: "https://flagcdn.com/w80/qa.png",
+    flag: "/images/flags/qa.svg",
     placeholder: "3312 3456",
     maxLength: 9,
   },
@@ -123,7 +123,7 @@ export const TOPBAR_PHONE_COUNTRIES: PhoneCountryOption[] = [
     name: "New Zealand",
     code: "+64",
     shortLabel: "NZ",
-    flag: "https://flagcdn.com/w80/nz.png",
+    flag: "/images/flags/nz.svg",
     placeholder: "21 123 4567",
     maxLength: 10,
   },
@@ -366,12 +366,12 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
           value={selectedCountry.code}
         />
 
-        <div className="flex flex-wrap">
+        <div className="flex flex-wrap!">
           {/* Name */}
           <div className="w-full sm:w-1/2">
             <div
               className={
-                variant ? "blog_details-form-input" : "contact-form-input"
+                variant ? "blog_details-form-input" : "relative! z-auto!"
               }
             >
               <input
@@ -379,6 +379,7 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
                 placeholder="Your Name"
                 name="name"
                 id="name"
+                className={variant ? undefined : "w-full! leading-[90px]! h-[90px]! [border-width:0_0_1px_0]! [border-style:none_none_solid_none]! [border-color:currentcolor_currentcolor_rgba(4,0,23,0.14)_currentcolor]! px-[30px]! py-0! text-[rgba(4,0,23,0.6)]! text-[16px]! placeholder:text-[rgba(4,0,23,0.6)]! placeholder:text-[16px]! placeholder:opacity-100! placeholder:[transition:all_0.3s_linear_0s]!"}
                 value={formValues.name}
                 aria-label="Full Name"
                 aria-required="true"
@@ -394,7 +395,7 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
                 required
               />
 
-              <span className="inner-icon">
+              <span className={variant ? "inner-icon" : "absolute! left-0! top-1/2! [transform:translateY(-50%)]! text-[14px]! text-[rgba(4,0,23,0.6)]! z-[9]!"}>
                 <FaUser
                   className="text-[var(--clr-theme-secondary)]!"
                   aria-hidden="true"
@@ -407,7 +408,7 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
           <div className="w-full sm:w-1/2">
             <div
               className={
-                variant ? "blog_details-form-input" : "contact-form-input"
+                variant ? "blog_details-form-input" : "relative! z-auto!"
               }
             >
               <input
@@ -415,6 +416,7 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
                 placeholder="Email Address"
                 name="email"
                 id="email"
+                className={variant ? undefined : "w-full! leading-[90px]! h-[90px]! [border-width:0_0_1px_0]! [border-style:none_none_solid_none]! [border-color:currentcolor_currentcolor_rgba(4,0,23,0.14)_currentcolor]! px-[30px]! py-0! text-[rgba(4,0,23,0.6)]! text-[16px]! placeholder:text-[rgba(4,0,23,0.6)]! placeholder:text-[16px]! placeholder:opacity-100! placeholder:[transition:all_0.3s_linear_0s]!"}
                 value={formValues.email}
                 aria-label="Email Address"
                 aria-required="true"
@@ -430,7 +432,7 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
                 required
               />
 
-              <span className="inner-icon">
+              <span className={variant ? "inner-icon" : "absolute! left-0! top-1/2! [transform:translateY(-50%)]! text-[14px]! text-[rgba(4,0,23,0.6)]! z-[9]!"}>
                 <FaEnvelope
                   className="text-[var(--clr-theme-secondary)]!"
                   aria-hidden="true"
@@ -444,12 +446,12 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
             <div
               ref={countryDropdownRef}
               className={clsx(
-                variant ? "blog_details-form-input" : "contact-form-input",
+                variant ? "blog_details-form-input" : "relative! z-auto!",
                 "relative flex items-center border-b border-[rgba(4,0,23,0.14)] transition-colors focus-within:border-[var(--clr-theme-secondary)] hover:border-[var(--clr-theme-secondary)]"
               )}
             >
               {/* Phone Icon */}
-              <span className="inner-icon pointer-events-none">
+              <span className={variant ? "inner-icon pointer-events-none" : "absolute! left-0! top-1/2! [transform:translateY(-50%)]! text-[14px]! text-[rgba(4,0,23,0.6)]! z-[9]! pointer-events-none"}>
                 <FaPhoneAlt
                   className="text-[var(--clr-theme-secondary)]!"
                   aria-hidden="true"
@@ -464,12 +466,12 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
                   aria-expanded={phoneCountryOpen}
                   disabled={loading}
                   onClick={() => setPhoneCountryOpen((prev) => !prev)}
-                  className="flex items-center gap-1.5 py-1 px-1.5 rounded hover:bg-slate-100 transition-colors cursor-pointer text-sm font-semibold text-[#040017]/80 focus:outline-none"
+                  className="flex items-center gap-1.5 py-1! px-1.5 rounded-[0.375rem]! hover:bg-slate-100 transition-colors cursor-pointer text-sm font-semibold text-[#040017]/80 focus:outline-none"
                 >
                   <img
                     src={selectedCountry.flag}
                     alt={selectedCountry.name}
-                    className="h-3.5 w-5 object-cover rounded-[2px] shrink-0"
+                    className="h-3.5! w-5! object-cover rounded-[2px] shrink-0"
                   />
                   <span className="text-xs sm:text-sm font-semibold text-[#040017]/85">
                     {selectedCountry.code}
@@ -485,7 +487,7 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
                 {/* Country Code Popover (9 TopBar Countries) */}
                 {phoneCountryOpen && (
                   <div
-                    className="absolute left-0 top-full z-[1000] mt-1 w-64 max-h-64 overflow-y-auto rounded-lg border border-slate-200 bg-white py-1 shadow-2xl [scrollbar-width:thin]"
+                    className="absolute left-0 top-full z-[1000] mt-1! w-64 max-h-64 overflow-y-auto rounded-lg [border:1px_solid_#dee2e6]! border-slate-200 bg-white! py-1! shadow-2xl [scrollbar-width:thin]"
                     role="menu"
                   >
                     {TOPBAR_PHONE_COUNTRIES.map((c) => {
@@ -500,7 +502,7 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
                             if (errorField === "number") setErrorField(null);
                           }}
                           className={clsx(
-                            "flex w-full items-center justify-between px-3 py-2 text-xs transition-colors cursor-pointer text-left",
+                            "flex w-full items-center justify-between px-4! py-2! text-xs transition-colors cursor-pointer text-left",
                             isSelected
                               ? "bg-[rgba(7,183,154,0.12)] text-[#07B79A] font-bold"
                               : "text-slate-700 hover:bg-slate-50 font-medium"
@@ -510,7 +512,7 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
                             <img
                               src={c.flag}
                               alt={c.name}
-                              className="h-3.5 w-5 rounded-[2px] object-cover shrink-0"
+                              className="h-3.5! w-5! rounded-[2px] object-cover shrink-0"
                             />
                             <span className="truncate">{c.name}</span>
                           </div>
@@ -536,7 +538,7 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
                 aria-invalid={errorField === "number"}
                 disabled={loading}
                 maxLength={selectedCountry.maxLength || 15}
-                className="!border-none !border-b-0 !pl-2.5 focus:!outline-none !shadow-none"
+                className={`!border-none !border-b-0 !pl-2.5 focus:!outline-none !shadow-none ${variant ? "" : "w-full! h-[90px]! leading-[90px]! pr-[30px]! py-0! text-[rgba(4,0,23,0.6)]! text-[16px]! placeholder:text-[rgba(4,0,23,0.6)]! placeholder:text-[16px]! placeholder:opacity-100! placeholder:[transition:all_0.3s_linear_0s]!"}`}
                 style={{ borderBottom: "none" }}
                 onChange={(e) => {
                   setFormValues((prev) => ({
@@ -556,10 +558,10 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
               className={
                 variant
                   ? "blog_details-form-input blog_details-form-input-select"
-                  : "contact-form-input"
+                  : "relative! z-auto! [&_input]:w-full! [&_input]:h-[90px]! [&_input]:leading-[90px]! [&_input]:[border-width:0_0_1px_0]! [&_input]:[border-style:none_none_solid_none]! [&_input]:[border-color:currentcolor_currentcolor_rgba(4,0,23,0.14)_currentcolor]! [&_input]:px-[30px]! [&_input]:py-0! [&_input]:text-[rgba(4,0,23,0.6)]! [&_input]:text-[16px]! [&_input]:placeholder:text-[rgba(4,0,23,0.6)]! [&_input]:placeholder:text-[16px]! [&_input]:placeholder:opacity-100! [&_input]:placeholder:[transition:all_0.3s_linear_0s]!"
               }
             >
-              <span className="inner-icon">
+              <span className={variant ? "inner-icon" : "absolute! left-0! top-1/2! [transform:translateY(-50%)]! text-[14px]! text-[rgba(4,0,23,0.6)]! z-[9]!"}>
                 <FaClipboardList
                   className="text-[var(--clr-theme-secondary)]!"
                   aria-hidden="true"
@@ -579,13 +581,14 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
             <div
               className={
                 variant
-                  ? "blog_details-form-input mb-50 blog_details-form-textarea"
-                  : "contact-form-input mb-50 contact-form-textarea"
+                  ? "blog_details-form-input mb-[50px]! blog_details-form-textarea"
+                  : "relative! z-auto! mb-[50px]!"
               }
             >
               <textarea
                 name="message"
                 id="message"
+                className={variant ? undefined : "w-full! h-[95px]! leading-[28px]! [border-width:0_0_1px_0]! [border-style:none_none_solid_none]! [border-color:currentcolor_currentcolor_rgba(4,0,23,0.14)_currentcolor]! px-[30px]! pt-[30px]! pb-0! text-[rgba(4,0,23,0.6)]! text-[16px]! placeholder:text-[rgba(4,0,23,0.6)]! placeholder:text-[16px]! placeholder:opacity-100! placeholder:[transition:all_0.3s_linear_0s]!"}
                 cols={30}
                 rows={10}
                 placeholder="Feel free to get in touch!"
@@ -604,7 +607,7 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
                 required
               />
 
-              <span className="inner-icon">
+              <span className={variant ? "inner-icon" : "absolute! left-0! top-[30px]! [transform:translateY(0)]! text-[14px]! text-[rgba(4,0,23,0.6)]! z-[9]!"}>
                 <FaPen
                   className="text-[var(--clr-theme-secondary)]!"
                   aria-hidden="true"
@@ -617,19 +620,19 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
           <div className="w-full">
             <div
               className={
-                variant ? "blog_details-form-submit" : "contact-form-submit"
+                variant ? "blog_details-form-submit" : "flex! items-center! gap-[40px]! max-[1200px]:flex-col! max-[1200px]:gap-[20px]! max-[1200px]:items-start!"
               }
             >
               <div
                 className={
-                  variant ? "blog_details-form-btn" : "contact-form-btn"
+                  variant ? "blog_details-form-btn" : "max-[1200px]:order-1!"
                 }
               >
                 <button
                   type="submit"
                   className={clsx(
-                    `btn-secondary ${
-                      variant ? "blog_details-btn" : "contact-btn"
+                    `inline-flex! items-center! justify-center! gap-[12px]! w-full! sm:w-auto! px-[20px]! py-[12px]! sm:px-[24px]! rounded-[12px]! font-['Lexend',sans-serif]! font-bold! text-[14px]! leading-[20px]! no-underline! text-center! cursor-pointer! [outline:none]! touch-manipulation! [transition:all_0.3s_cubic-bezier(0.4,0,0.2,1)]! select-none! whitespace-nowrap! box-border! [&_svg]:text-[14px]! [&_i]:text-[14px]! [&_svg]:shrink-0! [&_i]:shrink-0! [&_svg]:[transition:transform_0.3s_ease]! [&_i]:[transition:transform_0.3s_ease]! hover:[transform:translateY(-2px)]! hover:no-underline! [&:hover_svg]:[transform:translateX(4px)]! [&:hover_i]:[transform:translateX(4px)]! active:[transform:translateY(0)]! disabled:opacity-[0.65]! disabled:cursor-not-allowed! disabled:[transform:none]! disabled:[box-shadow:none]! [&:disabled_svg]:[transform:none]! [&:disabled_i]:[transform:none]! after:hidden! [border:1px_solid_#07B79A]! bg-[#07B79A]! text-white! [box-shadow:0_10px_15px_-3px_rgba(7,183,154,0.151),0_4px_6px_-4px_rgba(7,183,154,0.25)]! hover:bg-[#059e85]! hover:[border-color:#059e85]! hover:text-white! hover:[box-shadow:0_20px_25px_-5px_rgba(7,183,154,0.19),0_8px_10px_-6px_rgba(7,183,154,0.245)]! focus-visible:[outline:3px_solid_rgba(7,183,154,0.4)]! focus-visible:[outline-offset:3px]! ${
+                      variant ? "blog_details-btn" : ""
                     } ${btnStyle || ""}`,
                     {
                       "is-pending": loading,
@@ -642,7 +645,7 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
                     <>
                       Sending{" "}
                       <FaSpinner
-                        className="ml-2 inline-block animate-spin text-secondary"
+                        className="ml-2 inline-block animate-spin text-[#6c757d]!"
                         aria-hidden="true"
                       />
                     </>
@@ -656,14 +659,15 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
                 className={
                   variant
                     ? "blog_details-form-condition"
-                    : "contact-form-condition"
+                    : ""
                 }
               >
-                <label className="condition_label">
+                <label className={variant ? "condition_label" : "block! relative! pl-[22px]! cursor-pointer! text-[15px]! select-none!"}>
                   I agree that my data is collected and stored.
                   <input
                     type="checkbox"
                     name="agreeToTerms"
+                    className={variant ? undefined : "peer absolute! opacity-0! cursor-pointer! h-0! w-0!"}
                     value="true"
                     checked={formValues.agreeToTerms}
                     aria-required="true"
@@ -676,7 +680,7 @@ const ContactForm = ({ variant, btnStyle }: Props) => {
                       if (errorField === "agreeToTerms") setErrorField(null);
                     }}
                   />
-                  <span className="check_mark"></span>
+                  <span className={variant ? "check_mark" : "absolute! top-1/2! [transform:translateY(-50%)]! left-0! h-[14px]! w-[14px]! bg-transparent! [border:1px_solid_rgba(30,30,30,0.2)]! rounded-[2px]! after:content-[''] after:absolute! after:hidden! peer-checked:after:block! after:left-[4px]! after:top-[1px]! after:w-[4px]! after:h-[8px]! after:[border-style:solid]! after:[border-color:rgba(30,30,30,0.4)]! after:[border-width:0_1px_1px_0]! after:[transform:rotate(45deg)]!"}></span>
                 </label>
               </div>
             </div>

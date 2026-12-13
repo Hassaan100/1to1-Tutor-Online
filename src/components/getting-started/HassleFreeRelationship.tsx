@@ -142,14 +142,14 @@ const itemVariants = {
 
 const HassleFreeRelationship = () => {
   return (
-    <section className="bg-gradient-to-b from-[#F8FBFF] to-[#F3F7FD] py-16 md:py-10! lg:py-10 relative overflow-hidden">
+    <section className="bg-gradient-to-b from-[#F8FBFF] to-[#F3F7FD] py-16 md:py-10! lg:py-10 relative overflow-hidden!">
       {/* Decorative soft circles */}
       <div className="absolute top-[-8%] right-[-6%] w-[420px] h-[420px] bg-[#BFD7FF]/30 rounded-full blur-[80px] pointer-events-none" />
       <div className="absolute top-[8%] left-[-6%] w-[320px] h-[320px] bg-[#9DEBD8]/30 rounded-full blur-[80px] pointer-events-none" />
 
-      <div className="container mx-auto max-w-[1300px] px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="w-full mx-auto! max-w-full! px-[50px]! max-[1200px]:px-[20px]! max-[768px]:px-[10px]! max-w-[1300px] sm:px-6 lg:px-8 relative z-10">
         {/* Header Section */}
-        <div className="relative mx-auto mb-14 max-w-3xl text-center">
+        <div className="relative mx-auto! mb-14 max-w-3xl text-center!">
           {/* Sparkle ticks (desktop only) */}
           <svg
             aria-hidden="true"
@@ -173,10 +173,10 @@ const HassleFreeRelationship = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#DDF6F0] px-6 py-3 mb-6 text-[#0A8F77]"
+            className="inline-flex items-center justify-center gap-2! rounded-full bg-[#DDF6F0] px-6 py-4! mb-6 text-[#0A8F77]"
           >
             {icons.shieldSmall}
-            <span className="text-sm font-bold uppercase tracking-wide">
+            <span className="text-sm font-bold uppercase! tracking-wide">
               Why Choose Us
             </span>
           </motion.div>
@@ -200,7 +200,7 @@ const HassleFreeRelationship = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-slate-500 font-medium"
+            className="mx-auto! mt-6 max-w-2xl text-[17px] leading-relaxed text-slate-500 font-medium"
           >
             We believe in providing a seamless, stress-free experience for
             parents and students alike. Focus on learning, we'll handle the
@@ -220,7 +220,7 @@ const HassleFreeRelationship = () => {
             <motion.div
               key={index}
               variants={itemVariants}
-              className="group relative flex min-h-[240px] flex-col overflow-hidden rounded-2xl border border-transparent bg-white p-6 sm:p-7 shadow-[0_8px_28px_-16px_rgba(30,41,90,0.2)] transition-all duration-500 hover:border-[#7FE3D0] hover:shadow-[0_20px_44px_-18px_rgba(15,179,148,0.45)] hover:-translate-y-2 z-10"
+              className="group relative flex min-h-[240px] flex-col overflow-hidden! rounded-2xl [border:1px_solid_#dee2e6]! border-transparent bg-white! p-6 sm:p-7 shadow-[0_8px_28px_-16px_rgba(30,41,90,0.2)] transition-all duration-500 hover:border-[#7FE3D0] hover:shadow-[0_20px_44px_-18px_rgba(15,179,148,0.45)] hover:-translate-y-2 z-10"
             >
               {/* Hover Fill Effect (soft teal tint rising from bottom) */}
               <div className="absolute inset-0 bg-gradient-to-br from-[#E4FAF4] via-[#F1FCF9] to-white translate-y-[100%] transition-transform duration-500 ease-out group-hover:translate-y-0 z-[-1]"></div>
@@ -243,10 +243,10 @@ const HassleFreeRelationship = () => {
 
               {/* Text Content */}
               <div className="flex-1">
-                <h3 className="mb-3 text-xl! font-extrabold uppercase tracking-tight text-[#0B1437] ff-heading">
+                <h3 className="mb-4! text-xl! font-extrabold uppercase! tracking-tight text-[#0B1437] ff-heading">
                   {item.title}
                 </h3>
-                <p className="max-w-[34ch] pr-10 text-[15px]! leading-relaxed text-slate-500 font-medium">
+                <p className="max-w-[34ch] pr-[10px]! text-[15px]! leading-relaxed text-slate-500 font-medium">
                   {item.description}
                 </p>
               </div>

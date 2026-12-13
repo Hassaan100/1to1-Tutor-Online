@@ -75,7 +75,7 @@ const Dots = ({ color, className }: { color: string; className: string }) => (
 const CounterSection = ({ style }: Props) => {
   return (
     <section
-      className={`relative pt-5! pb-12 sm:pb-16 overflow-hidden ${style ? style : ""} bg-[#FBFCFD] pb-10!`}
+      className={`relative pt-5! pb-12 sm:pb-16 overflow-hidden! ${style ? style : ""} bg-[#FBFCFD] pb-10!`}
     >
       {/* ============ Decorative background ============ */}
       {/* Left teal blob */}
@@ -95,7 +95,7 @@ const CounterSection = ({ style }: Props) => {
       <svg
         viewBox="0 0 160 360"
         fill="none"
-        className="pointer-events-none absolute right-0 bottom-0 hidden h-[70%] lg:block"
+        className="pointer-events-none absolute right-0 bottom-0! hidden h-[70%] lg:block"
         aria-hidden="true"
       >
         <path
@@ -109,7 +109,7 @@ const CounterSection = ({ style }: Props) => {
       <Dots color="bg-[#C9C3F2]" className="right-[3%] top-[36%]" />
 
       {/* ============ Content ============ */}
-      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="w-full mx-auto! max-w-full! px-[50px]! max-[1200px]:px-[20px]! max-[768px]:px-[10px]! max-w-7xl sm:px-6 lg:px-8 relative z-10">
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -121,17 +121,17 @@ const CounterSection = ({ style }: Props) => {
             <motion.div
               key={item.id}
               variants={itemVariants}
-              className="group relative flex items-start justify-center px-2 sm:px-4"
+              className="group relative flex items-start justify-center px-2! sm:px-4"
             >
               {/* Vertical divider */}
               {index > 0 && (
                 <span
-                  className="absolute bottom-0 left-0 top-[27%] hidden w-px bg-slate-200 lg:block"
+                  className="absolute bottom-0! left-0 top-[27%] hidden w-px bg-slate-200 lg:block"
                   aria-hidden="true"
                 />
               )}
 
-              <div className="flex flex-col items-center text-center transition-transform duration-300 group-hover:-translate-y-1">
+              <div className="flex flex-col items-center text-center! transition-transform duration-300 group-hover:-translate-y-1">
                 {/* Icon circle */}
                 <div
                   className={`flex h-[64px]! w-[64px]! sm:h-[74px]! sm:w-[74px]! items-center justify-center rounded-full transition-transform duration-500 group-hover:scale-110 ${item.circle}`}

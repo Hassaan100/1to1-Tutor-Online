@@ -1,5 +1,7 @@
 "use client";
 
+import { FaArrowRight, FaRegEnvelope, FaTwitter, FaFacebookF, FaLinkedinIn, FaYoutube } from "react-icons/fa6";
+import { PiPhoneLight } from "react-icons/pi";
 import { useState } from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import ContactForm from "../form/ContactForm";
@@ -12,7 +14,7 @@ const infoItems = [
     label: "Phone",
     value: "+44 7538 023657",
     href: "tel:+123548645850",
-    icon: "fa-light fa-phone",
+    icon: PiPhoneLight,
     bg: "bg-[#dcf6ee]",
     color: "text-[#10b48f]",
   },
@@ -20,17 +22,17 @@ const infoItems = [
     label: "Email",
     value: "info@1to1tutoronline.com",
     href: "mailto:info@1to1tutoronline.com",
-    icon: "fa-regular fa-envelope",
+    icon: FaRegEnvelope,
     bg: "bg-[#e8ebff]",
     color: "text-[#4458ee]",
   }
 ];
 
 const socials = [
-  { icon: "fa-brands fa-twitter", label: "Twitter", href: "#" },
-  { icon: "fa-brands fa-facebook-f", label: "Facebook", href: "#" },
-  { icon: "fa-brands fa-linkedin-in", label: "LinkedIn", href: "#" },
-  { icon: "fa-brands fa-youtube", label: "YouTube", href: "#" },
+  { icon: FaTwitter, label: "Twitter", href: "#" },
+  { icon: FaFacebookF, label: "Facebook", href: "#" },
+  { icon: FaLinkedinIn, label: "LinkedIn", href: "#" },
+  { icon: FaYoutube, label: "YouTube", href: "#" },
 ];
 
 const ContactSection2 = () => {
@@ -76,13 +78,13 @@ const ContactSection2 = () => {
       className="contact-area pt-[20px] pb-[60px] md:pt-[40px] md:pb-[90px] lg:pt-[40px] lg:pb-[110px]"
       aria-labelledby="contact-heading"
     >
-      <div className="container mx-auto px-4">
+      <div className="w-full mx-auto! max-w-full! px-[50px]! max-[1200px]:px-[20px]! max-[768px]:px-[10px]!">
         <motion.div
           variants={card}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-80px" }}
-          className="rounded-[20px] border border-[#eef1f7] bg-white p-5 shadow-[0_20px_60px_rgba(13,33,89,.06)] sm:p-8 md:rounded-[28px] md:p-10 lg:p-12"
+          className="rounded-[20px] [border:1px_solid_#dee2e6]! border-[#eef1f7] bg-white! p-12! shadow-[0_20px_60px_rgba(13,33,89,.06)] sm:p-8 md:rounded-[28px] md:p-10 lg:p-12"
         >
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_1px_minmax(0,340px)] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_1px_360px] xl:gap-14">
             {/* ================= Left: form ================= */}
@@ -121,7 +123,7 @@ const ContactSection2 = () => {
             {/* ================= Right: info ================= */}
             <motion.aside
               variants={fromRight}
-              className="min-w-0 border-t border-[#eef1f7] pt-10 lg:border-t-0 lg:pt-0"
+              className="min-w-0 border-t border-[#eef1f7] pt-[10px]! lg:border-t-0 lg:pt-0"
               aria-label="Contact information"
             >
               <h3 className="!m-0 !text-[26px] !font-bold !leading-[1.15] !tracking-tight text-[#1e1e1e]! sm:!text-[30px] md:!text-[34px]">
@@ -136,14 +138,14 @@ const ContactSection2 = () => {
                   <motion.li
                     key={info.label}
                     variants={item}
-                    className="!m-0 flex items-center gap-4 !p-0"
+                    className="!m-0 flex items-center gap-6! !p-0"
                   >
                     <motion.span
                       {...(!reduce && { whileHover: { scale: 1.08, rotate: -4 } })}
                       transition={{ type: "spring", stiffness: 300, damping: 16 }}
                       className={`flex h-[58px]! w-[58px] shrink-0 items-center justify-center rounded-full text-[20px] md:h-[54px]! md:w-[54px]! md:text-[22px] ${info.bg} ${info.color}`}
                     >
-                      <i className={info.icon} aria-hidden />
+                      <info.icon className="align-[-0.125em]!" aria-hidden="true" />
                     </motion.span>
 
                     <div className="min-w-0">
@@ -153,7 +155,7 @@ const ContactSection2 = () => {
                       {info.href ? (
                         <a
                           href={info.href}
-                          className="mt-1 block break-words !text-[15px] !leading-snug !text-[#1e1e1e] transition-colors hover:!text-[#10b48f] md:!text-[17px]"
+                          className="mt-1! block break-words !text-[15px] !leading-snug !text-[#1e1e1e] transition-colors hover:!text-[#10b48f] md:!text-[17px]"
                         >
                           {info.value}
                         </a>
@@ -177,7 +179,7 @@ const ContactSection2 = () => {
 
                 <motion.ul
                   variants={{ show: { transition: { staggerChildren: 0.08 } } }}
-                  className="!m-0 !mt-4 flex list-none flex-wrap gap-3 !p-0"
+                  className="!m-0 !mt-4 flex list-none flex-wrap! gap-4! !p-0"
                 >
                   {socials.map((s) => (
                     <motion.li key={s.label} variants={pop} className="!m-0 !p-0">
@@ -190,9 +192,9 @@ const ContactSection2 = () => {
                           whileHover: { y: -4 },
                           whileTap: { scale: 0.94 },
                         })}
-                        className="flex h-[48px] w-[48px] items-center justify-center rounded-[12px] border border-[#e6ebf4] bg-[#f9fbfe] text-[17px] !text-[#0d2159] transition-colors duration-200 hover:border-[#10b48f] hover:!bg-[#10b48f] hover:!text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#10b48f]/25 md:h-[54px] md:w-[54px]"
+                        className="flex h-[48px] w-[48px] items-center justify-center rounded-[12px] [border:1px_solid_#dee2e6]! border-[#e6ebf4] bg-[#f9fbfe] text-[17px] !text-[#0d2159] transition-colors duration-200 hover:border-[#10b48f] hover:!bg-[#10b48f] hover:!text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#10b48f]/25 md:h-[54px] md:w-[54px]"
                       >
-                        <i className={s.icon} aria-hidden />
+                        <s.icon className="align-[-0.125em]!" aria-hidden="true" />
                       </motion.a>
                     </motion.li>
                   ))}
@@ -203,10 +205,10 @@ const ContactSection2 = () => {
                   <button
                     type="button"
                     onClick={() => setIsQueryModalOpen(true)}
-                    className="btn-secondary w-full"
+                    className="inline-flex! items-center! justify-center! gap-[12px]! w-full! sm:w-auto! px-[20px]! py-[12px]! sm:px-[24px]! rounded-[12px]! font-['Lexend',sans-serif]! font-bold! text-[14px]! leading-[20px]! no-underline! text-center! cursor-pointer! [outline:none]! touch-manipulation! [transition:all_0.3s_cubic-bezier(0.4,0,0.2,1)]! select-none! whitespace-nowrap! box-border! [&_svg]:text-[14px]! [&_i]:text-[14px]! [&_svg]:shrink-0! [&_i]:shrink-0! [&_svg]:[transition:transform_0.3s_ease]! [&_i]:[transition:transform_0.3s_ease]! hover:[transform:translateY(-2px)]! hover:no-underline! [&:hover_svg]:[transform:translateX(4px)]! [&:hover_i]:[transform:translateX(4px)]! active:[transform:translateY(0)]! disabled:opacity-[0.65]! disabled:cursor-not-allowed! disabled:[transform:none]! disabled:[box-shadow:none]! [&:disabled_svg]:[transform:none]! [&:disabled_i]:[transform:none]! after:hidden! [border:1px_solid_#07B79A]! bg-[#07B79A]! text-white! [box-shadow:0_10px_15px_-3px_rgba(7,183,154,0.151),0_4px_6px_-4px_rgba(7,183,154,0.25)]! hover:bg-[#059e85]! hover:[border-color:#059e85]! hover:text-white! hover:[box-shadow:0_20px_25px_-5px_rgba(7,183,154,0.19),0_8px_10px_-6px_rgba(7,183,154,0.245)]! focus-visible:[outline:3px_solid_rgba(7,183,154,0.4)]! focus-visible:[outline-offset:3px]! w-full"
                   >
                     <span>Submit Your Query</span>
-                    <i className="fa-solid fa-arrow-right" />
+                    <FaArrowRight className="align-[-0.125em]!" aria-hidden="true" />
                   </button>
                 </div>
               </motion.div>

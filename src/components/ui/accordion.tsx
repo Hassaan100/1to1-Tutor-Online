@@ -71,7 +71,7 @@ export function AccordionTrigger({
       type="button"
       aria-expanded={isOpen}
       className={cn(
-        "flex w-full flex-1 items-center justify-between py-4 text-sm font-medium transition-all [&[data-state=open]>svg]:rotate-180",
+        "flex w-full flex-1 items-center justify-between [:where(&)]:py-6! text-sm font-medium transition-all [&[data-state=open]>svg]:rotate-180",
         className
       )}
       data-state={isOpen ? "open" : "closed"}
@@ -105,10 +105,10 @@ export function AccordionContent({
   return (
     <div
       data-state={isOpen ? "open" : "closed"}
-      className="overflow-hidden text-sm data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
+      className="[:where(&)]:overflow-hidden! text-sm data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
       style={{ display: isOpen ? "block" : "none" }}
     >
-      <div className={cn("pb-4 pt-0", className)}>{children}</div>
+      <div className={cn("[:where(&)]:pb-6! [:where(&)]:pt-0!", className)}>{children}</div>
     </div>
   );
 }

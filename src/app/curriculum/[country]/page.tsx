@@ -56,7 +56,7 @@ const subjectIcons: Record<string, { icon: React.ReactNode; bg: string }> = {
     bg: "bg-teal-50 border-teal-100",
   },
   mathematics: {
-    icon: <FaCalculator className="text-blue-600" />,
+    icon: <FaCalculator className="text-[var(--clr-theme-secondary)]!" />,
     bg: "bg-blue-50 border-blue-100",
   },
   physics: {
@@ -77,27 +77,27 @@ export default async function CountryCurriculumPage({
   return (
     <main className="min-h-screen bg-[#f8fafc]">
       {/* Hero Header Banner */}
-      <section className="relative border-b border-slate-200/80 bg-white py-3! sm:py-3.5!">
-        <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative border-b border-slate-200/80 bg-white! py-3! sm:py-3.5!">
+        <div className="w-full mx-auto! max-w-full! px-[50px]! max-[1200px]:px-[20px]! max-[768px]:px-[10px]! max-w-7xl sm:px-6 lg:px-8">
           {/* Breadcrumb */}
 
 
-          <div className="flex flex-col gap-3 sm:gap-4! lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4!">
-              <div className="relative flex h-10 w-14 sm:h-11 sm:w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50 shadow-2xs">
+          <div className="flex flex-col gap-4! sm:gap-4! lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4! sm:gap-4!">
+              <div className="relative flex h-10 w-14 sm:h-11 sm:w-16 shrink-0 items-center justify-center overflow-hidden! rounded-lg [border:1px_solid_#dee2e6]! border-slate-200 bg-slate-50 shadow-2xs">
                 <Image
                   src={country.flagImage}
                   alt={`${country.name} flag`}
                   width={64}
                   height={44}
-                  className="h-full w-full object-cover"
+                  className="h-full! w-full! object-cover"
                   unoptimized
                 />
               </div>
               <div className=" min-w-0! flex-1  gap-5! ">
-                <div className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#108E85]/10 px-2.5 py-0.5 mb-1 mt-0!">
+                <div className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#108E85]/10 px-2.5 py-0.5 mb-1! mt-0!">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#108E85]" />
-                  <span className="text-[10px]! font-bold uppercase tracking-wider text-[#108E85] ">
+                  <span className="text-[10px]! font-bold uppercase! tracking-wider text-[#108E85] ">
                     National & International Curriculum
                   </span>
                 </div>
@@ -119,12 +119,12 @@ export default async function CountryCurriculumPage({
 
       {/* 6 Subjects Section */}
       <section className="py-10 sm:py-14">
-        <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-8">
+        <div className="w-full mx-auto! max-w-full! px-[50px]! max-[1200px]:px-[20px]! max-[768px]:px-[10px]! max-w-7xl sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4! mb-8">
             <div>
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#108E85]/10 px-3 py-0.5 mb-2">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#108E85]/10 px-4! py-0.5 mb-2!">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#108E85]" />
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#108E85]">
+                <span className="text-[11px] font-bold uppercase! tracking-wider text-[#108E85]">
                   Core Academic Subjects
                 </span>
               </div>
@@ -137,7 +137,7 @@ export default async function CountryCurriculumPage({
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-3 sm:gap-5 lg:gap-6">
+          <div className="grid grid-cols-2 gap-4! sm:grid-cols-2 lg:grid-cols-3 sm:gap-5 lg:gap-6">
             {curriculumSubjects.map((subj) => {
               const iconData = subjectIcons[subj.slug] || {
                 icon: <FaAtom className="text-teal-600" />,
@@ -148,12 +148,12 @@ export default async function CountryCurriculumPage({
                   key={subj.slug}
                   href={`/curriculum/${country.code}/${subj.slug}`}
                   prefetch={true}
-                  className="group flex flex-col justify-between border border-slate-200/90 bg-white p-3.5! sm:p-5! lg:p-6! shadow-2xs transition-all duration-300 hover:-translate-y-1 hover:border-[#108E85]/50 hover:shadow-lg rounded-none!"
+                  className="group flex flex-col justify-between [border:1px_solid_#dee2e6]! border-slate-200/90 bg-white! p-3.5! sm:p-5! lg:p-6! shadow-2xs transition-all duration-300 hover:-translate-y-1 hover:border-[#108E85]/50 hover:shadow-lg rounded-none!"
                 >
                   <div>
-                    <div className="flex  sm:flex-row items-center justify-start gap-3 ">
+                    <div className="flex sm:flex-row items-center justify-start gap-4! ">
                       <div
-                        className={`flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg sm:rounded-xl border ${iconData.bg} text-base! sm:text-xl! shadow-2xs transition-transform duration-300 group-hover:scale-105`}
+                        className={`flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg sm:rounded-xl [border:1px_solid_#dee2e6]! ${iconData.bg} text-base! sm:text-xl! shadow-2xs transition-transform duration-300 group-hover:scale-105`}
                       >
                         {iconData.icon}
                       </div>
@@ -184,19 +184,19 @@ export default async function CountryCurriculumPage({
       </section>
 
       {/* Switch Country Footer Bar */}
-      <section className="border-t border-slate-200/90 bg-white py-10">
-        <div className="container mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+      <section className="border-t border-slate-200/90 bg-white! py-10">
+        <div className="w-full mx-auto! max-w-full! px-[50px]! max-[1200px]:px-[20px]! max-[768px]:px-[10px]! max-w-7xl text-center! sm:px-6 lg:px-8">
           <h3 className="text-base sm:text-lg font-bold text-[#10386D]">
             Looking for another country&apos;s curriculum?
           </h3>
-          <div className="mt-5 flex flex-wrap justify-center gap-2.5">
+          <div className="mt-12! flex flex-wrap! justify-center gap-2.5">
             {countries.map((c) => (
               <Link
                 key={c.code}
                 href={`/curriculum/${c.code}`}
-                className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${c.code === country.code
-                  ? "bg-[#10386D] text-white shadow-xs"
-                  : "border border-slate-200 bg-white text-slate-700 hover:border-[#108E85] hover:text-[#108E85]"
+                className={`inline-flex items-center gap-2! rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${c.code === country.code
+                  ? "bg-[#10386D] text-white! shadow-xs"
+                  : "[border:1px_solid_#dee2e6]! border-slate-200 bg-white! text-slate-700 hover:border-[#108E85] hover:text-[#108E85]"
                   }`}
               >
                 <Image
@@ -204,7 +204,7 @@ export default async function CountryCurriculumPage({
                   alt={c.name}
                   width={18}
                   height={12}
-                  className="h-3 w-4.5 object-cover rounded-2xs"
+                  className="h-3! w-4.5! object-cover rounded-2xs"
                   unoptimized
                 />
                 <span>{c.name}</span>

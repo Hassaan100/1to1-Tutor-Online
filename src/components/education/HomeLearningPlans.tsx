@@ -189,7 +189,7 @@ export default function HomeLearningPlans({
   };
 
   return (
-    <section className="relative overflow-hidden bg-white px-2 py-12 lg:py-12">
+    <section className="relative overflow-hidden! bg-white! px-2! py-12 lg:py-12">
       {/* Background decoration */}
       <motion.div
         aria-hidden
@@ -214,15 +214,15 @@ export default function HomeLearningPlans({
         style={{ backgroundImage: "radial-gradient(#cdd8f0 2px, transparent 2px)", backgroundSize: "16px 16px" }}
       />
 
-      <div className="container relative z-10 mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-8">
+      <div className="w-full mx-auto! max-w-full! px-[50px]! max-[1200px]:px-[20px]! max-[768px]:px-[10px]! relative z-10 max-w-[1100px] sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="mx-auto mb-10 max-w-2xl text-center">
+        <div className="mx-auto! mb-[10px]! max-w-2xl text-center!">
           <motion.span
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="mx-auto mb-6 block h-[3px] w-16 origin-center rounded-full"
+            className="mx-auto! mb-6 block h-[3px] w-16 origin-center rounded-full"
             style={{ background: TEAL }}
           />
 
@@ -249,7 +249,7 @@ export default function HomeLearningPlans({
             whileInView="show"
             viewport={{ once: true }}
             custom={0.2}
-            className="mx-auto mt-4! max-w-lg text-balance text-[15px]! font-medium leading-relaxed! text-slate-600!"
+            className="mx-auto! mt-4! max-w-lg text-balance text-[15px]! font-medium leading-relaxed! text-slate-600!"
           >
             {description}
           </motion.p>
@@ -268,10 +268,10 @@ export default function HomeLearningPlans({
                 transition={{ duration: 0.9, delay: 0.1 + index * 0.15, ease: [0.2, 0.7, 0.2, 1] }}
                 whileHover={reduce ? {} : { y: -4 }}
                 className={clsx(
-                  "group relative flex min-h-[400px] flex-col overflow-hidden rounded-3xl p-7 sm:p-8",
+                  "group relative flex min-h-[400px] flex-col overflow-hidden! rounded-3xl p-7 sm:p-8",
                   dark
                     ? "bg-[#0a2358] shadow-[0_18px_50px_-20px_rgba(10,35,88,0.6)] hover:shadow-[0_30px_60px_-20px_rgba(10,35,88,0.85)]"
-                    : "border border-[#d6f0ec] bg-gradient-to-br from-[#e6f9f6] via-[#f3fcfb] to-white shadow-[0_18px_50px_-20px_rgba(15,42,92,0.25)] hover:shadow-[0_30px_60px_-20px_rgba(20,184,166,0.45)]",
+                    : "[border:1px_solid_#dee2e6]! border-[#d6f0ec] bg-gradient-to-br from-[#e6f9f6] via-[#f3fcfb] to-white shadow-[0_18px_50px_-20px_rgba(15,42,92,0.25)] hover:shadow-[0_30px_60px_-20px_rgba(20,184,166,0.45)]",
                   "transition-shadow duration-500",
                 )}
               >
@@ -288,13 +288,13 @@ export default function HomeLearningPlans({
 
                 {/* Content */}
                 <div className="relative z-10 flex max-w-[520px] flex-1 flex-col">
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-6!">
                     <span
                       className={clsx(
                         "flex h-14 w-14 shrink-0 items-center justify-center rounded-xl  ",
                         dark
                           ? "bg-[#1d3a78] ring-1 ring-white/10 "
-                          : "bg-[#14b8a6] shadow-lg shadow-teal-500/30 ",
+                          : "bg-[#14b8a6] [box-shadow:0_1rem_3rem_rgba(0,0,0,.175)]! shadow-teal-500/30 ",
                       )}
                     >
                       {plan.icon}
@@ -318,21 +318,21 @@ export default function HomeLearningPlans({
                     initial="hidden"
                     whileInView="show"
                     viewport={{ once: true }}
-                    className="m-0! mt-5! flex list-none flex-col gap-3 p-0!"
+                    className="m-0! mt-5! flex list-none flex-col gap-4! p-0!"
                   >
                     {plan.points.map((point) => (
                       <motion.li
                         key={point}
                         variants={item}
                         className={clsx(
-                          "m-0 flex items-center gap-3 text-[15px] font-semibold",
+                          "m-0! flex items-center gap-4! text-[15px] font-semibold",
                           dark ? "text-white!" : "text-[#0a1f4d]!",
                         )}
                       >
                         <motion.span
                           variants={pop}
                           className={clsx(
-                            "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white",
+                            "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white!",
                             dark
                               ? "bg-[#14b8a6] shadow-[0_0_0_3px_rgba(20,184,166,0.25)]"
                               : "bg-[#5fd3c4] shadow-[0_0_0_3px_rgba(95,211,196,0.3)]",
@@ -345,13 +345,13 @@ export default function HomeLearningPlans({
                     ))}
                   </motion.ul>
 
-                  <div className="mt-auto pt-7">
+                  <div className="mt-auto! pt-7">
                     {plan.href ? (
                       <Link
                         href={plan.href}
                         className={clsx(
                           "w-full sm:w-auto text-sm! py-3!",
-                          dark ? "btn-secondary" : "btn-primary"
+                          dark ? "inline-flex! items-center! justify-center! gap-[12px]! w-full! sm:w-auto! px-[22px]! sm:px-[28px]! rounded-[12px]! font-['Lexend',sans-serif]! font-bold! no-underline! text-center! cursor-pointer! [outline:none]! touch-manipulation! [transition:all_0.3s_cubic-bezier(0.4,0,0.2,1)]! select-none! whitespace-nowrap! box-border! [&_svg]:text-[14px]! [&_i]:text-[14px]! [&_svg]:shrink-0! [&_i]:shrink-0! [&_svg]:[transition:transform_0.3s_ease]! [&_i]:[transition:transform_0.3s_ease]! hover:[transform:translateY(-2px)]! hover:no-underline! [&:hover_svg]:[transform:translateX(4px)]! [&:hover_i]:[transform:translateX(4px)]! active:[transform:translateY(0)]! disabled:opacity-[0.65]! disabled:cursor-not-allowed! disabled:[transform:none]! disabled:[box-shadow:none]! [&:disabled_svg]:[transform:none]! [&:disabled_i]:[transform:none]! after:hidden! [border:1px_solid_#07B79A]! bg-[#07B79A]! text-white! [box-shadow:0_10px_15px_-3px_rgba(7,183,154,0.151),0_4px_6px_-4px_rgba(7,183,154,0.25)]! hover:bg-[#059e85]! hover:[border-color:#059e85]! hover:text-white! hover:[box-shadow:0_20px_25px_-5px_rgba(7,183,154,0.19),0_8px_10px_-6px_rgba(7,183,154,0.245)]! focus-visible:[outline:3px_solid_rgba(7,183,154,0.4)]! focus-visible:[outline-offset:3px]!" : "inline-flex! items-center! justify-center! gap-[12px]! w-full! sm:w-auto! px-[22px]! sm:px-[28px]! rounded-[12px]! font-['Lexend',sans-serif]! font-bold! no-underline! text-center! cursor-pointer! [outline:none]! touch-manipulation! [transition:all_0.3s_cubic-bezier(0.4,0,0.2,1)]! select-none! whitespace-nowrap! box-border! [&_svg]:text-[14px]! [&_i]:text-[14px]! [&_svg]:shrink-0! [&_i]:shrink-0! [&_svg]:[transition:transform_0.3s_ease]! [&_i]:[transition:transform_0.3s_ease]! hover:[transform:translateY(-2px)]! hover:no-underline! [&:hover_svg]:[transform:translateX(4px)]! [&:hover_i]:[transform:translateX(4px)]! active:[transform:translateY(0)]! disabled:opacity-[0.65]! disabled:cursor-not-allowed! disabled:[transform:none]! disabled:[box-shadow:none]! [&:disabled_svg]:[transform:none]! [&:disabled_i]:[transform:none]! after:hidden! [border:1px_solid_var(--clr-theme-primary,#012454)]! bg-[var(--clr-theme-primary,#012454)]! text-white! [box-shadow:0_10px_15px_-3px_rgba(1,36,84,0.25),0_4px_6px_-4px_rgba(1,36,84,0.25)]! hover:bg-[rgba(0,24,59,0.9294117647)]! hover:[border-color:rgba(0,24,59,0.9294117647)]! hover:text-white! hover:[box-shadow:0_20px_25px_-5px_rgba(1,36,84,0.197),0_8px_10px_-6px_rgba(1,36,84,0.35)]! focus-visible:[outline:3px_solid_rgba(1,36,84,0.4)]! focus-visible:[outline-offset:3px]!"
                         )}
                       >
                         <span>{plan.action}</span>
@@ -363,7 +363,7 @@ export default function HomeLearningPlans({
                         onClick={() => openAssessmentModal()}
                         className={clsx(
                           "w-full sm:w-auto text-sm! py-3! cursor-pointer",
-                          dark ? "btn-secondary" : "btn-primary"
+                          dark ? "inline-flex! items-center! justify-center! gap-[12px]! w-full! sm:w-auto! px-[22px]! sm:px-[28px]! rounded-[12px]! font-['Lexend',sans-serif]! font-bold! no-underline! text-center! cursor-pointer! [outline:none]! touch-manipulation! [transition:all_0.3s_cubic-bezier(0.4,0,0.2,1)]! select-none! whitespace-nowrap! box-border! [&_svg]:text-[14px]! [&_i]:text-[14px]! [&_svg]:shrink-0! [&_i]:shrink-0! [&_svg]:[transition:transform_0.3s_ease]! [&_i]:[transition:transform_0.3s_ease]! hover:[transform:translateY(-2px)]! hover:no-underline! [&:hover_svg]:[transform:translateX(4px)]! [&:hover_i]:[transform:translateX(4px)]! active:[transform:translateY(0)]! disabled:opacity-[0.65]! disabled:cursor-not-allowed! disabled:[transform:none]! disabled:[box-shadow:none]! [&:disabled_svg]:[transform:none]! [&:disabled_i]:[transform:none]! after:hidden! [border:1px_solid_#07B79A]! bg-[#07B79A]! text-white! [box-shadow:0_10px_15px_-3px_rgba(7,183,154,0.151),0_4px_6px_-4px_rgba(7,183,154,0.25)]! hover:bg-[#059e85]! hover:[border-color:#059e85]! hover:text-white! hover:[box-shadow:0_20px_25px_-5px_rgba(7,183,154,0.19),0_8px_10px_-6px_rgba(7,183,154,0.245)]! focus-visible:[outline:3px_solid_rgba(7,183,154,0.4)]! focus-visible:[outline-offset:3px]!" : "inline-flex! items-center! justify-center! gap-[12px]! w-full! sm:w-auto! px-[22px]! sm:px-[28px]! rounded-[12px]! font-['Lexend',sans-serif]! font-bold! no-underline! text-center! cursor-pointer! [outline:none]! touch-manipulation! [transition:all_0.3s_cubic-bezier(0.4,0,0.2,1)]! select-none! whitespace-nowrap! box-border! [&_svg]:text-[14px]! [&_i]:text-[14px]! [&_svg]:shrink-0! [&_i]:shrink-0! [&_svg]:[transition:transform_0.3s_ease]! [&_i]:[transition:transform_0.3s_ease]! hover:[transform:translateY(-2px)]! hover:no-underline! [&:hover_svg]:[transform:translateX(4px)]! [&:hover_i]:[transform:translateX(4px)]! active:[transform:translateY(0)]! disabled:opacity-[0.65]! disabled:cursor-not-allowed! disabled:[transform:none]! disabled:[box-shadow:none]! [&:disabled_svg]:[transform:none]! [&:disabled_i]:[transform:none]! after:hidden! [border:1px_solid_var(--clr-theme-primary,#012454)]! bg-[var(--clr-theme-primary,#012454)]! text-white! [box-shadow:0_10px_15px_-3px_rgba(1,36,84,0.25),0_4px_6px_-4px_rgba(1,36,84,0.25)]! hover:bg-[rgba(0,24,59,0.9294117647)]! hover:[border-color:rgba(0,24,59,0.9294117647)]! hover:text-white! hover:[box-shadow:0_20px_25px_-5px_rgba(1,36,84,0.197),0_8px_10px_-6px_rgba(1,36,84,0.35)]! focus-visible:[outline:3px_solid_rgba(1,36,84,0.4)]! focus-visible:[outline-offset:3px]!"
                         )}
                       >
                         <span>{plan.action}</span>

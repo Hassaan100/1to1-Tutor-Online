@@ -19,10 +19,10 @@ const BreadcrumbSection = ({
   title = "We’re Here to",
   highlight = "Support You",
   description = "Have a question or need assistance? Our team is always ready to help you with any queries about our tutoring programs.",
-  image = "/assets/img/breadcrumb/1to1tutoronline.png",
+  image = "/images/banners/page-header.png",
 }: Props) => {
   return (
-    <section className="relative overflow-hidden bg-[#f8fbff] font-sans md:min-h-[280px] lg:min-h-[310px]">
+    <section className="relative overflow-hidden! bg-[#f8fbff] font-sans md:min-h-[280px] lg:min-h-[310px]">
       {/* ---------- Left decorations (768px+) ---------- */}
       {/* bottom-left mint blob */}
       <svg
@@ -52,7 +52,7 @@ const BreadcrumbSection = ({
       {/* big mint blob behind the girl */}
       <svg
         aria-hidden
-        className="pointer-events-none absolute -right-6 bottom-0 hidden h-[92%] w-[340px] md:block md:w-[420px] lg:w-[480px] xl:w-[520px]"
+        className="pointer-events-none absolute -right-6 bottom-0! hidden h-[92%] w-[340px] md:block md:w-[420px] lg:w-[480px] xl:w-[520px]"
         viewBox="0 0 560 400"
         fill="none"
       >
@@ -71,15 +71,15 @@ const BreadcrumbSection = ({
         width={420}
         height={350}
         priority
-        className="pointer-events-none absolute bottom-0! right-2 md:right-4 lg:right-8 xl:right-14 hidden md:block h-[220px] md:h-[300px]! lg:h-[320px]! xl:h-[310px] w-auto max-w-[48%] object-contain object-bottom drop-shadow-xs"
+        className="pointer-events-none absolute bottom-0! right-2 md:right-4 lg:right-8 xl:right-14 hidden md:block h-[220px] md:h-[300px]! lg:h-[320px]! xl:h-[310px] w-auto! max-w-[48%] object-contain object-bottom drop-shadow-xs"
       />
 
       {/* ---------- Content ---------- */}
-      <div className="container relative z-10 mx-auto px-4 sm:px-6">
+      <div className="w-full mx-auto! max-w-full! px-[50px]! max-[1200px]:px-[20px]! max-[768px]:px-[10px]! relative z-10 sm:px-6">
         {/* Keep text clear of the image on md+ */}
-        <div className="flex flex-col items-center py-6 text-center sm:py-8 md:max-w-[55%] md:items-start md:py-9 lg:py-11 md:text-left">
+        <div className="flex flex-col items-center py-6 text-center! sm:py-8 md:max-w-[55%] md:items-start md:py-9 lg:py-11 md:text-left">
           {/* badge */}
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#b9ecde] bg-[#e6f9f3] px-3.5! py-1! text-[11px]! font-bold uppercase text-[#10b48f] sm:px-4! sm:py-1.5! sm:text-[12px]!">
+          <span className="inline-flex items-center gap-2! rounded-full [border:1px_solid_#dee2e6]! border-[#b9ecde] bg-[#e6f9f3] px-3.5! py-1! text-[11px]! font-bold uppercase! text-[#10b48f] sm:px-4! sm:py-1.5! sm:text-[12px]!">
             <span className="h-2 w-2 rounded-full bg-[#10b48f] tracking-normal" />
             {badge}
           </span>
@@ -91,7 +91,7 @@ const BreadcrumbSection = ({
           </h2>
 
           {/* description */}
-          <p className="mt-2 mb-0! max-w-[580px] text-center! md:text-left! text-[13px] sm:text-[15px] leading-[1.7] sm:leading-[1.8] text-[#5d6785]">
+          <p className="mt-2! mb-0! max-w-[580px] text-center! md:text-left! text-[13px] sm:text-[15px] leading-[1.7] sm:leading-[1.8] text-[#5d6785]">
             {description}
           </p>
         </div>

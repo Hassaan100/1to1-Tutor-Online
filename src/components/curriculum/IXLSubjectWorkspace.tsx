@@ -417,26 +417,26 @@ export default function IXLSubjectWorkspace({
       {/* =========================================================================
           HERO HEADER BANNER (Identical layout to Country Curriculum page)
       ========================================================================== */}
-      <section className="relative border-b border-slate-200/80 bg-white py-4! sm:py-5!">
-        <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative border-b border-slate-200/80 bg-white! py-4! sm:py-5!">
+        <div className="w-full mx-auto! max-w-full! px-[50px]! max-[1200px]:px-[20px]! max-[768px]:px-[10px]! max-w-7xl sm:px-6 lg:px-8">
           {/* Breadcrumb */}
 
 
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
-            <div className="relative flex h-10 w-14 sm:h-11 sm:w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50 shadow-2xs">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4! sm:gap-4">
+            <div className="relative flex h-10 w-14 sm:h-11 sm:w-16 shrink-0 items-center justify-center overflow-hidden! rounded-lg [border:1px_solid_#dee2e6]! border-slate-200 bg-slate-50 shadow-2xs">
               <Image
                 src={country.flagImage}
                 alt={`${country.name} flag`}
                 width={64}
                 height={44}
-                className="h-full w-full object-cover"
+                className="h-full! w-full! object-cover"
                 unoptimized
               />
             </div>
             <div className="flex-1 min-w-0">
-              <div className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#108E85]/10 px-2.5 py-0.5 mb-1 mt-0!">
+              <div className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#108E85]/10 px-2.5 py-0.5 mb-1! mt-0!">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#108E85]" />
-                <span className="text-[10px]! font-bold uppercase tracking-wider text-[#108E85]">
+                <span className="text-[10px]! font-bold uppercase! tracking-wider text-[#108E85]">
                   National & International Curriculum
                 </span>
               </div>
@@ -454,25 +454,25 @@ export default function IXLSubjectWorkspace({
       {/* =========================================================================
           TOP 6 SUBJECT SWITCHER PILLS BAR WITH SCROLL ARROWS
       ========================================================================== */}
-      <section className="border-b border-slate-200/80 bg-white py-2 sm:py-2.5 shadow-xs relative">
-        <div className="container mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
+      <section className="border-b border-slate-200/80 bg-white! py-2! sm:py-2.5 shadow-xs relative">
+        <div className="w-full mx-auto! max-w-full! px-[50px]! max-[1200px]:px-[20px]! max-[768px]:px-[10px]! max-w-7xl sm:px-6 lg:px-8">
           <div className="relative flex items-center">
             {/* Left Scroll Navigation Arrow */}
             {canScrollLeft && (
               <button
                 type="button"
                 onClick={() => scrollSubjects("left")}
-                className="absolute left-0 z-30 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-[#012454] hover:bg-[#02316e] active:bg-[#011c40] text-white border border-[#012454] shadow-md transition-all cursor-pointer"
+                className="absolute left-0 z-30 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-[#012454] hover:bg-[#02316e] active:bg-[#011c40] text-white! [border:1px_solid_#dee2e6]! border-[#012454] shadow-md transition-all cursor-pointer"
                 aria-label="Scroll subjects left"
               >
-                <FaChevronLeft className="text-[10px] sm:text-xs text-white" />
+                <FaChevronLeft className="text-[10px] sm:text-xs text-white!" />
               </button>
             )}
 
             {/* Scrollable Subjects Track (Never justify-center on mobile/tablet to avoid clipping 1st subject) */}
             <div
               ref={subjectScrollRef}
-              className="flex items-center gap-2 sm:gap-2.5 overflow-x-auto [scrollbar-width:none] py-1 w-full justify-start scroll-smooth px-1"
+              className="flex items-center gap-2! sm:gap-2.5 overflow-x-auto [scrollbar-width:none] py-1! w-full justify-start scroll-smooth px-1!"
             >
               {curriculumSubjects.map((s) => {
                 const isActive = s.slug === subject.slug;
@@ -486,9 +486,9 @@ export default function IXLSubjectWorkspace({
                     onMouseEnter={() => {
                       prefetchSubject({ country: country.code, subject: s.slug });
                     }}
-                    className={`inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 ${isActive
-                      ? "bg-[#012454] text-white shadow-md ring-2 ring-[#07B79A]/40"
-                      : "bg-white text-[#012454] border border-slate-200 hover:border-[#07B79A] hover:text-[#07B79A] hover:bg-[#f2faf8] shadow-2xs"
+                    className={`inline-flex shrink-0 items-center gap-2! rounded-full px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 ${isActive
+                      ? "bg-[#012454] text-white! shadow-md ring-2 ring-[#07B79A]/40"
+                      : "bg-white! text-[#012454] [border:1px_solid_#dee2e6]! border-slate-200 hover:border-[#07B79A] hover:text-[#07B79A] hover:bg-[#f2faf8] shadow-2xs"
                       }`}
                   >
                     <span className={isActive ? "text-[#07B79A]" : "text-slate-500"}>
@@ -505,10 +505,10 @@ export default function IXLSubjectWorkspace({
               <button
                 type="button"
                 onClick={() => scrollSubjects("right")}
-                className="absolute right-0 z-30 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-[#012454] hover:bg-[#02316e] active:bg-[#011c40] text-white border border-[#012454] shadow-md transition-all cursor-pointer"
+                className="absolute right-0 z-30 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-[#012454] hover:bg-[#02316e] active:bg-[#011c40] text-white! [border:1px_solid_#dee2e6]! border-[#012454] shadow-md transition-all cursor-pointer"
                 aria-label="Scroll subjects right"
               >
-                <FaChevronRight className="text-[10px] sm:text-xs text-white" />
+                <FaChevronRight className="text-[10px] sm:text-xs text-white!" />
               </button>
             )}
           </div>
@@ -518,23 +518,23 @@ export default function IXLSubjectWorkspace({
       {/* =========================================================================
           MAIN WORKSPACE (100% TRUE IXL LAYOUT)
       ========================================================================== */}
-      <div className="container mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="w-full mx-auto! max-w-full! px-[50px]! max-[1200px]:px-[20px]! max-[768px]:px-[10px]! max-w-7xl py-8 sm:px-6 lg:px-8">
         {isBusy ? (
           /* =========================================================================
              FAST 1-2S SKELETON LOADER
           ========================================================================== */
           <div className="space-y-6 animate-pulse">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-6!">
               <div className="space-y-2">
-                <div className="h-7 w-64 rounded bg-slate-200" />
-                <div className="h-4 w-40 rounded bg-slate-100" />
+                <div className="h-7 w-64 rounded-[0.375rem]! bg-slate-200" />
+                <div className="h-4 w-40 rounded-[0.375rem]! bg-slate-100" />
               </div>
               <div className="h-10 w-48 rounded-full bg-slate-200" />
             </div>
 
-            <div className="flex gap-3 sm:gap-4">
+            <div className="flex gap-4! sm:gap-4">
               {/* Vertical tabs skeleton */}
-              <div className="hidden md:block w-12 sm:w-14 shrink-0 space-y-2 py-2">
+              <div className="hidden md:block w-12 sm:w-14 shrink-0 space-y-2 py-2!">
                 {[...Array(9)].map((_, i) => (
                   <div key={i} className="h-11 w-full rounded-full bg-slate-200" />
                 ))}
@@ -543,12 +543,12 @@ export default function IXLSubjectWorkspace({
               {/* Topics masonry skeleton */}
               <div className="flex-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {[...Array(6)].map((_, i) => (
-                  <div key={i} className="p-4 rounded-xl border border-slate-200 bg-white space-y-3">
-                    <div className="h-5 w-3/4 rounded bg-slate-200" />
-                    <div className="space-y-2 pt-2">
-                      <div className="h-3.5 w-full rounded bg-slate-100" />
-                      <div className="h-3.5 w-5/6 rounded bg-slate-100" />
-                      <div className="h-3.5 w-4/6 rounded bg-slate-100" />
+                  <div key={i} className="p-6! rounded-xl [border:1px_solid_#dee2e6]! border-slate-200 bg-white! space-y-3">
+                    <div className="h-5 w-3/4 rounded-[0.375rem]! bg-slate-200" />
+                    <div className="space-y-2 pt-2!">
+                      <div className="h-3.5 w-full rounded-[0.375rem]! bg-slate-100" />
+                      <div className="h-3.5 w-5/6 rounded-[0.375rem]! bg-slate-100" />
+                      <div className="h-3.5 w-4/6 rounded-[0.375rem]! bg-slate-100" />
                     </div>
                   </div>
                 ))}
@@ -559,14 +559,14 @@ export default function IXLSubjectWorkspace({
           /* =========================================================================
              ERROR STATE WITH RETRY BUTTON
           ========================================================================== */
-          <div className="relative overflow-hidden border border-red-200 bg-red-50/50 p-8 text-center sm:p-12 rounded-2xl">
+          <div className="relative overflow-hidden! [border:1px_solid_#dee2e6]! border-red-200 bg-red-50/50 p-8 text-center! sm:p-12 rounded-2xl">
             <h3 className="text-xl font-bold text-red-900">Failed to load curriculum data</h3>
-            <p className="mt-2 text-sm text-red-700 max-w-md mx-auto">
+            <p className="mt-2! text-sm text-red-700 max-w-md mx-auto!">
               We couldn&apos;t retrieve the curriculum details at this moment. Please check your connection and try again.
             </p>
             <button
               onClick={() => refetch()}
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#012454] px-6 py-2.5 text-sm font-semibold text-white shadow hover:bg-[#07B79A] transition-colors"
+              className="mt-6 inline-flex items-center gap-2! rounded-full bg-[#012454] px-6 py-2.5 text-sm font-semibold text-white! [box-shadow:0_.5rem_1rem_rgba(0,0,0,.15)]! hover:bg-[#07B79A] transition-colors"
             >
               Retry Loading
             </button>
@@ -575,30 +575,30 @@ export default function IXLSubjectWorkspace({
           /* =========================================================================
              COMING SOON STATE (When data is not yet in MongoDB)
           ========================================================================== */
-          <div className="relative overflow-hidden border border-slate-200 bg-white p-8 text-center shadow-sm sm:p-14">
-            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-[#e6fbf6] text-3xl shadow-inner text-[#07B79A]">
+          <div className="relative overflow-hidden! [border:1px_solid_#dee2e6]! border-slate-200 bg-white! p-8 text-center! [box-shadow:0_.125rem_.25rem_rgba(0,0,0,.075)]! sm:p-14">
+            <div className="mx-auto! flex h-20 w-20 items-center justify-center rounded-3xl bg-[#e6fbf6] text-3xl shadow-inner text-[#07B79A]">
               {subjectIcons[subject.slug] || <FaAtom />}
             </div>
 
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-amber-50 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-amber-800 border border-amber-200">
+            <div className="mt-6 inline-flex items-center gap-2! rounded-full bg-amber-50 px-6! py-1.5 text-xs font-bold uppercase! tracking-wider text-amber-800 [border:1px_solid_#dee2e6]! border-amber-200">
               <span className="h-2 w-2 rounded-full bg-amber-500 " />
               <span>Curriculum Scope in Progress</span>
             </div>
 
-            <h2 className="mt-4 font-['DM Sans'] text-3xl! font-bold tracking-tight text-[#012454] sm:text-4xl">
+            <h2 className="mt-6! font-['DM Sans'] text-3xl! font-bold tracking-tight text-[#012454] sm:text-4xl">
               {country.name} {subject.title} Curriculum
             </h2>
-            <p className="mt-2 font-['DM Sans'] text-xl! font-medium text-[#07B79A]">
+            <p className="mt-2! font-['DM Sans'] text-xl! font-medium text-[#07B79A]">
               Coming Soon
             </p>
 
-            <p className="mt-4 mx-auto max-w-xl font-['Inter'] text-sm! leading-relaxed text-slate-600 sm:text-base">
+            <p className="mt-6! mx-auto! max-w-xl font-['Inter'] text-sm! leading-relaxed text-slate-600 sm:text-base">
               We are currently indexing the complete {country.name} curriculum
               objectives for {subject.title}. You can request a custom learning
               plan or explore our available subjects.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-8 flex flex-wrap! items-center justify-center gap-6!">
               <button
                 type="button"
                 onClick={() =>
@@ -607,7 +607,7 @@ export default function IXLSubjectWorkspace({
                     subject: subject.title,
                   })
                 }
-                className="btn-primary"
+                className="inline-flex! items-center! justify-center! gap-[12px]! w-full! sm:w-auto! px-[20px]! py-[12px]! sm:px-[24px]! rounded-[12px]! font-['Lexend',sans-serif]! font-bold! text-[14px]! leading-[20px]! no-underline! text-center! cursor-pointer! [outline:none]! touch-manipulation! [transition:all_0.3s_cubic-bezier(0.4,0,0.2,1)]! select-none! whitespace-nowrap! box-border! [&_svg]:text-[14px]! [&_i]:text-[14px]! [&_svg]:shrink-0! [&_i]:shrink-0! [&_svg]:[transition:transform_0.3s_ease]! [&_i]:[transition:transform_0.3s_ease]! hover:[transform:translateY(-2px)]! hover:no-underline! [&:hover_svg]:[transform:translateX(4px)]! [&:hover_i]:[transform:translateX(4px)]! active:[transform:translateY(0)]! disabled:opacity-[0.65]! disabled:cursor-not-allowed! disabled:[transform:none]! disabled:[box-shadow:none]! [&:disabled_svg]:[transform:none]! [&:disabled_i]:[transform:none]! after:hidden! [border:1px_solid_var(--clr-theme-primary,#012454)]! bg-[var(--clr-theme-primary,#012454)]! text-white! [box-shadow:0_10px_15px_-3px_rgba(1,36,84,0.25),0_4px_6px_-4px_rgba(1,36,84,0.25)]! hover:bg-[rgba(0,24,59,0.9294117647)]! hover:[border-color:rgba(0,24,59,0.9294117647)]! hover:text-white! hover:[box-shadow:0_20px_25px_-5px_rgba(1,36,84,0.197),0_8px_10px_-6px_rgba(1,36,84,0.35)]! focus-visible:[outline:3px_solid_rgba(1,36,84,0.4)]! focus-visible:[outline-offset:3px]!"
               >
                 <span>Request Custom Lesson Plan</span>
                 <FaGraduationCap className="text-sm" />
@@ -618,12 +618,12 @@ export default function IXLSubjectWorkspace({
           /* =========================================================================
              IXL EXACT SIDEBAR-ATTACHED LAYOUT WITH MASONRY MULTI-COLUMNS
           ========================================================================== */
-          <div className="relative flex items-start gap-3 sm:gap-4">
+          <div className="relative flex items-start gap-4! sm:gap-4">
             {/* =========================================================================
                 LEFT SIDE: IXL INTEGRATED VERTICAL TABS (DESKTOP ONLY)
             ========================================================================== */}
             <aside className="hidden md:block sticky top-20 z-30 w-12 sm:w-14 shrink-0 select-none">
-              <div className="flex flex-col gap-2 py-2">
+              <div className="flex flex-col gap-2! py-2!">
                 {curriculumData.levels.map((lvl, idx) => {
                   const isSelected = lvl.levelSlug === activeLevelSlug;
                   const isHovered = lvl.levelSlug === hoveredLevelSlug;
@@ -663,11 +663,11 @@ export default function IXLSubjectWorkspace({
                               ? "0 3px 8px rgba(0, 0, 0, 0.22)"
                               : "none",
                         }}
-                        className={`absolute left-0 top-0 h-11 flex items-center text-white font-bold transition-all duration-200 cursor-pointer overflow-hidden ${isHovered
-                          ? "rounded-full px-4 justify-start pointer-events-auto"
+                        className={`absolute left-0 top-0! h-11 flex items-center text-white! font-bold transition-all duration-200 cursor-pointer overflow-hidden! ${isHovered
+                          ? "rounded-full px-6! justify-start pointer-events-auto"
                           : isSelected
-                            ? "rounded-full justify-center px-2 font-extrabold ring-2 ring-white/50 shadow-md"
-                            : "rounded-full justify-center px-2 opacity-90 hover:opacity-100"
+                            ? "rounded-full justify-center px-2! font-extrabold ring-2 ring-white/50 shadow-md"
+                            : "rounded-full justify-center px-2! opacity-90 hover:opacity-100"
                           }`}
                         aria-label={lvl.levelLabel}
                         aria-current={isSelected ? "true" : undefined}
@@ -679,7 +679,7 @@ export default function IXLSubjectWorkspace({
 
                         {/* Full Grade Name on Hover (e.g., '1  First Grade' or 'P  Pre-K') */}
                         {isHovered ? (
-                          <span className="ml-2.5 whitespace-nowrap font-['Inter'] text-[14px]! font-bold tracking-tight text-white animate-fadeIn">
+                          <span className="ml-2.5 whitespace-nowrap font-['Inter'] text-[14px]! font-bold tracking-tight text-white! animate-fadeIn">
                             {fullName}
                           </span>
                         ) : null}
@@ -693,15 +693,15 @@ export default function IXLSubjectWorkspace({
             {/* =========================================================================
                 RIGHT SIDE: CONTENT (FULL-WIDTH ON MOBILE, ATTACHED ON DESKTOP)
             ========================================================================== */}
-            <div className="min-w-0 flex-1 border border-slate-200/90 p-4 sm:p-6 md:p-8 lg:p-10 shadow-xs min-h-[600px] bg-white rounded-2xl">
+            <div className="min-w-0 flex-1 [border:1px_solid_#dee2e6]! border-slate-200/90 p-6! sm:p-6 md:p-8 lg:p-10 shadow-xs min-h-[600px] bg-white! rounded-2xl">
               {activeLevel && (
                 <div>
                   {/* =====================================================================
                       MOBILE LEVEL DROPDOWN SELECTOR (< md screens only)
                   ====================================================================== */}
-                  <div ref={mobileDropdownRef} className="md:hidden relative mb-5">
-                    <div className="mb-1 flex items-center justify-between px-1">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <div ref={mobileDropdownRef} className="md:hidden relative mb-12!">
+                    <div className="mb-1! flex items-center justify-between px-1!">
+                      <span className="text-[10px] font-bold uppercase! tracking-wider text-slate-500">
                         Select {currentSystemLabel}:
                       </span>
                     </div>
@@ -709,14 +709,14 @@ export default function IXLSubjectWorkspace({
                     <button
                       type="button"
                       onClick={() => setIsMobileDropdownOpen((prev) => !prev)}
-                      className="w-full flex items-center justify-between rounded-xl bg-white border border-slate-200 px-3.5 py-2.5 shadow-2xs hover:border-[#07B79A] transition-all cursor-pointer text-left"
+                      className="w-full flex items-center justify-between rounded-xl bg-white! [border:1px_solid_#dee2e6]! border-slate-200 px-3.5 py-2.5 shadow-2xs hover:border-[#07B79A] transition-all cursor-pointer text-left"
                       aria-expanded={isMobileDropdownOpen}
                       aria-label={`Select ${currentSystemLabel}`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <span
                           style={{ backgroundColor: activeColor }}
-                          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-black text-white shadow-xs"
+                          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-black text-white! shadow-xs"
                         >
                           {activeLevel.shortCode || activeLevel.levelNumber}
                         </span>
@@ -738,7 +738,7 @@ export default function IXLSubjectWorkspace({
 
                     {/* Dropdown Menu List */}
                     {isMobileDropdownOpen && (
-                      <div className="absolute left-0 top-full mt-1.5 w-full z-50 max-h-64 overflow-y-auto rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl [scrollbar-width:thin]">
+                      <div className="absolute left-0 top-full mt-1.5 w-full z-50 max-h-64 overflow-y-auto rounded-xl [border:1px_solid_#dee2e6]! border-slate-200 bg-white! p-1.5 shadow-xl [scrollbar-width:thin]">
                         {curriculumData.levels.map((lvl, idx) => {
                           const isSelected = lvl.levelSlug === activeLevelSlug;
                           const badgeText = lvl.shortCode || lvl.levelNumber;
@@ -752,7 +752,7 @@ export default function IXLSubjectWorkspace({
                                 handleLevelSelect(lvl);
                                 setIsMobileDropdownOpen(false);
                               }}
-                              className={`w-full flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium transition-colors cursor-pointer ${isSelected
+                              className={`w-full flex items-center justify-between rounded-lg px-2.5 py-2! text-xs font-medium transition-colors cursor-pointer ${isSelected
                                 ? "bg-[#e6fbf6] text-[#07B79A] font-bold"
                                 : "text-slate-700 hover:bg-slate-50 hover:text-[#012454]"
                                 }`}
@@ -760,7 +760,7 @@ export default function IXLSubjectWorkspace({
                               <div className="flex items-center gap-2.5">
                                 <span
                                   style={{ backgroundColor: tabColor }}
-                                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[11px] font-black text-white"
+                                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[11px] font-black text-white!"
                                 >
                                   {badgeText}
                                 </span>
@@ -800,7 +800,7 @@ export default function IXLSubjectWorkspace({
                             grade: activeLevel?.levelLabel,
                           })
                         }
-                        className="btn-secondary py-3! text-[15px]! font-bold"
+                        className="inline-flex! items-center! justify-center! gap-[12px]! w-full! sm:w-auto! px-[20px]! sm:px-[24px]! rounded-[12px]! font-['Lexend',sans-serif]! font-bold! leading-[20px]! no-underline! text-center! cursor-pointer! [outline:none]! touch-manipulation! [transition:all_0.3s_cubic-bezier(0.4,0,0.2,1)]! select-none! whitespace-nowrap! box-border! [&_svg]:text-[14px]! [&_i]:text-[14px]! [&_svg]:shrink-0! [&_i]:shrink-0! [&_svg]:[transition:transform_0.3s_ease]! [&_i]:[transition:transform_0.3s_ease]! hover:[transform:translateY(-2px)]! hover:no-underline! [&:hover_svg]:[transform:translateX(4px)]! [&:hover_i]:[transform:translateX(4px)]! active:[transform:translateY(0)]! disabled:opacity-[0.65]! disabled:cursor-not-allowed! disabled:[transform:none]! disabled:[box-shadow:none]! [&:disabled_svg]:[transform:none]! [&:disabled_i]:[transform:none]! after:hidden! [border:1px_solid_#07B79A]! bg-[#07B79A]! text-white! [box-shadow:0_10px_15px_-3px_rgba(7,183,154,0.151),0_4px_6px_-4px_rgba(7,183,154,0.25)]! hover:bg-[#059e85]! hover:[border-color:#059e85]! hover:text-white! hover:[box-shadow:0_20px_25px_-5px_rgba(7,183,154,0.19),0_8px_10px_-6px_rgba(7,183,154,0.245)]! focus-visible:[outline:3px_solid_rgba(7,183,154,0.4)]! focus-visible:[outline-offset:3px]! py-3! text-[14px]! font-bold"
                       >
                         <span>Need help with {activeLevel.levelLabel}?</span>
                         <FaArrowRight className="text-sm!  transition-transform duration-300 group-hover:translate-x-1" />
@@ -809,7 +809,7 @@ export default function IXLSubjectWorkspace({
                   </div>
 
                   {/* Search bar inside active level */}
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                  <div className="mt-6 flex flex-wrap! items-center justify-between gap-6!">
                     <div className="relative w-full max-w-sm">
                       <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs" />
                       <input
@@ -817,7 +817,7 @@ export default function IXLSubjectWorkspace({
                         placeholder={`Search ${activeLevel.levelLabel} topics...`}
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full  border border-slate-200 bg-[#f8fbff] py-2 pl-9 pr-8 text-xs font-medium text-[#012454] placeholder-slate-400 focus:border-[#07B79A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#07B79A]/20 transition-all shadow-2xs"
+                        className="w-full [border:1px_solid_#dee2e6]! border-slate-200 bg-[#f8fbff] py-2! pl-9 pr-8 text-xs font-medium text-[#012454] placeholder-slate-400 focus:border-[#07B79A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#07B79A]/20 transition-all shadow-2xs"
                       />
                       {searchQuery && (
                         <button
@@ -840,14 +840,14 @@ export default function IXLSubjectWorkspace({
                   ========================================================================== */}
                   <div className="mt-8">
                     {filteredCategories.length === 0 ? (
-                      <div className="py-12 text-center rounded-2xl bg-[#f8fbff] border border-slate-100">
+                      <div className="py-12 text-center! rounded-2xl bg-[#f8fbff] [border:1px_solid_#dee2e6]! border-slate-100">
                         <p className="text-sm font-semibold text-slate-600">
                           No topics found matching &quot;{searchQuery}&quot;.
                         </p>
                         <button
                           type="button"
                           onClick={() => setSearchQuery("")}
-                          className="mt-2 text-xs font-bold text-[#07B79A] hover:underline cursor-pointer"
+                          className="mt-2! text-xs font-bold text-[#07B79A] hover:underline cursor-pointer"
                         >
                           Clear search filter
                         </button>
@@ -861,12 +861,12 @@ export default function IXLSubjectWorkspace({
                             className="break-inside-avoid mb-8 flex flex-col"
                           >
                             {/* Category Title: e.g. A. Reading Foundations */}
-                            <h3 className="font-['DM Sans'] text-[18px]! font-bold text-[var(--clr-theme-secondary)]! tracking-wide border-b-2 border-slate-100 pb-2 mb-3 flex items-center justify-between lg:text-[22px]!  ">
+                            <h3 className="font-['DM Sans'] text-[18px]! font-bold text-[var(--clr-theme-secondary)]! tracking-wide border-b-2 border-slate-100 pb-2! mb-4! flex items-center justify-between lg:text-[22px]! ">
                               <span className="lg:font-bold! ">{category.categoryName}</span>
                             </h3>
 
                             {/* topics Plain List */}
-                            <ul className="m-0 p-0 list-none space-y-1.5">
+                            <ul className="m-0! p-0! list-none space-y-1.5">
                               {category.topics.map((topic, topicIdx) => {
                                 const indexNum = topicIdx + 1;
                                 return (
@@ -881,7 +881,7 @@ export default function IXLSubjectWorkspace({
                                           indexNumber: indexNum,
                                         })
                                       }
-                                      className="group flex items-start gap-2.5 text-left w-full cursor-pointer py-1 transition-all"
+                                      className="group flex items-start gap-2.5 text-left w-full cursor-pointer py-1! transition-all"
                                     >
                                       {/* Number */}
                                       <span className="w-5 shrink-0 font-['Inter'] text-sm! font-bold text-[#07B79A] pt-0.5 group-hover:text-[#012454] transition-colors">
@@ -914,11 +914,11 @@ export default function IXLSubjectWorkspace({
       ========================================================================== */}
       {selectedTopic && (
         <div
-          className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/50 p-6! backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
         >
-          <div className="relative w-full max-w-xl overflow-hidden  border border-slate-200 bg-white p-6 sm:p-8 shadow-2xl">
+          <div className="relative w-full max-w-xl overflow-hidden! [border:1px_solid_#dee2e6]! border-slate-200 bg-white! p-6 sm:p-8 shadow-2xl">
             <button
               type="button"
               onClick={() => setSelectedTopic(null)}
@@ -928,8 +928,8 @@ export default function IXLSubjectWorkspace({
             </button>
 
             {/* Modal Header */}
-            <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-[var(--clr-theme-secondary)]">
+            <div className="flex items-center gap-2! border-b border-slate-100 pb-4!">
+              <span className="text-xs font-bold uppercase! tracking-wider text-[var(--clr-theme-secondary)]">
                 Topic Preview
               </span>
               <span className="text-slate-300">•</span>
@@ -939,17 +939,17 @@ export default function IXLSubjectWorkspace({
             </div>
 
             {/* Modal Body */}
-            <div className="mt-4">
+            <div className="mt-6!">
               <span className="text-xs font-bold font-mono text-slate-400">
                 {selectedTopic.category} · #{selectedTopic.indexNumber}
               </span>
-              <h3 className="mt-1 font-['DM Sans'] text-sm! md:text-lg! lg:text-2xl! font-bold text-[#012454]">
+              <h3 className="mt-1! font-['DM Sans'] text-sm! md:text-lg! lg:text-2xl! font-bold text-[#012454]">
                 {selectedTopic.topic.name}
               </h3>
 
               {selectedTopic.topic.description && (
-                <div className="mt-4  bg-[#f8fbff] p-4 border border-blue-100/60">
-                  <p className="text-[11px]! lg:text-[14px]! font-bold uppercase tracking-wider text-[#012454]">
+                <div className="mt-6! bg-[#f8fbff] p-6! [border:1px_solid_#dee2e6]! border-blue-100/60">
+                  <p className="text-[11px]! lg:text-[14px]! font-bold uppercase! tracking-wider text-[#012454]">
                     Curriculum Learning Objective:
                   </p>
                   <p className="mt-1.5 font-['Inter'] text-[10px]! lg:text-[14px]! leading-relaxed text-slate-700">
@@ -960,11 +960,11 @@ export default function IXLSubjectWorkspace({
             </div>
 
             {/* Modal Actions */}
-            <div className="mt-6 flex flex-col sm:flex-row items-center justify-end gap-3 pt-4 border-t border-slate-100">
+            <div className="mt-6 flex flex-col sm:flex-row items-center justify-end gap-4! pt-6! border-t border-slate-100">
               <button
                 type="button"
                 onClick={() => setSelectedTopic(null)}
-                className="w-full sm:w-auto rounded-full border border-slate-200 px-5 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
+                className="w-full sm:w-auto rounded-full [border:1px_solid_#dee2e6]! border-slate-200 px-12! py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
               >
                 Close
               </button>
@@ -982,7 +982,7 @@ export default function IXLSubjectWorkspace({
                     topic: topicData.topic.name,
                   });
                 }}
-                className="btn-secondary w-full sm:w-auto"
+                className="inline-flex! items-center! justify-center! gap-[12px]! w-full! sm:w-auto! px-[20px]! py-[12px]! sm:px-[24px]! rounded-[12px]! font-['Lexend',sans-serif]! font-bold! text-[14px]! leading-[20px]! no-underline! text-center! cursor-pointer! [outline:none]! touch-manipulation! [transition:all_0.3s_cubic-bezier(0.4,0,0.2,1)]! select-none! whitespace-nowrap! box-border! [&_svg]:text-[14px]! [&_i]:text-[14px]! [&_svg]:shrink-0! [&_i]:shrink-0! [&_svg]:[transition:transform_0.3s_ease]! [&_i]:[transition:transform_0.3s_ease]! hover:[transform:translateY(-2px)]! hover:no-underline! [&:hover_svg]:[transform:translateX(4px)]! [&:hover_i]:[transform:translateX(4px)]! active:[transform:translateY(0)]! disabled:opacity-[0.65]! disabled:cursor-not-allowed! disabled:[transform:none]! disabled:[box-shadow:none]! [&:disabled_svg]:[transform:none]! [&:disabled_i]:[transform:none]! after:hidden! [border:1px_solid_#07B79A]! bg-[#07B79A]! text-white! [box-shadow:0_10px_15px_-3px_rgba(7,183,154,0.151),0_4px_6px_-4px_rgba(7,183,154,0.25)]! hover:bg-[#059e85]! hover:[border-color:#059e85]! hover:text-white! hover:[box-shadow:0_20px_25px_-5px_rgba(7,183,154,0.19),0_8px_10px_-6px_rgba(7,183,154,0.245)]! focus-visible:[outline:3px_solid_rgba(7,183,154,0.4)]! focus-visible:[outline-offset:3px]! w-full sm:w-auto"
               >
                 <span>Book 1-to-1 Lesson on this topic</span>
                 <FaGraduationCap className="text-sm" />

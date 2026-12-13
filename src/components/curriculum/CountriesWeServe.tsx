@@ -85,13 +85,13 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
   return (
     <section
       className={`${standalone ? "min-h-screen" : ""
-        } relative overflow-hidden bg-gradient-to-b from-[#F3F7FD] to-[#FAFBFE] px-4 py-10! sm:px-6 lg:px-8 lg:pb-20 lg:pt-16`}
+        } relative overflow-hidden! bg-gradient-to-b from-[#F3F7FD] to-[#FAFBFE] px-6! py-10! sm:px-6 lg:px-8 lg:pb-20 lg:pt-16`}
       aria-labelledby="countries-we-serve-title"
     >
       {/* ============ Decorative background ============ */}
       {/* Soft dotted texture behind heading */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 hidden h-[420px] opacity-60 lg:block [background-image:radial-gradient(#C9D9EE_1.6px,transparent_1.6px)] [background-size:11px_11px] [mask-image:radial-gradient(ellipse_at_center,black_10%,transparent_65%)]"
+        className="pointer-events-none absolute inset-x-0 top-0! hidden h-[420px] opacity-60 lg:block [background-image:radial-gradient(#C9D9EE_1.6px,transparent_1.6px)] [background-size:11px_11px] [mask-image:radial-gradient(ellipse_at_center,black_10%,transparent_65%)]"
         aria-hidden="true"
       />
 
@@ -121,7 +121,7 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
       <svg
         viewBox="0 0 520 340"
         fill="none"
-        className="pointer-events-none absolute right-0 top-0 hidden h-[340px] w-[520px] lg:block"
+        className="pointer-events-none absolute right-0 top-0! hidden h-[340px] w-[520px] lg:block"
         aria-hidden="true"
       >
         <defs>
@@ -159,16 +159,16 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
       </svg>
 
       {/* ============ Content ============ */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl">
+      <div className="relative z-10 mx-auto! w-full max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55 }}
-          className="mx-auto mb-12 max-w-3xl text-center lg:mb-14"
+          className="mx-auto! mb-12 max-w-3xl text-center! lg:mb-14"
         >
           {/* Badge */}
-          <span className="inline-flex items-center gap-2.5 rounded-full border border-[#BDEDE2] bg-[#E2F8F3] px-6 py-2.5 text-[12px] font-bold uppercase tracking-[0.18em] text-[#0B2A4A] sm:text-[13px]">
+          <span className="inline-flex items-center gap-2.5 rounded-full [border:1px_solid_#dee2e6]! border-[#BDEDE2] bg-[#E2F8F3] px-6 py-2.5 text-[12px] font-bold uppercase! tracking-[0.18em] text-[#0B2A4A] sm:text-[13px]">
             <LuGlobe className="h-5 w-5 text-[#0B2A4A]" strokeWidth={1.75} />
             Global Reach
           </span>
@@ -184,14 +184,14 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
             you are.
           </h2>
 
-          <p className="mx-auto mt-6! max-w-2xl text-[16px] leading-relaxed text-[#5B6785] sm:text-[18px]">
+          <p className="mx-auto! mt-6! max-w-2xl text-[16px] leading-relaxed text-[#5B6785] sm:text-[18px]">
             We connect students and families with expert tutoring across 9
             global learning communities. Find your curriculum today.
           </p>
         </motion.div>
 
         <motion.div
-          className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-6! lg:grid-cols-3"
+          className="grid grid-cols-1 gap-4! sm:grid-cols-2 sm:gap-6! lg:grid-cols-3"
           variants={containerVariants}
           initial="hidden"
           whileInView="show"
@@ -210,7 +210,7 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
                 key={country.code}
                 variants={itemVariants}
                 style={vars as any}
-                className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-100/80 bg-white p-6 shadow-[0_8px_30px_rgba(30,60,120,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(30,60,120,0.12)] sm:p-7"
+                className="group relative flex flex-col overflow-hidden! rounded-2xl [border:1px_solid_#dee2e6]! border-slate-100/80 bg-white! p-6 shadow-[0_8px_30px_rgba(30,60,120,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(30,60,120,0.12)] sm:p-7"
               >
                 {/* Corner accent */}
                 {/* <span
@@ -219,12 +219,12 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
                 /> */}
 
                 {/* Card Header: Flag & Title */}
-                <div className="relative flex items-center gap-4 sm:gap-5">
+                <div className="relative flex items-center gap-6! sm:gap-5">
                   <div
-                    className={`relative h-[72px] w-[72px] shrink-0 rounded-full ${a.ring ? "bg-[#E6EEFB] p-[6px]" : "p-0"
+                    className={`relative h-[72px] w-[72px] shrink-0 rounded-full ${a.ring ? "bg-[#E6EEFB] p-[6px]" : "p-0!"
                       }`}
                   >
-                    <div className="relative h-full w-full overflow-hidden rounded-full bg-white shadow-[0_4px_14px_rgba(15,30,70,0.18)]">
+                    <div className="relative h-full w-full overflow-hidden! rounded-full bg-white! shadow-[0_4px_14px_rgba(15,30,70,0.18)]">
                       <Image
                         src={country.flagImage}
                         alt={`${country.name} flag`}
@@ -246,7 +246,7 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
                 </p>
 
                 {/* Action Area */}
-                <div className="relative mt-auto flex items-center justify-between border-t border-slate-100 pt-4">
+                <div className="relative mt-auto! flex items-center justify-between border-t border-slate-100 pt-6!">
                   <span className="text-[12px]! font-extrabold! uppercase! tracking-[0.12em]! text-[var(--accent)]">
                     Explore Curriculum
                   </span>
@@ -273,26 +273,26 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
       </div>
 
       {standalone && (
-        <div className="relative z-10 mx-auto mt-20 grid w-full max-w-[1320px] gap-6 px-0 sm:px-0 lg:grid-cols-2">
+        <div className="relative z-10 mx-auto! mt-[20px]! grid w-full max-w-[1320px] gap-6 px-0! sm:px-0 lg:grid-cols-2">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8 lg:p-10"
+            className="rounded-2xl [border:1px_solid_#dee2e6]! border-slate-100 bg-white! p-6 [box-shadow:0_.125rem_.25rem_rgba(0,0,0,.075)]! sm:p-8 lg:p-10"
           >
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#07B79A]">
+            <span className="text-xs font-bold uppercase! tracking-[0.2em] text-[#07B79A]">
               Simple start
             </span>
-            <h2 className="ff-heading mt-3 text-left text-2xl! font-bold text-[#012454] sm:text-3xl!">
+            <h2 className="ff-heading mt-4! text-left text-2xl! font-bold text-[#012454] sm:text-3xl!">
               How your learning journey works
             </h2>
-            <div className="mt-6 flex flex-col gap-4 sm:grid sm:grid-cols-3 lg:flex lg:flex-col">
+            <div className="mt-6 flex flex-col gap-6! sm:grid sm:grid-cols-3 lg:flex lg:flex-col">
               {[
                 "Choose your region & subject",
                 "Meet your qualified tutor",
                 "Make confident, steady progress",
               ].map((step, index) => (
-                <div key={step} className="flex items-center gap-4">
+                <div key={step} className="flex items-center gap-6!">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#07B79A]/10 text-lg font-bold text-[#07B79A]">
                     {index + 1}
                   </span>
@@ -306,22 +306,22 @@ const CountriesWeServe = ({ standalone = false }: { standalone?: boolean }) => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="rounded-2xl bg-[#012454] p-6 text-white shadow-lg shadow-[#012454]/20 sm:p-8 lg:p-10"
+            className="rounded-2xl bg-[#012454] p-6 text-white! [box-shadow:0_1rem_3rem_rgba(0,0,0,.175)]! shadow-[#012454]/20 sm:p-8 lg:p-10"
           >
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#07B79A]">
+            <span className="text-xs font-bold uppercase! tracking-[0.2em] text-[#07B79A]">
               Built around you
             </span>
-            <h2 className="ff-heading mt-3 text-left text-2xl! font-bold text-white!">
+            <h2 className="ff-heading mt-4! text-left text-2xl! font-bold text-white!">
               Support that fits real life
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-blue-100/90 sm:text-base">
+            <p className="mt-6! text-sm leading-relaxed text-blue-100/90 sm:text-base">
               Flexible scheduling, caring expert tutors, and focused one-to-one
               lessons help every learner feel supported and confident.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-5">
+            <div className="mt-8 flex flex-wrap! items-center gap-12!">
               <Link
                 href="/contact"
-                className="btn-secondary"
+                className="inline-flex! items-center! justify-center! gap-[12px]! w-full! sm:w-auto! px-[20px]! py-[12px]! sm:px-[24px]! rounded-[12px]! font-['Lexend',sans-serif]! font-bold! text-[14px]! leading-[20px]! no-underline! text-center! cursor-pointer! [outline:none]! touch-manipulation! [transition:all_0.3s_cubic-bezier(0.4,0,0.2,1)]! select-none! whitespace-nowrap! box-border! [&_svg]:text-[14px]! [&_i]:text-[14px]! [&_svg]:shrink-0! [&_i]:shrink-0! [&_svg]:[transition:transform_0.3s_ease]! [&_i]:[transition:transform_0.3s_ease]! hover:[transform:translateY(-2px)]! hover:no-underline! [&:hover_svg]:[transform:translateX(4px)]! [&:hover_i]:[transform:translateX(4px)]! active:[transform:translateY(0)]! disabled:opacity-[0.65]! disabled:cursor-not-allowed! disabled:[transform:none]! disabled:[box-shadow:none]! [&:disabled_svg]:[transform:none]! [&:disabled_i]:[transform:none]! after:hidden! [border:1px_solid_#07B79A]! bg-[#07B79A]! text-white! [box-shadow:0_10px_15px_-3px_rgba(7,183,154,0.151),0_4px_6px_-4px_rgba(7,183,154,0.25)]! hover:bg-[#059e85]! hover:[border-color:#059e85]! hover:text-white! hover:[box-shadow:0_20px_25px_-5px_rgba(7,183,154,0.19),0_8px_10px_-6px_rgba(7,183,154,0.245)]! focus-visible:[outline:3px_solid_rgba(7,183,154,0.4)]! focus-visible:[outline-offset:3px]!"
               >
                 <span>Get Started</span>
                 <FaLongArrowAltRight />

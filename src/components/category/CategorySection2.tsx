@@ -66,7 +66,7 @@ const CategorySection2 = () => {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#f6fafc] px-2 py-10! md:py-10!  lg:py-10">
+    <section className="relative overflow-hidden! bg-[#f6fafc] px-2! py-10! md:py-10! lg:py-10">
       {/* Background decoration */}
       <motion.div
         aria-hidden
@@ -76,7 +76,7 @@ const CategorySection2 = () => {
       />
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute -right-10 top-24 hidden h-52 w-52 rounded-full border border-[#bfece6] md:block"
+        className="pointer-events-none absolute -right-10 top-24 hidden h-52 w-52 rounded-full [border:1px_solid_#dee2e6]! border-[#bfece6] md:block"
         animate={reduce ? false : { scale: [1, 1.06, 1] }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
       />
@@ -95,15 +95,15 @@ const CategorySection2 = () => {
         }}
       />
 
-      <div className="container relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <div className="w-full mx-auto! max-w-full! px-[50px]! max-[1200px]:px-[20px]! max-[768px]:px-[10px]! relative z-10 max-w-[1200px] sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="mx-auto mb-10 max-w-2xl text-center lg:mb-12">
+        <div className="mx-auto! mb-[10px]! max-w-2xl text-center! lg:mb-12">
           <motion.span
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="mx-auto mb-6 block h-[3px] w-16 origin-center rounded-full bg-[#14b8a6]"
+            className="mx-auto! mb-6 block h-[3px] w-16 origin-center rounded-full bg-[#14b8a6]"
           />
 
           <motion.h2
@@ -125,7 +125,7 @@ const CategorySection2 = () => {
             whileInView="show"
             viewport={{ once: true }}
             custom={0.2}
-            className="mx-auto mt-4! max-w-xl text-balance text-[15px]! font-medium leading-relaxed! text-slate-600! sm:text-base!"
+            className="mx-auto! mt-4! max-w-xl text-balance text-[15px]! font-medium leading-relaxed! text-slate-600! sm:text-base!"
           >
             Unlock your full academic potential with personalised one-to-one
             tutoring dedicated to your absolute success.
@@ -134,7 +134,7 @@ const CategorySection2 = () => {
 
         {/* Cards: 1 column on mobile, 2 on tablet (sm+), 4 on desktop (lg+) */}
         <motion.div
-          className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 lg:gap-5 pt-3"
+          className="grid grid-cols-1 gap-6! sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 lg:gap-5 pt-4!"
           variants={container}
           initial="hidden"
           whileInView="show"
@@ -150,10 +150,10 @@ const CategorySection2 = () => {
                 <motion.article
                   initial="initial"
                   whileHover="hover"
-                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_10px_30px_-12px_rgba(10,35,88,0.18)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_24px_50px_-16px_rgba(10,35,88,0.3)]"
+                  className="group relative flex h-full flex-col overflow-hidden! rounded-2xl bg-white! shadow-[0_10px_30px_-12px_rgba(10,35,88,0.18)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_24px_50px_-16px_rgba(10,35,88,0.3)]"
                 >
                   {/* Image */}
-                  <Link href={subjectUrl} className="relative block w-full overflow-hidden h-48">
+                  <Link href={subjectUrl} className="relative block w-full overflow-hidden! h-48">
                     <motion.div
                       variants={{
                         initial: { scale: 1 },
@@ -179,11 +179,11 @@ const CategorySection2 = () => {
                   </Link>
 
                   {/* Content */}
-                  <div className="relative flex flex-1 flex-col bg-white pb-5 px-4 pt-1 text-start lg:px-4 lg:pb-6">
+                  <div className="relative flex flex-1 flex-col bg-white! pb-12! px-6! pt-1! text-left! lg:px-4 lg:pb-6">
                     {/* notch that blends the icon tile into the image */}
                     <span
                       aria-hidden
-                      className="absolute -top-4 left-0 h-5 w-20 rounded-tr-2xl bg-white"
+                      className="absolute -top-4 left-0 h-5 w-20 rounded-tr-2xl bg-white!"
                     />
 
                     <Link href={subjectUrl} className="inline-block w-fit">
@@ -207,10 +207,10 @@ const CategorySection2 = () => {
                       {category.items}
                     </p>
 
-                    <div className="mt-auto pt-3">
+                    <div className="mt-auto! pt-4!">
                       <Link
                         href={subjectUrl}
-                        className="btn-primary btn-sm w-fit"
+                        className="inline-flex! items-center! justify-center! gap-[12px]! w-full! sm:w-auto! font-['Lexend',sans-serif]! font-bold! leading-[1.5]! no-underline! text-center! cursor-pointer! [outline:none]! touch-manipulation! [transition:all_0.3s_cubic-bezier(0.4,0,0.2,1)]! select-none! whitespace-nowrap! box-border! [&_svg]:text-[14px]! [&_i]:text-[14px]! [&_svg]:shrink-0! [&_i]:shrink-0! [&_svg]:[transition:transform_0.3s_ease]! [&_i]:[transition:transform_0.3s_ease]! hover:[transform:translateY(-2px)]! hover:no-underline! [&:hover_svg]:[transform:translateX(4px)]! [&:hover_i]:[transform:translateX(4px)]! active:[transform:translateY(0)]! disabled:opacity-[0.65]! disabled:cursor-not-allowed! disabled:[transform:none]! disabled:[box-shadow:none]! [&:disabled_svg]:[transform:none]! [&:disabled_i]:[transform:none]! after:hidden! px-[18px]! py-[10px]! text-[14px]! rounded-[10px]! [border:1px_solid_var(--clr-theme-primary,#012454)]! bg-[var(--clr-theme-primary,#012454)]! text-white! [box-shadow:0_10px_15px_-3px_rgba(1,36,84,0.25),0_4px_6px_-4px_rgba(1,36,84,0.25)]! hover:bg-[rgba(0,24,59,0.9294117647)]! hover:[border-color:rgba(0,24,59,0.9294117647)]! hover:text-white! hover:[box-shadow:0_20px_25px_-5px_rgba(1,36,84,0.197),0_8px_10px_-6px_rgba(1,36,84,0.35)]! focus-visible:[outline:3px_solid_rgba(1,36,84,0.4)]! focus-visible:[outline-offset:3px]! w-fit"
                       >
                         <span>View Topics</span>
                         <FaArrowRightLong className="text-sm! transition-transform duration-300 group-hover:translate-x-1" />
@@ -225,7 +225,7 @@ const CategorySection2 = () => {
         <div className="mt-10! flex justify-center">
           <Link
             href={`/curriculum/${countryCode}`}
-            className="btn-secondary"
+            className="inline-flex! items-center! justify-center! gap-[12px]! w-full! sm:w-auto! px-[20px]! py-[12px]! sm:px-[24px]! rounded-[12px]! font-['Lexend',sans-serif]! font-bold! text-[14px]! leading-[20px]! no-underline! text-center! cursor-pointer! [outline:none]! touch-manipulation! [transition:all_0.3s_cubic-bezier(0.4,0,0.2,1)]! select-none! whitespace-nowrap! box-border! [&_svg]:text-[14px]! [&_i]:text-[14px]! [&_svg]:shrink-0! [&_i]:shrink-0! [&_svg]:[transition:transform_0.3s_ease]! [&_i]:[transition:transform_0.3s_ease]! hover:[transform:translateY(-2px)]! hover:no-underline! [&:hover_svg]:[transform:translateX(4px)]! [&:hover_i]:[transform:translateX(4px)]! active:[transform:translateY(0)]! disabled:opacity-[0.65]! disabled:cursor-not-allowed! disabled:[transform:none]! disabled:[box-shadow:none]! [&:disabled_svg]:[transform:none]! [&:disabled_i]:[transform:none]! after:hidden! [border:1px_solid_#07B79A]! bg-[#07B79A]! text-white! [box-shadow:0_10px_15px_-3px_rgba(7,183,154,0.151),0_4px_6px_-4px_rgba(7,183,154,0.25)]! hover:bg-[#059e85]! hover:[border-color:#059e85]! hover:text-white! hover:[box-shadow:0_20px_25px_-5px_rgba(7,183,154,0.19),0_8px_10px_-6px_rgba(7,183,154,0.245)]! focus-visible:[outline:3px_solid_rgba(7,183,154,0.4)]! focus-visible:[outline-offset:3px]!"
           >
             <span>View All Subjects</span>
             <FaArrowRightLong />

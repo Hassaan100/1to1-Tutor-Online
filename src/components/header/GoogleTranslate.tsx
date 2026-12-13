@@ -97,7 +97,7 @@ export default function GoogleTranslate() {
       <div className="relative inline-block text-left z-[9999]" ref={dropdownRef}>
         <button
           type="button"
-          className="inline-flex items-center justify-center gap-1.5 bg-transparent py-1 text-[12.5px] xl:text-[13px] font-medium text-white hover:text-white/80 whitespace-nowrap cursor-pointer transition-colors"
+          className="inline-flex items-center justify-center gap-1.5 bg-transparent! py-1! text-[12.5px] xl:text-[13px] font-medium text-white! hover:text-white/80 whitespace-nowrap cursor-pointer transition-colors"
           id="language-menu-button"
           aria-expanded={isOpen}
           aria-haspopup="true"
@@ -116,20 +116,20 @@ export default function GoogleTranslate() {
 
         {isOpen && (
           <div
-            className="absolute left-0 lg:right-0 lg:left-auto z-[10000] mt-2 w-48 origin-top-left lg:origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none"
+            className="absolute left-0 lg:right-0 lg:left-auto z-[10000] mt-2! w-48 origin-top-left lg:origin-top-right rounded-md bg-white! [box-shadow:0_1rem_3rem_rgba(0,0,0,.175)]! ring-1 ring-black ring-opacity-5 focus:outline-none"
             role="menu"
             aria-orientation="vertical"
             aria-labelledby="language-menu-button"
             tabIndex={-1}
           >
-            <div className="py-1" role="none">
+            <div className="py-1!" role="none">
               {languages.map((lang) => (
                 <button
                   key={lang.code}
                   className={`${activeLang?.code === lang.code
                       ? "bg-gray-100 !text-gray-900 font-medium"
                       : "!text-gray-700 hover:bg-gray-50"
-                    } group flex w-full items-center px-4 py-2 text-sm text-left`}
+                    } group flex w-full items-center px-6! py-2! text-sm text-left`}
                   role="menuitem"
                   onClick={() => changeLanguage(lang)}
                 >

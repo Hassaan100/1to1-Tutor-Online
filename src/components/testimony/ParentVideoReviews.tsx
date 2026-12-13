@@ -1,5 +1,6 @@
 "use client";
 
+import { PiArrowLeftBold, PiArrowRightBold } from "react-icons/pi";
 import { Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { motion } from "framer-motion";
@@ -25,20 +26,20 @@ const videos = [
 
 const ParentVideoReviews = () => {
   return (
-    <section className="bg-white py-10!  relative overflow-hidden px-2">
-      <div className="container mx-auto max-w-[1250px] ] sm:px-6 lg:px-8 relative z-10">
+    <section className="bg-white! py-10! relative overflow-hidden! px-2!">
+      <div className="w-full mx-auto! max-w-full! px-[50px]! max-[1200px]:px-[20px]! max-[768px]:px-[10px]! max-w-[1250px] ] sm:px-6 lg:px-8 relative z-10">
         {/* Header Section */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 lg:gap-8 mb-8 lg:mb-16">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-2! lg:gap-8 mb-8 lg:mb-16">
           <div className="max-w-2xl">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#108E85]/10 px-4 py-2 mb-4 w-fit!"
+              className="inline-flex items-center justify-center gap-2! rounded-full bg-[#108E85]/10 px-6! py-2! mb-6! w-fit!"
             >
               <span className="h-2 w-2 rounded-full bg-[#108E85]" />
-              <span className="text-sm font-bold uppercase tracking-wider text-[#108E85]">
+              <span className="text-sm font-bold uppercase! tracking-wider text-[#108E85]">
                 Parent Stories
               </span>
             </motion.div>
@@ -61,13 +62,13 @@ const ParentVideoReviews = () => {
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="flex gap-4"
+            className="flex gap-6!"
           >
-            <button className="video-prev flex items-center justify-center w-12 h-12 rounded-full border-2 border-slate-200 bg-[var(--clr-theme-secondary)] text-white hover:border-[var(--clr-theme-secondary)] hover:text-white transition-all duration-300 shadow-sm">
-              <i className="fa-regular fa-arrow-left text-lg" />
+            <button className="video-prev flex items-center justify-center w-12 h-12 rounded-full border-2 border-slate-200 bg-[var(--clr-theme-secondary)] text-white! hover:border-[var(--clr-theme-secondary)] hover:text-white transition-all duration-300 [box-shadow:0_.125rem_.25rem_rgba(0,0,0,.075)]!">
+              <PiArrowLeftBold className="text-lg align-[-0.125em]!" aria-hidden="true" />
             </button>
-            <button className="video-next flex items-center justify-center w-12 h-12 rounded-full border-2 border-slate-200 bg-[var(--clr-theme-secondary)] text-white hover:bg-[var(--clr-theme-secondary)] hover:border-[var(--clr-theme-secondary)] hover:text-white transition-all duration-300 shadow-sm">
-              <i className="fa-regular fa-arrow-right text-lg" />
+            <button className="video-next flex items-center justify-center w-12 h-12 rounded-full border-2 border-slate-200 bg-[var(--clr-theme-secondary)] text-white! hover:bg-[var(--clr-theme-secondary)] hover:border-[var(--clr-theme-secondary)] hover:text-white transition-all duration-300 [box-shadow:0_.125rem_.25rem_rgba(0,0,0,.075)]!">
+              <PiArrowRightBold className="text-lg align-[-0.125em]!" aria-hidden="true" />
             </button>
           </motion.div>
         </div>
@@ -96,8 +97,8 @@ const ParentVideoReviews = () => {
             className=""
           >
             {videos.map((video) => (
-              <SwiperSlide key={video.id} className="h-auto">
-                <div className="w-full aspect-video  overflow-hidden   border border-slate-200 bg-white! ">
+              <SwiperSlide key={video.id} className="h-auto!">
+                <div className="w-full aspect-video overflow-hidden! [border:1px_solid_#dee2e6]! border-slate-200 bg-white! ">
                   <iframe
                     className="w-full h-full"
                     src={video.url}

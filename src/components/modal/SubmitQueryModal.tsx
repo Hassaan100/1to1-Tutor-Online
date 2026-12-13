@@ -1,5 +1,6 @@
 "use client";
 
+import { FaCheck, FaChevronRight, FaUser, FaGlobe, FaChevronDown, FaBookOpen, FaEnvelope, FaGraduationCap, FaChalkboardUser, FaCalendarDay, FaClock, FaMessage, FaShieldHalved, FaSpinner, FaArrowRight } from "react-icons/fa6";
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
@@ -25,7 +26,7 @@ interface SubmitQueryModalProps {
 }
 
 const inputClass =
-  "w-full rounded-none! border border-[#012454]/20 bg-white px-4 py-2.5! text-sm! text-[#012454] outline-none transition-all duration-200 placeholder:text-slate-400! hover:border-[#07B79A] focus:border-[#07B79A] focus:ring-1 focus:ring-[#07B79A] font-['Inter',sans-serif]!";
+  "w-full rounded-none! [border:1px_solid_#dee2e6]! border-[#012454]/20 bg-white! px-6! py-2.5! text-sm! text-[#012454] outline-none transition-all duration-200 placeholder:text-slate-400! hover:border-[#07B79A] focus:border-[#07B79A] focus:ring-1 focus:ring-[#07B79A] font-['Inter',sans-serif]!";
 
 const inputErrorClass =
   "border-red-500! focus:border-red-500! focus:ring-red-500!";
@@ -212,9 +213,9 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
     >
       <AnimatePresence>
         {isOpen && (
-          <DialogContent className="max-w-2xl! lg:max-w-3xl! w-[95vw] p-0 border border-[#012454]/15 bg-white shadow-[0_25px_70px_rgba(1,36,84,0.22)] rounded-none! overflow-hidden">
+          <DialogContent className="max-w-2xl! lg:max-w-3xl! w-[95vw] p-0! [border:1px_solid_#dee2e6]! border-[#012454]/15 bg-white! shadow-[0_25px_70px_rgba(1,36,84,0.22)] rounded-none! overflow-hidden!">
             {/* Top Accent Gradient Bar matching AssessmentModal design */}
-            <div className="relative h-1.5 w-full overflow-hidden bg-gradient-to-r from-[#012454] via-[#07B79A] to-[#012454]">
+            <div className="relative h-1.5 w-full overflow-hidden! bg-gradient-to-r from-[#012454] via-[#07B79A] to-[#012454]">
               <motion.div
                 initial={{ x: "-100%" }}
                 animate={{ x: "100%" }}
@@ -231,20 +232,20 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                 SUCCESS SCREEN
             ========================================================= */}
             {submitted ? (
-              <div className="p-8 sm:p-12 text-center">
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-none! bg-[#07B79A] text-white shadow-lg">
-                  <i className="fa-solid fa-check text-2xl" />
+              <div className="p-8 sm:p-12 text-center!">
+                <div className="mx-auto! flex h-16 w-16 items-center justify-center rounded-none! bg-[#07B79A] text-white! [box-shadow:0_1rem_3rem_rgba(0,0,0,.175)]!">
+                  <FaCheck className="text-2xl align-[-0.125em]!" aria-hidden="true" />
                 </div>
 
-                <span className="mt-4 inline-block rounded-none! bg-[#07B79A]/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#012454]">
+                <span className="mt-6! inline-block rounded-none! bg-[#07B79A]/15 px-4! py-1! text-xs font-bold uppercase! tracking-wider text-[#012454]">
                   Query Submitted
                 </span>
 
-                <h3 className="mt-2 text-2xl sm:text-3xl font-bold text-[#012454] font-['DM Sans',sans-serif]!">
+                <h3 className="mt-2! text-2xl sm:text-3xl font-bold text-[#012454] font-['DM Sans',sans-serif]!">
                   Thank You, {studentName}!
                 </h3>
 
-                <p className="mt-2 text-sm text-[#012454]/80 max-w-md mx-auto leading-relaxed">
+                <p className="mt-2! text-sm text-[#012454]/80 max-w-md mx-auto! leading-relaxed">
                   Your query regarding your{" "}
                   <strong className="text-[#07B79A]">{selectedSubject}</strong> session
                   with <strong className="text-[#07B79A]">{teacherName}</strong> has
@@ -255,7 +256,7 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                 </p>
 
                 {/* Query Summary Card */}
-                <div className="mt-6 rounded-none! border border-[#012454]/15 bg-[#F4F7FC] p-4 text-left max-w-md mx-auto text-xs sm:text-sm space-y-1.5">
+                <div className="mt-6 rounded-none! [border:1px_solid_#dee2e6]! border-[#012454]/15 bg-[#F4F7FC] p-6! text-left max-w-md mx-auto! text-xs sm:text-sm space-y-1.5">
                   <div className="flex justify-between text-[#012454]/70">
                     <span>Country:</span>
                     <strong className="text-[#012454]">
@@ -286,7 +287,7 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                   <button
                     type="button"
                     onClick={handleModalClose}
-                    className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-none! bg-[#012454] px-8 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-md cursor-pointer"
+                    className="group relative inline-flex items-center justify-center gap-2! overflow-hidden! rounded-none! bg-[#012454] px-8 py-2.5 text-xs font-bold uppercase! tracking-wider text-white! shadow-md cursor-pointer"
                   >
                     <motion.span
                       variants={{
@@ -296,9 +297,9 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                       transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
                       className="absolute inset-0 bg-[#07B79A]"
                     />
-                    <span className="relative z-10 flex items-center gap-2">
+                    <span className="relative z-10 flex items-center gap-2!">
                       <span>Close</span>
-                      <i className="fa-solid fa-chevron-right text-[10px]" />
+                      <FaChevronRight className="text-[10px] align-[-0.125em]!" aria-hidden="true" />
                     </span>
                   </button>
                 </div>
@@ -309,12 +310,12 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
               ========================================================= */
               <div className="max-h-[92vh] overflow-y-auto [scrollbar-color:#07B79A_#f1f5f9] [scrollbar-width:thin]">
                 {/* Header Card */}
-                <div className="border-b border-[#012454]/10 bg-gradient-to-r from-[#F4F7FC] via-white to-[#F0FAF8] px-6 py-4 sm:px-8 text-center">
+                <div className="border-b border-[#012454]/10 bg-gradient-to-r from-[#F4F7FC] via-white to-[#F0FAF8] px-6 py-6! sm:px-8 text-center!">
                   <DialogHeader className="flex flex-col justify-center items-center">
                     <DialogTitle className="text-2xl sm:text-3xl font-bold text-[#012454] font-['DM Sans',sans-serif]! tracking-tight">
                       Submit Your Query
                     </DialogTitle>
-                    <DialogDescription className="mt-1 text-xs sm:text-sm text-[#012454]/75">
+                    <DialogDescription className="mt-1! text-xs sm:text-sm text-[#012454]/75">
                       Have a query or feedback regarding your session? Fill out the details below.
                     </DialogDescription>
                   </DialogHeader>
@@ -326,12 +327,12 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                   className="p-6 sm:p-9 space-y-5 sm:space-y-6"
                 >
                   {/* Row 1: Student Name & Country */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6! sm:gap-5">
                     {/* Student Name */}
                     <div>
-                      <div className="mb-2 flex items-center gap-2">
-                        <i className="fa-solid fa-user text-[11px] text-[#07B79A]" />
-                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
+                      <div className="mb-2! flex items-center gap-2!">
+                        <FaUser className="text-[11px] text-[#07B79A] align-[-0.125em]!" aria-hidden="true" />
+                        <label className="text-xs font-semibold uppercase! tracking-wider text-[#012454] font-[DM Sans]!">
                           Student Name <span className="text-red-500">*</span>
                         </label>
                       </div>
@@ -349,7 +350,7 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                         required
                       />
                       {errorField === "studentName" && (
-                        <p className="mt-1 text-xs text-red-500">
+                        <p className="mt-1! text-xs text-red-500">
                           Student Name is required.
                         </p>
                       )}
@@ -357,9 +358,9 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
 
                     {/* Country */}
                     <div>
-                      <div className="mb-2 flex items-center gap-2">
-                        <i className="fa-solid fa-globe text-[11px] text-[#07B79A]" />
-                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
+                      <div className="mb-2! flex items-center gap-2!">
+                        <FaGlobe className="text-[11px] text-[#07B79A] align-[-0.125em]!" aria-hidden="true" />
+                        <label className="text-xs font-semibold uppercase! tracking-wider text-[#012454] font-[DM Sans]!">
                           Country <span className="text-red-500">*</span>
                         </label>
                       </div>
@@ -371,7 +372,7 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                             setSubjectDropdownOpen(false);
                             setYearGradeDropdownOpen(false);
                           }}
-                          className={`flex h-[46px] w-full items-center justify-between rounded-none! border border-[#012454]/20 bg-white px-3.5 text-sm text-left text-[#012454] transition hover:border-[#07B79A] cursor-pointer ${
+                          className={`flex h-[46px] w-full items-center justify-between rounded-none! [border:1px_solid_#dee2e6]! border-[#012454]/20 bg-white! px-3.5 text-sm text-left text-[#012454] transition hover:border-[#07B79A] cursor-pointer ${
                             errorField === "country" ? inputErrorClass : ""
                           }`}
                         >
@@ -380,7 +381,7 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                               <img
                                 src={selectedCountryConfig.flag}
                                 alt={selectedCountryConfig.name}
-                                className="h-3.5 w-5 rounded-none! object-cover shrink-0"
+                                className="h-3.5! w-5! rounded-none! object-cover shrink-0"
                               />
                               <span className="truncate">
                                 {selectedCountryConfig.name}
@@ -391,11 +392,11 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                               Select country
                             </span>
                           )}
-                          <i className="fa-solid fa-chevron-down text-xs text-[#012454]/60 ml-2" />
+                          <FaChevronDown className="text-xs text-[#012454]/60 ml-2 align-[-0.125em]!" aria-hidden="true" />
                         </button>
 
                         {countryDropdownOpen && (
-                          <div className="absolute left-0 top-full z-[100] mt-1 max-h-56 w-full overflow-y-auto rounded-none! border border-[#012454]/20 bg-white py-1 shadow-2xl">
+                          <div className="absolute left-0 top-full z-[100] mt-1! max-h-56 w-full overflow-y-auto rounded-none! [border:1px_solid_#dee2e6]! border-[#012454]/20 bg-white! py-1! shadow-2xl">
                             {QUERY_COUNTRIES_LIST.map((c) => (
                               <button
                                 key={c.code}
@@ -403,7 +404,7 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                                 onClick={() =>
                                   handleCountryChange(c.code as SupportedCountryCode)
                                 }
-                                className={`flex w-full items-center justify-between gap-3 px-3.5 py-2 text-left text-xs font-medium text-[#012454] hover:bg-[#07B79A]/10 cursor-pointer ${
+                                className={`flex w-full items-center justify-between gap-4! px-3.5 py-2! text-left text-xs font-medium text-[#012454] hover:bg-[#07B79A]/10 cursor-pointer ${
                                   selectedCountryCode === c.code
                                     ? "bg-[#07B79A]/15 font-bold"
                                     : ""
@@ -413,7 +414,7 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                                   <img
                                     src={c.flag}
                                     alt={c.name}
-                                    className="h-3.5 w-5 rounded-none! object-cover shrink-0"
+                                    className="h-3.5! w-5! rounded-none! object-cover shrink-0"
                                   />
                                   <span className="truncate">{c.name}</span>
                                 </div>
@@ -426,7 +427,7 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                         )}
                       </div>
                       {errorField === "country" && (
-                        <p className="mt-1 text-xs text-red-500">
+                        <p className="mt-1! text-xs text-red-500">
                           Please select a country.
                         </p>
                       )}
@@ -434,12 +435,12 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                   </div>
 
                   {/* Row 2: Subject & Email */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6! sm:gap-5">
                     {/* Subject (Dropdown with 6 subjects) */}
                     <div>
-                      <div className="mb-2 flex items-center gap-2">
-                        <i className="fa-solid fa-book-open text-[11px] text-[#07B79A]" />
-                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
+                      <div className="mb-2! flex items-center gap-2!">
+                        <FaBookOpen className="text-[11px] text-[#07B79A] align-[-0.125em]!" aria-hidden="true" />
+                        <label className="text-xs font-semibold uppercase! tracking-wider text-[#012454] font-[DM Sans]!">
                           Subject <span className="text-red-500">*</span>
                         </label>
                       </div>
@@ -451,7 +452,7 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                             setCountryDropdownOpen(false);
                             setYearGradeDropdownOpen(false);
                           }}
-                          className={`flex h-[46px] w-full items-center justify-between rounded-none! border border-[#012454]/20 bg-white px-3.5 text-sm text-left text-[#012454] transition hover:border-[#07B79A] cursor-pointer ${
+                          className={`flex h-[46px] w-full items-center justify-between rounded-none! [border:1px_solid_#dee2e6]! border-[#012454]/20 bg-white! px-3.5 text-sm text-left text-[#012454] transition hover:border-[#07B79A] cursor-pointer ${
                             errorField === "subject" ? inputErrorClass : ""
                           }`}
                         >
@@ -464,17 +465,17 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                           >
                             {selectedSubject || "Select subject"}
                           </span>
-                          <i className="fa-solid fa-chevron-down text-xs text-[#012454]/60 ml-2" />
+                          <FaChevronDown className="text-xs text-[#012454]/60 ml-2 align-[-0.125em]!" aria-hidden="true" />
                         </button>
 
                         {subjectDropdownOpen && (
-                          <div className="absolute left-0 top-full z-[100] mt-1 max-h-56 w-full overflow-y-auto rounded-none! border border-[#012454]/20 bg-white py-1 shadow-2xl">
+                          <div className="absolute left-0 top-full z-[100] mt-1! max-h-56 w-full overflow-y-auto rounded-none! [border:1px_solid_#dee2e6]! border-[#012454]/20 bg-white! py-1! shadow-2xl">
                             {QUERY_SUBJECTS.map((subj) => (
                               <button
                                 key={subj}
                                 type="button"
                                 onClick={() => handleSubjectChange(subj)}
-                                className={`flex w-full items-center px-3.5 py-2 text-left text-xs font-medium text-[#012454] hover:bg-[#07B79A]/10 cursor-pointer ${
+                                className={`flex w-full items-center px-3.5 py-2! text-left text-xs font-medium text-[#012454] hover:bg-[#07B79A]/10 cursor-pointer ${
                                   selectedSubject === subj
                                     ? "bg-[#07B79A]/15 font-bold text-[#07B79A]"
                                     : ""
@@ -487,7 +488,7 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                         )}
                       </div>
                       {errorField === "subject" && (
-                        <p className="mt-1 text-xs text-red-500">
+                        <p className="mt-1! text-xs text-red-500">
                           Please select a subject.
                         </p>
                       )}
@@ -495,9 +496,9 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
 
                     {/* Email */}
                     <div>
-                      <div className="mb-2 flex items-center gap-2">
-                        <i className="fa-solid fa-envelope text-[11px] text-[#07B79A]" />
-                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
+                      <div className="mb-2! flex items-center gap-2!">
+                        <FaEnvelope className="text-[11px] text-[#07B79A] align-[-0.125em]!" aria-hidden="true" />
+                        <label className="text-xs font-semibold uppercase! tracking-wider text-[#012454] font-[DM Sans]!">
                           Your Email <span className="text-red-500">*</span>
                         </label>
                       </div>
@@ -515,7 +516,7 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                         required
                       />
                       {errorField === "email" && (
-                        <p className="mt-1 text-xs text-red-500">
+                        <p className="mt-1! text-xs text-red-500">
                           Please enter a valid email address.
                         </p>
                       )}
@@ -523,12 +524,12 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                   </div>
 
                   {/* Row 3: Year / Grade / Class & Teacher Name */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6! sm:gap-5">
                     {/* Year / Grade / Class (dynamic options dependent on country & subject) */}
                     <div>
-                      <div className="mb-2 flex items-center gap-2">
-                        <i className="fa-solid fa-graduation-cap text-[11px] text-[#07B79A]" />
-                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
+                      <div className="mb-2! flex items-center gap-2!">
+                        <FaGraduationCap className="text-[11px] text-[#07B79A] align-[-0.125em]!" aria-hidden="true" />
+                        <label className="text-xs font-semibold uppercase! tracking-wider text-[#012454] font-[DM Sans]!">
                           {selectedCountryConfig
                             ? selectedCountryConfig.label
                             : "Year / Grade / Class"}{" "}
@@ -545,7 +546,7 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                             setCountryDropdownOpen(false);
                             setSubjectDropdownOpen(false);
                           }}
-                          className={`flex h-[46px] w-full items-center justify-between rounded-none! border border-[#012454]/20 bg-white px-3.5 text-sm text-left text-[#012454] transition hover:border-[#07B79A] cursor-pointer disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 disabled:border-slate-200 ${
+                          className={`flex h-[46px] w-full items-center justify-between rounded-none! [border:1px_solid_#dee2e6]! border-[#012454]/20 bg-white! px-3.5 text-sm text-left text-[#012454] transition hover:border-[#07B79A] cursor-pointer disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 disabled:border-slate-200 ${
                             errorField === "yearGrade" ? inputErrorClass : ""
                           }`}
                         >
@@ -559,13 +560,13 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                               : yearGrade ||
                                 `Select ${selectedCountryConfig.label}`}
                           </span>
-                          <i className="fa-solid fa-chevron-down text-xs text-[#012454]/60 ml-2" />
+                          <FaChevronDown className="text-xs text-[#012454]/60 ml-2 align-[-0.125em]!" aria-hidden="true" />
                         </button>
 
                         {yearGradeDropdownOpen &&
                           selectedCountryConfig &&
                           selectedSubject && (
-                            <div className="absolute left-0 top-full z-[100] mt-1 max-h-56 w-full overflow-y-auto rounded-none! border border-[#012454]/20 bg-white py-1 shadow-2xl">
+                            <div className="absolute left-0 top-full z-[100] mt-1! max-h-56 w-full overflow-y-auto rounded-none! [border:1px_solid_#dee2e6]! border-[#012454]/20 bg-white! py-1! shadow-2xl">
                               {availableGradeOptions.map((option) => (
                                 <button
                                   key={option}
@@ -576,7 +577,7 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                                     if (errorField === "yearGrade")
                                       setErrorField(null);
                                   }}
-                                  className={`flex w-full items-center px-3.5 py-2 text-left text-xs font-medium text-[#012454] hover:bg-[#07B79A]/10 cursor-pointer ${
+                                  className={`flex w-full items-center px-3.5 py-2! text-left text-xs font-medium text-[#012454] hover:bg-[#07B79A]/10 cursor-pointer ${
                                     yearGrade === option
                                       ? "bg-[#07B79A]/15 font-bold text-[#07B79A]"
                                       : ""
@@ -589,7 +590,7 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                           )}
                       </div>
                       {errorField === "yearGrade" && (
-                        <p className="mt-1 text-xs text-red-500">
+                        <p className="mt-1! text-xs text-red-500">
                           Please select your{" "}
                           {selectedCountryConfig
                             ? selectedCountryConfig.label
@@ -601,9 +602,9 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
 
                     {/* Teacher Name */}
                     <div>
-                      <div className="mb-2 flex items-center gap-2">
-                        <i className="fa-solid fa-chalkboard-user text-[11px] text-[#07B79A]" />
-                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
+                      <div className="mb-2! flex items-center gap-2!">
+                        <FaChalkboardUser className="text-[11px] text-[#07B79A] align-[-0.125em]!" aria-hidden="true" />
+                        <label className="text-xs font-semibold uppercase! tracking-wider text-[#012454] font-[DM Sans]!">
                           Teacher Name <span className="text-red-500">*</span>
                         </label>
                       </div>
@@ -621,7 +622,7 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                         required
                       />
                       {errorField === "teacherName" && (
-                        <p className="mt-1 text-xs text-red-500">
+                        <p className="mt-1! text-xs text-red-500">
                           Teacher Name is required.
                         </p>
                       )}
@@ -629,12 +630,12 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                   </div>
 
                   {/* Row 4: Session Date & Session Time */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6! sm:gap-5">
                     {/* Session Date */}
                     <div>
-                      <div className="mb-2 flex items-center gap-2">
-                        <i className="fa-solid fa-calendar-day text-[11px] text-[#07B79A]" />
-                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
+                      <div className="mb-2! flex items-center gap-2!">
+                        <FaCalendarDay className="text-[11px] text-[#07B79A] align-[-0.125em]!" aria-hidden="true" />
+                        <label className="text-xs font-semibold uppercase! tracking-wider text-[#012454] font-[DM Sans]!">
                           Session Date <span className="text-red-500">*</span>
                         </label>
                       </div>
@@ -651,7 +652,7 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                         required
                       />
                       {errorField === "sessionDate" && (
-                        <p className="mt-1 text-xs text-red-500">
+                        <p className="mt-1! text-xs text-red-500">
                           Session Date is required.
                         </p>
                       )}
@@ -659,9 +660,9 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
 
                     {/* Session Time */}
                     <div>
-                      <div className="mb-2 flex items-center gap-2">
-                        <i className="fa-solid fa-clock text-[11px] text-[#07B79A]" />
-                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
+                      <div className="mb-2! flex items-center gap-2!">
+                        <FaClock className="text-[11px] text-[#07B79A] align-[-0.125em]!" aria-hidden="true" />
+                        <label className="text-xs font-semibold uppercase! tracking-wider text-[#012454] font-[DM Sans]!">
                           Session Time <span className="text-red-500">*</span>
                         </label>
                       </div>
@@ -679,7 +680,7 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                         required
                       />
                       {errorField === "sessionTime" && (
-                        <p className="mt-1 text-xs text-red-500">
+                        <p className="mt-1! text-xs text-red-500">
                           Session Time is required.
                         </p>
                       )}
@@ -688,10 +689,10 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
 
                   {/* Row 5: Your Concern (textarea) */}
                   <div>
-                    <div className="mb-2 flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <i className="fa-solid fa-message text-[11px] text-[#07B79A]" />
-                        <label className="text-xs font-semibold uppercase tracking-wider text-[#012454] font-[DM Sans]!">
+                    <div className="mb-2! flex items-center justify-between">
+                      <div className="flex items-center gap-2!">
+                        <FaMessage className="text-[11px] text-[#07B79A] align-[-0.125em]!" aria-hidden="true" />
+                        <label className="text-xs font-semibold uppercase! tracking-wider text-[#012454] font-[DM Sans]!">
                           Your Concern <span className="text-red-500">*</span>
                         </label>
                       </div>
@@ -710,33 +711,33 @@ const SubmitQueryModal: React.FC<SubmitQueryModalProps> = ({ isOpen, onClose }) 
                       required
                     />
                     {errorField === "concern" && (
-                      <p className="mt-1 text-xs text-red-500">
+                      <p className="mt-1! text-xs text-red-500">
                         Your Concern is required.
                       </p>
                     )}
                   </div>
 
                   {/* Footer & Submit Button */}
-                  <div className="pt-5 sm:pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#012454]/10">
-                    <div className="flex items-center gap-2 text-xs text-[#012454]/70">
-                      <i className="fa-solid fa-shield-halved text-[#07B79A]" />
+                  <div className="pt-12! sm:pt-6 flex flex-col sm:flex-row items-center justify-between gap-6! border-t border-[#012454]/10">
+                    <div className="flex items-center gap-2! text-xs text-[#012454]/70">
+                      <FaShieldHalved className="text-[#07B79A] align-[-0.125em]!" aria-hidden="true" />
                       <span>Dedicated Academic & Tutor Support</span>
                     </div>
 
                     <button
                       type="submit"
                       disabled={loading}
-                      className="btn-secondary w-full sm:w-auto"
+                      className="inline-flex! items-center! justify-center! gap-[12px]! w-full! sm:w-auto! px-[20px]! py-[12px]! sm:px-[24px]! rounded-[12px]! font-['Lexend',sans-serif]! font-bold! text-[14px]! leading-[20px]! no-underline! text-center! cursor-pointer! [outline:none]! touch-manipulation! [transition:all_0.3s_cubic-bezier(0.4,0,0.2,1)]! select-none! whitespace-nowrap! box-border! [&_svg]:text-[14px]! [&_i]:text-[14px]! [&_svg]:shrink-0! [&_i]:shrink-0! [&_svg]:[transition:transform_0.3s_ease]! [&_i]:[transition:transform_0.3s_ease]! hover:[transform:translateY(-2px)]! hover:no-underline! [&:hover_svg]:[transform:translateX(4px)]! [&:hover_i]:[transform:translateX(4px)]! active:[transform:translateY(0)]! disabled:opacity-[0.65]! disabled:cursor-not-allowed! disabled:[transform:none]! disabled:[box-shadow:none]! [&:disabled_svg]:[transform:none]! [&:disabled_i]:[transform:none]! after:hidden! [border:1px_solid_#07B79A]! bg-[#07B79A]! text-white! [box-shadow:0_10px_15px_-3px_rgba(7,183,154,0.151),0_4px_6px_-4px_rgba(7,183,154,0.25)]! hover:bg-[#059e85]! hover:[border-color:#059e85]! hover:text-white! hover:[box-shadow:0_20px_25px_-5px_rgba(7,183,154,0.19),0_8px_10px_-6px_rgba(7,183,154,0.245)]! focus-visible:[outline:3px_solid_rgba(7,183,154,0.4)]! focus-visible:[outline-offset:3px]! w-full sm:w-auto"
                     >
                       {loading ? (
                         <>
                           <span>Submitting Query...</span>
-                          <i className="fa-solid fa-spinner animate-spin" />
+                          <FaSpinner className="animate-spin align-[-0.125em]!" aria-hidden="true" />
                         </>
                       ) : (
                         <>
                           <span>Submit Query</span>
-                          <i className="fa-solid fa-arrow-right" />
+                          <FaArrowRight className="align-[-0.125em]!" aria-hidden="true" />
                         </>
                       )}
                     </button>
