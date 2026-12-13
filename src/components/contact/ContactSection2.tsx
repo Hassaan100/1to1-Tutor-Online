@@ -1,6 +1,7 @@
 "use client";
 
-import { FaArrowRight, FaRegEnvelope, FaTwitter, FaFacebookF, FaLinkedinIn, FaYoutube } from "react-icons/fa6";
+import { FaArrowRight, FaRegEnvelope, FaFacebookF, FaInstagram } from "react-icons/fa6";
+import { FACEBOOK_URL, INSTAGRAM_URL } from "@/config/socialLinks";
 import { PiPhoneLight } from "react-icons/pi";
 import { useState } from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
@@ -29,10 +30,8 @@ const infoItems = [
 ];
 
 const socials = [
-  { icon: FaTwitter, label: "Twitter", href: "#" },
-  { icon: FaFacebookF, label: "Facebook", href: "#" },
-  { icon: FaLinkedinIn, label: "LinkedIn", href: "#" },
-  { icon: FaYoutube, label: "YouTube", href: "#" },
+  { icon: FaFacebookF, label: "Facebook", href: FACEBOOK_URL },
+  { icon: FaInstagram, label: "Instagram", href: INSTAGRAM_URL },
 ];
 
 const ContactSection2 = () => {

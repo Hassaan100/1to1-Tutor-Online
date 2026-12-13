@@ -1,6 +1,7 @@
 "use client";
 
-import { FaTwitter, FaFacebookF, FaLinkedinIn } from "react-icons/fa6";
+import { FaFacebookF, FaInstagram } from "react-icons/fa6";
+import { FACEBOOK_URL, INSTAGRAM_URL } from "@/config/socialLinks";
 import { PiEnvelopeThin, PiPhoneThin } from "react-icons/pi";
 import Image from "next/image";
 import Link from "next/link";
@@ -69,27 +70,11 @@ export default function Footer() {
 
             {/* Social Icons */}
             <div className="mt-8 flex items-center gap-4!">
-              {/* Twitter */}
-              <a
-                href="#"
-                aria-label="Twitter"
-                className="
-                  flex h-11! w-11! items-center justify-center
-                  rounded-full!
-                  bg-white/10!
-                  text-white!
-                  transition-all duration-300!
-                  hover:bg-[#07B79A]!
-                  hover:text-white!
-                  hover:-translate-y-1!
-                "
-              >
-                <FaTwitter className="text-lg! align-[-0.125em]!" aria-hidden="true" />
-              </a>
-
               {/* Facebook */}
               <a
-                href="#"
+                href={FACEBOOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Facebook"
                 className="
                   flex h-11! w-11! items-center justify-center
@@ -105,10 +90,12 @@ export default function Footer() {
                 <FaFacebookF className="text-lg! align-[-0.125em]!" aria-hidden="true" />
               </a>
 
-              {/* LinkedIn */}
+              {/* Instagram */}
               <a
-                href="#"
-                aria-label="LinkedIn"
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
                 className="
                   flex h-11! w-11! items-center justify-center
                   rounded-full!
@@ -120,7 +107,7 @@ export default function Footer() {
                   hover:-translate-y-1!
                 "
               >
-                <FaLinkedinIn className="text-lg! align-[-0.125em]!" aria-hidden="true" />
+                <FaInstagram className="text-lg! align-[-0.125em]!" aria-hidden="true" />
               </a>
             </div>
           </div>
